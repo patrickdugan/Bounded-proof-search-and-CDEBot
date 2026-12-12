@@ -2,7 +2,7 @@ import CDEBot.Lob.Contextual
 import CDEBot.Lob.Logarithmic
 
 /-!
-# Theorem 2 for an arbitrary installation (M16, gate G2)
+# Theorem 2 for an arbitrary installation
 
 `theorem2` assembles the four parts of Theorem 2 for the data of any installation, from the
 interface `CertLaws`, the standard-model readings of the two installations, and Lemmas 16 and 25 as
@@ -20,7 +20,7 @@ namespace CDEBot.Lob
 open CDEBot.Bytes CDEBot.Surface CDEBot.Guest CDEBot.Interpreter
   CDEBot.Claims
 
-/-- **Theorem 2** for an arbitrary installation (gate G2). -/
+/-- **Theorem 2** for an arbitrary installation. -/
 @[headline] theorem theorem2 : Theorem2 := by
   intro d m hd hsc hsx h16 h25
   have hm := hsc.menu

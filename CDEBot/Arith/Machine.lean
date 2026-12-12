@@ -2,7 +2,7 @@ import CDEBot.Arith.WireExact
 import CDEBot.Arith.Syntax
 
 /-!
-# The reading machine for numeral instantiation (M18)
+# The reading machine for numeral instantiation
 
 `instcode u k` parses the word coded by `u` as a formula, instantiates its outermost free slot by
 the numeral `k̄` and encodes the result. This file computes it by a machine that reads the word

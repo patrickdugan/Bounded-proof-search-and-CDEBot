@@ -4,7 +4,7 @@ import CDEBot.Arith.NumeralModel
 import CDEBot.Lob.Length
 
 /-!
-# Lengths of printed words inside a model (M20e)
+# Lengths of printed words inside a model
 
 The length calculus of Appendix B.2 inside an arbitrary model of `IΣ₁`, at a budget `k` that may
 be nonstandard. The binary length `‖k‖` of the model takes the place of `ℓ(k)`: on ℕ it is at

@@ -5,7 +5,7 @@ import CDEBot.Arith.ParseModel
 import CDEBot.Arith.TemplatePA
 
 /-!
-# Both installed parsers reject a ladder (M22d)
+# Both installed parsers reject a ladder
 
 The ladder's first body line is the fixed menu tuple assignment. Its classification fails,
 independently of the length of the budget in the later search line.

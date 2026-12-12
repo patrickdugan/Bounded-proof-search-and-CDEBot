@@ -1,11 +1,11 @@
 import CDEBot.Abstract.Reader
 
 /-!
-# The reader consumes exactly an encoding (M18)
+# The reader consumes exactly an encoding
 
 `Abstract/Reader.lean` shows that the reader, without declarations and template arguments, reads
 syntax without template arguments and consumes at least its encoding, and that it reads every
-such encoding back. The arithmetized reader of M18 needs the exact statement: a word that reads
+such encoding back. The arithmetized reader uses the exact statement: a word that reads
 as a formula is that formula's encoding (`readFormulaAll_eq_some_iff`).
 
 The one new fact about fields is that a canonical binary numeral is the binary print of its value

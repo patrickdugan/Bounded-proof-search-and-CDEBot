@@ -3,17 +3,16 @@ import CDEBot.Arith.GoodProg
 import CDEBot.Arith.VerifierModel
 
 /-!
-# Registry entries `6` and `7`, and the completed registry (M21a)
+# Registry entries `6` and `7`, and the completed registry
 
 The last two ground graphs, `β` (entry `6`) and `good` (entry `7`), are the entries of the graphs
 of `betaP` and `goodP`, exactly as for `d` and `inst` (`InstModel.lean`). With entries `0` to `5`
-(M17b, M18) they make the concrete registry `gsC`, in the order of `GroundSpec`:
+they make the concrete registry `gsC`, in the order of `GroundSpec`:
 
 * `groundSpec_gsC`: the eight graphs are correct in ℕ;
-* `graphProvider_gsC`: `gsC` is a graph provider, so every law of `CertLaws` that M19 to M20e
-  proved for a graph provider over PA holds for it;
-* `concreteOps_gsC`: entries `2`, `3` and `5` are the graphs of M18, as `certLaws_uniform` (M20e)
-  assumes;
+* `graphProvider_gsC`: `gsC` supplies the graph hypotheses used to prove `CertLaws` over PA;
+* `concreteOps_gsC`: entries `2`, `3` and `5` give length, division and instantiation for
+  `certLaws_uniform`;
 * `provOps_gsC_cat`, …, `provOps_gsC_good`: in every model of PA, the ground symbols over `gsC`
   read as the model functions of their programs.
 
@@ -136,7 +135,7 @@ theorem groundSpec_gsC : GroundSpec gsC := by
 @[headline] theorem graphProvider_gsC : GraphProvider gsC :=
   graphProvider_of groundSpec_gsC entryLaws_gsC
 
-/-- **The concrete registry has the ground operations of M18** at entries `2`, `3` and `5`. -/
+/-- **The concrete registry has length, division and instantiation** at entries `2`, `3` and `5`. -/
 theorem concreteOps_gsC : Verifier.ConcreteOps gsC :=
   ⟨graphAt_gsC_2, graphAt_gsC_3, graphAt_gsC_5⟩
 

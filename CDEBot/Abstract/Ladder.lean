@@ -2,7 +2,7 @@ import CDEBot.Abstract.Run
 import CDEBot.Meta.Headline
 
 /-!
-# Stage composition and adequacy (M8)
+# Stage composition and adequacy
 
 The priority program `L_k` of Section 5 is the stage composite (5) in the exception monad: stage
 `h` skips `a_h` outside `Ret(t)`, else runs the scan (6) for the joint query of `a_h` and stops

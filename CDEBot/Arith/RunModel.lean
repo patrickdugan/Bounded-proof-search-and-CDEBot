@@ -1,9 +1,9 @@
 import CDEBot.Arith.NumeralModel
 
 /-!
-# The reading machine inside a model (M20d)
+# The reading machine inside a model
 
-The instance machine of M18 (`Arith/Machine.lean`, programs in `Arith/Inst.lean`) read from an
+The instantiation machine (`Arith/Machine.lean`, with programs in `Arith/Inst.lean`) reads from an
 arbitrary state over an arbitrary word of a model of `IΣ₁`, where the word may contain the code
 of a nonstandard numeral:
 

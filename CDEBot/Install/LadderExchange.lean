@@ -28,16 +28,21 @@ open TrialC (IsWord wlen)
 
 /-- At every model budget a ladder encounter produces a return. Each nondefault
 return supplies a checked word for its literal joint goal. -/
-theorem ladder_outcome_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
+theorem ladder_outcome_model_of {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
     {m l r : List Bytes} (hm : Installed.menugood m = true) (hl : l.Perm m) (hr : r.Perm m)
-    (k : M) :
-    let d := dC m
+    (k : M) (R : Formula) (hR : R.noParam = true) (hRs : R.scope ≤ 3)
+    (hRet : let s := ladderP.eval ![k, (wordsCode l : M)]
+      let t := ladderP.eval ![k, (wordsCode r : M)]
+      ∀ a : M, (∃ n, (trCP .closed).eval
+        ![returnDataM (dC m).vf gsC m (wordnum R.encode : M) s t, n, a] = 1) →
+        sat (provOps M gsC) (envM [s, t, a]) R) :
+    let d := { dC m with ret := R }
     let U := ladderName l
     let W := ladderName r
     ∃ a ∈ m, sat (provOps M gsC) (cons k (fun _ => 0)) (d.ret.many [U, W, Term.num (Installed.aid a)]) ∧
       (a ≠ dflt l → ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
         ![(wordnum d.vf.encode : M), w, atM (jointTemplate d.ret U W (Installed.aid a)) k] = 1) := by
-  let d := dC m
+  let d := { dC m with ret := R }
   let U := ladderName l
   let W := ladderName r
   let s := ladderP.eval ![k, (wordsCode l : M)]
@@ -46,8 +51,6 @@ theorem ladder_outcome_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧*
   let goal (a : Bytes) := atM (jointTemplate d.ret U W (Installed.aid a)) k
   have hlm := Lob.menugood_perm hl hm
   have hnn : l ≠ [] := Installed.ne_nil_of_menugood hlm
-  have hR := retFormula_noParam .closed d.vf gsC m
-  have hRs := retFormula_scope .closed d.vf gsC m
   have hGoal (a : Bytes) (ha : a ∈ l) :
       GoalProg.eventgoalP.eval ![pair rc (pair s t), (wordsCode m : M),
         pair (wordnum (jointQuery b!"L_k" a) : M) (wordnum b!"L_k" : M)] = goal a + 1 := by
@@ -62,28 +65,50 @@ theorem ladder_outcome_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧*
   obtain ⟨hPos, hSize⟩ := Installed.aid_mem_Icc hm ha
   have hs : IsWord s := by dsimp only [s]; rw [ladderP_template]; exact templatePrintP_word _ _
   have ht : IsWord t := by dsimp only [t]; rw [ladderP_template]; exact templatePrintP_word _ _
-  refine ⟨a, ha, sat_closed_of_halt m k U W s t n _ (ladderName_value l _) (ladderName_value r _)
-    hs ht (Nat.cast_pos.mpr hPos) (Nat.cast_le.mpr hSize) hn, ?_⟩
+  refine ⟨a, ha, ?_, ?_⟩
+  · rw [sat_many_env _ _ _ _ hRs]
+    simp only [List.map_cons, List.map_nil, ladderName_value, tval_num, cons_zero]
+    exact hRet (Installed.aid a : M) ⟨n,
+      RunProg.trCP_of_halt .closed d.vf R gsC m s t n _ hs ht
+        (Nat.cast_pos.mpr hPos) (Nat.cast_le.mpr hSize) hn⟩
   intro hNot
   apply hCheck
   by_contra hBound
   have hj' : j = l.length - 1 := by omega
   exact hNot (by simp [a, dflt, List.getLast?_eq_some_getLast hnn, List.getLast_eq_getElem, hj'])
 
-/-- For either ordering, the first action is returned exactly when its full-budget
-joint search accepts. The formula code, verifier and action codes are those of the
-same installed menu in both orientations. -/
-theorem ladder_first_search_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m l r : List Bytes} {a : Bytes} (hm : Installed.menugood m = true)
-    (hm2 : 2 ≤ m.length) (hl : l.Perm m) (hr : r.Perm m) (ha : l.head? = some a)
+/-- Model outcomes for two ladders using the ordinary installation. -/
+theorem ladder_outcome_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
+    {m l r : List Bytes} (hm : Installed.menugood m = true) (hl : l.Perm m) (hr : r.Perm m)
     (k : M) :
     let d := dC m
+    let U := ladderName l
+    let W := ladderName r
+    ∃ a ∈ m, sat (provOps M gsC) (cons k (fun _ => 0)) (d.ret.many [U, W, Term.num (Installed.aid a)]) ∧
+      (a ≠ dflt l → ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
+        ![(wordnum d.vf.encode : M), w, atM (jointTemplate d.ret U W (Installed.aid a)) k] = 1) :=
+  ladder_outcome_model_of hm hl hr k (dC m).ret (retFormula_noParam .closed (dC m).vf gsC m)
+    (retFormula_scope .closed (dC m).vf gsC m)
+    (fun a h => ((retIff graphProvider_gsC M .closed (dC m).vf m).iff_
+      (envM [ladderP.eval ![k, (wordsCode l : M)], ladderP.eval ![k, (wordsCode r : M)], a])).mpr h)
+
+/-- A closed return equation for the two ladder sources gives the exact first-search table. -/
+theorem ladder_first_search_model_of {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
+    {m l r : List Bytes} {a : Bytes} (hm : Installed.menugood m = true)
+    (hm2 : 2 ≤ m.length) (hl : l.Perm m) (hr : r.Perm m) (ha : l.head? = some a)
+    (k : M) (R : Formula) (hR : R.noParam = true) (hsR : R.scope ≤ 3)
+    (hRet : let s := ladderP.eval ![k, (wordsCode l : M)]
+      let t := ladderP.eval ![k, (wordsCode r : M)]
+      sat (provOps M gsC) (envM [s, t, (Installed.aid a : M)]) R ↔
+        ∃ n, (trCP .closed).eval ![returnDataM (dC m).vf gsC m (wordnum R.encode : M) s t,
+          n, (Installed.aid a : M)] = 1) :
+    let d := { dC m with ret := R }
     let X := d.ret.many [ladderName l, ladderName r, Term.num (Installed.aid a)]
     let P := jointTemplate d.ret (ladderName l) (ladderName r) (Installed.aid a)
     sat (provOps M gsC) (cons k (fun _ => 0)) X ↔
       ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
         ![(wordnum d.vf.encode : M), w, atM P k] = 1 := by
-  let d := dC m
+  let d := { dC m with ret := R }
   let s := ladderP.eval ![k, (wordsCode l : M)]
   let t := ladderP.eval ![k, (wordsCode r : M)]
   let code := (wordnum d.ret.encode : M)
@@ -106,8 +131,6 @@ theorem ladder_first_search_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ]
       LiteralProg.retP.eval ![(wordsCode l : M), t]] ≠ 0 := by
     rw [h0, hret, ← InstProg.eval_cast₂, MenuProg.memP_words]
     simp [hal]
-  have hR := retFormula_noParam .closed d.vf gsC m
-  have hsR := retFormula_scope .closed d.vf gsC m
   have hGoal (b : Bytes) (hb : b ∈ l) :
       GoalProg.eventgoalP.eval ![pair code (pair s t), (wordsCode m : M),
         pair (wordnum (jointQuery b!"L_k" b) : M) (wordnum b!"L_k" : M)] = goal b + 1 := by
@@ -122,10 +145,10 @@ theorem ladder_first_search_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ]
     ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
       ![(wordnum d.vf.encode : M), w, goal a] = 1
   rw [sat_many_env _ _ _ _ hsR]
-  change sat (provOps M gsC) _ (retFormula .closed d.vf gsC m) ↔ _
-  rw [(retIff graphProvider_gsC M .closed d.vf m).iff_]
-  simp only [args, List.map_cons, List.map_nil, envM, List.getD_cons_zero, List.getD_cons_succ,
-    ladderName_value, tval_num, cons_zero]
+  simp only [args, List.map_cons, List.map_nil, ladderName_value, tval_num, cons_zero]
+  change sat (provOps M gsC) (envM [s, t, (Installed.aid a : M)]) R ↔ _
+  dsimp only at hRet
+  rw [hRet]
   have hf' : (∃ n, iterM .closed n ctx (pair 0 0) = pair 5 (Installed.aid a : M)) ↔
       ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
         ![(wordnum d.vf.encode : M), w, goal a] = 1 := by
@@ -146,6 +169,21 @@ theorem ladder_first_search_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ]
     obtain ⟨hpos, hle⟩ := Installed.aid_mem_Icc hm (hl.mem_iff.mp hal)
     exact ⟨n, RunProg.trCP_of_halt .closed d.vf d.ret gsC m s t n _ hs ht
       (Nat.cast_pos.mpr hpos) (Nat.cast_le.mpr hle) hn⟩
+
+/-- For either ordering, the first action is returned exactly when its full-budget
+joint search accepts under the ordinary installation. -/
+theorem ladder_first_search_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
+    {m l r : List Bytes} {a : Bytes} (hm : Installed.menugood m = true)
+    (hm2 : 2 ≤ m.length) (hl : l.Perm m) (hr : r.Perm m) (ha : l.head? = some a) (k : M) :
+    let d := dC m
+    let X := d.ret.many [ladderName l, ladderName r, Term.num (Installed.aid a)]
+    let P := jointTemplate d.ret (ladderName l) (ladderName r) (Installed.aid a)
+    sat (provOps M gsC) (cons k (fun _ => 0)) X ↔
+      ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
+        ![(wordnum d.vf.encode : M), w, atM P k] = 1 :=
+  ladder_first_search_model_of hm hm2 hl hr ha k (dC m).ret
+    (retFormula_noParam .closed (dC m).vf gsC m) (retFormula_scope .closed (dC m).vf gsC m)
+    ((retIff graphProvider_gsC M .closed (dC m).vf m).iff_ _)
 
 private theorem ladderHalt_of_check {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
     {m l r : List Bytes} {a : Bytes} (hm : Installed.menugood m = true)
@@ -237,12 +275,20 @@ private theorem sat_ladderReturn_of_check {M : Type} [ORingStructure M]
     ladderName_value, tval_num, cons_zero]
   exact ladderHalt_of_check hm hm2 hl hr ha k w hBudget hCheck
 
-/-- The premise (8) for two orderings with the same first action, using the installed closed
-checker. -/
-@[headline] theorem ladderExchange_dC {m : List Bytes} (hm : Installed.menugood m = true)
-    (hm2 : 2 ≤ m.length) : LadderExchangePremise (dC m) m := by
+/-- The half-budget premise for two orderings with the same first action, using the
+first-search equivalence for the supplied return code. -/
+theorem ladderExchange_of {m : List Bytes} (R : Formula) (hR : R.noParam = true)
+    (hRs : R.scope ≤ 3)
+    (hSearch : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔],
+      ∀ {l r : List Bytes} {a : Bytes}, l.Perm m → r.Perm m → l.head? = some a →
+      ∀ k w : M, wlen w ≤ k →
+      (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), w,
+        atM (jointTemplate R (ladderName l) (ladderName r) (Installed.aid a)) k] = 1 →
+      sat (provOps M gsC) (cons k (fun _ => 0))
+        (R.many [ladderName l, ladderName r, Term.num (Installed.aid a)])) :
+    LadderExchangePremise { dC m with ret := R } m := by
   intro l r a hl hr ha hb
-  let d := dC m
+  let d := { dC m with ret := R }
   let U := ladderName l
   let W := ladderName r
   let i := Installed.aid a
@@ -250,8 +296,6 @@ checker. -/
   let Y := d.ret.many [W, U, Term.num i]
   let P := Formula.and X Y
   let Q := Formula.and Y X
-  have hR := retFormula_noParam .closed d.vf gsC m
-  have hRs := retFormula_scope .closed d.vf gsC m
   have hU : U.noParam = true ∧ U.scope ≤ 1 := ladderName_shape l
   have hW : W.noParam = true ∧ W.scope ≤ 1 := ladderName_shape r
   have hXs : X.scope ≤ 1 := Lob.Formula.scope_many_le hRs (by simp [hU.2, hW.2, Term.scope_num])
@@ -284,7 +328,15 @@ checker. -/
     (Verifier.verifierIff graphProvider_gsC M) hPp 2 k (fun _ => 0)).mp hbBox
   obtain ⟨w', hbnd', hchk'⟩ := hword M k w hk hbnd hchk
   have hw : wlen w ≤ k := hbnd.trans (model_half_le k)
-  exact ⟨sat_ladderReturn_of_check hm hm2 hl hr ha k w hw hchk,
-    sat_ladderReturn_of_check hm hm2 hr hl hb k w' hbnd' hchk'⟩
+  exact ⟨hSearch M hl hr ha k w hw hchk, hSearch M hr hl hb k w' hbnd' hchk'⟩
+
+/-- The premise (8) for two orderings with the same first action, using the installed closed
+checker. -/
+@[headline] theorem ladderExchange_dC {m : List Bytes} (hm : Installed.menugood m = true)
+    (hm2 : 2 ≤ m.length) : LadderExchangePremise (dC m) m := by
+  apply ladderExchange_of (dC m).ret (retFormula_noParam .closed (dC m).vf gsC m)
+    (retFormula_scope .closed (dC m).vf gsC m)
+  intro M _ _ l r a hl hr ha k w hw hchk
+  exact sat_ladderReturn_of_check hm hm2 hl hr ha k w hw hchk
 
 end CDEBot.Install

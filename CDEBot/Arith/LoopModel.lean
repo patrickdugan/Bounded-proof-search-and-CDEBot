@@ -2,7 +2,7 @@ import CDEBot.Arith.ReturnFunctional
 import CDEBot.Arith.ScanModel
 
 /-!
-# The opaque source `RM:0` never returns (M24, Appendix C)
+# The opaque source `RM:0` never returns (Appendix C)
 
 The fixed opponent `q_∞ = RM:0` has no ladder print and no tree view, so its return-label box
 is the whole menu and every ladder search against it is enabled. Its register program is the

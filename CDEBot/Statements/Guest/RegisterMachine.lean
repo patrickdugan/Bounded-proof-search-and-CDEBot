@@ -1,16 +1,16 @@
 import CDEBot.Statements.Bytes
 
 /-!
-# The opaque register-machine language (Appendix A, M3)
+# The opaque register-machine language (Appendix A)
 
 A text beginning with `RM:` followed by a canonical decimal natural encodes an instruction list.
 Lists of naturals are coded with the empty list as `0` and a cons cell as `2^u (2v + 1)` for head
-`u` and tail `v` (`listint` and `unlist` in `definitions.py`). An instruction is a list of one of
+`u` and tail `v`. An instruction is a list of one of
 the shapes `[0, i, j]` (increment register `i`, jump to `j`), `[1, i, j, h]` (jump to `j` on zero,
 otherwise decrement `i` and jump to `h`) and `[2, i]` (return the action at the position held in
 register `i`).
 
-The machine's transitions belong to the interpreter (M5). This file fixes the syntax.
+The machine's transitions belong to the interpreter. This file fixes the syntax.
 
 ## Main results
 
@@ -73,7 +73,7 @@ theorem oddPart_pow_mul {u v : ℕ} : oddPart (2 ^ u * (2 * v + 1)) = (u, 2 * v 
     rw [oddPart]
     simp only [ne_eq, hne, not_false_eq_true, hev, and_self, ↓reduceDIte, hdiv, ih]
 
-/-- Decode a list code (`unlist` in `definitions.py`). -/
+/-- Decode a list code. -/
 def unlist (n : ℕ) : List ℕ :=
   if h : n = 0 then [] else (oddPart n).1 :: unlist ((oddPart n).2 / 2)
 termination_by n

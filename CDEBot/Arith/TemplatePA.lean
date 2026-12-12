@@ -2,7 +2,7 @@ import CDEBot.Arith.Template
 import CDEBot.Arith.PrintModel
 
 /-!
-# Free-budget evaluation of the ladder name in PA (M22a)
+# Free-budget evaluation of the ladder name in PA
 -/
 
 namespace CDEBot.Arith

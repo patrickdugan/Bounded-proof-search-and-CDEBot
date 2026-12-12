@@ -1,7 +1,7 @@
 import CDEBot.Arith.Verifier
 
 /-!
-# The verifier inside a model of PA (M20b)
+# The verifier inside a model of PA
 
 The bridge from the verifier formula to the checker program, in every model of PA and at every
 value, standard or not:
@@ -9,9 +9,9 @@ value, standard or not:
 * `sat_verG_iff`: the checker formula holds at `(c, x, y)` exactly when the checker program
   returns `1` there;
 * `sat_verifier_iff`: **the verifier holds at `(x, y)` exactly when the checker program accepts
-  `(⌜V⌝, x, y)`**. The code `⌜V⌝` stays a symbolic cast and is never computed (see M20c);
+  `(⌜V⌝, x, y)`**. The code `⌜V⌝` stays a symbolic cast and is never computed (see `Verifier.lean`);
 * `ConcreteOps`: registry entries `2`, `3` and `5` are the graphs of length, division and
-  instantiation, as in the registry of M18; under it the ground symbols `len`, `quot` and
+  instantiation, as in the concrete registry; under it the ground symbols `len`, `quot` and
   `inst` read in a model as `wlen`, division and `instM` (`provOps_len`, `provOps_quot`,
   `provOps_inst`).
 -/
@@ -58,7 +58,7 @@ theorem sat_verifier_iff (hP : GraphProvider gs) (pad : Bool) (ρ : ℕ → M) :
 /-! ## Concrete ground symbols -/
 
 /-- **Concrete ground symbols**: registry entries `2`, `3` and `5` are the graphs of length,
-division and instantiation of M18. -/
+division and instantiation. -/
 structure ConcreteOps (gs : List Formula) : Prop where
   len : graphAt gs 2 = lenGraph
   quot : graphAt gs 3 = quotGraph

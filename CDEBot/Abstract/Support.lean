@@ -2,7 +2,7 @@ import CDEBot.Statements
 import CDEBot.Meta.Headline
 
 /-!
-# Leaf support and conservative support (M7)
+# Leaf support and conservative support
 
 Propositions 11 and 13 of the paper, for the syntax functors `T_G` and `T^?_G`:
 

@@ -1,7 +1,7 @@
 import CDEBot.Arith.Machine
 
 /-!
-# The generic syntax scanner (M20a)
+# The generic syntax scanner
 
 The reading machine of `Arith/Machine.lean` reads a formula without template arguments and prints
 it with its outermost free slot replaced. This file generalizes it, so that one machine and one

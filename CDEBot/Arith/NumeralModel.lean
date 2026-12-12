@@ -2,7 +2,7 @@ import CDEBot.Arith.WordModel
 import CDEBot.Arith.Wire
 
 /-!
-# Numerals inside a model (M20b)
+# Numerals inside a model
 
 The codes of numerals and the search `numer`, in an arbitrary model of `IΣ₁`:
 

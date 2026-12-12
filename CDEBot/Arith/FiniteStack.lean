@@ -2,7 +2,7 @@ import CDEBot.Arith.MenuProg
 import CDEBot.Arith.TableModel
 
 /-!
-# Finite lists with entries in a model (M22a)
+# Finite lists with entries in a model
 
 A fixed source template has a standard number of lines and instructions. The entries of its
 parser stack can contain nonstandard budgets. These equations keep the list structure separate

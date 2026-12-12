@@ -1,7 +1,7 @@
 import CDEBot.Arith.Wire
 
 /-!
-# The hexadecimal field as a program (M20b)
+# The hexadecimal field as a program
 
 `xfieldP` prints the field `X(b)` of the wire format: two lowercase hexadecimal digits per byte,
 then `.`. `xfieldP_nat` gives its value in ℕ. The printers of certificate schemes print every end

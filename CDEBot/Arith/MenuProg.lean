@@ -2,7 +2,7 @@ import CDEBot.Arith.DecProg
 import CDEBot.Arith.TextProg
 
 /-!
-# Menus as programs (M21a)
+# Menus as programs
 
 The installed menus of `Statements/Menu.lean` as programs. A menu `m` is passed as the stack of
 the codes of its labels, `wordsCode m = encL (m.map wordnum)`; the menu code

@@ -3,7 +3,7 @@ import CDEBot.Arith.RunTrace
 import CDEBot.Arith.WordModel
 
 /-!
-# Iteration and the count-based trace check (M21c)
+# Iteration and the count-based trace check
 
 A trace check supplies the count, reads the action in a halted configuration, and verifies the
 fixed menu bounds. The iteration equations hold at arbitrary counts in models of arithmetic.

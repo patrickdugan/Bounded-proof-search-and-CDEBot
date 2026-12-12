@@ -2,7 +2,7 @@ import CDEBot.Arith.Subst
 import CDEBot.Arith.InstModel
 
 /-!
-# The wire fields and `numer` as programs (M20a)
+# The wire fields and `numer` as programs
 
 The field readers of the wire format, on word codes, with their values in ℕ:
 
@@ -10,7 +10,7 @@ The field readers of the wire format, on word codes, with their values in ℕ:
 * `sliceP`: the bytes between two positions;
 * `chunkP`, `numfieldP`, `hexbytesP`, `numFieldP`, `hexFieldP`: `chunk`, `numfield`, `hexbytes`,
   `numField`, `hexField`;
-* `decodeP`: `decodeWord`, through the validity test `wordTestP` of M18;
+* `decodeP`: `decodeWord`, through the validity test `wordTestP`;
 * `numerP`: `numer`, by search: the code of a numeral bounds the numeral, and a term is the
   numeral `n̄` exactly when `numer` gives `n`.
 

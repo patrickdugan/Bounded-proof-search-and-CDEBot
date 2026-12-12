@@ -1,7 +1,7 @@
 import CDEBot.Abstract.Semantics
 
 /-!
-# Soundness of base certificates (M10)
+# Soundness of base certificates
 
 A base certificate carries an ordinary Hilbert derivation in PA of the lowered graph translation
 `(F°)ˡ` of its end. Every line of an accepted payload is valid in ℕ (`lines_valid`): the fourteen

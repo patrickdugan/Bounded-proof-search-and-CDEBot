@@ -3,7 +3,7 @@ import CDEBot.Arith.IterationModel
 import CDEBot.Arith.ReverseModel
 
 /-!
-# The positive branch of a compiled model root (M22b)
+# The positive branch of a compiled model root
 
 After the compiler reads the first guard and leaf, later rows may add instructions but
 cannot change the first two emitted instructions.

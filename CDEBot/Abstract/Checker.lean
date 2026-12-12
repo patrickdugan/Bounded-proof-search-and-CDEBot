@@ -2,7 +2,7 @@ import CDEBot.Abstract.Reader
 import CDEBot.Meta.Headline
 
 /-!
-# Soundness of the checkers in ℕ (M10)
+# Soundness of the checkers in ℕ
 
 `cert_succ` restates one step of the certificate checker `cert` with explicit binds, one function
 per node kind. A node reads only the bytes it consumes (`cert_transport`), so the slice of a child

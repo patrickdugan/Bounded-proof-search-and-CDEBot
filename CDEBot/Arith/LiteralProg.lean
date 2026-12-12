@@ -2,7 +2,7 @@ import CDEBot.Arith.ParseProg
 import CDEBot.Arith.LadderProg
 
 /-!
-# Literal source lines and parsing (M21b)
+# Literal source lines and parsing
 
 The literal parser reads tokens and quoted guards, tracks indentation, and passes the resulting
 classified lines to the same positional parser as the canonical syntax.
@@ -33,7 +33,8 @@ open ParseProg (finishParseP finishParseP_nat optPT parseTextP parseTextP_nat)
 
 /-! ## Whitespace and tokens -/
 
-private def blankEndP : Fn 1 := .call₂ (scanP blankC) (.var 0) .zero
+/-- Find the end of the initial spaces and tabs. -/
+def blankEndP : Fn 1 := .call₂ (scanP blankC) (.var 0) .zero
 
 private theorem blankEndP_nat (w : Bytes) :
     blankEndP.eval ![wordnum w] = (w.takeWhile isBlank).length := by

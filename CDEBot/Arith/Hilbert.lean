@@ -2,15 +2,15 @@ import CDEBot.Arith.Logic
 import CDEBot.Abstract.Base
 
 /-!
-# The payload calculus and its soundness in PA (M19)
+# The payload calculus and its soundness in PA
 
 A base certificate carries an ordinary Hilbert derivation (`payload`, Appendix B): instances of
 the fourteen schemes, modus ponens and generalization. `HProv` is that calculus as an inductive
 predicate.
 
-* `lines_of`: a property of formulas that holds of the scheme instances and is closed under modus
-  ponens and generalization holds of every line of an accepted payload. M10 proved the case of
-  truth in ℕ (`Abstract.lines_valid`).
+* `lines_of` extends a property of the scheme instances to every line of an accepted payload when
+  it is preserved by modus ponens and generalization. `Abstract.lines_valid` specializes this
+  argument to truth in ℕ.
 * `hprov_of_payload`: the end of an accepted payload has an `HProv` derivation.
 * `HProv.valid`: every `HProv` formula holds in every model of PA. The induction scheme holds
   because PA has induction for every formula (`induction_sat`).

@@ -2,7 +2,7 @@ import CDEBot.Install.Theorems
 import CDEBot.Abstract.Designer
 
 /-!
-# The benchmark encounters and designer incentives (M23)
+# The benchmark encounters and designer incentives
 
 The Section 7 rows use the canonical printers. The budget-one outcomes of Appendix D follow
 from the scan's word-length bound, uniformly in the installed return formula.

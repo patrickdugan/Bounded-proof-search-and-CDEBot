@@ -99,7 +99,7 @@ theorem iterM_ladder_entry (mode : Mode) (vf r : Formula) (gs : List Formula)
   rw [show (i : V) + 2 = ((i : V) + 1) + 1 by ring, iterM_succ, reach i le_rfl, stage,
     stageP_ladder order hm k t i hi, ite_eq_right henabled]
 
-/-! ## The ladder at a standard budget (M24)
+/-! ## The ladder at a standard budget
 
 At a standard budget a scan has finitely many ranks, all standard. The run of the ladder
 against an arbitrary partner word therefore has two outcomes: some standard word decodes to the

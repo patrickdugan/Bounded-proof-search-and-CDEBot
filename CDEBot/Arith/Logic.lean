@@ -2,13 +2,14 @@ import CDEBot.Arith.Extension
 import CDEBot.Arith.Vars
 
 /-!
-# The logic fields of the interface over PA (M19)
+# The logic fields of the interface over PA
 
 For an installation whose provability is `𝗣𝗔 ⊢` and whose registry is a graph provider, the
 fields `mp`, `allMp`, `taut`, `ltMono`, `groundEq`, `groundLt` and `spec` of `CertLaws` hold. Each
-is proved by the semantic route of M17b: PA proves an ordinary sentence exactly when it holds in
-every model of PA (`paThm_of_some`, `sat_of_paThm`), and in a model of PA the graph translation
-`F°` means `F` with the ground symbols read by the functions the registry defines (`sat_tr`).
+uses the model-theoretic characterization of provability. PA proves an ordinary sentence exactly
+when it holds in every model of PA (`paThm_of_some`, `sat_of_paThm`). In such a model the graph
+translation `F°` interprets the ground symbols of `F` by the functions the registry defines
+(`sat_tr`).
 
 * `thm_mp`, `thm_allMp`: modus ponens and `∀`-distribution, read in every model.
 * `thm_taut`: a formula that is true under every valuation of its atoms is true in every model

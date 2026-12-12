@@ -1,7 +1,7 @@
 import CDEBot.Statements.Surface.Reader
 
 /-!
-# The ordinary line-list payload (Appendix B, M4)
+# The ordinary line-list payload (Appendix B)
 
 A base certificate carries an ordinary Hilbert derivation in PA: a concatenation of records, read
 to the end, with proof lines and declarations numbered separately from zero.
@@ -11,8 +11,8 @@ to the end, with proof lines and declarations numbered separately from zero.
 * `G I(i) I(v) X(H)`: generalize line `i` on free variable `v`;
 * `D s X(σ) X(E)`: declare a template of result sort `s` and argument sorts `σ`.
 
-Every line must be in the ordinary signature, and the last line must be the target
-(`payload` in `definitions.py`). Declarations are abbreviations: they are expanded when read.
+Every line must be in the ordinary signature, and the last line must be the target. Reading
+a declaration expands its abbreviation.
 
 The fourteen schemes (`scheme`): the three propositional schemes, universal instantiation and
 distribution, reflexivity and replacement for equality, successor injectivity, `S s ≠ 0`, the

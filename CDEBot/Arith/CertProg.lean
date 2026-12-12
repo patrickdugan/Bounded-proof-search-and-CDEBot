@@ -2,7 +2,7 @@ import CDEBot.Arith.PayloadProg
 import CDEBot.Lob.Quotation
 
 /-!
-# The certificate checker as a program (M20c)
+# The certificate checker as a program
 
 `cert w vf gs pad` checks the certificate node at a position, calling itself on the children,
 which lie to the right. The program tabulates it: the entry at a position after `f` rounds is
@@ -14,11 +14,11 @@ the result at fuel `f`, computed from the table one round below. `decode` reads 
 * `CertProg.stepC`, `CertProg.decodeCP`, `CertProg.checkCP`: one round, the decoder and the
   checker, for either value of the padding flag.
 
-The checker reads formulas by the acceptance test of the instance machine of M18
+The checker reads formulas by the acceptance test of the instantiation machine
 (`InstProg.acceptAtP`), numerals by `numer`, and tests closedness as `inst(F, 0̄) = F`. The
 specialization and bounded quotation nodes compare their ends with instances computed by the
 machine (`InstProg.instP`). So inside PA only the instance machine runs over words that contain
-the budget numeral (M20b, owner decision of 2026-12-08). In ℕ the checker is unchanged.
+the budget numeral. The model checker agrees with the closed decoder on natural-number inputs.
 
 ## Main results
 

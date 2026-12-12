@@ -4,7 +4,7 @@ import CDEBot.Arith.ParseModel
 import Mathlib.Tactic.FinCases
 
 /-!
-# Parsing fixed opponent templates in a model (M22a)
+# Parsing fixed opponent templates in a model
 -/
 
 namespace CDEBot.Arith

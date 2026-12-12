@@ -3,7 +3,7 @@ import CDEBot.Arith.Return
 import CDEBot.Lob.Logarithmic
 
 /-!
-# Literal joint goals at each budget (M22c and M22d)
+# Literal joint goals at each budget
 
 Instantiating the budget through the two term contexts yields the exact closed goal code at
 the corresponding frame. The substitution also works under the binders of the return formula.
@@ -64,7 +64,8 @@ private theorem tmpl_closed (bs : List Block) (pend : Bytes) (t : Term) (ht : t.
     | «lit» w => exact ih _ _ ht
     | hole u v => exact ih _ _ (by simp [Term.scope, nameFrom_closed _ _ ht])
 
-private theorem plug_budget_subst (t : Term) (ht : t.scope = 0) (k : ℕ) :
+/-- Specializing the free budget slot agrees with plugging its numeral into the name template. -/
+theorem plug_budget_subst (t : Term) (ht : t.scope = 0) (k : ℕ) :
     Term.subst 0 (Term.num k) 1 (t.plug [.inl (.var 0)]) = t.plug [.inl (Term.num k)] := by
   unfold Term.plug Term.subst
   rw [Term.bind_bind]
@@ -77,7 +78,8 @@ private theorem plug_budget_subst (t : Term) (ht : t.scope = 0) (k : ℕ) :
     | zero => simp [Term.shift, Formula.substVar, Term.bind, Term.bind_closed (Term.scope_num _)]
     | succ j => rfl
 
-private theorem tmpl_subst (bs : List Block) (k : ℕ) (h : ∀ b ∈ bs, b.Ok) :
+/-- Specializing a well-formed decimal template gives the literal source name. -/
+theorem tmpl_subst (bs : List Block) (k : ℕ) (h : ∀ b ∈ bs, b.Ok) :
     Term.subst 0 (Term.num k) 1 ((tmpl (Term.num 1) [] bs).plug [.inl (.var 0)]) =
       name (bs.flatMap (Block.inst k)) := by
   rw [plug_budget_subst _ (tmpl_closed _ _ _ (Term.scope_num _))]
@@ -97,6 +99,17 @@ theorem opponentName_subst (p a : Bytes) (T : Tree Bytes Bytes) (k : ℕ) :
 def jointTemplate (R : Formula) (U W : Term) (a : ℕ) : Formula :=
   .and (R.many [U, W, Term.num a]) (R.many [W, U, Term.num a])
 
+theorem jointTemplate_instance_of_names {R : Formula} (hR : R.scope ≤ 3) {U W : Term} {x : Frame}
+    (k a : ℕ) (hU : Term.subst 0 (Term.num k) 1 U = name x.1)
+    (hW : Term.subst 0 (Term.num k) 1 W = name x.2) :
+    (jointTemplate R U W a).instantiate (Term.num k) = queryJ R x a := by
+  have hNum : Term.subst 0 (Term.num k) 1 (Term.num a) = Term.num a :=
+    Term.bind_closed (Term.scope_num _) _
+  change Formula.and ((R.many [U, W, Term.num a]).instantiate (Term.num k))
+    ((R.many [W, U, Term.num a]).instantiate (Term.num k)) = _
+  rw [instantiate_many_budget _ _ hR, instantiate_many_budget _ _ hR]
+  simp [queryJ, queryY, queryX, Frame.swap, hU, hW, hNum]
+
 theorem jointTemplate_uniform {R : Formula} (hR : R.scope ≤ 3) {U W : Term} {x : ℕ → Frame}
     (hU : U.scope ≤ 1) (hW : W.scope ≤ 1) (a : ℕ)
     (hU' : ∀ k, Term.subst 0 (Term.num k) 1 U = name (x k).1)
@@ -107,13 +120,7 @@ theorem jointTemplate_uniform {R : Formula} (hR : R.scope ≤ 3) {U W : Term} {x
     apply Lob.Formula.scope_many_le (by exact hR)
     simp [hu, hw, Term.scope_num]
   refine ⟨Nat.max_le.mpr ⟨hs U W hU hW, hs W U hW hU⟩, ?_⟩
-  intro k
-  have hnum : Term.subst 0 (Term.num k) 1 (Term.num a) = Term.num a :=
-    Term.bind_closed (Term.scope_num _) _
-  change Formula.and ((R.many [U, W, Term.num a]).instantiate (Term.num k))
-    ((R.many [W, U, Term.num a]).instantiate (Term.num k)) = _
-  rw [instantiate_many_budget _ _ hR, instantiate_many_budget _ _ hR]
-  simp [queryJ, queryY, queryX, Frame.swap, hU', hW', hnum]
+  exact fun k => jointTemplate_instance_of_names hR k a (hU' k) (hW' k)
 
 /-- The chosen joint formula has the exact closed instances for the ladder and printed tree. -/
 theorem opponentJoint_uniform {R : Formula} (hR : R.scope ≤ 3) (m : List Bytes)

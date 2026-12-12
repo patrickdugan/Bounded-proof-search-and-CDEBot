@@ -6,7 +6,7 @@ import CDEBot.Arith.Hilbert
 import CDEBot.Abstract.Checker
 
 /-!
-# The verifier and erasure (M20c)
+# The verifier and erasure
 
 `verG pad gs` says of `(u, w, f)` that the checker program `checkCP pad (gsCode gs)` returns `1`:
 its graph, a Σ₁ formula of Foundation, read as a surface formula. The verifier is its fixed point,

@@ -1,20 +1,17 @@
 import CDEBot.Arith.Wire
 
 /-!
-# Decimal printing and reading as programs (M21a)
+# Decimal printing and reading as programs
 
-The ground operation `dec` and the reader `rdec` of the M17a trial are hand-written Σ₁
-functions (`Trial/HandWritten.lean`). The parsers of M21 need them inside programs, so they are
-written here as programs and identified with the hand-written functions in every model of `IΣ₁`.
-The identification carries the internal round trip `rdec (dec n) = n + 1` (`TrialC.rdec_dec`)
-over to the programs, for the M22 group.
+These programs implement the decimal functions from `Trial/HandWritten.lean`.
+Their model agreement transports the round trip `rdec (dec n) = n + 1` to compiled programs.
 
-* `ndigP`: the number of decimal digits, as `1` plus the number of `e ∈ [1, n]` with `10^e ≤ n`;
-* `decP`: `dec n = decPre n (ndig n)`, from the trial program `decPreP`;
-* `rdecP`: `rdec`, from the trial program `digSumP` and a loop that tests every byte;
-* `canonP`: `readCanonical`, as `rdec` followed by a reprint test.
+* `ndigP` counts the decimal digits.
+* `decP` prints the digits as a sentinel word.
+* `rdecP` reads a decimal natural.
+* `canonP` checks canonical decimal syntax by reading and reprinting the word.
 
-An optional numeric result is coded by `0` for `none` and `n + 1` for `some n` (`optN`).
+An optional numeric result is coded as `0` for `none` and `n + 1` for `some n`.
 -/
 
 namespace CDEBot.Arith.DecProg

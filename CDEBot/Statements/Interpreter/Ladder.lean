@@ -1,17 +1,17 @@
 import CDEBot.Statements.Interpreter.Step
 
 /-!
-# The scan (6), the ladder map (5) and the installation specifications (14), (16) (M5)
+# The scan (6), the ladder map (5) and the installation specifications (14), (16)
 
 The scan at budget `k` tests the closed target `H` on the words `w_0, w_1, …` of shortlex rank
 `j < N` and stops at the first acceptance (6). The ladder map `D_k` of (5) runs the stages
 `h = 1, …, r - 1` in order: stage `h` is skipped when `a_h ∉ Ret(t)`, commits to `a_h` when the
 scan for `J_{a_h}(x)` succeeds, and otherwise passes the frame on; a surviving frame returns the
 default `a_r`. Proposition 14 identifies `D_k` with the interpreter's return at the ladder's own
-print (M8).
+print.
 
 The installation specifications are stated as predicates on candidate formulas, in their
-standard-model reading (the reading Phase 2 uses; the PA-provable forms are M20 and M21):
+standard-model reading. The PA counterparts are in `Arith/Verifier.lean` and `Arith/Return.lean`.
 
 * `VerifierSpec`: (16), `V(w, F) ↔ C(⌜V⌝, w, F) = 1`;
 * `ReturnSpec`: (14), `R(s, t, a) ↔ ∃z Tr_D(⌜R⌝, s, t, z, a)`, for the installation whose return

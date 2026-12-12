@@ -2,7 +2,7 @@ import CDEBot.Lob.Quotation
 import CDEBot.Lob.Scan
 
 /-!
-# The padded checker (M16, Appendix C)
+# The padded checker (Appendix C)
 
 The padded checker follows every conjunction end `F` by `2^|⌜F⌝|` zero bytes. So an accepted
 word whose end is a conjunction holds at least `2^|⌜F⌝|` bytes (`pow_le_length_of_padded`).

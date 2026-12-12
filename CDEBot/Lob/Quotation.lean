@@ -1,11 +1,11 @@
 import CDEBot.Lob.Certs
 
 /-!
-# Bounded and exact quotation (M13)
+# Bounded and exact quotation
 
 The external parts of Proposition 33 (`boundedQuotation`):
 
-* the bounded quotation of an accepted `w : φ(k̄)` with `|w| ≤ t(k)` is printed by the printer
+* the bounded quotation of an accepted `w: φ(k̄)` with `|w| ≤ t(k)` is printed by the printer
   expression `quotPrinter`, which uses its input once; by the length recursion its length is
   `|w| + a + b ℓ(k)`;
 * the exact quotation of an accepted closed `w` has length linear in `|w|`, since the codes

@@ -2,7 +2,7 @@ import CDEBot.Arith.Kalmar
 import CDEBot.Lob.Syntax
 
 /-!
-# Quantifier and equality reasoning in the payload calculus (M19)
+# Quantifier and equality reasoning in the payload calculus
 
 Derived rules of `HProv` used by the completeness argument:
 

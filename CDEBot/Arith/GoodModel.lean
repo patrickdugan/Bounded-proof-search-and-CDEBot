@@ -2,7 +2,7 @@ import CDEBot.Arith.ParseRootModel
 import CDEBot.Arith.Registry
 
 /-!
-# Recognizer consequences at arbitrary model inputs (M22b)
+# Recognizer consequences at arbitrary model inputs
 
 Success of the installed `good` program exposes both the installed canonical parse and the tests
 of its first two rows and its fallback. The input word and the stack may have model length.

@@ -90,9 +90,9 @@ private theorem retG_shape (gs : List Formula) (m : List Bytes := menu) :
     Formula.scope, Term.scope, max_le_iff]
   omega
 
-private theorem retG_ordTerms (gs : List Formula) : (retG gs).ordTerms = true := by
+private theorem retG_ordTerms (gs : List Formula) (m : List Bytes) : (retG gs m).ordTerms = true := by
   have hGraph := (graphOf_props (returnCheckP gs).graph).1
-  have hArgs : ∀ t ∈ traceArgs gs, t.ordinary = true := by
+  have hArgs : ∀ t ∈ traceArgs gs m, t.ordinary = true := by
     intro t ht
     simp only [traceArgs, traceArgsWith, List.mem_cons, List.not_mem_nil, or_false] at ht
     rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
@@ -322,15 +322,23 @@ private theorem trace_functional (gs : List Formula) (ctx n j a b : M)
       simp only [hz, ↓reduceIte, ite_self, zero_ne_one] at h
     exact (action_eq n a ha).trans (action_eq j b hb).symm
 
-/-- The extended return formula is functional even in nonstandard models. -/
+/-- The extended return formula is functional in every model, for any installed menu. -/
+theorem ret_functional_model_of {gs : List Formula} (hP : GraphProvider gs) (m : List Bytes)
+    {ρ σ : ℕ → M}
+    (hs : ρ 0 = σ 0) (ht : ρ 1 = σ 1)
+    (h : sat (provOps M gs) ρ (retFormula gs m)) (h' : sat (provOps M gs) σ (retFormula gs m)) :
+    ρ 2 = σ 2 := by
+  obtain ⟨n, hn⟩ := (ret_model hP ρ m).mp h
+  obtain ⟨j, hj⟩ := (ret_model hP σ m).mp h'
+  rw [← hs, ← ht] at hj
+  exact trace_functional gs _ n j (ρ 2) (σ 2) hn hj
+
+/-- The extended return formula for the selector's fixed menu is functional. -/
 theorem ret_functional_model {gs : List Formula} (hP : GraphProvider gs) {ρ σ : ℕ → M}
     (hs : ρ 0 = σ 0) (ht : ρ 1 = σ 1)
     (h : sat (provOps M gs) ρ (retFormula gs)) (h' : sat (provOps M gs) σ (retFormula gs)) :
-    ρ 2 = σ 2 := by
-  obtain ⟨n, hn⟩ := (ret_model hP ρ).mp h
-  obtain ⟨j, hj⟩ := (ret_model hP σ).mp h'
-  rw [← hs, ← ht] at hj
-  exact trace_functional gs _ n j (ρ 2) (σ 2) hn hj
+    ρ 2 = σ 2 :=
+  ret_functional_model_of hP menu hs ht h h'
 
 /-- The selector accepts a fixed applicable rule's action in every model of PA once the
 response of each applicable rule in the fixed prefix has been established. -/
@@ -424,37 +432,48 @@ theorem finite_selection_of_certified_prefix {gs : List Formula} (hP : GraphProv
 end Model
 
 /-- In the standard model the surface fixed point reads as the same count checker. -/
-theorem holds_retFormula {gs : List Formula} (s t a : ℕ) :
-    (retFormula gs).Holds (envM [s, t, a]) ↔
-      ∃ n, (traceP gs).eval ![returnDataM (Verifier.verifier false gs) gs menu
-        (wordnum (retFormula gs).encode) s t, n, a] = 1 := by
+theorem holds_retFormula_of {gs : List Formula} (m : List Bytes) (s t a : ℕ) :
+    (retFormula gs m).Holds (envM [s, t, a]) ↔
+      ∃ n, (traceP gs).eval ![returnDataM (Verifier.verifier false gs) gs m
+        (wordnum (retFormula gs m).encode) s t, n, a] = 1 := by
   let ρ := envM [s, t, a]
-  let g := retG gs
-  have hg : g.noParam = true := (retG_shape gs).1
+  let g := retG gs m
+  have hg : g.noParam = true := (retG_shape gs m).1
   have hu : Function.update (Env.cons (wordnum (diagH g).encode) ρ) 0
       ((Term.d (.var 0)).value (Env.cons (wordnum (diagH g).encode) ρ)) =
-      Env.cons (wordnum (retFormula gs).encode) ρ := by
+      Env.cons (wordnum (retFormula gs m).encode) ρ := by
     funext i
     rcases i with _ | i
-    · simp [Term.value, instcode_diagH hg, show retFormula gs = fixpt g by unfold retFormula; rfl]
+    · simp [Term.value, instcode_diagH hg, show retFormula gs m = fixpt g by unfold retFormula; rfl]
     · simp
-  have hFix : (retFormula gs).Holds ρ ↔
-      g.Holds (Env.cons (wordnum (retFormula gs).encode) ρ) := by
-    rw [show retFormula gs = fixpt g by unfold retFormula; rfl]
+  have hFix : (retFormula gs m).Holds ρ ↔
+      g.Holds (Env.cons (wordnum (retFormula gs m).encode) ρ) := by
+    rw [show retFormula gs m = fixpt g by unfold retFormula; rfl]
     refine (Abstract.holds_instantiate ρ _ (diagH g)).trans ?_
     rw [Abstract.value_num]
     exact (Abstract.holds_subst0 _ 0 _ g).trans (by rw [hu]; unfold retFormula; rfl)
-  rw [hFix, holds_iff_sat (provOps ℕ gs) _ _ (retG_ordTerms gs)]
+  rw [hFix, holds_iff_sat (provOps ℕ gs) _ _ (retG_ordTerms gs m)]
   have hEnv (r : ℕ) : Env.cons r ρ = cons r ρ := by funext i; cases i <;> rfl
-  rw [hEnv, sat_retG_iff]
+  rw [hEnv, sat_retG_iff gs _ ρ m]
   rfl
+
+theorem holds_iff_model_of {gs : List Formula} (hP : GraphProvider gs) (m : List Bytes) (s t a : ℕ) :
+    (retFormula gs m).Holds (envM [s, t, a]) ↔
+      sat (provOps ℕ gs) (envM [s, t, a]) (retFormula gs m) := by
+  rw [holds_retFormula_of]
+  have h := ret_model (M := ℕ) hP (envM [s, t, a]) m
+  simpa only [envM, List.getD_cons_zero, List.getD_cons_succ, TrialC.fcast_nat] using h.symm
+
+theorem holds_retFormula {gs : List Formula} (s t a : ℕ) :
+    (retFormula gs).Holds (envM [s, t, a]) ↔
+      ∃ n, (traceP gs).eval ![returnDataM (Verifier.verifier false gs) gs menu
+        (wordnum (retFormula gs).encode) s t, n, a] = 1 :=
+  holds_retFormula_of menu s t a
 
 theorem holds_iff_model {gs : List Formula} (hP : GraphProvider gs) (s t a : ℕ) :
     (retFormula gs).Holds (envM [s, t, a]) ↔
-      sat (provOps ℕ gs) (envM [s, t, a]) (retFormula gs) := by
-  rw [holds_retFormula]
-  have h := ret_model (M := ℕ) hP (envM [s, t, a])
-  simpa only [envM, List.getD_cons_zero, List.getD_cons_succ, TrialC.fcast_nat] using h.symm
+      sat (provOps ℕ gs) (envM [s, t, a]) (retFormula gs) :=
+  holds_iff_model_of hP menu s t a
 
 theorem ordinary_trace_nat (gs : List Formula) (s t n a : ℕ)
     (hOrdinary : readBudgetP.eval ![s] = 0) :

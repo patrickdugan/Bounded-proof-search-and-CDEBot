@@ -2,7 +2,7 @@ import CDEBot.Statements.Surface.Checker
 import CDEBot.Statements.Surface.Eval
 
 /-!
-# The contextual elaborator (11) (Section 9.2, M4)
+# The contextual elaborator (11) (Section 9.2)
 
 A contextual word is a string of unary instruction characters, `@`, and one raw closed word `w`.
 Decode `w` with the closed checker, then apply the instructions from right to left at the frame
@@ -16,8 +16,7 @@ Decode `w` with the closed checker, then apply the instructions from right to le
 | `d` | `E → F`, `E` a true ground comparison | `F` |
 | `p` | `F ∧ G` | `F` |
 
-so `∂loc(x, u@w) = A^x_u(∂*(w))` with `A^x_ε = id` and `A^x_{γu} = A^x_γ ∘ A^x_u` (`local` in
-`definitions.py`).
+so `∂loc(x, u@w) = A^x_u(∂*(w))` with `A^x_ε = id` and `A^x_{γu} = A^x_γ ∘ A^x_u`.
 -/
 
 namespace CDEBot.Surface

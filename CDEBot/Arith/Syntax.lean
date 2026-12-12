@@ -1,7 +1,7 @@
 import CDEBot.Statements
 
 /-!
-# Ordinary syntax and free slots (M17b)
+# Ordinary syntax and free slots
 
 Syntactic facts about the surface formulas that the graph translation produces, used to show that
 a translated formula is an ordinary Foundation sentence (`Claims.toSemiformula` succeeds on its

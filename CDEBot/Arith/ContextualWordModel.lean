@@ -3,7 +3,7 @@ import CDEBot.Arith.CertWordModel
 import CDEBot.Arith.LengthModel
 
 /-!
-# The contextual prefix and its scan bound (M22b)
+# The contextual prefix and its scan bound
 
 The closed word follows one delimiter. The decoder locates the prefix and the original word
 even when the closed word has nonstandard length. Prefixes of at most three instructions fit

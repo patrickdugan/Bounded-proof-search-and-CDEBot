@@ -1,7 +1,7 @@
 import CDEBot.Arith.ReadProg
 
 /-!
-# `lower` as a program, and tables of attributes (M20a)
+# `lower` as a program, and tables of attributes
 
 `lower` and the graph translation `tr gs` (`Arith/TrProg.lean`) are computed by a table over the
 positions of the input word (`TableProg`): the entry at position `P` and sort `s` holds the end

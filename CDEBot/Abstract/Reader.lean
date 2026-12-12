@@ -2,7 +2,7 @@ import CDEBot.Abstract.Base
 import CDEBot.Abstract.Names
 
 /-!
-# The wire reader on encodings (M10)
+# The wire reader on encodings
 
 Without declarations and template arguments the reader never produces a template argument, and
 the syntax it reads is no longer than the bytes it consumes (`readTerm_spec`,

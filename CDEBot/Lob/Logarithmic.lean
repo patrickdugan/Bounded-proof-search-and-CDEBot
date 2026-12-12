@@ -2,7 +2,7 @@ import Mathlib.Data.List.Permutation
 import CDEBot.Lob.Coordinate
 
 /-!
-# Logarithmic certificates in `S_*` (M14)
+# Logarithmic certificates in `S_*`
 
 From the premise (8) of a joint goal at frames `x_k`, Lemma 17 gives a tail theorem for its
 template `P = X ∧ Y`, and propositional logic the tail of the left conjunct `X(k) = Y_a(τx_k)`.

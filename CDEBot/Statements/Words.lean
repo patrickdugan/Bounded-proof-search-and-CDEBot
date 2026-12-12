@@ -7,7 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 /-!
-# Submitted words and their shortlex enumeration (M2)
+# Submitted words and their shortlex enumeration
 
 Each enabled search enumerates its supply of words in shortlex order (Definition 1). The proof of
 *Action adequacy at the installed name* (Section 5) fixes the enumeration used by the scan (6):
@@ -26,7 +26,7 @@ characters of Python's `string.printable`, in that order (`alphabet`).
 * `card_nonemptyWord`: there are `N_b(k)` nonempty words of length at most `k`; with the empty word,
   `card_word` gives `|W_k| = 1 + N_b(k)` for the set `W_k` of Section 3.
 * `shortlex_iff_rank_lt`: the rank is an order isomorphism from shortlex order on nonempty words.
-* `rankword`: the enumeration over the concrete alphabet, as `rankword` in `definitions.py`.
+* `rankword`: the enumeration over the concrete alphabet.
 
 ## The zero-budget convention
 
@@ -155,7 +155,7 @@ theorem fixedDigits_injective [NeZero b] {m n n' : ℕ} (hn : n < b ^ m) (hn' : 
 /-! ## Rank inversion -/
 
 /-- Find the length class of rank `j`, trying lengths `m, m+1, …` for at most `fuel` steps. This
-is the loop of `rankword` in `definitions.py`. -/
+is the length-class search used by `unrank`. -/
 def locate (b : ℕ) : ℕ → ℕ → ℕ → Option (ℕ × ℕ)
   | 0, _, _ => none
   | fuel + 1, m, j => if j < b ^ m then some (m, j) else locate b fuel (m + 1) (j - b ^ m)
@@ -457,7 +457,7 @@ end Shortlex
 
 /-- The 100 characters of Python's `string.printable`, in that order: digits, lowercase and
 uppercase letters, punctuation, then space, tab, line feed, carriage return, vertical tab and form
-feed (`rankword` in `definitions.py`). -/
+feed. -/
 def alphabet : Bytes :=
   b!"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\
     !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~ \t\n\r\x0b\x0c"
@@ -480,7 +480,7 @@ def toBytes (w : List (Fin 100)) : Bytes := w.map letter
 theorem toBytes_injective : Function.Injective toBytes :=
   List.map_injective_iff.2 letter_injective
 
-/-- The searched word at rank `j` and budget `k`, as bytes (`rankword` in `definitions.py`). -/
+/-- The searched word at rank `j` and budget `k`, as bytes. -/
 def rankword (k j : ℕ) : Option Bytes := (unrank 100 k j).map toBytes
 
 end CDEBot.Words

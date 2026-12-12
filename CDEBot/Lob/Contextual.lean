@@ -1,7 +1,7 @@
 import CDEBot.Lob.Logarithmic
 
 /-!
-# The contextual installation (M15)
+# The contextual installation
 
 The contextual checker `D_loc` (11) elaborates a closed word `w` by the instruction prefix of
 `u@w` at the frame. Under the interface:
@@ -10,7 +10,7 @@ The contextual checker `D_loc` (11) elaborates a closed word `w` by the instruct
   (specialization at a closed name or numeral, discharge of a true ground comparison, the left
   conjunct) maps theorems to theorems (`contextual_erasure`);
 * the recognizer `good` accepts exactly the prints of (10) (`printed_of_good`), so the opponent
-  view, the budget `β(t) = k` and the coordination lemmas of M14 apply to every accepted text;
+  view, the budget `β(t) = k` and the coordination lemmas apply to every accepted text;
 * from the contextual premise of priority `i`, Lemma 17 gives a tail theorem of the goal `F_i`
   and base encoding a closed word `p_i` of end `∀k (K̄_i < k → F_i(k))`; the words `dadb@p_i` and
   `pdsdb@p_i` elaborate to `J_i(k, t)` at `(s_k, t)` and to `Y_{a_i}` at `(t, s_k)` for every

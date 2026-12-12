@@ -2,33 +2,16 @@ import CDEBot.Statements.Claims.Main
 import Foundation.FirstOrder.Arithmetic.Schemata
 
 /-!
-# The statements of Phase 5 (M17a)
+# Statements for a concrete PA installation
 
-Phase 3 proved bounded Löb over an abstract installation (`LobData`) whose provability is a
-parameter (decision D5). Phase 5 installs it concretely: provability is Foundation's `𝗣𝗔 ⊢`, and
-the formulas are arithmetic graphs built by the toolkit of Phase 4 (decision 2: programs of a
-generic first-order language compiled to Σ₁ graphs). This file states what Phase 5 proves. It is
-the one statement file allowed to import Foundation's arithmetic theories (`Schemata`, where `𝗣𝗔`
-is defined): it names the theory and nothing of Foundation's proof machinery beyond `⊢`.
+The abstract certificate calculus specializes to Foundation's Peano arithmetic.
+`GraphProvider` specifies the ground-symbol registry, including totality, single-valuedness
+and correctness at numeral inputs. `ValueGraphUnique` and `Translation15` state the main
+properties of the definitional extension by ground symbols.
 
-* **The graph provider** (M17b): eight ordinary graph formulas that are correct in ℕ
-  (`GroundSpec`), that PA proves total and single-valued, and whose true closed instances PA
-  proves (`GraphProvider`). Phase 5 implements
-  it with compiled graphs; the optional Phase 6 would implement it with the manuscript's
-  compiler-generated graphs.
-* **The definitional extension** (M17b, Appendix B): PA proves `∃!v D_S(v)` for every ground
-  term (`ValueGraphUnique`) and the translation identity (15),
-  `PA ⊢ (F[S/x])° ↔ F°[n̄/x]` (`Translation15`), for every provider.
-* **The concrete installation** (M20–M22c): for every installed menu there is an installation
-  over PA satisfying the certificate-calculus interface, the standard-model readings of (14) and
-  (16) for both principal installations, Lemma 16 and Lemma 25 (`ConcreteInstallation`,
-  `ConcreteExists`).
-* **Theorem 2 over PA** (M23): the conclusions of the G2 theorem for that installation
-  (`Theorem2PA`), which follows from `ConcreteExists` and `Theorem2`.
-
-Not stated here (decision 9, revised at M17a): the PA-internal intermediate statements of M22a
-(the range identity (4) with the budget free) and M22d, and the statements of M24 (Appendix C)
-and M25 (Corollary 28). Each is frozen when its milestone starts.
+`ConcreteInstallation` collects the certificate laws, the standard-model specifications
+and the premises for fixed templates and contextual certificates. `ConcreteExists` and
+`Theorem2PA` state the resulting installation and coordination results.
 -/
 
 namespace CDEBot.Claims
@@ -64,7 +47,7 @@ def totalForm (G : Formula) (k : ℕ) : Formula :=
     (.all (.imp (G.many ((List.range k).map (fun i => .var (k + 1 - i)) ++ [.var 0]))
       (.eq (.var 0) (.var 1))))))
 
-/-- **A graph provider** (M17b): the registry `gs` consists of eight ordinary formulas without
+/-- **A graph provider**: the registry `gs` consists of eight ordinary formulas without
 template arguments, correct in ℕ (`GroundSpec`). PA proves each of them total and single-valued in
 its inputs, and proves each of its true closed instances (Σ₁-completeness gives this for Σ₁
 graphs). Without the last law (15) can fail: a graph that PA proves total can take another value
@@ -79,12 +62,12 @@ structure GraphProvider (gs : List Formula) : Prop where
 
 /-! ## The definitional extension (Appendix B) -/
 
-/-- **PA proves `∃!v D_S(v)`** for the value graph of every ground term (M17b). -/
+/-- **PA proves `∃!v D_S(v)`** for the value graph of every ground term. -/
 def ValueGraphUnique : Prop :=
   ∀ gs, GraphProvider gs → ∀ S : Term, S.ground = true →
     paThm (.ex (.and (graph gs S) (.all (.imp (graph gs S) (.eq (.var 0) (.var 1))))))
 
-/-- **The translation identity (15)** (M17b): for a formula `F` in the slot `x` and a ground term
+/-- **The translation identity (15)**: for a formula `F` in the slot `x` and a ground term
 `S` with value `n`, `PA ⊢ (F[S/x])° ↔ F°[n̄/x]`. -/
 def Translation15 : Prop :=
   ∀ gs, GraphProvider gs → ∀ (F : Formula) (S : Term), F.scope ≤ 1 → F.noParam = true →
@@ -93,10 +76,10 @@ def Translation15 : Prop :=
 
 /-! ## The concrete installation -/
 
-/-- **A concrete installation for the menu `m`** (M20–M22c): the data `d` proves with PA, its
-registry is a graph provider, it satisfies the certificate-calculus interface (M20), the
+/-- **A concrete installation for the menu `m`**: the data `d` proves with PA, its
+registry is a graph provider, it satisfies the certificate-calculus interface, the
 standard-model readings of (14) and (16) hold for the closed and the contextual installation
-(M20, M21), and Lemma 16 (M22c) and Lemma 25 (M22b) hold. -/
+, and Lemma 16 and Lemma 25 hold. -/
 structure ConcreteInstallation (m : List Bytes) (d : LobData) : Prop where
   pa : d.prov = paProv
   provider : GraphProvider d.gs
@@ -106,11 +89,11 @@ structure ConcreteInstallation (m : List Bytes) (d : LobData) : Prop where
   lemma16 : Lemma16 d m
   lemma25 : Lemma25 d m
 
-/-- **Every installed menu has a concrete installation over PA** (M20–M22c). -/
+/-- **Every installed menu has a concrete installation over PA**. -/
 def ConcreteExists : Prop :=
   ∀ m : List Bytes, Installed.menugood m = true → ∃ d, ConcreteInstallation m d
 
-/-- **Theorem 2 over PA** (M23): for every installed menu, a concrete installation over PA in which
+/-- **Theorem 2 over PA**: for every installed menu, a concrete installation over PA in which
 the four conclusions of Theorem 2 hold (protection; coordination of each recognized template with
 words of length `Θ(ℓ(k))` and a common cutoff for finite collections; finitely many exceptions at
 each budget and unbounded comb cutoffs; one contextual cutoff with a fixed pair of words per

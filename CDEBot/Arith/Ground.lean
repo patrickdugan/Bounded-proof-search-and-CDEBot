@@ -2,15 +2,15 @@ import CDEBot.Arith.OfFoundation
 import CDEBot.Arith.Trial.HandWritten
 
 /-!
-# The graphs of `cat`, `dec`, `len` and `quot` (M17b)
+# The graphs of `cat`, `dec`, `len` and `quot`
 
 Registry entries `0` to `3` (`GroundSpec`): each is the entry (`graphOf`) of a Σ₁ formula that
-defines the operation in every model of `IΣ₁`. The word layer is the hand-written one of the
-M17a trial (`Trial/HandWritten.lean`, decision 2), and division is Foundation's.
+defines the operation in every model of `IΣ₁`. The word operations come from
+`Trial/HandWritten.lean`, and division comes from Foundation.
 
-* `cat`: `wcat`, with `wcat_nat : wcat a b = catCode a b`;
-* `dec`: `dec`, with `dec_nat : dec n = wordnum (decimal n)`;
-* `len`: `wlen`, with `wlen_nat : wlen x = (numword x).length`;
+* `cat`: `wcat`, with `wcat_nat: wcat a b = catCode a b`;
+* `dec`: `dec`, with `dec_nat: dec n = wordnum (decimal n)`;
+* `len`: `wlen`, with `wlen_nat: wlen x = (numword x).length`;
 * `quot`: Foundation's `divDef`.
 
 Each entry is correct in ℕ (`catGraph_spec`, …) and meets every law `GraphProvider` asks of it

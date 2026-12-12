@@ -4,7 +4,7 @@ import CDEBot.Arith.RecognizedOpaque
 import CDEBot.Arith.TreeRun
 
 /-!
-# Entry into the contextual calls (M22b)
+# Entry into the contextual calls
 
 The accepted rows fix the ladder's earliest enabled action as well as the tree's root and
 positive branch. The entry equations retain the actual query and continuation codes.

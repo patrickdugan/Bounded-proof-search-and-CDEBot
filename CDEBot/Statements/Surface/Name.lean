@@ -1,16 +1,16 @@
 import CDEBot.Statements.Surface.Term
 
 /-!
-# The naming fold `Q` (1) (M3)
+# The naming fold `Q` (1)
 
 Write a byte string uniquely as its alternating maximal runs of ASCII digits and nondigits,
 `s = c_1 ⋯ c_m`. With `ν` decimal evaluation, `δ` canonical decimal printing and `[c]` the sentinel
 code, the name of `s` is the left fold
 
 * `q(c) = digits₁₀(ν(c)‾)` if `c` is a digit run with `δ(ν(c)) = c`, and `q(c) = [c]‾` otherwise;
-* `Q_0 = [ε]‾`, `Q_j = cat(Q_{j-1}, q(c_j))`, `Q(s) = Q_m`
+* `Q_0 = [ε]‾`, `Q_j = cat(Q_{j-1}, q(c_j))`, `Q(s) = Q_m`.
 
-(`name` in `definitions.py`). Here `n‾` is the binary Horner numeral `num n`.
+Here `n‾` is the binary Horner numeral `num n`.
 
 ## Main results
 

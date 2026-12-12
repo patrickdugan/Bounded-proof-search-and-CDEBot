@@ -1,7 +1,7 @@
 import CDEBot.Abstract.Parse
 
 /-!
-# Runs of the interpreter (M7, M8)
+# Runs of the interpreter
 
 Tools for computing first-return traces of the transition (20) and their transcripts:
 

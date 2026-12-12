@@ -3,10 +3,10 @@ import CDEBot.Arith.Ground
 import CDEBot.Arith.Trial.Compiler
 
 /-!
-# The programs of `inst` and `d` (M18)
+# The programs of `inst` and `d`
 
 The reading machine of `Arith/Machine.lean` written as programs of the compiler of
-`Arith/Trial/Compiler.lean` (decision 2), with their values in ℕ.
+`Arith/Trial/Compiler.lean`, with their values in ℕ.
 
 * The machine state is packed with Foundation's pairing (`encS`); `stepP` is one step.
 * `scanP (p, a)` is the state after the first `p` bytes of the word coded by `a`.

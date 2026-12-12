@@ -1,7 +1,7 @@
 import CDEBot.Statements.Bytes
 
 /-!
-# Guarded trees, their line structure, and instruction addresses (M3)
+# Guarded trees, their line structure, and instruction addresses
 
 Appendix D works with decorated trees `T` built from `leaf(a)` and `node(d, b, U, V)`, where `d` is
 a budget and `b` the label of the guard query; `U` is the true arm and `V` the false arm. They are

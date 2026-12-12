@@ -1,7 +1,7 @@
 import CDEBot.Lob.Schemes
 
 /-!
-# A closed certificate transformation using its input once (M22c)
+# A closed certificate transformation using its input once
 
 Specialize a base proof of a uniform implication, then combine it with the input using modus
 ponens. The uniform certificate law bounds the resulting word by the full search budget.

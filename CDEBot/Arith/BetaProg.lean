@@ -2,7 +2,7 @@ import CDEBot.Arith.LadderProg
 import CDEBot.Arith.CanonProg
 
 /-!
-# `head` and `β` as programs (M21a)
+# `head` and `β` as programs
 
 Section 9.1 reads the budget of a source in two ways: from a ladder (`lad`), and from a
 well-formed first guard after a header (`head`). `β` takes the first that succeeds, and is zero

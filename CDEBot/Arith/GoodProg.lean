@@ -1,7 +1,7 @@
 import CDEBot.Arith.ParseProg
 
 /-!
-# The recognizer `good` as a program (M21a)
+# The recognizer `good` as a program
 
 The recognizer (10), `good(⌜A⌝, i, k, t)` on codes (`goodCode`), accepts exactly the prints of
 `node(k, a_i, leaf(a_i), V)` with every budget of `V` equal to `k` and every leaf of `V` after
@@ -9,7 +9,7 @@ position `i` (`good_print`, `eq_of_good`). This is ground symbol `7` of the regi
 
 The program decodes the menu (`getmenuP`), parses `t` (`parseTextP`), and reads the shape off the
 classified lines of the tree: `ops 1 (node d b (leaf a) V)` is
-`guard 1 d b :: leaf 2 a :: els 1 :: ops 2 V`, and the budgets and leaves of `V` are those of the
+`guard 1 d b:: leaf 2 a:: els 1:: ops 2 V`, and the budgets and leaves of `V` are those of the
 guards and leaves among `ops 2 V`.
 
 Calls have arity at most three, so the program is `goodCore` with `k` and `t` paired, and

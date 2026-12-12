@@ -6,11 +6,11 @@ import CDEBot.Lob.Contextual
 import CDEBot.Lob.Padded
 
 /-!
-# The concrete installation over PA (M21c)
+# The concrete installation over PA
 
 The closed and contextual installations use the common verifier and the eight ground-symbol
-graphs. Each mode has its own return formula. Lemmas 16 and 25 are inputs to the assembly of the
-full `ConcreteInstallation`, as they are proved in M22.
+graphs. Each mode has its own return formula. The full `ConcreteInstallation` also uses the
+operational premises of Lemmas 16 and 25.
 -/
 
 namespace CDEBot.Install

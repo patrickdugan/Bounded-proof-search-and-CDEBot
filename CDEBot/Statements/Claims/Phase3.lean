@@ -1,29 +1,22 @@
 import CDEBot.Statements.Claims.Calculus
 
 /-!
-# Statements of Phase 3 (drafted in M6, revised and frozen at M13)
+# Statements over the abstract certificate calculus
 
-Each item of Phase 3 of `MILESTONES.md` (M13–M16) is stated here as a proposition
-(`def … : Prop`); the milestone that proves it states `theorem … : Claims.X`. Nothing here is
-proved.
+The statements are expressed over `LobData`, which comprises a provability predicate on
+Foundation sentences and the formulas of an installation. They assume `CertLaws`.
+`Premise8` and `ContextualPremise` describe the premises for fixed templates and contextual
+certificates, respectively.
 
-The statements are written over `LobData` (`Claims/Lob.lean`): a provability predicate on
-Foundation sentences and the formulas of an installation (decision D5). Their hypothesis is the
-certificate-calculus interface `CertLaws` of `Claims/Calculus.lean`, which M13 checks against the
-APIs planned for M18–M20. Lemmas 16 and 25 enter through their premise displays (`Premise8`,
-`ContextualPremise`), as gate G2 requires.
-
-**Effectivity** (decision D3, Appendix F.4) is stated once, separately: `DovetailPrinter` says
-that the dovetailing search finds a tail proof of every formula that has one and prints its
-instance words. Every cutoff and certificate generator of Phase 3 is the output of this printer
-on a tail theorem that the corresponding proof derives, maximized with thresholds `T_h`.
+`DovetailPrinter` formalizes the effective search for a tail proof and the printing of its
+instances. Character-length thresholds turn those printers into encounter cutoffs.
 -/
 
 namespace CDEBot.Claims
 
 open Bytes Surface Guest Guest.Canonical Interpreter
 
-/-! ## M13. Certificate-calculus interface and length calculus (external parts) -/
+/-! ## Certificate-calculus interface and length calculus (external parts) -/
 
 /-- **The length recursion (17)**: a printer expression prints at most `a + d ℓ(k) + m |w|` bytes
 for its length vector `λ = (a, d, m)`. -/
@@ -60,7 +53,7 @@ def BoundedQuotation : Prop :=
           some (vf.many [Term.num (wordnum w), Term.num (wordnum F.encode)]) ∧
         q.length ≤ e * w.length)
 
-/-- **The dovetailing printer** (Appendix F.4, decision D3). For a formula with a tail theorem,
+/-- **The dovetailing printer** (Appendix F.4). For a formula with a tail theorem,
 the dovetailing search halts with a pair `(K, p)`, and the instance words `tail(p, K, k)` certify
 `F(k̄)` for `k > K` with length `O(1 + ℓ(k))`. -/
 def DovetailPrinter : Prop :=
@@ -69,7 +62,7 @@ def DovetailPrinter : Prop :=
       decode (tailWord F K' p k) d.vf d.gs false = some (F.instantiate (Term.num k)) ∧
         (tailWord F K' p k).length ≤ a + b * ell k
 
-/-! ## M14. Half-budget lifting and logarithmic certificates -/
+/-! ## Half-budget lifting and logarithmic certificates -/
 
 /-- The conclusion of **Lemma 17** for the data `d`: from `⊢ ∀k > K₀ (□*_{⌊k/2⌋} F(k) → F(k))`,
 a cutoff `K` with `⊢ ∀k > K F(k)` and closed `S_*` certificates of `[F]_k` of length at most
@@ -134,7 +127,7 @@ def Corollary20 : Prop :=
     ∃ K, ∀ k, K < k → ∀ m₁ m₂ a, m₁.Perm m → m₂.Perm m → m₁.head? = some a →
       m₂.head? = some a → Coordinates d.closedI m (ladder k m₁) (ladder k m₂) a
 
-/-! ## M15. Contextual installation -/
+/-! ## Contextual installation -/
 
 /-- **Lemma 26** (conservative elaboration), interface level. The converse: prefixing `@` to a
 closed word of end `H` gives a contextual certificate of `H` at every frame. Erasure: under the
@@ -207,7 +200,7 @@ def Proposition29 : Prop :=
               some (queryJ d.retLoc (ladder k m, t) (Installed.aid (act m i))) ∧
             e.length ≤ ρ c.length)
 
-/-! ## M16. The padded checker (Lemma 34 is stated in `Claims/Compared.lean`) -/
+/-! ## The padded checker (Lemma 34 is stated in `Claims/Compared.lean`) -/
 
 /-- **Appendix C**, the padded checker, external parts. Exact quotation stays linear for a verifier
 whose outer connective is not a conjunction (the manuscript's `V†` is an implication);

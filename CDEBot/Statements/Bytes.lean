@@ -5,12 +5,11 @@ import Mathlib.Data.List.Induction
 /-!
 # Byte strings
 
-A source is a finite byte string (Definition 1). This file fixes the byte-level vocabulary that the
-printers and parsers of the guest language (Appendix D) share with the reference implementation
-(Appendix H, `definitions.py`):
+A source is a finite byte string. The guest-language printers and parsers use the following
+operations.
 
 * the literal `b!"..."` for the UTF-8 bytes of a string;
-* prefix and suffix stripping, and splitting at a byte (`split` in `definitions.py`);
+* prefix and suffix stripping, and splitting at a byte;
 * canonical decimal printing `δ` (`decimal`, Python `digitname(n, 10)`) and its reader
   (`readCanonical`, which accepts exactly the outputs of `δ`);
 * identifiers and the reserved words (`ident`, `validid`);
@@ -95,7 +94,7 @@ theorem startsWith_iff {w pre : Bytes} : startsWith w pre = true ↔ ∃ r, w = 
 def newline : UInt8 := 10
 
 /-- `splitOn c w` cuts `w` at every occurrence of `c`; the pieces never contain `c` and there is one
-more piece than there are occurrences (Python `bytes.split`, `split` in `definitions.py`). -/
+more piece than there are occurrences (as with Python's `bytes.split`). -/
 def splitOn (c : UInt8) : Bytes → List Bytes
   | [] => [[]]
   | x :: w =>
@@ -322,7 +321,7 @@ def isAlpha (c : UInt8) : Bool :=
 /-- Bytes that may continue an identifier. -/
 def isIdentChar (c : UInt8) : Bool := isAlpha c || isDigit c
 
-/-- The identifier at the head of `w`, possibly empty (`identend` in `definitions.py`). -/
+/-- The identifier at the head of `w`, possibly empty. -/
 def identPrefix : Bytes → Bytes
   | [] => []
   | c :: w => if isAlpha c then c :: w.takeWhile isIdentChar else []
@@ -332,7 +331,7 @@ def ident : Bytes → Bool
   | [] => false
   | c :: w => isAlpha c && w.all isIdentChar
 
-/-- The reserved words of `validid` in `definitions.py`: Python's keywords and the guest's names
+/-- The reserved words for a guest identifier are Python's keywords and the guest's names
 `opp`, `opp_source` and `proof_search`. -/
 def reserved : List Bytes :=
   splitOn 32 b!"False None True and as assert async await break class continue def del elif \
@@ -406,7 +405,7 @@ def validAux : ℕ → ℕ → ℕ → Bytes → Bool
   | k + 1, lo, hi, c :: w =>
     if lo ≤ c.toNat ∧ c.toNat ≤ hi then validAux k 128 191 w else false
 
-/-- Well-formed UTF-8 without a NUL byte (`validtext` in `definitions.py`). -/
+/-- Well-formed UTF-8 without a NUL byte. -/
 def validtext (w : Bytes) : Bool := validAux 0 128 191 w
 
 theorem validtext_of_ascii {w : Bytes} (h : ∀ c ∈ w, 0 < c.toNat ∧ c.toNat < 128) :

@@ -1,12 +1,11 @@
 import CDEBot.Statements.Claims.Calculus
 
 /-!
-# Lemma 34: the compared calculus (M16)
+# Lemma 34: the compared calculus
 
 Lemma 34 compares the closed checker with Critch's internalized proof operations in the linear
-case `E(m) = e m` (Appendix C). By the owner's decision of 2026-12-06 (decision 9, revised), M16
-writes the laws of the compared calculus against its own proof and freezes this file before
-proving Lemma 34.
+case `E(m) = e m` (Appendix C). The comparison is stated over the proof predicate and
+cost laws of the compared calculus.
 
 ## The compared calculus
 
@@ -16,13 +15,13 @@ and the wire code `⌜φ⌝ = wordnum φ.encode` with `S_*`, but has its own pro
 `C_φ(m, x) = ∃z Bew_S(z, inst(⌜φ⌝, x), m)` (`cbox`).
 
 Critch's Properties 1–4 (§4 of his paper, linear case) are the cost rules of compared schemes
-(`CScheme`), as the certificate printers are for `S_*` (decision D3):
+(`CScheme`), as the certificate printers are for `S_*`:
 
 1. implication distribution, `□_a(p → q) → (□_b p → □_{a+b+c} q)`: modus ponens adds `c`;
 2. quantifier distribution, `⊢_N ∀x φ(x)` gives `□_{C+2N+ℓ(k)} φ(k̄)`: specialization;
 3. bounded necessitation, `⊢_N F` gives `□_{eN} □_N F`: a fixed proof is known to `S`;
 4. bounded inner necessitation, `□_m φ → □_{em} □_m φ`, with its numerical substitutions visible:
-   the input `w : φ(k̄)` with `|w| ≤ m` gives a proof of `C_φ(m̄, k̄)` of length `e m` (`nec`).
+   the input `w: φ(k̄)` with `|w| ≤ m` gives a proof of `C_φ(m̄, k̄)` of length `e m` (`nec`).
 
 The target needed by modus ponens has `⌊k̄/D̄⌋` in its budget position, while the inner box of
 Property 4 has the literal numeral `m̄`. Converting one into the other needs a proof of

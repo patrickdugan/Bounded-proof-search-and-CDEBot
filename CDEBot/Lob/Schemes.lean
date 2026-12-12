@@ -1,7 +1,7 @@
 import CDEBot.Lob.HalfBudget
 
 /-!
-# Certificate schemes in ℕ (M20b, M20e)
+# Certificate schemes in ℕ
 
 Syntactic facts about the certificate schemes of Proposition 33, used by the proof of
 `CertLaws.uniform` inside PA:
@@ -11,7 +11,7 @@ Syntactic facts about the certificate schemes of Proposition 33, used by the pro
 * `spec_end`: **the end of a specialization node.** The child of `spec S` decodes to the instance
   `(∀H)(k̄) = ∀H'` of its end, and `H'(k̄)` is `(H(x/x))(k̄)`, the instance of the end the scheme
   printer writes for `spec S`;
-* the facts the induction on schemes of M20e uses, at a generic verifier formula `vf`: the
+* the facts used by induction on schemes for a generic verifier formula `vf`: the
   inversion of `typed` at modus ponens and specialization (`typed_mp_inv`, `typed_spec_inv`), the
   number of input words each constructor prints (`lam_m_mp`, `lam_m_spec`, `lam_m_hole`,
   `lam_m_qhole`), `maxCmp_le_cutoff`, and the well-formedness of the internal statement
@@ -111,7 +111,7 @@ theorem typed_wf {vf : Formula} {gs : List Formula} {φ : Formula} {D : ℕ}
       split_ifs <;> simp_all [Term.scope, Term.shift, Term.bind] <;> omega
     · exact absurd h (by simp)
 
-/-! ## The induction on schemes (M20e)
+/-! ## The induction on schemes
 
 All facts below hold at a generic verifier formula `vf`, so that the internal induction never
 computes with the code of the installed verifier. -/

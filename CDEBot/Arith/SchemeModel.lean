@@ -3,7 +3,7 @@ import CDEBot.Arith.LengthModel
 import CDEBot.Lob.Schemes
 
 /-!
-# Certificate schemes inside a model (M20e)
+# Certificate schemes inside a model
 
 In every model of `IΣ₁`, a well-typed certificate scheme printed at the budget `k` and an input
 word `w` is accepted by the checker program with its end `χ(k̄)`, and its length is at most

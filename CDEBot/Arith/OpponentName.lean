@@ -1,7 +1,7 @@
 import CDEBot.Arith.NameRun
 
 /-!
-# Closed names of opponent templates (M22c)
+# Closed names of opponent templates
 
 As with the ladder template, the opponent name has a single free budget slot. Its value and the
 code printed when that slot is filled agree with the installed source printer and naming program.

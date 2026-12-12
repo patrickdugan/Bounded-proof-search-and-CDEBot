@@ -3,7 +3,7 @@ import CDEBot.Arith.Extension
 import CDEBot.Abstract.Semantics
 
 /-!
-# The diagonal lemma for the surface coding (M18)
+# The diagonal lemma for the surface coding
 
 For a formula `G(u, x₁, …, xₙ)` let `H(z, x⃗) = G(d(z), x⃗)` (`diagH`), `h = ⌜H⌝` and
 `ψ(x⃗) = H(h̄, x⃗)` (`fixpt`). The ground calculation `d(h̄) = inst(h, h) = ⌜ψ⌝`

@@ -1,15 +1,15 @@
 import CDEBot.Statements.Guest.Canonical
 
 /-!
-# The literal-variant scanner and the return-label box (Appendix A, Section 4, M3)
+# The literal-variant scanner and the return-label box (Appendix A, Section 4)
 
 Besides the canonical printer, the interpreter recognizes a literal variant of the guest language
 (Appendix A): ASCII identifiers, horizontal whitespace, unsigned decimal budgets and single- or
 double-quoted raw query bodies, a literal return or a conditional with both suites (also with an
 inline return), indentation with tab stops of eight, skipped comment-only and blank lines, and
 `CR LF` line ends. The contents between the string delimiters are kept unchanged, backslashes
-included. This is the raw mode of `normrows` in `definitions.py`, ported line for line
-(`normrowsRaw`); the tree is then built by the same parser `P_j` as for canonical prints.
+included. The row normalizer `normrowsRaw` preserves the contents of quoted strings. The tree
+parser is shared with canonical prints.
 
 A source is viewed as a tree whose guards carry query texts: the canonical parse when it
 succeeds, with each guard label `b` shown as its query `opp(p.source) == b`, and otherwise the
@@ -165,8 +165,7 @@ def rawRows (m : List Bytes) :
 def normrowsRaw (m : List Bytes) (w : Bytes) : Option (Bytes × List (Op Bytes Bytes)) :=
   if validtext w then rawRows m none [0] [] (splitOn newline (stripCR w)) else none
 
-/-- The literal parser: the identifier and the tree, whose guards carry their raw queries
-(`parsetree(w, m, 1)` in `definitions.py`). -/
+/-- The literal parser: the identifier and the tree, whose guards carry their raw queries. -/
 def parseRaw (m : List Bytes) (w : Bytes) : Option (Bytes × Tree Bytes Bytes) :=
   match normrowsRaw m w with
   | none => none
@@ -178,7 +177,7 @@ def parseRaw (m : List Bytes) (w : Bytes) : Option (Bytes × Tree Bytes Bytes) :
 end Literal
 
 /-- The syntax view of a source: the canonical parse, with each guard label `b` shown as its query
-`opp(p.source) == b`, or else the literal parse (`treeview` in `definitions.py`). -/
+`opp(p.source) == b`, or else the literal parse. -/
 def treeview (m : List Bytes) (t : Bytes) : Option (Bytes × Tree Bytes Bytes) :=
   match parseText m t with
   | some (p, T) => some (p, T.mapGuards (oppQuery p))

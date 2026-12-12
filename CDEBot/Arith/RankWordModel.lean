@@ -2,7 +2,7 @@ import CDEBot.Arith.RankLocatorModel
 import CDEBot.Arith.TextModel
 
 /-!
-# A printable model word occurs in the shortlex scan (M22c)
+# A printable model word occurs in the shortlex scan
 
 The value fold reads the alphabet indices in base 100. The installed digit printer recovers
 the word by taking the last digit first and prepending each digit it reads.

@@ -1,14 +1,13 @@
 import CDEBot.Statements.Claims.Lob
 
 /-!
-# The certificate-calculus interface (M13)
+# The certificate-calculus interface
 
-Phase 3 proves bounded Löb over an abstract certificate calculus. Provability is the parameter
-`LobData.prov` on Foundation sentences (decision D5); this file states what Phase 3 assumes of it,
-as the structure `CertLaws d`, together with the length calculus of Appendix B.2 that its uniform
-field uses.
+The bounded Löb results use the laws of an abstract certificate calculus, collected in
+`CertLaws d`. Provability is the parameter `LobData.prov` on Foundation sentences.
+This file also defines the printer costs used by the uniform acceptance law.
 
-## The charged and uncharged parts (decision D3)
+## The charged and uncharged parts
 
 * **Charged** constructors are printed explicitly, with their length counted: the certificate
   printers (`baseWord`, `mpWord`, `specWord`, `cmpWord`), the printer expressions of the length
@@ -20,18 +19,18 @@ field uses.
   certificate schemes (Proposition 33 with the checker equations (16), the length recursion and
   the thresholds `T_h`, proved inside PA).
 
-## Where each field is discharged (the M13 mapping to M18–M20)
+## Certificate-calculus laws
 
-* `wf` (M20, M21): the installed `V`, `R_{S_*}`, `R_loc` have no template arguments and at most
+* `wf`: the installed `V`, `R_{S_*}`, `R_loc` have no template arguments and at most
   2, 3, 3 free slots, and `R(s, t, a) = ∃z Tr(s, t, z, a)` mentions both sources.
-* `mp`, `allMp`, `taut` (M19): the theory is closed under modus ponens, `∀`-distribution and
+* `mp`, `allMp`, `taut`: the theory is closed under modus ponens, `∀`-distribution and
   propositional tautologies, and the translation `F°` commutes with the connectives.
-* `spec`, `ltMono`, `groundEq`, `groundLt` (M17b, M19): instantiation at a ground term by (15),
+* `spec`, `ltMono`, `groundEq`, `groundLt`: instantiation at a ground term by (15),
   the order of numerals, and proofs of true ground equations and comparisons.
-* `erasure`, `base` (M19, M20): Proposition 32 in both directions. Accepted closed certificates
+* `erasure`, `base`: Proposition 32 in both directions. Accepted closed certificates
   erase to theorems, and every theorem has an ordinary payload.
-* `diag` (M18): the parameterized diagonal lemma for the surface coding, through the term `d`.
-* `uniform` (M20): PA proves, uniformly in the budget and the input word, that a well-typed
+* `diag`: the parameterized diagonal lemma for the surface coding, through the term `d`.
+* `uniform`: PA proves, uniformly in the budget and the input word, that a well-typed
   certificate scheme is accepted and fits its budget beyond the threshold computed from its
   length vector.
 
@@ -266,9 +265,8 @@ end Scheme
 
 /-! ## The interface -/
 
-/-- **The certificate-calculus interface** (M13): the laws of the theory `d.prov` and of the
-installation `d` that Phase 3 assumes. The table in the module docstring names the milestone that
-discharges each field for the concrete installation. -/
+/-- **The certificate-calculus interface**: the laws of the theory `d.prov` and of the
+installation `d` used by the abstract bounded Löb results. -/
 structure CertLaws (d : LobData) : Prop where
   /-- The installed formulas have no template arguments and the expected free slots, and the
   return formulas use both source slots. -/

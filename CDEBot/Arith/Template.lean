@@ -1,7 +1,7 @@
 import CDEBot.Arith.TemplateStatement
 
 /-!
-# Values of templates at a free budget (M22a)
+# Values of templates at a free budget
 
 Text blocks are interpreted by concatenation and decimal printing. Evaluation of the name
 context through the concrete registry gives the same operations.

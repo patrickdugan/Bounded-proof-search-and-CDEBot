@@ -2,7 +2,7 @@ import CDEBot.Abstract.Protection
 import CDEBot.Abstract.Returns
 
 /-!
-# Runs of printed trees (M11, M12)
+# Runs of printed trees
 
 Every guard of a printed tree is a bounded scan, so the run of a printed tree halts at one of its
 leaves against every argument (`returns_print`). A guard of identifier `p` with label `b` asks the
@@ -20,7 +20,7 @@ variable {I : Installation} {m : List Bytes} {x : Frame}
 
 /-! ## Scans and guards -/
 
-/-- The test of one trial of a scan (`transition` in `definitions.py`). -/
+/-- The test of one trial of a scan. -/
 def trial (I : Installation) (m : List Bytes) (x : Frame) (q who w : Bytes) : Bool :=
   decide (3 ≤ w.length ∧ (eventgoal I.ret x q who m).isSome ∧
     I.decode x w = eventgoal I.ret x q who m)

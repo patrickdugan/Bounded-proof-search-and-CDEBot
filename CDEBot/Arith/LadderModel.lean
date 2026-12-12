@@ -2,7 +2,7 @@ import CDEBot.Abstract.Parse
 import CDEBot.Arith.TemplateText
 
 /-!
-# Reading the installed ladder in a model (M22b)
+# Reading the installed ladder in a model
 
 The number of lines and the menu row are fixed. The decimal search bound can have model length.
 The reader recovers it from the comma that follows the digits and reprints the original word.

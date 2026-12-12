@@ -2,7 +2,7 @@ import CDEBot.Arith.Translate
 import Foundation.FirstOrder.LK.Simplified
 
 /-!
-# Simulating Foundation's sequent calculus (M19)
+# Simulating Foundation's sequent calculus
 
 `SThy` is the theory of the sentences whose translations are derivable in the payload calculus. A
 derivation of a sequent `Γ` from `SThy` in Foundation's simplified calculus `LK2` translates into a

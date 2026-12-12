@@ -2,10 +2,10 @@ import CDEBot.Arith.ScanComplete
 import CDEBot.Arith.Inst
 
 /-!
-# The scanner as programs (M20a)
+# The scanner as programs
 
 The scanner of `Arith/Scan.lean` written as programs of the compiler of
-`Arith/Trial/Compiler.lean` (decision 2), with their values in ℕ.
+`Arith/Trial/Compiler.lean`, with their values in ℕ.
 
 * The state is packed with Foundation's pairing (`encS`); `stepP` is one step.
 * `scanP (p, a, s₀)` is the state after the first `p` bytes of the word coded by `a`, from the

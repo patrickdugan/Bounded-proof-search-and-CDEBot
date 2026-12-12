@@ -3,7 +3,7 @@ import CDEBot.Abstract.Trees
 import Mathlib.Data.Nat.Size
 
 /-!
-# The order of quantifiers and the combs (M11)
+# The order of quantifiers and the combs
 
 At a positive budget at most `N_b(k)` literal partners are exceptions (Theorem 21), while the
 `2^n` combs of depth `n` have distinct texts; a comb outside the exceptions meets the ladder at

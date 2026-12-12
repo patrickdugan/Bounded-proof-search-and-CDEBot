@@ -1,7 +1,7 @@
 import CDEBot.Arith.ScanProg
 
 /-!
-# The substitution family as programs (M20a)
+# The substitution family as programs
 
 Each operation of the substitution family of the checker is the scanner of `Arith/Scan.lean`
 with a program rendering its holes (`Arith/ScanProg.lean`). On the code of a formula or term each

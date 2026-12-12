@@ -1,14 +1,14 @@
 import CDEBot.Arith.Syntax
 
 /-!
-# Surface formulas in an arbitrary model (M17b)
+# Surface formulas in an arbitrary model
 
 The ℕ semantics of `Statements` (`Term.value`, `Formula.Holds`) fixes the intended reading of the
 eight ground symbols. To reason about provability in PA by completeness, this file reads surface
 formulas in an arbitrary `ORingStructure` `M`, with the ground symbols interpreted by any
-operations `o : Ops M`:
+operations `o: Ops M`:
 
-* `tval o ρ t` and `sat o ρ F`: values and truth at an assignment `ρ : ℕ → M`;
+* `tval o ρ t` and `sat o ρ F`: values and truth at an assignment `ρ: ℕ → M`;
 * truth under `bind` (`sat_bind`) and its instances `shift`, `instantiate`, `many`, and the
   coincidence lemmas, as `Abstract/Semantics.lean` proves them in ℕ;
 * in a model of `PA⁻`: Horner numerals denote the casts of their values (`tval_num`) and the

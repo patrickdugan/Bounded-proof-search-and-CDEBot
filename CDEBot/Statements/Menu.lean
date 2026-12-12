@@ -1,7 +1,7 @@
 import CDEBot.Statements.Bytes
 
 /-!
-# Menus (Definition 1, M2)
+# Menus (Definition 1)
 
 A menu is an ordered list `A = (a_1, …, a_r)` of distinct actions, `r ≥ 1`; the default is `a_r`
 (Definition 1). The order has mathematical content: it fixes the priorities and the default.
@@ -63,8 +63,7 @@ open Bytes
 /-- The benchmark labels, in their identifier order. -/
 def bench : List Bytes := [b!"C", b!"D", b!"E", b!"F"]
 
-/-- The number `j` of a token `act_j` with `j` a positive canonical decimal, and `0` otherwise
-(`numbertag` in `definitions.py`). -/
+/-- The number `j` of a token `act_j` with `j` a positive canonical decimal, and `0` otherwise. -/
 def numbertag (a : Bytes) : ℕ :=
   match stripPrefix b!"act_" a with
   | some w =>
@@ -73,14 +72,14 @@ def numbertag (a : Bytes) : ℕ :=
     | none => 0
   | none => 0
 
-/-- The installed menus (`menugood` in `definitions.py`): distinct labels, at least one, which are
+/-- The installed menus: distinct labels, at least one, which are
 either an initial segment of `C, D, E, F` in some order or tokens `act_j` with `1 ≤ j ≤ r`. -/
 def menugood (m : List Bytes) : Bool :=
   decide (m ≠ [] ∧ m.Nodup ∧
     ((m.length ≤ 4 ∧ ∀ a ∈ m, a ∈ bench.take m.length) ∨
       ∀ a ∈ m, 0 < numbertag a ∧ numbertag a ≤ m.length))
 
-/-- The immutable identifier of a label (`aid` in `definitions.py`). -/
+/-- The immutable identifier of a label. -/
 def aid (a : Bytes) : ℕ :=
   if a = b!"C" then 1 else if a = b!"D" then 2 else if a = b!"E" then 3 else if a = b!"F" then 4
   else numbertag a
@@ -88,7 +87,7 @@ def aid (a : Bytes) : ℕ :=
 /-- The code of a menu: the sentinel code of its labels, each followed by a line feed. -/
 def menucode (m : List Bytes) : ℕ := wordnum (unlines m)
 
-/-- Decode a menu code, failing unless it codes a good menu (`getmenu` in `definitions.py`). -/
+/-- Decode a menu code, failing unless it codes a good menu. -/
 def getmenu (n : ℕ) : Option (List Bytes) :=
   match decodeWord n with
   | none => none

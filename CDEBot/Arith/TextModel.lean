@@ -2,7 +2,7 @@ import CDEBot.Arith.TextProg
 import CDEBot.Arith.WireModel
 
 /-!
-# Word splits and byte-run bounds in models (M21d)
+# Word splits and byte-run bounds in models
 
 A nonempty run advances the naming fold. These facts apply to words and positions of a model,
 including positions beyond all standard naturals.

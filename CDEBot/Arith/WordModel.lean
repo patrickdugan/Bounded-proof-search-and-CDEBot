@@ -1,7 +1,7 @@
 import CDEBot.Arith.InstModel
 
 /-!
-# Words inside a model (M20b)
+# Words inside a model
 
 The algebra of sentinel word codes in an arbitrary model of `IΣ₁`, the ground floor of the
 checker's run inside a model of PA:
@@ -12,7 +12,7 @@ checker's run inside a model of PA:
 * `isWord_cast`, `wcat_cast`: the embedding of ℕ sends standard words to words of the same
   length and commutes with concatenation;
 * `byteM_wcat_left`, `byteM_wcat_right`: the bytes of a concatenation are those of its parts;
-* `eval_ifEq`, `eval_ifEq₂`, `eval_ltP`, `eval_c256`: the values of the combinators of M18 in a
+* `eval_ifEq`, `eval_ifEq₂`, `eval_ltP`, `eval_c256`: the values of the program combinators in a
   model, the companions of their `_nat` versions;
 * `Fn.defined₂`, `Fn.defined₃`: a program of arity two or three as a named function, inputs in
   their natural order, for the definability side conditions of internal induction.

@@ -4,9 +4,9 @@ import CDEBot.Lob.Dovetail
 import CDEBot.Lob.HalfBudget
 
 /-!
-# Consistency of the certificate calculus is unprovable (M24, Appendix C)
+# Consistency of the certificate calculus is unprovable (Appendix C)
 
-Lemma 17 at `F := ⊥` is the second incompleteness theorem for the half-budget box: a consistent
+Lemma 17 at `F:= ⊥` is the second incompleteness theorem for the half-budget box: a consistent
 installation does not prove, on any tail of budgets, that no half-budget certificate of `⊥`
 exists. No derivability conditions are used beyond those behind Lemma 17.
 

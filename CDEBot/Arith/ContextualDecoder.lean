@@ -3,7 +3,7 @@ import CDEBot.Arith.JointPrintModel
 import CDEBot.Arith.ScanModel
 
 /-!
-# The two contextual certificate prefixes in a model (M22b)
+# The two contextual certificate prefixes in a model
 
 The specialization uses the source in the indicated frame slot. The recognizer equality
 discharges its antecedent, and the tree's prefix projects the first return.

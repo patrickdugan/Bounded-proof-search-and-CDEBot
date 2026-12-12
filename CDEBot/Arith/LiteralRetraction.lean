@@ -2,7 +2,7 @@ import CDEBot.Arith.NameProg
 import CDEBot.Arith.OfFoundation
 
 /-!
-# The naming retraction in PA (M21d)
+# The naming retraction in PA
 
 The formula relates the graph of the naming program to the graph of the ground evaluator,
 with the source code free before universal closure.
@@ -44,11 +44,11 @@ private theorem sat_unaryGraph {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] �
   change tval o ρ b = p.eval (fun i : Fin 1 => arg i) ↔ _
   rw [hArg]
 
-/-- An arithmetic predicate for source codes, using the M18 word test. -/
+/-- An arithmetic predicate for source codes, using the sentinel word test. -/
 noncomputable def sourceCode (a : Term) : Formula :=
   .neg (unaryGraph InstProg.wordTestP a .zero)
 
-/-- The graph of the M21b naming program. -/
+/-- The graph of the naming program. -/
 noncomputable def nameCode (a b : Term) : Formula := unaryGraph NameProg.nameP a b
 
 private noncomputable def retractionOf (printer reader : Fn 1) : Formula :=

@@ -6,7 +6,7 @@ import CDEBot.Arith.NameProg
 import CDEBot.Lob.Literal
 
 /-!
-# Codes of instances and interpreter goals (M21c)
+# Codes of instances and interpreter goals
 
 The instance machine takes a closed term as filler. The query scan selects the first menu
 action and one of the three orientations before constructing the goal.
@@ -27,7 +27,7 @@ open LadderProg (iterateP iterateP_zero iterateP_head)
 open TrialC (fcast_nat)
 open CDEBot.Lob
 
-/-- Instantiate formula code `a` at a closed term code `c` using the M18 machine. -/
+/-- Instantiate formula code `a` at a closed term code `c` using the instantiation machine. -/
 def instTP : Fn 2 :=
   .ite (.call₁ wordTestP (.var 0))
     (.ite (.call₁ acceptAtP (.var 0))

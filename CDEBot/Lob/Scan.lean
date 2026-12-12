@@ -1,7 +1,7 @@
 import CDEBot.Lob.HalfBudget
 
 /-!
-# Certificates in the scan (M14)
+# Certificates in the scan
 
 The scan (6) at budget `k` tries the printable words of length `1, …, k` in shortlex order:
 

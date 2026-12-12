@@ -2,7 +2,7 @@ import CDEBot.Arith.Syntax
 import CDEBot.Abstract.Semantics
 
 /-!
-# Occurrences of free variables (M19)
+# Occurrences of free variables
 
 `Occ f k`: the free variable `k` occurs in `f`. The scope of a formula is attained
 (`Formula.anyVar_of_scope`), occurrences move as expected under `bind` (`Formula.anyVar_bind`) and
@@ -10,7 +10,7 @@ its instances, and so one formula has at least the scope of another when it has 
 occurrences (`scope_le_of_occ`).
 
 The graph translation and the lowering keep every occurrence (`occ_tr`, `occ_lower`), so neither
-lowers the scope (`scope_le_tr`, `scope_le_lower`). M17b proved the upper bounds.
+lowers the scope (`scope_le_tr`, `scope_le_lower`). The upper bounds then give equality of scopes.
 -/
 
 namespace CDEBot.Arith

@@ -1,7 +1,7 @@
 import CDEBot.Arith.CanonProg
 
 /-!
-# The tree parser and `parseText` as programs (M21a)
+# The tree parser and `parseText` as programs
 
 The parser `P_j` of Appendix D (`Guest/Tree.lean`, `parseWith`) consumes classified lines. Run on
 lines that are already classified (the identity classifier), it only needs positions: from a
@@ -14,7 +14,7 @@ tree is read back as the stack of those lines.
 * `parseTextP`: the full-consumption parser `P_A` of canonical prints (`parseText`), whose result
   is the identifier with the classified lines of the tree, `ops 1 T` (`optPT`).
 
-The literal parser of M21b runs the same `parseAtP` on the rows it classifies.
+The literal parser runs the same `parseAtP` on the rows it classifies.
 -/
 
 namespace CDEBot.Arith.ParseProg

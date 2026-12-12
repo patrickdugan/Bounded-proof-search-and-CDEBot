@@ -3,14 +3,13 @@ import CDEBot.Statements.Guest.Comb
 import Mathlib.Data.Set.Card
 
 /-!
-# Definitions used by the statements of Phases 2 and 3 (M6)
+# Benchmark templates, support, and installation specifications
 
-The statement file `CDEBot.Statements.Claims` states the numbered items of Phases 2 and 3.
-This file holds the definitions those statements need beyond M2–M5:
+The benchmark and coordination results use the following definitions.
 
 * budgets and templates: `ell` (`ℓ(k)`), the action `act m i = a_i`, the default `dflt`, the
   printed opponent `B^{i,T}_k` (`opponent`) and recognized templates;
-* the standard-model hypotheses of Phase 2 (`GroundSpec`, `StandardModel`) and the two principal
+* the standard-model hypotheses (`GroundSpec`, `StandardModel`) and the two principal
   installations;
 * the leaf-support and conservative-support folds of Section 4 (`Tree.graft`, `Tree.supp`,
   `OTree`, `HSet`, `alpha`);
@@ -86,7 +85,7 @@ def GroundSpec (gs : List Formula) : Prop :=
   (∀ a b c e v, (graphAt gs 7).Holds (env [a, b, c, e, v]) ↔
     v = if Guest.goodCode a b c e then 1 else 0)
 
-/-- **The standard-model hypotheses of Phase 2** for the installation `I` with verifier formula
+/-- **The standard-model hypotheses** for the installation `I` with verifier formula
 `vf` and registry `gs`: an installed menu, correct ground graphs, and the specifications (16) and
 (14) read in ℕ. -/
 structure StandardModel (m : List Bytes) (pad : Bool) (vf : Formula) (gs : List Formula)
@@ -102,7 +101,7 @@ def principal (vf : Formula) (gs : List Formula) (R : Formula) : List Installati
   [.closed vf gs R, .contextual vf gs R]
 
 /-- The decoder rejects every word of fewer than three bytes. The interpreter skips those trials
-without decoding (`transition` in `definitions.py`), so adequacy needs this property. -/
+without decoding, so adequacy needs this property. -/
 def RejectsShort (I : Installation) : Prop := ∀ x w, w.length < 3 → I.decode x w = none
 
 /-- Soundness in ℕ: every decoded end is true. -/

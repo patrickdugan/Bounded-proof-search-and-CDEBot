@@ -3,7 +3,7 @@ import CDEBot.Arith.MachineComplete
 import CDEBot.Lob.Certs
 
 /-!
-# The scanner accepts exactly the encodings (M20a)
+# The scanner accepts exactly the encodings
 
 * `lang_of_accepts` (completeness): a word the scanner of `Arith/Scan.lean` accepts from a state
   is made of the encodings of the terms and formulas that state expects. So a word accepted from

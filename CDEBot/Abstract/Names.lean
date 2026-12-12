@@ -2,7 +2,7 @@ import CDEBot.Statements
 import CDEBot.Meta.Headline
 
 /-!
-# Names of templates (M9)
+# Names of templates
 
 Proposition 8 of the paper, external parts: the naming fold `Q` of (1) is a literal retraction,
 and the names of the ladder prints `s_k` and of the printed opponents `B^{i,T}_k` are one template

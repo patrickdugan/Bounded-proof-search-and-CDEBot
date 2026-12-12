@@ -1,12 +1,12 @@
 import CDEBot.Statements.Surface.Formula
 
 /-!
-# Reading the wire format (Appendix B, M4)
+# Reading the wire format (Appendix B)
 
 Syntax is printed in prefix form: one tag byte per node, the children following as raw
 self-delimiting subtrees. A variable is `0`, its index in binary, and `.`. Byte fields are two
 lowercase hexadecimal digits per byte followed by `.`; numeric fields are canonical binary
-followed by `.` (`field`, `numfield` in `definitions.py`).
+followed by `.`.
 
 Inside a payload, `?j.` is template argument `j` of the declaration being read, and `~i.`
 followed by the raw arguments applies earlier declaration `i`: its body, shifted past the binders

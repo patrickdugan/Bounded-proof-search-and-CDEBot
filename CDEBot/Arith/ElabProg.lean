@@ -6,10 +6,10 @@ import CDEBot.Arith.ValueProg
 import CDEBot.Arith.Verifier
 
 /-!
-# The contextual decoder as a program (M21c)
+# The contextual decoder as a program
 
 The suffix after the first `@` uses the closed decoder. The prefix acts from right to left
-on its end. Instantiation uses the M18 machine and ground comparisons use `tevalP`.
+on its end. Instantiation uses the instantiation machine and ground comparisons use `tevalP`.
 -/
 
 namespace CDEBot.Arith.ElabProg
@@ -504,7 +504,7 @@ theorem elabStepP_specialize_names (H : Formula) (hH : Abstract.fNoParam H) (k s
   have hs := instantiateEndP_model H hH k (InstProg.nameM_block s).1
   simpa [elabStepP, NameProg.nameM] using And.intro ht hs
 
-/-! ### Every standard instruction on an arbitrary end (M24)
+/-! ### Every standard instruction on an arbitrary end
 
 The lemmas above follow an accepted instruction. Appendix C needs the converse reading: a
 standard instruction on any end returns `0` or the code of the new end, and the tests it makes

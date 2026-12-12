@@ -2,7 +2,7 @@ import CDEBot.Arith.ParseProg
 import CDEBot.Arith.StackModel
 
 /-!
-# The root separator of a canonical parse (M22b)
+# The root separator of a canonical parse
 
 A successful parse beginning with a guard and a leaf must have the matching `else` in its
 third row. Two applications of the parser's position-table equation suffice, regardless of

@@ -1,22 +1,14 @@
 import CDEBot.Arith.Trial.HandWritten
 
 /-!
-# M17a trial, approach A: a small first-order language with a generic compiler to graphs
+# A first-order language compiled to arithmetic graphs
 
-The second candidate of decision 2. Programs are terms of a small first-order language `Fn k`
-(`k` inputs): arithmetic, Foundation's division, remainder, truncated subtraction, `exp` and
-`log`, a zero test, calls of closed programs of arity one to three, and primitive recursion on the
-first input. M18 added Foundation's pairing and its projections, and the concatenation and length
-of word codes of `Trial/HandWritten.lean`. One generic construction gives, in every model `V` of
-`IΣ₁`,
+A program `Fn k` has `k` inputs and supports arithmetic, tests, pairing, word operations,
+composition and primitive recursion. Compilation supplies both its value `Fn.eval e` in
+each model of `IΣ₁` and a Σ₁ graph `Fn.graph e` that defines this value.
 
-* the value `Fn.eval e : (Fin k → V) → V`, and
-* the Σ₁ graph `Fn.graph e` with `𝚺ᴬ₁.DefinedFunction (Fn.eval e) (Fn.graph e)`,
-
-so a function written as a program needs no hand-written formula and no definability proof.
-
-The benchmark functions of `Trial/HandWritten.lean` are written as programs and identified with
-the hand-written ones, so that the internal round trip and the agreement in ℕ carry over.
+The compiled decimal and word operations agree with the hand-written model functions
+in `Trial/HandWritten.lean`.
 -/
 
 namespace CDEBot.Arith.TrialA
@@ -48,15 +40,15 @@ inductive Fn : ℕ → Type
   | call₃ {k : ℕ} (p : Fn 3) (a b c : Fn k) : Fn k
   /-- Primitive recursion on the first input: `z` at `0`, and `s (prev, i, inputs)` at `i + 1`. -/
   | prec {k : ℕ} (z : Fn k) (s : Fn (k + 2)) : Fn (k + 1)
-  /-- Foundation's pairing `⟪f, g⟫` (M18). -/
+  /-- Foundation's pairing `⟪f, g⟫`. -/
   | pr {k : ℕ} (f g : Fn k) : Fn k
-  /-- The first projection `π₁` of Foundation's pairing (M18). -/
+  /-- The first projection `π₁` of Foundation's pairing. -/
   | fst {k : ℕ} (f : Fn k) : Fn k
-  /-- The second projection `π₂` of Foundation's pairing (M18). -/
+  /-- The second projection `π₂` of Foundation's pairing. -/
   | snd {k : ℕ} (f : Fn k) : Fn k
-  /-- Concatenation of word codes, `TrialC.wcat` (M18). -/
+  /-- Concatenation of word codes, `TrialC.wcat`. -/
   | cat {k : ℕ} (f g : Fn k) : Fn k
-  /-- The length of a word code, `TrialC.wlen` (M18). -/
+  /-- The length of a word code, `TrialC.wlen`. -/
   | len {k : ℕ} (f : Fn k) : Fn k
 
 namespace Fn

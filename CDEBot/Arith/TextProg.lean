@@ -2,7 +2,7 @@ import CDEBot.Arith.ReadProg
 import CDEBot.Statements.Guest.Recognizer
 
 /-!
-# A text toolkit as programs (M21a)
+# A text toolkit as programs
 
 The guest parsers of Section 9.1 and Appendix D read text line by line, by prefixes, by runs of a
 byte class, and by identifiers. This file gives those readers as programs on word codes, with

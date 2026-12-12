@@ -1,7 +1,7 @@
 import CDEBot.Arith.FiniteStack
 
 /-!
-# Internal stack lengths and suffix tests (M22b)
+# Internal stack lengths and suffix tests
 
 Unlike a fixed template's stack, the stack of an arbitrary recognized opponent can have
 nonstandard length. Dropping entries strictly decreases its code until it reaches zero.

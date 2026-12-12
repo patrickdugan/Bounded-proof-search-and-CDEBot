@@ -2,7 +2,7 @@ import CDEBot.Statements.Surface.Reader
 import CDEBot.Statements.Guest.Recognizer
 
 /-!
-# Values of surface terms and truth of surface formulas (Appendix B, M4)
+# Values of surface terms and truth of surface formulas (Appendix B)
 
 The eight ground symbols denote total functions on sentinel codes: concatenation, decimal printing
 and length (zero on invalid word codes), integer quotient (zero at divisor zero), the
@@ -11,7 +11,7 @@ the formula `φ` coded by `u`, else zero), and the source readers `β` and `good
 
 `Term.value ρ` evaluates a term at an assignment `ρ` of numbers to de Bruijn indices, and
 `Formula.Holds ρ` is truth in the standard model under the intended reading of the ground symbols.
-Ground evaluation `teval` is the value of a closed term (`teval` in `definitions.py`).
+Ground evaluation `teval` is the value of a closed term.
 -/
 
 namespace CDEBot.Surface

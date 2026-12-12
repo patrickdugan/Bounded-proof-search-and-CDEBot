@@ -3,7 +3,7 @@ import CDEBot.Arith.WordModel
 import CDEBot.Statements.Claims.Calculus
 
 /-!
-# Printed words inside a model (M20d)
+# Printed words inside a model
 
 The encoding of a fixed formula in a model of `IΣ₁`, with some of its free slots filled by words
 of the model. This is how a certificate scheme prints an end `χ(k̄)` at a nonstandard budget `k`:

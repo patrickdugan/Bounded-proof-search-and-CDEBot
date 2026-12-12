@@ -2,7 +2,7 @@ import CDEBot.Arith.MenuProg
 import CDEBot.Arith.TextModel
 
 /-!
-# Canonical identifiers in a model (M22b)
+# Canonical identifiers in a model
 
 The installed identifier test excludes reserved names and opening parentheses, even when the
 identifier has nonstandard length.

@@ -4,7 +4,7 @@ import CDEBot.Arith.NameBlockModel
 import CDEBot.Arith.TemplateModel
 
 /-!
-# Substituting model names into the closed return formula (M22c)
+# Substituting model names into the closed return formula
 
 The instance program reads the return formula after each substitution. Already substituted
 names remain closed syntax blocks while the next open slot is filled.

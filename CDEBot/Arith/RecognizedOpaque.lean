@@ -2,7 +2,7 @@ import CDEBot.Arith.LadderOpaque
 import CDEBot.Arith.TextPrefixModel
 
 /-!
-# A successful canonical tree parse excludes the ladder reader (M22b)
+# A successful canonical tree parse excludes the ladder reader
 
 The ladder reader requires a tuple assignment as its first body line. Even with model-length
 text following the assignment prefix, the canonical tree classifier rejects that row.

@@ -1,10 +1,11 @@
 import CDEBot.Install.ContextualReturn
 import CDEBot.Install.LadderExchange
+import CDEBot.Install.SharedReturn
 import CDEBot.Lob.Theorem2
 import CDEBot.Lob.Sections
 
 /-!
-# The unconditional theorems over PA (M23)
+# The unconditional theorems over PA
 
 The concrete installation supplies the two bounded premises, the certificate laws and the
 standard-model equations required by the abstract results.
@@ -55,11 +56,11 @@ theorem closed_tail_dC (hm : Installed.menugood m = true) (hT : Recognized m p i
 theorem firstEligible_family_tail (hm : Installed.menugood m = true)
     (S : List (Bytes × ℕ × Tree Bytes Bytes))
     (h : ∀ c ∈ S, Lob.FirstEligible m c.1 c.2.1 c.2.2) :
-    ∃ K, ∀ k, K < k → ∀ c ∈ S, Coordinates (dC m).closedI m
+    ∃ K, ∀ k, K < k → ∀ c ∈ S, Coordinates (dShared m).closedI m
       (ladder k m) (opponent c.1 (act m c.2.1) c.2.2 k) (act m c.2.1) := by
   apply Lob.common_cutoff
   intro c hc
-  obtain ⟨K, _, _, _, hK⟩ := firstEligible_tail_dC hm (h c hc)
+  obtain ⟨K, _, _, _, hK⟩ := firstEligible_tail_shared hm (h c hc)
   exact ⟨K, fun k hk => (hK k hk).1⟩
 
 /-- **Theorem 18** for a recognized opponent of the concrete closed ladder. -/
@@ -98,7 +99,7 @@ shortest words on a common tail. Each word has the literal end for its orientati
     {l r : List Bytes} {a : Bytes} (hl : l.Perm m) (hr : r.Perm m)
     (ha : l.head? = some a) (hb : r.head? = some a) :
     ∃ K C : ℕ, ∀ k, K < k →
-      let d := dC m
+      let d := dShared m
       let x : Frame := (ladder k l, ladder k r)
       Coordinates d.closedI m x.1 x.2 a ∧
       ∃ w v,
@@ -106,15 +107,15 @@ shortest words on a common tail. Each word has the literal end for its orientati
         search d.closedI x.swap k (queryJ d.ret x.swap (Installed.aid a)) = some v ∧
         ell k ≤ w.length ∧ w.length ≤ C * ell k ∧
         ell k ≤ v.length ∧ v.length ≤ C * ell k := by
-  have hP := ladderExchange_dC hm hm2
+  have hP := ladderExchange_shared hm hm2
   have hL := hP l r a hl hr ha hb
   have hR := hP r l a hr hl hb ha
-  obtain ⟨K₁, C₁, h₁⟩ := Lob.shortest_joint_words (certLaws_dC m) (fun _ => rfl) hL
-  obtain ⟨K₂, C₂, h₂⟩ := Lob.shortest_joint_words (certLaws_dC m) (fun _ => rfl) hR
+  obtain ⟨K₁, C₁, h₁⟩ := Lob.shortest_joint_words (certLaws_dShared m) (fun _ => rfl) hL
+  obtain ⟨K₂, C₂, h₂⟩ := Lob.shortest_joint_words (certLaws_dShared m) (fun _ => rfl) hR
   refine ⟨max K₁ K₂, max C₁ C₂, fun k hk => ?_⟩
   obtain ⟨w, hw, hw₁, hw₂⟩ := h₁ k ((le_max_left _ _).trans_lt hk)
   obtain ⟨v, hv, hv₁, hv₂⟩ := h₂ k ((le_max_right _ _).trans_lt hk)
-  have hReject := Abstract.rejectsShort_closed (dC m).vf (dC m).gs (dC m).ret false
+  have hReject := Abstract.rejectsShort_closed (dShared m).vf (dShared m).gs (dShared m).ret false
   have hWL := Lob.returnSet_ladder_perm hm hm2 hReject hl hr ha (k := k)
     (Option.isSome_iff_exists.mpr ⟨w, hw⟩)
   have hVR := Lob.returnSet_ladder_perm hm hm2 hReject hr hl hb (k := k)
@@ -213,7 +214,7 @@ private theorem coordinates_iff_ladderMap (hm : Installed.menugood m = true)
     · rintro rfl
       exact hpartner
 
-/-- The executable search agrees with the frozen least-cutoff formula at nondefault actions. -/
+/-- The executable search agrees with the least-cutoff formula at nondefault actions. -/
 theorem leastCutoffWithin_eq_kmin (hm : Installed.menugood m = true)
     (B : ℕ → Bytes) {a : Bytes} (ha : a ∈ m.dropLast) (U : ℕ) :
     leastCutoffWithin (dC m).closedI m B a U = kmin (dC m).closedI m B a U := by

@@ -2,11 +2,10 @@ import CDEBot.Statements.Interpreter.Config
 import CDEBot.Statements.Guest.Literal
 
 /-!
-# The transition (20) and first-return traces (13) (Appendices A and D, M5)
+# The transition (20) and first-return traces (13) (Appendices A and D)
 
 `step I m x` is one transition `Δ_{D,v}` of the interpreter for the installation `I` at the
-installed menu `m` and the frame `x = (s, t)` (`transition` in `definitions.py`, on decoded
-configurations):
+installed menu `m` and the frame `x = (s, t)`. The transition operates on decoded configurations.
 
 * the initial configuration dispatches to an exactly reprinted ladder over the menu, then to a
   recognized tree (canonical or literal), then to an `RM:` program, else to the sink;

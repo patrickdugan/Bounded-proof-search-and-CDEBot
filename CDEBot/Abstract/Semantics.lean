@@ -1,9 +1,9 @@
 import CDEBot.Statements
 
 /-!
-# Truth in ℕ under the syntax operations (M10)
+# Truth in ℕ under the syntax operations
 
-The substitutions of `definitions.py` (`shift`, `subst` in its three modes, `many`, `general`,
+The surface substitutions (`shift`, `subst` in its three modes, `many`, `general`,
 `instance`) are instances of the simultaneous replacement `Formula.bind`. This file computes the
 truth value of each in the standard model: one lemma for `bind` under a family of related
 assignments (`holds_bind`), then each operation as a change of assignment. It also gives the

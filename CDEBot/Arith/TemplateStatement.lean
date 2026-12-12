@@ -4,7 +4,7 @@ import CDEBot.Arith.NameProg
 import CDEBot.Arith.Registry
 
 /-!
-# The statements for free-budget substitution (M22a)
+# The statements for free-budget substitution
 
 The source printer fills the fixed text blocks with the decimal of the budget. The instance
 printer follows the same term context as the external literal name theorem, filling its numeral

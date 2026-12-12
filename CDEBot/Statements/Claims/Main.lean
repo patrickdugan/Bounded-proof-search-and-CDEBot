@@ -2,22 +2,15 @@ import CDEBot.Statements.Claims.Phase2
 import CDEBot.Statements.Claims.Phase3
 
 /-!
-# Theorem 2 for an arbitrary installation (M16, gate G2)
+# Theorem 2 for an arbitrary installation
 
-The conditional main theorem of gate G2: Theorem 2 holds for the data `d` of any installation
-(verifier, registry, the two installed return formulas, and a provability predicate on Foundation
-sentences) that satisfies the named hypotheses:
+The combined theorem uses the verifier, registry, return formulas and provability predicate
+of the installation. Its hypotheses are `CertLaws`, the standard-model specifications of the
+closed and contextual installations, and the two operational premises `Lemma16` and
+`Lemma25`. The concrete PA installation supplies these premises.
 
-* the certificate-calculus interface `CertLaws d` (M13);
-* the standard-model readings of (14) and (16) and correct ground graphs for the closed and the
-  contextual installation (`StandardModel`, Phase 2);
-* **Lemma 16** (`Lemma16`): the premise (8) of every recognized template;
-* **Lemma 25** with the first-accepting-rank construction (`Lemma25`): the contextual premise of
-  every priority.
-
-Gate G2 must always be quoted with the last two hypotheses: most of the PA-internal work of the
-manuscript sits in Lemmas 16 and 25, which M22b and M22c prove. Effectivity of the cutoffs is
-stated once, as `DovetailPrinter` (decision 9, M13).
+`DovetailPrinter` expresses the effective extraction of instance certificates from
+tail proofs.
 -/
 
 namespace CDEBot.Claims
@@ -36,7 +29,7 @@ def Lemma25 (d : LobData) (m : List Bytes) : Prop :=
   ∀ i, 1 ≤ i → i < m.length → ContextualPremise d m i
 
 /-- **Theorem 2** (ordered coordination, protection and uniformity) for an arbitrary installation,
-from named interface hypotheses with Lemmas 16 and 25 among them (gate G2). The family is
+from named interface hypotheses including Lemmas 16 and 25. The family is
 `L_k = ladder k m`.
 
 1. Protection, in both principal installations.

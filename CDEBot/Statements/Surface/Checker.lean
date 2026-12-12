@@ -1,7 +1,7 @@
 import CDEBot.Statements.Surface.Payload
 
 /-!
-# The certificate checker `C(v, w, F)` (Appendix B, M4)
+# The certificate checker `C(v, w, F)` (Appendix B)
 
 A certificate is a tree printed in prefix form. Each node has a tag `0`–`5` and its complete,
 closed surface end as a hexadecimal field; then, by constructor:
@@ -18,8 +18,8 @@ closed surface end as a hexadecimal field; then, by constructor:
 
 The checker is parametric in the verifier formula `v` (two free slots) and in the ground-graph
 registry `gs`: the eight graph formulas of `cat, dec, len, quot, d, inst, β, good`, each with its
-input slots in argument order followed by its output (`cert`, `decode`, `check_C` in
-`definitions.py`). In the padded checker every conjunction end is followed by `2^|F|` zero bytes.
+input slots in argument order followed by its output. The padded checker follows each conjunction
+end `F` with `2^|F|` zero bytes.
 
 ## Main definitions
 

@@ -2,28 +2,21 @@ import CDEBot.Statements.Claims.Games
 import Mathlib.Computability.Partrec
 
 /-!
-# Statements of Phase 2 (drafted in M6, frozen at gate G1)
+# Standard-model statements
 
-Each item of Phase 2 of `MILESTONES.md` (M7–M12) is stated here as a proposition
-(`def … : Prop`); the milestone that proves it states `theorem … : Claims.X`. Nothing here is
-proved.
+These propositions use the executable interpreter for an installation built from a
+verifier formula, a ground-symbol registry and a return formula. Results that require
+soundness use `StandardModel` to relate those formulas to the interpreter and the checker.
 
-The statements are written against the executable interpreter of M5 for an arbitrary installation
-built from a verifier formula, a ground registry and a return formula. Where a result needs
-soundness, its hypotheses are the standard-model readings of (14) and (16) and correct ground
-graphs (`StandardModel`); the PA-provable forms are Phase 5. Everything they use is defined in
-M2–M5 or in `Claims/Support.lean` and `Claims/Games.lean`, so they are frozen at G1.
-
-**Effectivity.** Following decision D4, finite listings and searches are executable definitions
-(`listing`, `kmin`, the counterexample bound of Theorem 22). Proposition 15's tracking claim is a
-`Nat.Partrec` statement on codes.
+The finite listings and searches are executable. The tracking clause of `Protection`
+expresses partial recursiveness on codes through `Nat.Partrec`.
 -/
 
 namespace CDEBot.Claims
 
 open Bytes Surface Guest Guest.Canonical Interpreter
 
-/-! ## M7. Return-label analysis -/
+/-! ## Return-label analysis -/
 
 /-- **Proposition 7** (source inspection distinguishes equal plays). For `|A| > 1`, `Ret` is a
 function of the literal source but does not descend to observational classes: some two
@@ -66,7 +59,7 @@ def ConservativeSupport : Prop :=
     concMenu m (alpha (parseOpaque m t)) = {a | a ∈ ret m t}) ∧
   (∀ (X Y : Type) (h : X → Y) (u : HSet X), h '' u.conc ⊆ (u.map h).conc)
 
-/-! ## M8. Stage composition and adequacy -/
+/-! ## Stage composition and adequacy -/
 
 /-- **Proposition 14** (action adequacy at the installed name). At the ladder's own print the
 computed return set is the singleton of the stage composite (5): `e(s_k, t) = {D_k(s_k, t)}`,
@@ -85,12 +78,12 @@ def TraceAdequacy : Prop :=
       (liftedLadder I m k (ladder k m, t)).1 = transcript I m (ladder k m, t) z) ∧
     (∀ k x, (liftedLadder I m k x).2 = ladderMap I m k x)
 
-/-! ## M9. Names and evidence wires -/
+/-! ## Names and evidence wires -/
 
 /-- **Proposition 8**, external parts. On literal byte strings `Q` evaluates back to the source
 code, is injective, and has a computable inverse on its image; on a fixed ladder or printed
 template its dependence on the budget is a fixed term context filled with `k̄` (the contexts `U`,
-`V` of Section 2). The PA form `val ∘ name = id` is M21. -/
+`V` of Section 2). The PA form is proved in `Arith/LiteralRetraction.lean`. -/
 def LiteralRetraction : Prop :=
   (∀ s, (name s).evalWord = some (wordnum s)) ∧ Function.Injective name ∧
   (∀ s, unname (name s) = some s) ∧ (∀ u s, unname u = some s → name s = u) ∧
@@ -131,7 +124,7 @@ def ClosedEvidence : Prop :=
   ∀ (I : Installation), I.singleEnd = true → ∀ (x₀ : Frame) (n : ℕ) (H : Frame → Formula),
     Ev I.decode n H = {p | p.2.length ≤ n ∧ I.decode x₀ p.2 = some (H p.1)}
 
-/-! ## M10. Soundness and protection -/
+/-! ## Soundness and protection -/
 
 /-- **Soundness of both checkers in ℕ** (the semantic halves of Proposition 32 and Lemma 26): with
 correct ground graphs and the verifier specification (16) in ℕ, every closed, padded or contextual
@@ -166,7 +159,7 @@ def Theorem2_1 : Prop :=
       ∀ k q a, a ∈ m.dropLast → a ∈ returnSet I m (ladder k m, q) →
         a ∈ returnSet I m (q, ladder k m)
 
-/-! ## M11. Finite support and order of quantifiers -/
+/-! ## Finite support and order of quantifiers -/
 
 /-- **Theorem 21** (effective finite support). For a single-end (closed or padded) installation and
 positive `k`, `|E_k| ≤ N_b(k)`; the total end decoder computes the table (9) of the exceptions with
@@ -260,7 +253,7 @@ def Theorem2_3 : Prop :=
           ¬ Coordinates (.closed vf gs R) m (ladder j m) (combText p j (act m i) (dflt m) u)
             (act m i))
 
-/-! ## M12. Designer game and categorical packaging -/
+/-! ## Designer game and categorical packaging -/
 
 /-- **Forward wires** (Definition 3 and Section 3): forward wires compose by composing their plays
 and tensor by pairing them, and the best-response relation of the composite or tensor stays total;

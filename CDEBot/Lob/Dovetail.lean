@@ -1,7 +1,7 @@
 import CDEBot.Lob.Quotation
 
 /-!
-# The dovetailing printer (M13)
+# The dovetailing printer
 
 Appendix F.4: the dovetailing search over pairs `(K, p)` halts on every formula with a tail
 theorem, because base encoding gives an ordinary payload for the tail; and the instance words

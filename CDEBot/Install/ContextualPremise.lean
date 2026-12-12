@@ -2,7 +2,7 @@ import CDEBot.Arith.ContextualTemplate
 import CDEBot.Install.Concrete
 
 /-!
-# Reducing the contextual premise to interpreter traces (M22b)
+# Reducing the contextual premise to interpreter traces
 
 The selected template and the exact return equations identify the two traces needed by the
 bounded box. The trace hypothesis uses the installed interpreter in each orientation.

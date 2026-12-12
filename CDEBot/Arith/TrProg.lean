@@ -1,7 +1,7 @@
 import CDEBot.Arith.LowerProg
 
 /-!
-# The graph translation `tr gs` as a program (M20a)
+# The graph translation `tr gs` as a program
 
 The table of `AttrTable` again, with the registry code `gsCode gs` as the extra input. The
 attribute of a term is the code of its value graph `graph gs t`, and the attribute of a formula

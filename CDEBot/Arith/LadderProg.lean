@@ -1,7 +1,7 @@
 import CDEBot.Arith.MenuProg
 
 /-!
-# The ladder print and `lad` as programs (M21a)
+# The ladder print and `lad` as programs
 
 The priority program `L_k` is printed by `ladder` (`Guest/Recognizer.lean`), and `lad`
 (`ladread`) reads back its budget and menu, accepting only exact reprints. Here both are

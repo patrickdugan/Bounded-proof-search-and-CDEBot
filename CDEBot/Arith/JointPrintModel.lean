@@ -2,7 +2,7 @@ import CDEBot.Arith.GoalModel
 import CDEBot.Arith.JointTemplate
 
 /-!
-# Printing the joint template in a model (M22c)
+# Printing the joint template in a model
 
 Filling the budget slot and printing the return formula commutes with filling the two source
 slots by their name codes. This identifies the interpreter goal with the end of the bounded box.

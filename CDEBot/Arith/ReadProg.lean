@@ -1,7 +1,7 @@
 import CDEBot.Arith.Wire
 
 /-!
-# The reader with declarations and parameters as a program (M20a)
+# The reader with declarations and parameters as a program
 
 The readers `Reader.readTerm`, `Reader.readFormula` and `Reader.readArgs` recurse on fuel. Their
 program is a table of all their values at one fuel, computed from the table at the fuel below

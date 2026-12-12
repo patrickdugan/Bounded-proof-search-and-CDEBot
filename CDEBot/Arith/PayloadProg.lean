@@ -2,7 +2,7 @@ import CDEBot.Arith.TrProg
 import Mathlib.Tactic.IntervalCases
 
 /-!
-# The payload calculus as a program (M20c)
+# The payload calculus as a program
 
 `payload w L` reads the records of `w` one at a time: a declaration, or a proof line whose
 expected formula comes from a scheme instance, modus ponens or generalization. The loop is tail

@@ -148,22 +148,26 @@ theorem retIff {gs : List Formula} (hP : GraphProvider gs) (M : Type*) [ORingStr
   rw [retFormula_def, sat_fixpt hP (retG_props mode vf gs m).2.1 M ρ, ← retFormula_def,
     sat_instantiate, tval_num, sat_retG_iff]
 
-private noncomputable def traceTemplateArgs (mode : Mode) (vf : Formula) (gs : List Formula)
-    (m : List Bytes) (U W : Term) (a : ℕ) : List Term :=
-  [.var 0, Term.num (wordnum (retFormula mode vf gs m).encode), U.shift 1 0, W.shift 1 0,
+private noncomputable def traceTemplateArgs (R : Formula) (U W : Term) (a : ℕ) : List Term :=
+  [.var 0, Term.num (wordnum R.encode), U.shift 1 0, W.shift 1 0,
     Term.num a]
+
+/-- The count interpreter checks the literal source terms with the supplied return code. -/
+noncomputable def returnTraceTemplateWith (mode : Mode) (vf : Formula) (gs : List Formula)
+    (m : List Bytes) (R : Formula) (U W : Term) (a : ℕ) : Formula :=
+  (traceBody mode vf gs m).many (traceTemplateArgs R U W a)
 
 /-- The accepting trace graph for a unary return template. Slot zero is the count and
 slot one is the budget. -/
 noncomputable def returnTraceTemplate (mode : Mode) (vf : Formula) (gs : List Formula)
     (m : List Bytes) (U W : Term) (a : ℕ) : Formula :=
-  (traceBody mode vf gs m).many (traceTemplateArgs mode vf gs m U W a)
+  returnTraceTemplateWith mode vf gs m (retFormula mode vf gs m) U W a
 
-theorem returnTraceTemplate_shape (mode : Mode) (vf : Formula) (gs : List Formula)
-    (m : List Bytes) {U W : Term} (hU : U.noParam = true ∧ U.scope ≤ 1)
+theorem returnTraceTemplateWith_shape (mode : Mode) (vf : Formula) (gs : List Formula)
+    (m : List Bytes) (R : Formula) {U W : Term} (hU : U.noParam = true ∧ U.scope ≤ 1)
     (hW : W.noParam = true ∧ W.scope ≤ 1) (a : ℕ) :
-    (returnTraceTemplate mode vf gs m U W a).noParam = true ∧
-      (returnTraceTemplate mode vf gs m U W a).scope ≤ 2 := by
+    (returnTraceTemplateWith mode vf gs m R U W a).noParam = true ∧
+      (returnTraceTemplateWith mode vf gs m R U W a).scope ≤ 2 := by
   obtain ⟨_, hn, hs⟩ := traceBody_props mode vf gs m
   have hu := Term.noParam_shift hU.1 1 0
   have hw := Term.noParam_shift hW.1 1 0
@@ -172,16 +176,67 @@ theorem returnTraceTemplate_shape (mode : Mode) (vf : Formula) (gs : List Formul
   refine ⟨Formula.noParam_many hn ?_, Formula.scope_many_le hs ?_⟩ <;>
     simp [traceTemplateArgs, Term.scope, Term.noParam, hu, hw, hu', hw']
 
+theorem returnTraceTemplate_shape (mode : Mode) (vf : Formula) (gs : List Formula)
+    (m : List Bytes) {U W : Term} (hU : U.noParam = true ∧ U.scope ≤ 1)
+    (hW : W.noParam = true ∧ W.scope ≤ 1) (a : ℕ) :
+    (returnTraceTemplate mode vf gs m U W a).noParam = true ∧
+      (returnTraceTemplate mode vf gs m U W a).scope ≤ 2 :=
+  returnTraceTemplateWith_shape mode vf gs m (retFormula mode vf gs m) hU hW a
+
 /-- The trace template evaluates a count against the two literal source terms. -/
+theorem sat_returnTraceTemplateWith {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+    (o : Ops M) (mode : Mode) (vf : Formula) (gs : List Formula) (m : List Bytes)
+    (R : Formula) (U W : Term) (a : ℕ) (n : M) (ρ : ℕ → M) :
+    sat o (cons n ρ) (returnTraceTemplateWith mode vf gs m R U W a) ↔
+      (trCP mode).eval ![returnDataM vf gs m (wordnum R.encode : M)
+        (tval o ρ U) (tval o ρ W), n, (a : M)] = 1 := by
+  have hs := (traceBody_props mode vf gs m).2.2
+  rw [returnTraceTemplateWith, sat_many_env o _ _ _ hs, sat_traceBody]
+  simp [traceTemplateArgs, envM, tval, tval_num, tval_shift_one]
+
 theorem sat_returnTraceTemplate {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
     (o : Ops M) (mode : Mode) (vf : Formula) (gs : List Formula) (m : List Bytes)
     (U W : Term) (a : ℕ) (n : M) (ρ : ℕ → M) :
     sat o (cons n ρ) (returnTraceTemplate mode vf gs m U W a) ↔
       (trCP mode).eval ![returnDataM vf gs m (wordnum (retFormula mode vf gs m).encode : M)
-        (tval o ρ U) (tval o ρ W), n, (a : M)] = 1 := by
-  have hs := (traceBody_props mode vf gs m).2.2
-  rw [returnTraceTemplate, sat_many_env o _ _ _ hs, sat_traceBody]
-  simp [traceTemplateArgs, envM, tval, tval_num, tval_shift_one]
+        (tval o ρ U) (tval o ρ W), n, (a : M)] = 1 :=
+  sat_returnTraceTemplateWith o mode vf gs m (retFormula mode vf gs m) U W a n ρ
+
+/-- The count equation for the supplied return code gives the fixed trace-graph bridge. -/
+theorem returnTraceTemplateWith_pa {gs : List Formula} (hP : GraphProvider gs) (mode : Mode)
+    (vf : Formula) (m : List Bytes) (R : Formula) (hRn : R.noParam = true) (hRs : R.scope ≤ 3)
+    {U W : Term} (hU : U.noParam = true ∧ U.scope ≤ 1) (hW : W.noParam = true ∧ W.scope ≤ 1)
+    (a : ℕ)
+    (hRet : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔], ∀ k : M,
+      let o := provOps M gs
+      let u := tval o (cons k (fun _ => 0)) U
+      let w := tval o (cons k (fun _ => 0)) W
+      sat o (envM [u, w, (a : M)]) R ↔
+        ∃ n, (trCP mode).eval ![returnDataM vf gs m (wordnum R.encode : M) u w, n, (a : M)] = 1) :
+    let Z := R.many [U, W, Term.num a]
+    let D := returnTraceTemplateWith mode vf gs m R U W a
+    paThm (tr gs (.all (iff Z (.ex D)))) := by
+  let Z := R.many [U, W, Term.num a]
+  let D := returnTraceTemplateWith mode vf gs m R U W a
+  have hZn : Z.noParam = true := Formula.noParam_many hRn (by simp [hU.1, hW.1])
+  have hZs : Z.scope ≤ 1 := Formula.scope_many_le hRs (by simp [hU.2, hW.2])
+  have hD : D.noParam = true ∧ D.scope ≤ 2 :=
+    returnTraceTemplateWith_shape mode vf gs m R hU hW a
+  have hEx : (Formula.ex D).scope ≤ 1 := Nat.sub_le_sub_right hD.2 1
+  refine paThm_tr_of_sat hP (F := .all (iff Z (.ex D))) ?_ ?_ ?_
+  · simp only [iff, Formula.noParam, hZn, hD.1, Bool.and_self]
+  · exact Nat.sub_eq_zero_of_le (Nat.max_le.mpr
+      ⟨Nat.max_le.mpr ⟨hZs, hEx⟩, Nat.max_le.mpr ⟨hEx, hZs⟩⟩)
+  intro M _ _
+  have hEq (k : M) :
+      sat (provOps M gs) (cons k (fun _ => 0)) Z ↔
+        sat (provOps M gs) (cons k (fun _ => 0)) (.ex D) := by
+    let ρ : ℕ → M := cons k (fun _ => 0)
+    rw [show Z = R.many [U, W, Term.num a] from rfl, sat_many_env _ _ _ _ hRs]
+    simp only [List.map_cons, List.map_nil, tval_num]
+    exact (hRet M k).trans (exists_congr fun n =>
+      (sat_returnTraceTemplateWith (provOps M gs) mode vf gs m R U W a n ρ).symm)
+  exact fun k => ⟨(hEq k).mp, (hEq k).mpr⟩
 
 /-- Appendix A's fixed trace-graph bridge, uniformly in the budget. -/
 theorem returnTraceTemplate_pa {gs : List Formula} (hP : GraphProvider gs) (mode : Mode)
@@ -189,29 +244,10 @@ theorem returnTraceTemplate_pa {gs : List Formula} (hP : GraphProvider gs) (mode
     (hW : W.noParam = true ∧ W.scope ≤ 1) (a : ℕ) :
     let Z := (retFormula mode vf gs m).many [U, W, Term.num a]
     let D := returnTraceTemplate mode vf gs m U W a
-    paThm (tr gs (.all (iff Z (.ex D)))) := by
-  let R := retFormula mode vf gs m
-  let Z := R.many [U, W, Term.num a]
-  let D := returnTraceTemplate mode vf gs m U W a
-  have hRn := retFormula_noParam mode vf gs m
-  have hRs := retFormula_scope mode vf gs m
-  have hZn : Z.noParam = true := Formula.noParam_many hRn (by simp [hU.1, hW.1])
-  have hZs : Z.scope ≤ 1 := Formula.scope_many_le hRs (by simp [hU.2, hW.2])
-  have hD : D.noParam = true ∧ D.scope ≤ 2 :=
-    returnTraceTemplate_shape mode vf gs m hU hW a
-  have hEx : (Formula.ex D).scope ≤ 1 := Nat.sub_le_sub_right hD.2 1
-  refine paThm_tr_of_sat hP (F := .all (iff Z (.ex D))) ?_ ?_ ?_
-  · simp only [iff, Formula.noParam, hZn, hD.1, Bool.and_self]
-  · exact Nat.sub_eq_zero_of_le (Nat.max_le.mpr
-      ⟨Nat.max_le.mpr ⟨hZs, hEx⟩, Nat.max_le.mpr ⟨hEx, hZs⟩⟩)
-  intro M _ _
-  have hEq (ρ : ℕ → M) : sat (provOps M gs) ρ Z ↔ sat (provOps M gs) ρ (.ex D) := by
-    rw [show Z = R.many [U, W, Term.num a] from rfl, sat_many_env _ _ _ _ hRs]
-    change sat (provOps M gs) _ (retFormula mode vf gs m) ↔ _
-    rw [(retIff hP M mode vf m).iff_]
-    simp only [List.map_cons, List.map_nil, envM, List.getD_cons_zero, List.getD_cons_succ, tval_num]
-    exact exists_congr fun n => (sat_returnTraceTemplate (provOps M gs) mode vf gs m U W a n ρ).symm
-  exact fun k => ⟨(hEq (cons k _)).mp, (hEq (cons k _)).mpr⟩
+    paThm (tr gs (.all (iff Z (.ex D)))) :=
+  returnTraceTemplateWith_pa hP mode vf m (retFormula mode vf gs m)
+    (retFormula_noParam mode vf gs m) (retFormula_scope mode vf gs m) hU hW a
+    (fun M _ _ _ => (retIff hP M mode vf m).iff_ _)
 
 /-- The return equation is provable in PA for each of the three modes. -/
 @[headline] theorem ret_paThm {gs : List Formula} (hP : GraphProvider gs) (mode : Mode)

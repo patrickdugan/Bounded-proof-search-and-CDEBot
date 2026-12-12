@@ -2,10 +2,9 @@ import CDEBot.Statements.Claims.Support
 import Mathlib.Basic.Real.Basic
 
 /-!
-# Open games, exposure and the designer game (Definitions 3 and 30, M6)
+# Open games, exposure and the designer game (Definitions 3 and 30)
 
-Plain structures with the universal properties the manuscript uses (decision 3 of `MILESTONES.md`
-recommends plain structures first):
+These structures describe composition and the designer game.
 
 * `OpenGame X S Y R`: strategies, play, coplay and best response (Definition 3), with sequential
   composition `seq` and the tensor `tensor` of Ghani, Hedges, Winschel and Zahn, the forward wire

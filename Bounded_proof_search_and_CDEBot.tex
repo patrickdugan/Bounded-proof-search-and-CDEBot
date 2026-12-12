@@ -1,0 +1,1559 @@
+% Self-contained reading copy. Run pdflatex twice. No external figures or .bib file.
+\documentclass[11pt,a4paper,oneside,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs,tikz-cd,needspace,enumitem}
+\usepackage[textwidth=150mm,textheight=239mm,headheight=14pt,headsep=13pt]{geometry}
+% Change \colourcopytrue to \colourcopyfalse for an all-black, linked PDF.
+\usepackage{xcolor}
+\newif\ifcolourcopy
+\colourcopytrue
+\definecolor{Forest}{HTML}{005E42}
+\ifcolourcopy
+  \colorlet{Accent}{Forest}
+\else
+  \colorlet{Accent}{black}
+\fi
+\usepackage{refcount}
+\usepackage[unicode,colorlinks,allcolors=Accent,bookmarksopen,
+  bookmarksopenlevel=1,pdfstartview=FitH,pdfpagemode=UseOutlines]{hyperref}
+\usepackage[depth=3]{bookmark}
+\urlstyle{same}
+\hypersetup{pdftitle={A bounded proof-search solution to the CDEBot problem},
+  pdfsubject={Open-source game theory and bounded provability}}
+\makeatletter
+\def\@settitle{\begin{center}\Large\bfseries\@title\end{center}}
+% Keep the contact details and date with the author on the first page.
+\def\@setauthors{%
+  \begin{center}\footnotesize
+    \MakeUppercase{\authors}\\[2pt]
+    \href{mailto:\authoremail}{\authoremail}\\[2pt]
+    \paperdate
+  \end{center}}
+% Display subsection titles in the section typeface, flush left.
+% The positive after-skip starts the text on a new line.
+\renewcommand{\subsection}{\@startsection{subsection}{2}%
+  \z@{-.8\linespacing\@plus-.25\linespacing\@minus-.1\linespacing}%
+  {.32\linespacing\@plus.08\linespacing}%
+  {\normalfont\scshape\raggedright}}
+\makeatother
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{construction}{Construction}
+
+% First definitions use upright, regular-weight sans serif. The different
+% typeface survives monochrome printing. Later links retain their context's face.
+\makeatletter
+\newcommand{\termtarget}[1]{\leavevmode\Hy@raisedlink{\hypertarget{term.#1}{}}}
+\makeatother
+\newcommand{\defterm}[2]{\termtarget{#1}\textcolor{Accent}{\textsf{\mdseries\upshape #2}}}
+\newcommand{\termref}[2]{\hyperlink{term.#1}{#2}}
+\newcommand{\namedref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\newcommand{\proofpage}[1]{\unskip\nobreak\hspace{1em plus 1fill}%
+  \mbox{\normalfont\small\hyperref[#1]{Proof, p.~\pageref*{#1}}}}
+% Attach outline entries to the same anchors as the numbered statements.
+\newcommand{\resultmark}[4][2]{%
+  \IfRefUndefinedExpandable{#3}{}{%
+    \bookmark[level=#1,dest=\getrefbykeydefault{#3}{anchor}{}]%
+      {#2 \getrefnumber{#3}. #4}%
+  }}
+% Longer arguments begin with \leavevmode and a list of named steps.
+\setlist[enumerate,1]{label=(\arabic*),leftmargin=2.15em,labelsep=.5em,
+  topsep=3pt plus 1pt minus 1pt,itemsep=2.7pt plus 1pt minus 1pt,
+  partopsep=0pt,parsep=0pt,beginpenalty=10000}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\E}{\mathsf{E}}
+\newcommand{\Du}{\mathsf{DUPOC}}
+\newcommand{\Eu}{\mathsf{EUPOD}}
+\newcommand{\Cu}{\mathsf{CUPOD}}
+\newcommand{\reg}{\mathrm{rm}}
+\newcommand{\src}{\operatorname{text}}
+\newcommand{\Ret}{\operatorname{Ret}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\hit}{\operatorname{hit}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\gnum}[1]{\# #1}
+\newcommand{\code}[1]{\ulcorner #1\urcorner}
+\newcommand{\bx}[1]{\mathop{\square}\nolimits^{*}_{#1}}
+\newcommand{\inst}{\operatorname{inst}}
+\newcommand{\ainst}{\widehat{\mathrm{inst}}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\mpc}{\mathsf{mp}}
+\newcommand{\spec}{\mathsf{spec}}
+\newcommand{\base}{\mathsf{base}}
+\newcommand{\cmp}{\mathsf{lt}}
+\newcommand{\Src}{\mathsf{Src}}
+\newcommand{\Sources}{\mathcal S}
+\newcommand{\UnaryCodes}{\mathsf{Form}_1}
+\newcommand{\Sent}{\mathsf{Sent}}
+\newcommand{\Tr}{\mathsf{Tr}}
+\newcommand{\chk}{\mathsf{Check}}
+\newcommand{\wins}{\mathsf{Wins}}
+\newcommand{\hits}{\mathcal H}
+\newcommand{\pair}{\{\C,\D\}}
+\newcommand{\Cons}{\mathsf{Con}_*}
+\newcommand{\Agr}{\mathsf{Agr}}
+\newcommand{\Bad}{\mathsf{Bad}}
+\newcommand{\Ev}{\mathsf{Ev}}
+\newcommand{\Cof}{\mathsf{Cof}}
+\newcommand{\tail}[1]{\forall x>\overline{#1}\;}
+\title[Bounded proof search and CDEBot]{A bounded proof-search solution to the CDEBot problem}
+\author{Conor Sheridan}
+\newcommand{\authoremail}{siridconor@gmail.com}
+\newcommand{\paperdate}{\today}
+\keywords{Bounded proof search, provability logic, open-source game theory}
+
+\begin{document}
+
+\begin{abstract}
+We solve the CDEBot problem of Critch, Dennis and Russell using a
+single proof checker and a common bound of $k$ characters per
+certificate. For every $k$ above a computable threshold, the same
+program $L_k$ achieves mutual cooperation with $\Du_k$ and mutual
+defection with $\Eu_k$. These opponents reciprocate provable cooperation
+and provable defection, respectively. The difficulty is to establish
+mutual defection while giving priority to cooperation. We show that a
+proof in Peano arithmetic of the eventual failure of the bounded
+search for mutual cooperation with $\Eu_k$ can be converted into a
+proof of $0=1$. The program avoids this obstruction by inspecting the
+opponent's return instructions and omitting searches for impossible
+actions. A parametric bounded L\"ob argument produces joint certificates
+that project to the individual targets. In our encoding the minimum
+certificate length for each of the four successful searches is
+$\Theta(\log(k+1))$. The construction extends to finite ordered menus.
+Two orders with a common default and different first actions give
+programs that agree at every standard budget. Over Peano arithmetic,
+agreement at arbitrarily large budgets is equivalent to consistency
+of the checker. A second construction uses certified response rules
+to obtain mutual defection with a register implementation of $\Cu_k$
+whose cooperative branch is reachable.
+\end{abstract}
+\maketitle
+\vspace{-0.65\baselineskip}
+
+\section{Why search order matters}\label{sec:game}
+
+Two programs exchange source texts before choosing whether to cooperate,
+defect or encroach. CDEBot first seeks a proof of mutual cooperation.
+If that search fails, it seeks a proof of mutual defection. If both
+searches fail, it encroaches. Critch, Dennis and Russell
+\cite[\S6.2, Open Problem~10]{cdr} ask for a bounded implementation
+that achieves mutual cooperation with $\Du_k$ and mutual defection
+with $\Eu_k$. The former cooperates on proof that its opponent
+cooperates. The latter defects on proof that its opponent defects.
+
+A short proof of mutual defection can trigger both responses only if
+CDEBot reaches its second search. Against $\Eu_k$ the return instructions
+settle this question before either search begins. Every branch ends in
+defection or encroachment, so CDEBot can omit the cooperation search.
+\namedref{Sections}{sec:projection} and~\ref{sec:fixed} show how to
+produce the certificates.
+
+In each encounter the two players would choose the same action if
+both first searches succeeded. For an \termref{menu}{ordered menu}
+of actions, \namedref{Proposition}{prop:menu} shows why this suffices
+and what a proof of agreement would entail if the two actions differed.
+\namedref{Section}{sec:opaque} treats an opponent whose cooperative
+branch is reachable. We compare these constructions with earlier
+approaches in \namedref{Section}{sec:related}.
+
+\Needspace{11\baselineskip}
+\subsection*{Programs and searches}\label{sec:programs}
+Let $\C,\D,\E$ be distinct numbers coding cooperation, defection and
+encroachment. Write $s,t$ for \defterm{source}{source texts}, $u,v$ for
+their codes, $\src(\Pi)$ for the text of $\Pi$ and $\Pi(t)$ for its
+return. The \defterm{outcome}{outcome} $\Out(\Pi,\Pi')$ lists both
+returns in order when they exist.
+
+\Needspace{14\baselineskip}
+\begin{definition}[Targets and searches]\label{def:targets}%
+\resultmark[3]{Definition}{def:targets}{Targets and searches}
+Prefix the bits of $s$ by $1$ to obtain $\enc(s)$. Write $\bar n$ for
+the \defterm{numeral}{binary numeral} of $n$. The \defterm{name}{source name} $Q(s)$ is a closed
+term for $\enc(s)$. It concatenates the names of maximal digit and
+nondigit runs. To name a canonical decimal run of value $n$, apply
+decimal printing to $\bar n$. For other runs use byte-code numerals.
+
+The \defterm{return}{return predicate} $R(u,v,y)$ says that $u$ on input $v$
+halts with $y$. Write $\equiv$ for \defterm{literal}{literal identity}. The
+\defterm{individual}{individual target} asserts that the first player returns $a$.
+The \defterm{joint}{joint target} asserts that both do.
+\[
+ \Phi_a(s,t)\equiv R(Q(s),Q(t),\bar a),\qquad
+ J_a(s,t)\equiv \Phi_a(s,t)\land\Phi_a(t,s).
+\]
+The \defterm{checker}{checker} $S_*$ accepts \defterm{certificate}{certificates}
+that expand to proofs
+in Peano arithmetic ($\PA$). \namedref{Appendix}{app:check} constructs
+\hyperref[app:checker]{$S_*$}
+and \hyperref[app:return]{$R$}. Each search has a \defterm{budget}{budget} of $k$ characters.
+A \defterm{hit}{hit} $\hit_k(\varphi)$ occurs when $S_*$ accepts a word of
+length at most $k$ ending in exactly the sentence $\varphi$.
+Searches use \defterm{shortlex}{shortlex order}, first by length and then lexicographically.
+\end{definition}
+
+\begin{definition}[Benchmarks]\label{def:bench}%
+\resultmark[3]{Definition}{def:bench}{Benchmarks}
+A \defterm{pure}{pure test} only selects a branch. Given input $s$ and its own text $t$,
+the \defterm{benchmark}{benchmark} $B_{a,b,k}$ uses the pure test $\hit_k(\Phi_a(s,t))$
+with literal returns $a$ on success and $b$ on exhaustion
+\cite[\S\S2.2, 6.2]{cdr}.
+\[
+\begin{array}{@{}lccc@{}}
+ \toprule
+ &\Du_k&\Eu_k&\Cu_k\\ \midrule
+ \text{on success } a&\C&\D&\D\\
+ \text{on exhaustion } b&\D&\E&\C\\ \bottomrule
+\end{array}
+\]
+\end{definition}
+
+\Needspace{10\baselineskip}
+Both $\Eu_k$ and $\Cu_k$ seek proof of defection. Only $\Eu_k$
+excludes cooperation. We can safely skip a search whenever its action
+is absent from a list covering all possible returns.
+
+\begin{definition}[The program $L_k$]\label{def:ladder}%
+\resultmark[3]{Definition}{def:ladder}{The return-label program}
+Compute the \defterm{labels}{return labels} $\Ret(t)$ by taking the singleton at a
+literal return, the union over branches of a pure test and
+$\{\C,\D,\E\}$ otherwise. Let $s_k=\src(L_k)$. Evaluate the clauses
+in order, testing membership first.
+\[
+ L_k(t)=
+ \begin{cases}
+ \C & \text{if }\C\in\Ret(t)\ \text{and}\ \hit_k(J_{\C}(s_k,t)),\\
+ \D & \text{if }\D\in\Ret(t)\ \text{and}\ \hit_k(J_{\D}(s_k,t)),\\
+ \E & \text{otherwise}.
+ \end{cases}
+\]
+\end{definition}
+
+\begin{theorem}[CDEBot]\label{thm:main}%
+\resultmark[2]{Theorem}{thm:main}{CDEBot}
+The programs and $S_*$ give a computable $K$ such that for $k>K$,
+\[
+ \Out(L_k,\Du_k)=(\C,\C),\qquad
+ \Out(L_k,\Eu_k)=(\D,\D).
+\]
+In each of the four searches the minimum certificate length is
+$\Theta(\log(k+1))$.\proofpage{proof:main}
+\end{theorem}
+
+At $k=1$ no certificate can hold both a tag and its conclusion.
+The outcomes are then $(\E,\D)$ and $(\E,\E)$ respectively.
+
+\Needspace{10\baselineskip}
+A program has \defterm{protection}{protection} if its opponent halts
+with the same action whenever the program returns a nondefault action.
+For $L_k$ the default is $\E$.
+
+\begin{lemma}[Priority and protection in actual play]\label{lem:priority}%
+\resultmark[2]{Lemma}{lem:priority}{Priority and protection in actual play}
+For every $k,t$, $L_k$ returns the first action in the order $\C,\D$
+with a joint certificate within budget, or $\E$ if there is none.
+It has protection against every opponent.
+\end{lemma}
+\begin{proof}
+\namedref{Lemma}{lem:erase} expands a joint certificate to a $\PA$ proof.
+By soundness in the natural numbers $\NN$, the second conjunct gives
+an \defterm{trace}{execution trace} of $t$ returning the certified action.
+Tree induction puts that action in $\Ret(t)$, since \termref{pure}{pure
+tests} only select branches. Thus the parser skips no hit. Conversely,
+each nondefault return of $L_k$ supplies just such a certificate, hence
+a matching return of $t$ on input $s_k$.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{One certificate for two searches}\label{sec:projection}
+
+The program \hyperref[def:ladder]{$L_k$} asks whether both players return
+$a$. The \termref{benchmark}{benchmark} asks only whether $L_k$ returns
+$a$. Projecting the first conjunct of the \termref{joint}{joint target}
+answers the second question if the new certificate fits the budget
+and ends in the exact sentence the benchmark prints.
+
+\subsection*{From source texts to sentences}
+The \defterm{formula}{formula code} $\gnum\theta$ is $\enc$ applied to the prefix
+serialization of $\theta$. Its numeral is
+$\code\theta\equiv\overline{\gnum\theta}$. Write $\Sources,\UnaryCodes,\Sent$
+for the codes of byte strings, unary formulas and sentences.
+Write $[F]_k\equiv F(\bar k)$ for the \defterm{instance}{instance} of $F(x)$ at $k$.
+We can compute a target code either by instantiating a formula or
+directly from the two source codes.
+\[
+ \inst(\gnum F,k)=\gnum{[F]_k},\qquad
+ \tau_a(\enc(s),\enc(t))=\gnum{\Phi_a(s,t)}.
+\]
+A hat denotes the \defterm{representation}{arithmetic representation} of a code operation.
+Write $\tail N F(x)$ for $\forall x\,(\bar N<x\to F(x))$.
+
+For words $w$ over a fixed byte alphabet $\mathcal A$, $|w|$ counts
+characters and $\len(z)$ gives the length of the word coded by $z$.
+The \defterm{verification}{verification predicate} $V(z,e)$ asserts its acceptance by $S_*$
+at end code $e$. Write $W_m(\varphi)$ for the accepted words of length
+at most $m$ ending in $\varphi$. For a bound term $\beta(x)$,
+\defterm{provability}{bounded provability} asserts the existence of such a word.
+\begin{equation}\label{eq:box}
+ \bx{\beta(x)}F(x)\ \equiv\
+ \exists z\,\bigl(\len(z)\le\beta(x)\land V(z,\ainst(\code F,x))\bigr).
+\end{equation}
+
+\subsection*{Matching the printed targets}
+Put $t_k=\src(B_{a,b,k})$, $u_k=\enc(s_k)$ and $v_k=\enc(t_k)$.
+We seek terms $U,T$ for the \termref{name}{source names} as $k$ varies. The
+\defterm{templates}{encounter templates} $X,Y,P$ specify the return of $L_k$, that
+of the benchmark and both returns, respectively.
+\[
+ X(x)\equiv R(U(x),T(x),\bar a),\quad
+ Y(x)\equiv R(T(x),U(x),\bar a),\quad P(x)\equiv X(x)\land Y(x).
+\]
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Literal targets]\label{lem:literal}%
+\resultmark[3]{Lemma}{lem:literal}{Literal targets}
+For both encounters in \namedref{Theorem}{thm:main} there are fixed terms
+$U,T$ with $Q(s_k)\equiv U(\bar k)$ and $Q(t_k)\equiv T(\bar k)$.
+The joint and benchmark targets are $[P]_k$ and $[X]_k$ respectively,
+with equality of codes provable in $\PA$.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Isolate the budget.}
+Print $k$ as a maximal decimal run delimited by nondigits. Its name
+is decimal printing applied to $\bar k$. All other runs are fixed.
+Replacing $\bar k$ by $x$ in that field alone gives $U$ and $T$.
+
+\Needspace{8\baselineskip}
+\item \textbf{Compare the two ways of printing.}
+Digit induction recovers $k$ from its decimal field. Substitution
+through the fixed contexts then proves in $\PA$ that both paths
+give the same code for the benchmark's target.
+\[
+\begin{tikzcd}[column sep=7em,row sep=2em]
+ \NN \arrow[r,"{k\mapsto(u_k,v_k)}"] \arrow[d,swap,"{k\mapsto(\gnum X,k)}"]
+   & \Sources^2 \arrow[d,"\tau_a"]\\
+ \UnaryCodes\times\NN \arrow[r,swap,"\inst"] & \Sent
+\end{tikzcd}
+\]
+\item \textbf{Form the joint target.}
+Interchanging the inputs gives $[Y]_k$. Conjoining $[X]_k$ and
+$[Y]_k$ in that order gives $[P]_k$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection*{The cost of projection}
+Following Critch, Dennis and Russell \cite[Theorem~5.2(b)]{cdr},
+we reserve half the budget for projection. The Lean formalization of
+Open Problem~10 \cite{emberian} counts records in a directed acyclic
+proof graph. Our checker counts every character in the submitted word,
+so projecting a conjunction costs us another copy of the first conjunct.
+
+Write $\ell(k)$ for the \defterm{bits}{bit length} of $k$, with $\ell(0)=1$.
+Projection is one instance of the following transformation.
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Transforming a certificate]\label{lem:proj}%
+\resultmark[3]{Lemma}{lem:proj}{Transforming a certificate}
+From a $\PA$ proof of $\forall x(F(x)\to G(x))$ one can compute a
+map $M_k$ taking any certificate $w$ for $[F]_k$ to a certificate
+for $[G]_k$ of length at most $|w|+c_0+c_1\ell(k)$. Arithmetic verifies
+the map and the estimate uniformly. In particular, for
+$f(x)=\lfloor x/2\rfloor$ and a computable $K_0$,
+\begin{equation}\label{eq:projection}
+ \PA\vdash\tail{K_0}
+ \bigl(\bx{f(x)}F(x)\ \longrightarrow\
+       (\bx{x}F(x)\land\bx{x}G(x))\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Specialize the implication.}
+Let $\base,\spec,\mpc$ encode $\PA$ proofs, universal specialization
+and modus ponens, respectively. For the given proof $\Lambda$ form
+\[
+ M_k(w)=\mpc\bigl(\spec(\base(\Lambda),\bar k),w\bigr).
+\]
+The first child ends in $[F]_k\to[G]_k$. Arithmetic verifies that
+the second child supplies its antecedent and that the new word ends
+in exactly $[G]_k$.
+
+\item \textbf{Count the added characters.}
+The word $w$ occurs once as a child. Outside that child only copies
+of $\bar k$ vary. Counting the fixed fields and the occurrences of
+the numeral gives the computable constants $c_0,c_1$.
+
+\item \textbf{Compute a cutoff.}
+We will need the same estimate for several fractions of the budget.
+For every integer $h\ge1$, $\PA$ proves
+\begin{equation}\label{eq:cut}
+ k\ge\max\{64,2hc_0,(2hc_1)^2\}\ \Longrightarrow\
+ c_0+c_1\ell(k)\le\lfloor k/h\rfloor.
+\end{equation}
+Indeed, induction gives $n^2\le2^{n-1}$ for $n\ge7$. Hence
+$\ell(k)^2\le k$ for $k\ge64$, so the other two bounds ensure
+$hc_0\le k/2$ and $hc_1\ell(k)\le k/2$.
+
+\item \textbf{Fit both words in the budget.}
+For $|w|\le\lfloor k/2\rfloor$, taking $h=2$ gives $|M_k(w)|\le k$
+above the indicated cutoff. The original $w$ already fits, proving
+\eqref{eq:projection}.\qedhere
+\end{enumerate}
+\end{proof}
+
+We will also use the construction with two inputs. Given a fixed
+proof of $\forall x(F(x)\to(G(x)\to B(x)))$ and words $w,v$ for
+$[F]_k,[G]_k$, one more modus ponens gives a word for $[B]_k$ of
+length at most $|w|+|v|+c'_0+c'_1\ell(k)$. A closed premise or
+conclusion stays unchanged under specialization.
+
+For \namedref{Theorem}{thm:main} take $F=P$ and $G=X$.
+One joint certificate of length at most $\lfloor k/2\rfloor$ then
+suffices for both players. This gives no comparable bound on the time
+needed to find it by enumeration. We next prove that it exists.
+
+\Needspace{15\baselineskip}
+\section{Producing the joint certificate}\label{sec:fixed}
+
+Suppose $\PA$ proves that a half-budget certificate of the joint outcome
+would make both players choose it. We adapt Critch's parametric bounded
+L\"ob argument \cite{critch} to turn this uniform implication into a
+certificate for each sufficiently large budget.
+
+An estimate that holds in $\NN$ need not be uniformly provable
+in $\PA$. The technical note
+MAIS-P2 \cite[\S\S2--3]{pbl} shows how two representations of the same
+budget can agree on all standard inputs yet differ in the comparisons
+available inside arithmetic. For the \hyperref[app:checker]{checker $S_*$},
+the cost of printing the varying numerals is bounded by a constant plus
+a constant multiple of the \termref{bits}{bit length} of $k$. Applying
+\eqref{eq:cut} with $h=4$ and $h=8$ supplies both comparisons needed
+in the proof below.
+
+\Needspace{16\baselineskip}
+\begin{lemma}[Half-budget lifting]\label{lem:lift}%
+\resultmark[2]{Lemma}{lem:lift}{Half-budget lifting}
+Let $N$ be a cutoff and $F(x)$ a unary formula. From a $\PA$ proof of
+\begin{equation}\label{eq:premise}
+ \tail N\bigl(\bx{f(x)}F(x)\longrightarrow F(x)\bigr),
+\end{equation}
+one can compute $K_F$, a $\PA$ proof of $\tail{K_F} F(x)$ and a generator
+of $S_*$ certificates for $[F]_k$ of length $O(\ell(k))$ for $k>K_F$.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Construct the fixed point.}
+We need two copies of a certificate, one as a proof and one as
+evidence of acceptance. Setting $g(x)=\lfloor x/8\rfloor$ leaves
+room for both. For a \termref{formula}{formula code} $i$, its \defterm{diagonal}{diagonal} $d(i)$
+is the code obtained by substituting $\bar i$ into the first free slot.
+We leave the budget free \cite[Lemma~5.1]{vo} and define
+\[
+\begin{gathered}
+ \chi(\xi,x)\equiv
+  \bigl(\exists z\,(\len(z)\le g(x)\land
+            V(z,\ainst(\widehat d(\xi),x)))\bigr)\to F(x),\\
+ \psi(x)\equiv\chi(\code\chi,x),\qquad
+ \Delta(x)\equiv\bx{g(x)}\psi(x).
+\end{gathered}
+\]
+\item \textbf{Verify the fixed-point identity.}
+The formula $\psi$ asserts that a short proof of itself implies $F$.
+Indeed, $d(\gnum\chi)=\gnum\psi$ gives
+\[
+ \PA\vdash\forall x\,\bigl(\psi(x)\leftrightarrow(\Delta(x)\to F(x))\bigr).
+\]
+Here $\Delta$ has the exact syntax of \eqref{eq:box} required for quotation.
+
+\item \textbf{Derive the conditional.}
+Let $\enc(w)$ witness $\Delta(\bar k)$. Then $w$ proves $[\psi]_k$.
+Applying the forward implication above to one copy of $w$ gives
+$[\Delta]_k\to[F]_k$.
+
+\item \textbf{Certify the antecedent.}
+Apply \termref{quotation}{bounded quotation} to the second copy of $w$. It certifies
+acceptance within the bound, giving $[\Delta]_k$. Modus ponens yields $[F]_k$.
+
+\item \textbf{Bound the length.}
+Outside the two copies only budget numerals vary. For computable
+$\lambda_0,\lambda_1$, $\PA$ verifies the length bound
+\[
+ 2|w|+\lambda_0+\lambda_1\ell(k)
+ \le 2\lfloor k/8\rfloor+\lfloor k/4\rfloor\le\lfloor k/2\rfloor
+\]
+for large $k$ by \eqref{eq:cut} with $h=4$. Thus $\PA$ proves
+$\Delta(x)\to\bx{f(x)}F(x)$ above a computable cutoff.
+
+\item \textbf{Prove the fixed point.}
+Combining this implication with \eqref{eq:premise} gives
+$\Delta(x)\to F(x)$ above both cutoffs. The reverse direction of the
+fixed-point identity yields a proof $\pi$ of $\tail{N_\psi}\psi(x)$
+for a computable $N_\psi$.
+
+\item \textbf{Specialize the proof.}
+For $m<n$, let $\cmp(\bar m,\bar n)$ certify $\bar m<\bar n$.
+At $k>N_\psi$, specializing $\pi$ and discharging its numerical
+condition gives the following certificate for $[\psi]_k$.
+\[
+ w_k^\psi=\mpc\bigl(\spec(\base(\pi),\bar k),
+                         \cmp(\overline{N_\psi},\bar k)\bigr)
+\]
+Arithmetic checks the fixed base once and the outer constructors
+uniformly in $k$.
+
+\item \textbf{Recover the original target.}
+The length of $w_k^\psi$ is $O(\ell(k))$ with computable constants.
+Equation~\eqref{eq:cut} with $h=8$ puts it within $\lfloor k/8\rfloor$
+above a computable $K_F\ge N_\psi$. Its code witnesses $\Delta$ uniformly in $k$,
+so $\PA$ proves $\tail{K_F} F(x)$. The same specialization applied to
+this proof prints a certificate for $[F]_k$ of length $O(\ell(k))$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{18\baselineskip}
+\subsection*{From certificates to actions}\label{proof:main}
+For $P$, we verify \eqref{eq:premise} by constructing two traces.
+
+\begin{proof}[Proof of \namedref{Theorem}{thm:main}]
+\leavevmode
+\begin{enumerate}
+\item \textbf{Identify the first eligible action.}
+Take $a=\C$ against \hyperref[def:bench]{$\Du_k$} and $a=\D$ against
+\hyperref[def:bench]{$\Eu_k$}. Parsing gives
+\[
+ \Ret(\src(\Du_k))=\{\C,\D\},\qquad \Ret(\src(\Eu_k))=\{\D,\E\}.
+\]
+Only the budget field varies. Thus $\PA$ verifies uniformly that
+$L_k$ starts with the search for $a$.
+
+\item \textbf{Supply both searches.}
+Let $\mathcal T_X(k),\mathcal T_Y(k)$ be the sets of traces witnessing
+$[X]_k,[Y]_k$ respectively. For $k>K_0$, the upper path sends the
+original word to $L_k$ by inclusion $\iota$. The lower path sends its
+projection to the benchmark, which asks about $L_k$'s return.
+\[
+\begin{tikzcd}[column sep=4.3em,row sep=1.15em]
+ & W_k([P]_k) \arrow[r,"\text{run }L_k"] & \mathcal T_X(k)\\
+ W_{\lfloor k/2\rfloor}([P]_k) \arrow[ur,hook,"\iota"] \arrow[dr,swap,"M_k"] &&\\
+ & W_k([X]_k) \arrow[r,swap,"\text{run }B_{a,b,k}"] & \mathcal T_Y(k).
+\end{tikzcd}
+\]
+\item \textbf{Construct the execution traces.}
+Each word's rank bounds that of the first \termref{hit}{hit}. Bounded minimization
+finds that hit, and iteration constructs the trace in $\PA$
+(\namedref{Lemma}{lem:scan}). Both success branches return $a$, giving $P$.
+
+\item \textbf{Apply half-budget lifting.}
+By \namedref{Lemmas}{lem:literal} and~\ref{lem:proj} these traces establish
+\eqref{eq:premise} for $F=P$. \namedref{Lemma}{lem:lift} prints a joint certificate of length
+$O(\ell(k))$. Its projection has the same bound. Take the larger
+cutoff and use \eqref{eq:cut} to fit both words.
+
+\item \textbf{Prove the matching lower bound.}
+Every accepted certificate prints its conclusion. Both $[P]_k$ and
+$[X]_k$ contain the \termref{numeral}{binary numeral} $\bar k$ inside $U(\bar
+k)$, so each requires at
+least $\ell(k)$ characters.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{13\baselineskip}
+\subsection*{Why skipping the first search matters}
+In each encounter the desired search comes first. If another search
+preceded it, a proof of the same outcome would have to account for
+the failure of that search. Decidability of each scan does not give
+a uniform proof of failure.
+
+\begin{proposition}[Uniform failure of a search]\label{prop:miss}%
+\resultmark[3]{Proposition}{prop:miss}{Uniform failure of a search}
+For any unary $F(x)$ and cutoff $N$, a $\PA$ proof of
+$\tail N\neg\bx{x}F(x)$ effectively yields a $\PA$ proof of $0=1$.
+The same holds for a proof that two fixed unary targets never both
+have hits above $N$.
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Lift a single target.}
+A \defterm{miss}{uniform miss} $\tail N\neg\bx{x}F(x)$ rules out half-budget
+certificates, hence implies \eqref{eq:premise}. \namedref{Lemma}{lem:lift}
+and \eqref{eq:cut} produce a certificate for $[F]_k$ of length at
+most $k$ at a computable $k>N$.
+
+\item \textbf{Exhibit the contradiction.}
+Replay this finite check in $\PA$ to contradict the miss.
+
+\item \textbf{Reduce two targets to one.}
+A half-budget certificate for their conjunction yields both hits
+by projection as in \namedref{Lemma}{lem:proj}. Their asserted incompatibility
+therefore implies \eqref{eq:premise} for the conjunction above a
+computable cutoff. Lift the conjunction and project to obtain both hits.\qedhere
+\end{enumerate}
+\end{proof}
+
+With the \termref{templates}{templates} of \namedref{Lemma}{lem:literal},
+suppose the cooperation search always runs and returns $\C$ on success.
+By determinism, a $\PA$ proof of defection for all $k>N$ would give a
+\termref{miss}{uniform miss}. Parsing establishes entry into the second search directly.
+
+For $F(x)\equiv(0=1)$, a miss at $k$ expresses finite consistency for $S_*$.
+Pudl\'ak \cite{pudlak} studies proof lengths for individual finite
+consistency statements. \namedref{Proposition}{prop:miss} concerns
+a single proof for all sufficiently large budgets.
+
+
+\Needspace{13\baselineskip}
+\subsection*{Agreement at arbitrarily large budgets}\label{sec:cofinal}
+A proof that two programs eventually agree need not exhibit a cutoff.
+To treat a cutoff quantified inside arithmetic, write
+\[
+ \Ev(B)\equiv\exists n\,\forall x>n\,B(x),\qquad
+ \Cof(B)\equiv\forall n\,\exists x>n\,B(x).
+\]
+Thus $\Cof(B)$ says that the budgets satisfying $B$ are
+\defterm{cofinal}{cofinal}. Put
+\[
+ H_F(x)\equiv\bx{x}F(x),\qquad
+ \Cons\equiv\neg\exists z\,V(z,\code{0=1}).
+\]
+The sentence $\Cons$ expresses \defterm{consistency}{consistency of
+the checker}. One certificate of $0=1$ would supply hits on any
+two fixed targets at every sufficiently large budget.
+
+\begin{lemma}[Simultaneous hits]\label{lem:simultaneous}%
+\resultmark[3]{Lemma}{lem:simultaneous}{Simultaneous hits}
+For any two fixed unary formulas $F,G$,
+\begin{equation}\label{eq:simultaneous}
+ \PA\vdash \neg\Cons\ \longrightarrow\ \Ev(H_F\land H_G).
+\end{equation}
+A $\PA$ proof of $\Cof(\neg(H_F\land H_G))$ effectively yields a
+$\PA$ proof of $0=1$.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Transform the same word twice.}
+Use \namedref{Lemma}{lem:proj} with fixed proofs of
+$\forall x(0=1\to F(x))$ and $\forall x(0=1\to G(x))$.
+From a word of length $d$ certifying $0=1$ we obtain two words,
+each of length at most $d+c_0+c_1\ell(k)$, taking the larger
+constants.
+
+\item \textbf{Bound both lengths.}
+For $k>\max\{2d,64,4c_0,(4c_1)^2\}$ each word fits by
+\eqref{eq:cut} with $h=2$. The construction is uniform in the
+original word, proving \eqref{eq:simultaneous} in $\PA$.
+
+\item \textbf{Recover a uniform miss.}
+Cofinal failure of simultaneous hits implies $\Cons$ by
+\eqref{eq:simultaneous}. This rules out a hit on $0=1$ at every
+budget. Apply \namedref{Proposition}{prop:miss} to that constant
+target with cutoff zero.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{14\baselineskip}
+\subsection*{Ordered menus}\label{sec:menus}
+We now let the number and order of the actions vary. The fallback
+tree affects the choice of the first search only through its
+\termref{labels}{return labels}.
+
+\begin{definition}[Ordered menus]\label{def:menu}%
+\resultmark[3]{Definition}{def:menu}{Ordered menus}
+An \defterm{menu}{ordered menu} $m=(a_1,\ldots,a_r)$ lists the
+distinct elements of a fixed finite action set $A$, with $r\ge2$.
+Its \defterm{default}{default} is $a_r$. The \defterm{ladder}{ladder}
+$L^m_k$ follows \namedref{Definition}{def:ladder} in the order $m$.
+For $1\le j<r$ it first tests $a_j\in\Ret(t)$ and, if eligible, searches
+for $J_{a_j}(s_k,t)$, where $s_k=\src(L^m_k)$. It returns $a_j$ on
+the first hit and $a_r$ on exhaustion.
+
+A \defterm{template}{benchmark template} at position $1\le i<r$ has root
+test $\hit_k(\Phi_{a_i}(s,t_k))$, with partner text $s$ and own text
+$t_k$. It returns $a_i$ on success and enters a fixed finite tree of
+pure tests and literal returns on exhaustion. Keep the source
+identifier and tree fixed. Print the same budget $k$ in every test.
+\end{definition}
+
+Fix the action names for $A$ and print each order as a list of
+these names. In both programs delimit each decimal budget field by
+nondigits. Use one installation of $R$ for all orders of $A$
+(\hyperref[app:return]{Appendix~\ref*{app:check}}).
+A ladder instruction falls under the last clause of the parser in
+\namedref{Definition}{def:ladder}, which now returns $A$. Thus
+$\Ret(\src(L^m_k))=A$. The proof of \namedref{Lemma}{lem:priority}
+gives \termref{protection}{protection} for every ladder.
+
+Play $L^m_k$ against a benchmark at $i$ or a second ladder
+$L^{m'}_k$, where $m'=(a'_1,\ldots,a'_r)$. With $U,T$ naming the
+left and right sources, put
+\[
+\begin{aligned}
+ X_a(x)&\equiv R(U(x),T(x),\bar a),&
+ Y_a(x)&\equiv R(T(x),U(x),\bar a),\\
+ P_a(x)&\equiv X_a(x)\land Y_a(x),&
+ \Agr(x)&\equiv\exists y\,(R(U(x),T(x),y)\land R(T(x),U(x),y)).
+\end{aligned}
+\]
+Here $\Agr$ expresses \defterm{agreement}{agreement} on some action.
+For a benchmark let $h=\min\{1\le j<r:a_j\in\Ret(t_k)\}$. Its success
+leaf gives $h\le i$. Write $\alpha,\beta$ for the actions returned
+on success of the first searches and $F,G$ for the respective target templates.
+\[
+\begin{array}{@{}lcccc@{}}
+ \toprule
+ \text{Right program}&\alpha&\beta&F&G\\ \midrule
+ \text{Benchmark at }i&a_h&a_i&P_{a_h}&X_{a_i}\\
+ L^{m'}_k&a_1&a'_1&P_{a_1}&Y_{a'_1}\land X_{a'_1}\\
+ \bottomrule
+\end{array}
+\]
+
+\Needspace{14\baselineskip}
+\begin{proposition}[First searches and agreement]\label{prop:menu}%
+\resultmark[3]{Proposition}{prop:menu}{First searches and agreement}
+Fix the menu and the benchmark template or second order in the table.
+\begin{enumerate}
+\item If $\alpha=\beta=a$, one can compute a cutoff $K$ and a $\PA$
+proof of $\tail K P_a(x)$. Above $K$ both programs return $a$, and
+the minimum certificate length in each first search is
+$\Theta(\log(k+1))$.
+\item If $\alpha\ne\beta$, then $\PA\vdash\Cof(\Agr)\to\Cons$.
+A $\PA$ proof of cofinal or eventual agreement effectively yields
+a $\PA$ proof of $0=1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Match the targets.}
+Apply \namedref{Lemma}{lem:literal} to all budget fields, replacing
+$\bar k$ by $x$ in each of their names. The number of fields is fixed.
+This gives $U,T$ and verifies in $\PA$ that the printed ends are
+$[F]_k,[G]_k$. Each ladder puts its own return first.
+
+\item \textbf{Identify the first searches.}
+Tree induction computes $\Ret(t_k)$ from the benchmark's leaves.
+For two ladders both first actions are eligible. Thus
+\namedref{Lemma}{lem:scan} gives
+\begin{equation}\label{eq:first}
+ \PA\vdash\forall x\,\bigl((X_\alpha(x)\leftrightarrow H_F(x))
+                 \land(H_G(x)\to Y_\beta(x))\bigr).
+\end{equation}
+Only the first search of the left ladder can return $\alpha$.
+The benchmark's fallback may also return $\beta$. If both branches
+do so, $Y_\beta(1)$ holds although no certificate fits.
+
+\item \textbf{Project or exchange.}
+If $\alpha=\beta=a$, a certificate for $P_a$ supplies the left
+target. To obtain the right target use the appropriate implication
+\[
+ X_a\land Y_a\ \to\ X_a,\qquad
+ X_a\land Y_a\ \to\ Y_a\land X_a.
+\]
+By \namedref{Lemma}{lem:proj} a half-budget certificate therefore
+gives both hits above a computable cutoff. Equation~\eqref{eq:first}
+gives $P_a$, establishing \eqref{eq:premise}.
+
+\item \textbf{Lift and count.}
+\namedref{Lemma}{lem:lift} gives a tail proof and words for $[P_a]_k$
+of length $O(\ell(k))$. Their images under $M_k$ have the same bound.
+Use \eqref{eq:cut} to fit both words. Each end contains the numeral
+$\bar k$ in $U(\bar k)$, giving the lower bound.
+
+\item \textbf{Separate different actions.}
+If $\alpha\ne\beta$, simultaneous hits force $X_\alpha$ and $Y_\beta$
+by \eqref{eq:first}. Determinism excludes $\Agr$ in that case. Thus
+$\Cof(\Agr)$ implies $\Cof(\neg(H_F\land H_G))$ in $\PA$.
+Apply \namedref{Lemma}{lem:simultaneous} and use
+$\Ev(\Agr)\to\Cof(\Agr)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+For a benchmark, $h=i$ precisely when no fallback leaf precedes
+$a_i$ in $m$. Thus leaves in $\{a_{i+1},\ldots,a_r\}$ suffice, and
+$a_i$ itself is allowed. Taking $m=(\C,\D,\E)$ with fallback $\D$
+for $\Du_k$ and $\E$ for $\Eu_k$ recovers \namedref{Theorem}{thm:main}.
+
+\Needspace{12\baselineskip}
+\subsection*{Dependence on the template}
+One cutoff serves any fixed finite family of encounters with
+matching first actions. Take the largest of the individual cutoffs.
+In particular this works for all pairs of orders of $A$ that share
+their first action.
+
+There is another way to compute a cutoff. Dovetail over numerals $N$
+and proof codes $\pi$, checking for a proof of $\tail N P_a(x)$.
+The first part of \namedref{Proposition}{prop:menu} ensures that this
+search terminates. Specialize the proof found as in
+\namedref{Lemma}{lem:lift} and use \eqref{eq:cut} to fit both the
+resulting word and its image under $M_k$.
+
+Even for $(\C,\D,\E)$ and a fixed root action, the cutoff cannot be
+chosen independently of the fallback tree. Let $s$ be the partner's
+text and $t$ the whole benchmark text. Write
+$T_a=\hit_k(\Phi_a(s,t))$. Print the following trees in full, with a
+separate budget field in each test.
+\[
+\begin{aligned}
+ D_0&=\mathsf{return}\ \E,\\
+ D_{n+1}&=\mathsf{if}\ T_{\D}\ \mathsf{then\ return}\ \D\
+                            \mathsf{else}\ D_n,\\
+ B_{n,k}&=\mathsf{if}\ T_{\C}\ \mathsf{then\ return}\ \C\
+                            \mathsf{else}\ D_n .
+\end{aligned}
+\]
+For each fixed $n$ the first actions match. Since $Q(t)$ contains
+$n+1$ separate copies of $\bar k$, every individual or joint target
+tested by either player requires at least $(n+1)\ell(k)$ characters.
+Taking $n=k$ makes all searches miss.
+Together with \namedref{Proposition}{prop:menu} this gives
+\[
+\begin{aligned}
+ &\forall n\,\exists K_n\,\forall k>K_n
+       &&\Out(L_k,B_{n,k})=(\C,\C),\\
+ &\forall k\ge1
+       &&\Out(L_k,B_{k,k})=(\E,\E).
+\end{aligned}
+\]
+
+\Needspace{15\baselineskip}
+\subsection*{Two ladders with a common default}\label{sec:common}
+Consider the orders $(\C,\D,\E)$ and $(\D,\C,\E)$. If either
+ladder returns $\C$ or $\D$, \termref{protection}{protection} gives
+the same return on the other side. Otherwise both return $\E$.
+For each standard $k$ one can compute the two traces and so obtain
+a $\PA$ proof of $\Agr(\bar k)$. What does it take to prove all
+these agreements at once?
+
+\begin{proposition}[Agreement and consistency]\label{prop:common}%
+\resultmark[3]{Proposition}{prop:common}{Agreement and consistency}
+Two ladders with the same default agree at every standard budget.
+If their first actions differ, the following sentences are pairwise
+equivalent in $\PA$.
+\begin{equation}\label{eq:common}
+ \Cons,\qquad \forall x\,\Agr(x),\qquad
+ \Ev(\Agr),\qquad \Cof(\Agr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Use protection in actual play.}
+The argument for the two orders above applies to any common default.
+For the implication from $\Cons$ inside $\PA$, we construct a
+contradiction certificate from a disagreement.
+
+\item \textbf{Find a nondefault return.}
+By \namedref{Lemma}{lem:scan} each search terminates, and there
+are only finitely many searches. If the returns differ, at least
+one is nondefault. Suppose the left ladder returns a nondefault $a$
+and the right ladder returns $b\ne a$. The left trace contains a
+successful search for $[P_a]_k$, giving a word for $[P_a]_k$.
+
+\item \textbf{Certify the other return.}
+By \namedref{Lemma}{lem:replay} the right trace supplies a word
+for $[Y_b]_k$. No length bound is needed for this word.
+Determinism gives a fixed proof of
+$\forall x(P_a(x)\to(Y_b(x)\to 0=1))$. Combining the two words as
+in \namedref{Lemma}{lem:proj} gives a word certifying $0=1$.
+If the right return is nondefault, use $Y_b\land X_b$ and $X_a$
+instead. The finite list of pairs $a\ne b$ exhausts the cases.
+
+\item \textbf{Compare the quantifiers.}
+Thus $\Cons$ implies agreement at every budget in $\PA$. Universal
+agreement implies eventual agreement, which implies cofinal agreement.
+For different first actions \namedref{Proposition}{prop:menu}
+gives the implication back to $\Cons$.\qedhere
+\end{enumerate}
+\end{proof}
+
+Thus for the two orders above, a single $\PA$ proof of agreement
+at arbitrarily large budgets would yield a $\PA$ proof of $0=1$,
+even though each individual agreement has a proof.
+
+\Needspace{12\baselineskip}
+\subsection*{Changing the fallback}\label{sec:fallback}
+Return to $L_k$ and replace the fallback $\E$ of $\Eu_k$ by $\C$.
+The resulting $\Cu_k$ still tests for defection. The ladder now
+searches first for mutual cooperation. Even the exclusion of one
+particular outcome has the strength of checker consistency.
+
+\begin{proposition}[The ordinary ladder against $\Cu_k$]\label{prop:cupod}%
+\resultmark[3]{Proposition}{prop:cupod}{The ordinary ladder against CUPOD}
+For $L_k$ against the literal benchmark $\Cu_k$, put
+$\Bad(x)\equiv X_{\C}(x)\land Y_{\D}(x)$. The following sentences
+are pairwise equivalent in $\PA$.
+\begin{equation}\label{eq:cupod}
+ \Cons,\qquad \forall x\,\neg\Bad(x),\qquad
+ \Ev(\neg\Bad),\qquad \Cof(\neg\Bad).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The fallback of $\Cu_k$ returns only $\C$, so its return of $\D$
+also implies a hit. Thus \eqref{eq:first} strengthens to
+\[
+ \PA\vdash\forall x\,\bigl(\Bad(x)\leftrightarrow
+       (H_{P_{\C}}(x)\land H_{X_{\D}}(x))\bigr).
+\]
+Determinism gives $\forall x(P_{\C}(x)\to(X_{\D}(x)\to 0=1))$.
+By \namedref{Lemma}{lem:proj} the two hits supply a word for $0=1$,
+so $\Cons$ excludes $\Bad$ at every budget. Conversely
+\eqref{eq:simultaneous} gives $\Ev(\Bad)$ from $\neg\Cons$.
+This excludes $\Cof(\neg\Bad)$ and completes the equivalences.
+\end{proof}
+
+At $k=1$ the outcome is $(\E,\C)$. Avoiding $(\C,\D)$ alone
+therefore does not imply agreement.
+
+\Needspace{12\baselineskip}
+\section{Choosing an action by a certified response}\label{sec:opaque}
+
+The proof of \namedref{Proposition}{prop:cupod} uses the fact that
+a hit on mutual cooperation commits $L_k$ to cooperation. We now run
+both searches before choosing an action. When both succeed, the
+program consults a certificate of the opponent's response to a hit.
+
+Call $t$ \defterm{opaque}{opaque} when $\Ret(t)=\{\C,\D,\E\}$. The
+\defterm{register}{register implementations}
+$\Du_k^{\reg}$, $\Eu_k^{\reg}$ and $\Cu_k^{\reg}$ of the benchmarks in
+\namedref{Definition}{def:bench} are all opaque. For $\Cu_k^{\reg}$ even an exact
+list of possible returns includes $\C$.
+
+For a \defterm{selector}{selector} with text $s$ and input $t$, set $u=\enc(s)$ and
+$v=\enc(t)$. Its \defterm{hitset}{hit set} $\hits_k(s,t)$ contains precisely the
+$a\in\pair$ with $\hit_k(J_a(s,t))$. To predict the opponent's response,
+the selector can also test for a hit on $\Phi_a(s,t)$.
+\[
+ A_a(x,u,v)\ \equiv\
+   \exists z\,(\len(z)\le x\land V(z,\widehat\tau_a(u,v))).
+\]
+This hit concerns the selector's return. A response rule specifies
+when it guarantees the opponent's return, hence the reversed arguments
+in \eqref{eq:rule}.
+
+\Needspace{10\baselineskip}
+\begin{definition}[Certified response]\label{def:rule}%
+\resultmark[2]{Definition}{def:rule}{Certified response}
+Let $\Src$ express membership in $\Sources$. A \defterm{rule}{rule word}
+$q=(a,\gamma,p)$ encodes an action $a\in\pair$, a \defterm{guard}{guard}
+$\gamma(x,u,v)$ and a certificate $p$ in self-delimiting fields.
+The guard is a conjunction of equalities and strict inequalities
+between arithmetic terms. Its signature also allows concatenation,
+decimal printing, length, quotient, $\ainst$ and $\widehat d$.
+The rule is \defterm{valid}{valid} if $S_*$ accepts $p$ with exactly the
+following conclusion.
+\begin{equation}\label{eq:rule}
+ \forall x\,\forall u\,\forall v\,
+ \bigl((\Src(u)\land(\Src(v)\land(\gamma(x,u,v)\land A_a(x,u,v))))
+       \to R(v,u,\bar a)\bigr).
+\end{equation}
+\end{definition}
+
+The distinction between an action and a proof of that action is
+essential here. The program $\mathsf{CIMCIC}$ of Critch, Dennis and
+Russell \cite[\S5.1]{cdr} seeks a proof that its cooperation implies
+its opponent's cooperation. In \eqref{eq:rule}, the antecedent instead
+requires a bounded certificate for the selector's action. Thus the rule
+can establish the opponent's return before we have proved what the
+selector returns.
+
+\Needspace{9\baselineskip}
+\begin{definition}[The program $L^\circ_k$]\label{def:selector}%
+\resultmark[2]{Definition}{def:selector}{The selector}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Run both joint searches.}
+With $s=\src(L^\circ_k)$, record the hits in $\hits_k(s,t)$.
+\item \textbf{Resolve zero or one hit.}
+Return $\E$ for $\varnothing$ and $a$ for $\{a\}$.
+\item \textbf{Select a rule.}
+On a \defterm{double}{double hit}, scan \termref{rule}{rule words} of length at
+most $k$ in \termref{shortlex}{shortlex order}. Return $a$ for the first valid
+rule whose guard and predicate
+$A_a$ hold at $(k,u,v)$.
+\item \textbf{Handle exhaustion.}
+If no such rule is found, return $\C$.
+\end{enumerate}
+\end{definition}
+
+\hyperref[lem:erase]{Erasure} and \hyperref[app:determinism]{determinism}
+exclude a \termref{double}{double hit} in $\NN$.
+By \namedref{Proposition}{prop:miss}, the argument in $\PA$ must still handle
+this case.
+
+\Needspace{9\baselineskip}
+\begin{proposition}[Opaque opponents]\label{prop:opaque}%
+\resultmark[2]{Proposition}{prop:opaque}{Opaque opponents}
+For the register implementations constructed below, $L_k^\circ$ uses
+$S_*$ with budget $k$ for both joint searches and achieves, on a
+computable tail,
+\[
+\begin{aligned}
+ \Out(L^\circ_k,\Du_k^{\reg})&=(\C,\C),\\
+ \Out(L^\circ_k,\Eu_k^{\reg})&=\Out(L^\circ_k,\Cu_k^{\reg})=(\D,\D).
+\end{aligned}
+\]
+At every budget $\Cu_k^{\reg}$ cooperates with an unconditional cooperator.\proofpage{proof:opaque}
+\end{proposition}
+
+\Needspace{17\baselineskip}
+\subsection*{Why one rule suffices}
+For $s=\src(L^\circ_k)$, one applicable rule bounds the possible
+winners by a fixed finite list, independent of $k$.
+
+\begin{lemma}[Finite selection]\label{lem:select}%
+\resultmark[3]{Lemma}{lem:select}{Finite selection}
+For each fixed \termref{valid}{valid rule} $q=(a,\gamma,p)$, $\PA$ proves that the
+selector returns $a$, i.e.\ $R(u,v,\bar a)$, whenever $k\ge |q|$,
+$a\in\hits_k(s,t)$ and both $\gamma$ and $A_a$ hold at $(k,u,v)$.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Bound the scan.}
+A singleton gives $a$ directly. On a \termref{double}{double hit}, $q$ passes every
+test and fits the budget, so the winner occurs no later than $q$.
+
+\item \textbf{Check the candidates.}
+For every word in this fixed prefix, compute its validity and prove
+the result in $\PA$. For each valid $q'=(a',\gamma',p')$, expand
+$p'$ to a proof of \eqref{eq:rule} by \namedref{Lemma}{lem:erase}. Induction
+on terms identifies the \termref{guard}{guard} test with $\gamma'$.
+
+\item \textbf{Derive each possible response.}
+Let $\wins_{q'}(x,u,v)$ say that the scan selects $q'$. Both tests
+then succeed, so the proof of \eqref{eq:rule} for $q'$ gives
+\[
+ \PA\vdash \bigl(\Src(u)\land\Src(v)\land
+    \wins_{q'}(x,u,v)\bigr)\to R(v,u,\overline{a'}).
+\]
+\item \textbf{Identify the winning action.}
+Rule $q$ gives $R(v,u,\bar a)$. Determinism forces $a'=a$
+in each case. The scan through the winning rule gives the selector's \termref{trace}{trace}.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection*{Certifying the register programs}\label{proof:opaque}
+One source term must serve both the guard and the projection for all
+large budgets. We encode the \termref{budget}{budget} as data after a fixed program.
+
+\begin{proof}[Proof of \namedref{Proposition}{prop:opaque}]
+\leavevmode
+\begin{enumerate}
+\item \textbf{Specify the register programs.}
+For $(a,b)=(\C,\D),(\D,\E),(\D,\C)$ two registers hold the
+program's own code $v$ and its partner's code $u$. Read $k$ from
+$v$, scan for the sentence coded by $\tau_a(u,v)$ and return $a$
+on success or $b$ on exhaustion.
+
+\item \textbf{Encode the instruction list.}
+Use $0$ for the empty list and $\operatorname{cons}(j,n)=2^j(2n+1)$
+to prefix head $j$ to tail $n$. Instruction heads are positive.
+A zero head marks the end of the code and has tail $k$. Print the
+integer in canonical decimal after \texttt{RM:}. Decoding to the
+first zero head recovers even $k=0$.
+
+\item \textbf{Isolate the budget.}
+Each prefix sends $n$ to $2^{j+1}n+2^j$. Starting at $2k+1$ gives
+$2^\nu k+c$ for fixed $\nu$ and $0\le c<2^\nu$.
+
+\item \textbf{Construct the guard.}
+For $k>0$ append the $\nu$ bits of $c$ (padded on the left) to
+$\bar k$ by the steps $n\mapsto 2n+\epsilon$ for each bit $\epsilon$.
+Decimal printing and prefixing the literal bytes give the fixed
+source term $T_{\reg}(x)$ as in \namedref{Lemma}{lem:literal}, hence the guard
+\[
+ \gamma(x,u,v)\ \equiv\ 0<x\ \land\ v=T_{\reg}(x).
+\]
+\item \textbf{Verify the compiled scan.}
+The scan is primitive recursive. Compile composition into successive
+blocks with fresh temporaries and recursion into a counted loop
+with an accumulator. Induction on the blocks and the loop counter
+proves in $\PA$ that each block preserves its inputs and terminates
+with the specified output.
+
+\item \textbf{Certify the response rule.}
+Under the \termref{guard}{guard} the decoder recovers $k$, so $A_a$ forces success
+by \namedref{Lemma}{lem:scan}. This proves \eqref{eq:rule} for every partner
+and supplies a base certificate for a fixed rule $q$. The interpreter
+handles arbitrary lists, so the program can include the installed
+code of $R$.
+
+\item \textbf{Form the encounter templates.}
+The budget field of $L_k^\circ$ gives its term $U_\circ(x)$. Form
+$X^\circ,Y^\circ,P^\circ$ as in \namedref{Section}{sec:projection} using
+$U_\circ,T_{\reg}$.
+
+\item \textbf{Lift each encounter.}
+Above the projection cutoff and $|q|$, a half-budget certificate
+for $P^\circ$ yields both a joint hit for $a$ and the hit tested by
+$A_a$. In $\PA$, rule $q$ gives $Y^\circ(x)$ and
+\namedref{Lemma}{lem:select} gives $X^\circ(x)$. Together these prove
+\eqref{eq:premise} for $P^\circ$. Apply \namedref{Lemma}{lem:lift} and
+take the largest of the three cutoffs.
+
+\item \textbf{Exhibit the cooperative fallback.}
+An unconditional cooperator has no defection trace in $\NN$.
+By erasure, no certificate can prove that it defects. Against it,
+$\Cu_k^{\reg}$ therefore cooperates at every budget.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{12\baselineskip}
+\section{Conclusion}\label{sec:conclusion}
+
+In both constructions each joint search uses $S_*$ with budget $k$.
+The smaller bounds $\lfloor k/2\rfloor$ and $\lfloor k/8\rfloor$
+occur only in the proof. Against $\Eu_k$, the return labels let
+\hyperref[def:ladder]{$L_k$} omit the search for mutual cooperation.
+Against $\Cu_k^{\reg}$ the cooperative branch is reachable.
+The selector \hyperref[def:selector]{$L^\circ_k$} runs both searches
+and consults response rules only on a double hit.
+
+For two ladders with the same first action, $\PA$ proves eventual
+agreement on that action. Two ladders with a common default agree
+at every standard budget even when their first actions differ.
+In this last case, agreement at arbitrarily large budgets is
+equivalent in $\PA$ to consistency of the checker.
+
+\Needspace{11\baselineskip}
+\section{Related work}\label{sec:related}
+
+In Tennenholtz's model of program equilibrium \cite{tennenholtz}, a
+program can condition cooperation on exact equality of source texts.
+Two other approaches allow different programs to cooperate. Oesterheld's
+$\varepsilon$-grounded Fair Bot \cite{grounded} cooperates with
+probability $\varepsilon$ and otherwise simulates its opponent and
+copies the resulting action. The FairBot of Barasz et al.~\cite{barasz}
+cooperates on proof of its opponent's cooperation. L\"ob's theorem
+\cite{lob} establishes mutual cooperation in self-play. Critch
+\cite{critch} adapted this argument to bounded proof search.
+
+Oesterheld \cite{compatibility} asks when distinct programs that
+cooperate in self-play also cooperate with one another. For their proof
+system, Duclaux et al.~\cite[Theorem~3.7]{duclaux} show that $\Du_k$
+defects against $\Cu_k$ while $\Cu_k$ cooperates, for every $k$.
+Their proof uses a symmetry that interchanges cooperation and defection
+in both programs and proofs.
+
+\Needspace{10\baselineskip}
+\subsection*{Where priority enters}\label{sec:priority}
+LaVictoire's modal bargaining agents \cite{bargain} assign different
+proof strengths to different outcomes. In the two-tribe construction
+\cite{tribes}, the order in which proofs are found determines which
+trigger takes effect.
+
+The CDEBot problem asks for one program with two different joint
+outcomes. In the Lean formalization \cite{emberian},
+\texttt{outcomeCDEPA} uses a rank-bounded fragment of $I\Sigma_1$
+(arithmetic with $\Sigma_1$ induction) for cooperation and $\PA$ for
+defection. The program \texttt{staggeredOutcomeCDEPA} uses $\PA$ for
+both searches, with a budget polylogarithmic in $k$ for the first
+and $k$ for the second. Its correctness theorem takes a polynomial
+bound on proofs of finite consistency as a premise.
+
+Here both searches use $S_*$ with budget $k$. In
+\namedref{Theorem}{thm:main} the opponent's return labels determine
+which searches can be omitted. In \namedref{Proposition}{prop:opaque}
+a certified response settles the choice when both searches succeed.
+
+\Needspace{23\baselineskip}
+\appendix
+\section{The checker and the execution predicate}\label{app:check}
+
+We fix the \termref{verification}{verification predicate} $V$ so that
+certificates can refer to their checker, then the \termref{return}{return
+predicate} $R$
+so that programs can refer to their own executions.
+
+\begin{construction}[Naming and syntax]\phantomsection\label{app:syntax}%
+\bookmark[level=2,dest=\getrefbykeydefault{app:syntax}{anchor}{Doc-Start}]{Naming and syntax}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Print numerals.}
+Start with the leading bit. Append each bit $\epsilon$ by
+$n\mapsto2n+\epsilon$ with one copy of the preceding term. Print $0$
+as a single zero.
+
+\item \textbf{Preserve leading zeros.}
+The \termref{name}{source name} $Q$ uses literal bytes for noncanonical decimal runs
+(\namedref{Definition}{def:targets}). The empty string has code $1$ and name $\bar 1$.
+
+\item \textbf{Fix the syntax.}
+Use prefix syntax, canonical binder indices and capture-free substitution.
+For the operations in \namedref{Definition}{def:rule} fix defaults
+off domain and primitive recursive
+\defterm{graph}{graph translations} $\theta\mapsto\theta^\dagger$ in $\PA$ \cite[Ch.~4]{vo}.
+All printers share $V$ and $R$.
+\end{enumerate}
+\end{construction}
+
+\begin{construction}[The checker $S_*$]\phantomsection\label{app:checker}%
+\bookmark[level=2,dest=\getrefbykeydefault{app:checker}{anchor}{Doc-Start}]{The checker}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Encode the nodes.}
+A \defterm{node}{certificate node} prints a one-character tag, its full closed
+end and fields of fixed arity. Use raw self-delimiting children and
+terminated hexadecimal elsewhere. Reject malformed nodes, trailing
+bytes and mismatched ends.
+
+\item \textbf{Parametrize the check.}
+Let $\eta$ code a two-place formula $\Omega_\eta$. Then $\chk(\eta,z,e)$
+tests word code $z$ at end code $e$, using $\Omega_\eta$ as syntax in both
+quotation rules.
+
+\item \textbf{Base.} Verify a Hilbert proof of the translated conclusion
+in $\PA$. Expand local names of earlier expressions, check axiom
+instances by substitution and check modus ponens and generalization
+against earlier lines.
+\item \textbf{Modus ponens.} Children ending in $\theta\to\varphi$ and
+$\theta$ give $\varphi$.
+\item \textbf{Specialization.} A child ending in $\forall x\,\theta$ and
+a closed term $\sigma$ give $\theta[\sigma/x]$.
+\item \textbf{Comparison.} Output $\bar m<\bar n$ after testing $m<n$.
+\item \termtarget{quotation}\textbf{Bounded quotation.} Read a unary template
+$F$, \termref{numeral}{numeral}
+$\bar k$, bound $\beta(x)$ and child $w$ ending in $[F]_k$. The bound
+is constant or $x$ divided by a positive literal. Check $|w|$ against
+its value at $k$. Retain $\beta(\bar k)$ unevaluated in the required
+$k$-instance of
+\[
+ \exists z\,\bigl(\len(z)\le\beta(x)\land
+                  \Omega_\eta(z,\ainst(\code F,x))\bigr).
+\]
+\item \termtarget{exact}\textbf{Exact quotation.} An accepted child $w$ ending in $\varphi$
+gives $\Omega_\eta(\overline{\enc(w)},\code\varphi)$.
+
+\item \textbf{Construct the verification predicate.}
+The checks are primitive recursive. Set
+\[
+ \chi_V(\xi,z,e)\equiv\chk(\widehat d(\xi),z,e),\qquad
+ V(z,e)\equiv \chi_V(\code{\chi_V},z,e).
+\]
+\item \textbf{Install the checker.}
+Since $d(\gnum{\chi_V})=\gnum V$, $\PA$ proves
+$V(z,e)\leftrightarrow\chk(\code V,z,e)$. Install the test with
+parameter $\gnum V$ as $S_*$.
+\end{enumerate}
+\end{construction}
+
+\begin{lemma}[Erasure and quotation]\label{lem:erase}%
+\resultmark[2]{Lemma}{lem:erase}{Erasure and quotation}
+Every accepted word effectively yields a $\PA$ proof of its translated
+end. \termref{exact}{Exact quotation} of $w$ costs $O(|w|)$ characters.
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Induct on the certificate tree.}
+Base, modus ponens and comparison are direct.
+
+\item \textbf{Commute specialization with translation.}
+For the \termref{graph}{graph} $G_\sigma$ of $\sigma$ and fresh $y$, induction on
+$\theta$ gives
+\[
+ \PA\vdash (\theta[\sigma/x])^\dagger\ \leftrightarrow\
+    \exists y\,(G_\sigma(y)\land\theta^\dagger[y/x]).
+\]
+Compose graphs at atoms. Totality and uniqueness handle connectives
+and quantifiers.
+
+\item \textbf{Justify quotation.}
+Replay the child's check in $\PA$. For \termref{quotation}{bounded quotation} prove the
+ground length and substitution equalities and use $\enc(w)$ as witness.
+
+\item \textbf{Measure exact quotation.}
+Since $\enc(w)$ has $8|w|+1$ bits and $w$ contains its conclusion,
+the two numerals and one copy of $w$ cost $O(|w|)$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{18\baselineskip}
+\begin{construction}[The execution predicate $R$]\phantomsection\label{app:return}%
+\bookmark[level=2,dest=\getrefbykeydefault{app:return}{anchor}{Doc-Start}]{The execution predicate}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Check a trace.}
+For a proposed return-formula code $r$, $\Tr(r,u,v,\rho,y)$ checks
+that the list coded by $\rho$ starts with the two sources, follows
+the deterministic transitions and first halts with $y$. Programs
+may be partial. For the \termref{menu}{ordered menus} of
+\namedref{Definition}{def:menu}, fix the action codes for $A$ and
+read the order from the source. Check that the printed list contains
+each code exactly once. A ladder advances in the printed order, with
+the last entry reserved for exhaustion. These finite operations
+leave the trace test primitive recursive.
+
+\item \textbf{Build the search target.}
+Inserting the canonical \termref{name}{source names} and $\bar a$ into the formula
+coded by $r$ gives target code $\tau_a^r(u,v)$. The scan tests words
+with $S_*$.
+
+\item \textbf{Interpret the response rule.}
+To print \eqref{eq:rule}, the \termref{selector}{selector} builds the consequent from the
+formula coded by $r$ and inserts $\bar r$ in the graph of $\tau_a^r$
+inside $A_a$. A stack evaluates
+guard terms over the fixed finite signature. Trace checking is
+therefore primitive recursive.
+
+\item \textbf{Construct the fixed point.}
+To let programs refer to their own executions, set
+\[
+ \chi_R(\xi,u,v,y)\equiv\exists\rho\,\Tr(\widehat d(\xi),u,v,\rho,y),
+ \qquad R(u,v,y)\equiv \chi_R(\code{\chi_R},u,v,y).
+\]
+Since $d(\gnum{\chi_R})=\gnum R$, we obtain
+\[
+ \PA\vdash R(u,v,y)\ \leftrightarrow\ \exists\rho\,\Tr(\code R,u,v,\rho,y).
+\]
+\item \textbf{Install the return code.}
+With $\gnum R$ installed, $\tau_a=\tau^{\gnum R}_a$.
+The rule, the selector's test of $A_a$ and the benchmark's scan
+now use the same \termref{individual}{individual target}. The initial state supplies the
+program's own bytes.
+
+\item \phantomsection\label{app:determinism}\textbf{Prove determinism.}
+Induction on the common prefix of two traces proves uniqueness of the
+terminal action in $\PA$.
+\end{enumerate}
+\end{construction}
+
+\Needspace{10\baselineskip}
+The rank of any accepted word bounds the search for the first hit.
+
+\begin{lemma}[Scan correctness]\label{lem:scan}%
+\resultmark[2]{Lemma}{lem:scan}{Scan correctness}
+Arithmetic proves uniformly in the end code $e$ and budget $m$ that
+the scan terminates, taking its success branch exactly when
+\[
+        \exists z\,(\len(z)\le m\land V(z,e)).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Bound the scan.}
+Number words in \termref{shortlex}{shortlex order} from zero. Over $\mathcal A$ there are
+$\sum_{i=0}^m|\mathcal A|^i$ candidates. Each test terminates by primitive recursion.
+
+\item \textbf{Trace success.}
+Given a witness, minimize the acceptance test up to its rank.
+Induction to the first success gives the rejecting prefix and the success step.
+
+\item \textbf{Trace exhaustion.}
+Without a witness, induct through all candidates.
+
+\item \textbf{Read off the witness.}
+Conversely, the final successful test supplies a witness.\qedhere
+\end{enumerate}
+\end{proof}
+
+\Needspace{13\baselineskip}
+A successful search gives a trace. For the proof of
+\namedref{Proposition}{prop:common} we also need to pass from a trace
+to a certificate of the return. That certificate need never be
+found by a player.
+
+\begin{lemma}[Certifying a return trace]\label{lem:replay}%
+\resultmark[2]{Lemma}{lem:replay}{Certifying a return trace}
+For each fixed return template $Z(x)\equiv R(U(x),T(x),\bar a)$
+one can compute a primitive recursive map from a witnessing trace
+and the budget to a certificate for $[Z]_k$. In particular,
+\[
+ \PA\vdash\forall x\,\bigl(Z(x)\to
+          \exists z\,V(z,\ainst(\code Z,x))\bigr).
+\]
+\end{lemma}
+\begin{proof}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Fix the trace test.}
+Let $d_Z(k,\rho)$ be the Boolean test
+$\Tr(\gnum R,U(k),T(k),\rho,a)$ and let $D_Z$ be its arithmetic
+graph. The fixed point for $R$ gives
+\[
+ \PA\vdash\forall x\,\bigl(Z(x)\leftrightarrow
+                          \exists\rho\,D_Z(x,\rho,1)\bigr).
+\]
+
+\item \textbf{Print a ground computation.}
+For each primitive recursive $d$ with graph $D$, build a primitive
+recursive printer of $\PA$ proofs of
+$D(\overline{\boldsymbol n},\overline{d(\boldsymbol n)})$ by
+induction on the definition of $d$. For zero and projections use
+the defining equalities. For successor, induction on the trailing
+ones verifies the carry in the binary numeral. For composition
+concatenate the proofs of the subcomputations and introduce their
+values as witnesses.
+
+\item \textbf{Verify recursion.}
+Start with the proof for the zero clause. At each successor append
+the proof for the step function and specialize the recursion
+equation for the graph. This is primitive recursion on proof codes.
+Induction on the counter verifies in $\PA$ that the last line at
+each stage is the required graph instance. All defining equations
+used here are proved for the fixed graph translations.
+
+\item \textbf{Obtain the literal end.}
+When $d_Z(k,\rho)=1$, put the resulting proof of
+$D_Z(\bar k,\bar\rho,1)$ in a base node. Specialize the fixed proof
+of $\forall x\,\forall r\,(D_Z(x,r,1)\to Z(x))$ and apply modus
+ponens. The last node prints $[Z]_k$. For the resulting code
+operation $p_Z$ we have
+\[
+ \PA\vdash\forall x\,\forall r\,\bigl(D_Z(x,r,1)\to
+ V(\widehat p_Z(x,r),\ainst(\code Z,x))\bigr).
+\]
+Taking a witnessing trace gives the assertion.\qedhere
+\end{enumerate}
+\end{proof}
+
+\section*{Declaration of generative AI use}
+The author supplied the original constructions and proofs. OpenAI's
+ChatGPT assisted with mathematical review, additional arguments,
+editing, diagrams and preparation of the \LaTeX{} source.
+
+\Needspace{27\baselineskip}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{.38\baselineskip plus 1pt}
+\raggedright
+\bibitem{cdr}
+A. Critch, M. Dennis, S. Russell, Cooperative and uncooperative
+institution designs: Surprises and problems in open-source game theory,
+2022. \href{https://arxiv.org/abs/2208.07006}{arXiv:2208.07006}.
+
+\bibitem{tennenholtz}
+M. Tennenholtz, Program equilibrium,
+Games Econom. Behav. 49 (2004) 363--373.
+\href{https://doi.org/10.1016/j.geb.2004.02.002}{doi:10.1016/j.geb.2004.02.002}.
+
+\bibitem{grounded}
+C. Oesterheld, Robust program equilibrium,
+Theory Decis. 86 (2019) 143--159.
+\href{https://doi.org/10.1007/s11238-018-9679-3}{doi:10.1007/s11238-018-9679-3}.
+
+\bibitem{barasz}
+M. Barasz, P. Christiano, B. Fallenstein, M. Herreshoff, P. LaVictoire,
+E. Yudkowsky, Robust cooperation in the prisoner's dilemma: Program
+equilibrium via provability logic, 2014, revised 2021.
+\href{https://arxiv.org/abs/1401.5577v2}{arXiv:1401.5577v2}.
+
+\bibitem{lob}
+M. H. L\"ob, Solution of a problem of Leon Henkin,
+J. Symbolic Logic 20 (1955) 115--118.
+\href{https://doi.org/10.2307/2266895}{doi:10.2307/2266895}.
+
+\bibitem{critch}
+A. Critch, A parametric, resource-bounded generalization of L\"ob's
+theorem, and a robust cooperation criterion for open-source game theory,
+J. Symbolic Logic 84 (2019) 1368--1381.
+\href{https://doi.org/10.1017/jsl.2017.42}{doi:10.1017/jsl.2017.42}.
+
+\bibitem{compatibility}
+C. Oesterheld, A note on the compatibility of different robust program
+equilibria of the prisoner's dilemma, 2022.
+\href{https://arxiv.org/abs/2211.05057}{arXiv:2211.05057}.
+
+\bibitem{duclaux}
+C. Duclaux, R. Formenti, P. Cobben, T. J. Zhang, B. Sch\"olkopf, Z. Jin,
+Formalization, transparency, and collusion in open-source game theory,
+2026. \href{https://arxiv.org/abs/2611.33193}{arXiv:2611.33193}.
+
+\bibitem{emberian}
+emberian, Critch--Dennis--Russell Open Problem 10 over first-order Peano
+arithmetic, Lean~4 source, 2026.
+\href{https://github.com/emberian/soa-lean/blob/58d588c20f2c36bb9dee10a759f1574e68b88c94/SOA/Agency/OpenSource/OpenProblem10.lean}{\texttt{soa-lean}, commit \texttt{58d588c}}.
+
+\bibitem{pbl}
+GPT-5.6 Sol, A refutation and a repair of Critch's PBL theorem, with an
+application to program cooperation, technical note, 2026.
+\href{https://github.com/Math-for-AI-Safety/MAIS/tree/main/papers/P2}{MAIS-P2}.
+
+\bibitem{vo}
+J. van Oosten, G\"odel's Incompleteness Theorems, Utrecht University,
+2015.
+\href{https://webspace.science.uu.nl/~ooste110/syllabi/godelmoeder.pdf}{Lecture notes}.
+
+\bibitem{pudlak}
+P. Pudl\'ak, On the length of proofs of finitistic consistency statements
+in first order theories, in: Logic Colloquium '84, Stud. Logic Found.
+Math. 120, North-Holland, 1986, pp.~165--196.
+\href{https://doi.org/10.1016/S0049-237X(08)70462-2}{doi:10.1016/S0049-237X(08)70462-2}.
+
+\bibitem{bargain}
+P. LaVictoire (orthonormal), Modal bargaining agents, 2015.
+\href{https://www.lesswrong.com/posts/5bd75cc58225bf0670374f20/modal-bargaining-agents}{Research post}.
+
+\bibitem{tribes}
+transhumanist\_atom\_understander, Two tribes of FairBots, and doing
+what modal agents can't, 2026.
+\href{https://www.lesswrong.com/posts/BLRyTxck8AjoymGnz/two-tribes-of-fairbots-and-doing-what-modal-agents-can-t}{Research post}
+and \href{https://github.com/transhumanist-atom-understander/fairbot-tribes}{accompanying proof notebook}.
+\end{thebibliography}
+
+% The collapsed outline index provides direct access to the definitions.
+\bookmark[level=1,dest=\getrefbykeydefault{sec:programs}{anchor}{Doc-Start}]{Index of terms}
+\bookmark[level=2,dest=term.agreement]{Agreement}
+\bookmark[level=2,dest=term.representation]{Arithmetic representation}
+\bookmark[level=2,dest=term.benchmark]{Benchmark}
+\bookmark[level=2,dest=term.template]{Benchmark template}
+\bookmark[level=2,dest=term.numeral]{Binary numeral}
+\bookmark[level=2,dest=term.bits]{Bit length}
+\bookmark[level=2,dest=term.provability]{Bounded provability}
+\bookmark[level=2,dest=term.quotation]{Bounded quotation}
+\bookmark[level=2,dest=term.budget]{Budget}
+\bookmark[level=2,dest=term.node]{Certificate node}
+\bookmark[level=2,dest=term.certificate]{Certificates}
+\bookmark[level=2,dest=term.checker]{Checker}
+\bookmark[level=2,dest=term.cofinal]{Cofinal}
+\bookmark[level=2,dest=term.consistency]{Consistency of the checker}
+\bookmark[level=2,dest=term.default]{Default}
+\bookmark[level=2,dest=term.diagonal]{Diagonal}
+\bookmark[level=2,dest=term.double]{Double hit}
+\bookmark[level=2,dest=term.templates]{Encounter templates}
+\bookmark[level=2,dest=term.exact]{Exact quotation}
+\bookmark[level=2,dest=term.trace]{Execution trace}
+\bookmark[level=2,dest=term.formula]{Formula code}
+\bookmark[level=2,dest=term.graph]{Graph translations}
+\bookmark[level=2,dest=term.guard]{Guard}
+\bookmark[level=2,dest=term.hit]{Hit}
+\bookmark[level=2,dest=term.hitset]{Hit set}
+\bookmark[level=2,dest=term.individual]{Individual target}
+\bookmark[level=2,dest=term.instance]{Instance}
+\bookmark[level=2,dest=term.joint]{Joint target}
+\bookmark[level=2,dest=term.ladder]{Ladder}
+\bookmark[level=2,dest=term.literal]{Literal identity}
+\bookmark[level=2,dest=term.opaque]{Opaque}
+\bookmark[level=2,dest=term.menu]{Ordered menu}
+\bookmark[level=2,dest=term.outcome]{Outcome}
+\bookmark[level=2,dest=term.protection]{Protection}
+\bookmark[level=2,dest=term.pure]{Pure test}
+\bookmark[level=2,dest=term.register]{Register implementations}
+\bookmark[level=2,dest=term.labels]{Return labels}
+\bookmark[level=2,dest=term.return]{Return predicate}
+\bookmark[level=2,dest=term.rule]{Rule word}
+\bookmark[level=2,dest=term.selector]{Selector}
+\bookmark[level=2,dest=term.shortlex]{Shortlex order}
+\bookmark[level=2,dest=term.name]{Source name}
+\bookmark[level=2,dest=term.source]{Source texts}
+\bookmark[level=2,dest=term.miss]{Uniform miss}
+\bookmark[level=2,dest=term.valid]{Valid}
+\bookmark[level=2,dest=term.verification]{Verification predicate}
+\end{document}

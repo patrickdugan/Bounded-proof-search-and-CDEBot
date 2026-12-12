@@ -1,7 +1,7 @@
 import CDEBot.Lob.Dovetail
 
 /-!
-# Closed half-budget lifting (M14)
+# Closed half-budget lifting
 
 **Lemma 17** over the interface `CertLaws` (Appendix B.2). From
 `⊢ ∀k > K₀ (□*_{⌊k/2⌋} F(k) → F(k))`:

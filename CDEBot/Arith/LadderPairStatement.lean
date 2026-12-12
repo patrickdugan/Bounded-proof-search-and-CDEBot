@@ -1,10 +1,10 @@
 import CDEBot.Arith.TemplateStatement
 
 /-!
-# The ladder-pair statements (M22d)
+# The ladder-pair statements
 
 The two parser equations concern the actual installed programs with a free budget. The exchange
-premise is the hypothesis of the conditional Corollary 20 from M14.
+premise is the hypothesis of the conditional Corollary 20 for pairs of ladder orders.
 -/
 
 namespace CDEBot.Arith

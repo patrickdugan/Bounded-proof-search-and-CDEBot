@@ -5,11 +5,11 @@ import CDEBot.Arith.RegisterProg
 import CDEBot.Arith.RankProg
 
 /-!
-# The transition on configuration codes (M21c)
+# The transition on configuration codes
 
 The immutable frame belongs to the arguments of the step program. The current configuration
 has a tag and a payload; nested scans carry the codes of their continuations. Register vectors
-and the compiled instruction list use the stacks of M21b.
+and the compiled instruction list use the interpreter's encoded stacks.
 -/
 
 namespace CDEBot.Arith.StepProg

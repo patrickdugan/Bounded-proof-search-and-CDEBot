@@ -1,7 +1,7 @@
 import CDEBot.Arith.Inst
 
 /-!
-# The internal equations of `inst` and the graphs of `d` and `inst` (M18)
+# The internal equations of `inst` and the graphs of `d` and `inst`
 
 In every model `V` of `IΣ₁`:
 

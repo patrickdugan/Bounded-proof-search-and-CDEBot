@@ -4,7 +4,7 @@ import CDEBot.Arith.EntryModel
 import CDEBot.Arith.Return
 
 /-!
-# First successful rank in an interpreter scan (M22b)
+# First successful rank in an interpreter scan
 
 Once an accepting rank is available, the scan reaches its success continuation at the least
 accepting rank. The equations refer to the same transition and count checker as `retFormula`.

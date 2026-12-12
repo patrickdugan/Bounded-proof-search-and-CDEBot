@@ -2,7 +2,7 @@ import CDEBot.Arith.TableTransport
 import CDEBot.Arith.TextModel
 
 /-!
-# Bytes consumed by a hexadecimal field (M22c)
+# Bytes consumed by a hexadecimal field
 
 The checker accepts a field only when its payload consists of digit pairs and its last byte
 is the field terminator. The field positions can be arbitrary values of the model.

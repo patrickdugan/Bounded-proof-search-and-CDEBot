@@ -2,7 +2,7 @@ import CDEBot.Lob.Dovetail
 import CDEBot.Statements.Claims.Compared
 
 /-!
-# Literal quotation: the remarks of Appendix F.4 (M16)
+# Literal quotation: the remarks of Appendix F.4
 
 The literal box `B^V_{m,φ}(k̄)` reads a word of length at most `m` with end `φ(k̄)`.
 

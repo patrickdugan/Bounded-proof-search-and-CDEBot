@@ -2,7 +2,7 @@ import CDEBot.Arith.HexReadModel
 import CDEBot.Arith.NodeModel
 
 /-!
-# Accepted closed words fit the scan's alphabet (M22c)
+# Accepted closed words fit the scan's alphabet
 
 Every checker constructor consumes its tag, hexadecimal end field, and the fields or
 children of that constructor. Accepted table entries therefore span only printable bytes.

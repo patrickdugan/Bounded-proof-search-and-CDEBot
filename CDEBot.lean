@@ -11,9 +11,14 @@ import CDEBot.Arith.SelectorPA
 import CDEBot.Lob.Selector
 import CDEBot.Arith.RegisterRun
 import CDEBot.Abstract.SelectorNames
+import CDEBot.Install.OpaqueBenchmarks
 
 -- Appendix A: PA scan correctness and supporting results.
 import CDEBot.Arith.ScanPA
 import CDEBot.Arith.LoopModel
+import CDEBot.Arith.NumeralComparison
+import CDEBot.Install.GraphCertificate
+import CDEBot.Install.NumeralCertificate
 import CDEBot.Install.TraceCertificateFinish
+import CDEBot.Install.TraceGraphCertificate
 import CDEBot.Lob.Consistency

@@ -4,7 +4,7 @@ import CDEBot.Arith.VerifierModel
 import CDEBot.Lob.HalfBudget
 
 /-!
-# The node equations of the checker table inside a model (M20d)
+# The node equations of the checker table inside a model
 
 In every model of `IΣ₁`, the entry of the checker table at a node that a certificate scheme prints
 is computed from the fields of the node and from the entries of its children. The budget `k` and
@@ -454,15 +454,37 @@ theorem sliceM_atM_all (H : Formula) (k : V) :
     (by rw [(isWord_cast (V := V) _).2]; simp)
 
 /-- **The modus ponens node**: from the entries `H → F` and `H` of its children. -/
+theorem mp_node_code {W r f e t q1 q H F : V}
+    (hF : acceptM F ≠ 0) (hs : instM F 0 = F) (htag : byteM W e = 49)
+    (hend : hexFieldM W (e + 1) = ⟪t, F⟫ + 1)
+    (hS : nthM t (tabM f ⟪W, r⟫) = ⟪q1, impM H F⟫ + 1)
+    (hT : nthM q1 (tabM f ⟪W, r⟫) = ⟪q, H⟫ + 1) :
+    nthM e (tabM (f + 1) ⟪W, r⟫) = ⟪q, F⟫ + 1 := by
+  rw [nthM_tabM_succ_node hend (by rw [htag]; norm_num) (by rw [htag]; norm_num) hF hs,
+    htag, dispM_49]
+  exact b49P_fwd hS hT rfl
+
+/-- Modus ponens at the instances of two fixed formulas. -/
 theorem mp_node {W r f e t q1 q k : V} {H F : Formula} (hF : F.noParam = true)
     (hs : F.scope ≤ 1) (htag : byteM W e = 49)
     (hend : hexFieldM W (e + 1) = ⟪t, atM F k⟫ + 1)
     (hS : nthM t (tabM f ⟪W, r⟫) = ⟪q1, atM (.imp H F) k⟫ + 1)
     (hT : nthM q1 (tabM f ⟪W, r⟫) = ⟪q, atM H k⟫ + 1) :
     nthM e (tabM (f + 1) ⟪W, r⟫) = ⟪q, atM F k⟫ + 1 := by
-  rw [nthM_tabM_succ_node hend (by rw [htag]; norm_num) (by rw [htag]; norm_num)
-    (by rw [acceptM_atM hF]; exact _root_.one_ne_zero) (instM_atM_zero hF hs k), htag, dispM_49]
-  exact b49P_fwd hS hT (atM_imp H F k)
+  exact mp_node_code (by rw [acceptM_atM hF]; exact _root_.one_ne_zero)
+    (instM_atM_zero hF hs k) htag hend hS hT
+
+/-- A specialization node at a model numeral with an arbitrary closed instance code. -/
+theorem spec_node_code {W r f e t t' q n E F : V}
+    (hF : acceptM F ≠ 0) (hs : instM F 0 = F) (htag : byteM W e = 50)
+    (hend : hexFieldM W (e + 1) = ⟪t, F⟫ + 1)
+    (hnum : hexFieldM W t = ⟪t', n⟫ + 1) (hn : numerM n ≠ 0)
+    (hS : nthM t' (tabM f ⟪W, r⟫) = ⟪q, E⟫ + 1) (hE : byteM E 0 = 54)
+    (hInst : instM (sliceM E 1 (wlen E)) (numerM n - 1) = F) :
+    nthM e (tabM (f + 1) ⟪W, r⟫) = ⟪q, F⟫ + 1 := by
+  rw [nthM_tabM_succ_node hend (by rw [htag]; norm_num) (by rw [htag]; norm_num) hF hs,
+    htag, dispM_50]
+  exact b50P_fwd hnum hn hS hE hInst
 
 /-- **The specialization node** at the budget numeral: from the entry `∀H` of its child, it ends
 in `H(x/x)` printed at `k̄`. -/
@@ -473,10 +495,9 @@ theorem spec_node {W r f e t t' q k : V} {H : Formula} (hH : H.noParam = true)
     (hS : nthM t' (tabM f ⟪W, r⟫) = ⟪q, atM (.all H) k⟫ + 1) :
     nthM e (tabM (f + 1) ⟪W, r⟫) = ⟪q, atM (H.instantiate (.var 0)) k⟫ + 1 := by
   have hHi : (H.instantiate (.var 0)).noParam = true := Lob.Formula.noParam_instantiate hH rfl
-  rw [nthM_tabM_succ_node hend (by rw [htag]; norm_num) (by rw [htag]; norm_num)
-    (by rw [acceptM_atM hHi]; exact _root_.one_ne_zero) (instM_atM_zero hHi hs k), htag,
-    dispM_50]
-  refine b50P_fwd hnum (numerM_numcodeM_ne_zero k) hS (byteM_atM_all H k) ?_
+  refine spec_node_code (by rw [acceptM_atM hHi]; exact _root_.one_ne_zero)
+    (instM_atM_zero hHi hs k) htag hend hnum (numerM_numcodeM_ne_zero k) hS
+    (byteM_atM_all H k) ?_
   rw [sliceM_atM_all]
   exact instM_specBody k _ (numerM_spec (numerM_numcodeM_ne_zero k)) (fNoParam_of_noParam hH)
 

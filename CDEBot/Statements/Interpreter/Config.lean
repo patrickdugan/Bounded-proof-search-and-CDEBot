@@ -3,7 +3,7 @@ import CDEBot.Statements.Words
 import CDEBot.Statements.Guest.RegisterMachine
 
 /-!
-# Frames, configurations, queries and installations (Sections 2, 2.1, Appendix D; M5)
+# Frames, configurations, queries and installations (Sections 2, 2.1, Appendix D)
 
 A frame `x = (s, t)` holds the caller's source and its argument; `τ(s, t) = (t, s)`. The
 interpreter keeps the frame immutable and steps a tagged configuration (Appendix D, tags `0`–`6`):
@@ -13,7 +13,7 @@ For each action `a` the query maps of Section 2.1 are the sentences
 `X_a(s, t) = R(Q(s), Q(t), a)`, `Y_a = X_a ∘ τ` and `J_a = X_a ∧ Y_a`, where `R` is the installed
 return formula and `Q` the naming fold (1). A guard asks the string `opp(p.source) == b`, the
 ladder the string `(L_k(opp.source) == a) and (opp(L_k.source) == a)`; the scan reads the goal
-back from the string (`eventgoal` in `definitions.py`).
+back from the string.
 
 An `Installation` is a decoder at a frame (`∂^D(x, w)`) together with the installed return
 formula. The closed checker `S_*` and its padded variant decode a word at its own end at every
@@ -57,8 +57,7 @@ def Config.IsHalt : Config → Prop
 instance : DecidablePred Config.IsHalt := fun c => by
   cases c <;> simp only [Config.IsHalt] <;> infer_instance
 
-/-- The list code of a configuration at the frame codes `s, t` (`state` in `definitions.py`;
-`κ` of Appendix D): its tag, the two frame codes, and its fields. -/
+/-- The configuration code `κ` lists its tag, frame codes `s, t`, and fields. -/
 def Config.code (s t : ℕ) : Config → ℕ
   | init => Guest.listint [0, s, t]
   | stage i => Guest.listint [1, s, t, i]

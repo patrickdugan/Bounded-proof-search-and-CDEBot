@@ -2,7 +2,7 @@ import CDEBot.Arith.Hilbert
 import CDEBot.Lob.Certs
 
 /-!
-# Derivations as payloads (M19)
+# Derivations as payloads
 
 The converse of `hprov_of_payload`: every `HProv` derivation is printed as an accepted payload
 (`payload_of_hprov`). A derivation is printed as a list of records (`recA`, `recM`, `recG`), one

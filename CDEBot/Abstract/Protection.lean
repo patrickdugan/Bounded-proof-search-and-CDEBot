@@ -4,15 +4,14 @@ import CDEBot.Abstract.Returns
 import Mathlib.Data.List.Find
 
 /-!
-# Protection (M10)
+# Protection
 
 Checker soundness turns accepted joint evidence into returns: a decoded end `J_a(x)` is true in ℕ,
 and the return specification (14) reads its two conjuncts as returns of `a` at `x` and at `τx`.
 
 * `traces_of_joint` (the trace-existence half of Proposition 15): joint evidence
   `∂^D(x, w) = J_a(x)` gives first-return traces at `(x, a)` and `(τx, a)`; the traces are unique
-  (`trace_unique`). The computable operator on codes, the `Nat.Partrec` half of the frozen
-  statement `Protection`, is milestone M10b.
+  (`trace_unique`).
 * `theorem2_1` (Theorem 2(1)): a nondefault return by `L_k` against `q` comes from an accepted
   scan for the joint query, so `q` returns the same action against `L_k`.
 -/

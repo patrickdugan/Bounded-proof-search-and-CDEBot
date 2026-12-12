@@ -1,7 +1,7 @@
 import CDEBot.Abstract.Trees
 
 /-!
-# Two designer incentives (M12)
+# Two designer incentives
 
 Proposition 31 on the menu `C, D, E` with Critch, Dennis and Russell's payoffs. Beyond a common
 cutoff for the two benchmark outcomes `Out(L_k, DU_k) = (C, C)` and `Out(L_k, EU_k) = (D, D)`:

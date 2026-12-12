@@ -6,7 +6,7 @@ import CDEBot.Arith.ReadProg
 import CDEBot.Arith.StackModel
 
 /-!
-# Installed expression-table entries for model syntax (M22b)
+# Installed expression-table entries for model syntax
 
 The reader finds variables and ordinary constructor blocks in arbitrary word windows. Its
 argument loop retains their endpoints, including when numerals or source names have

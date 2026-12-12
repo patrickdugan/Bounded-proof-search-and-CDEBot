@@ -3,7 +3,7 @@ import CDEBot.Arith.ScanModel
 import CDEBot.Lob.BoundedTransform
 
 /-!
-# Transforming an accepted closed word in the concrete installation (M22c and M22d)
+# Transforming an accepted closed word in the concrete installation
 
 The fixed logical implication yields the same specialization and modus ponens scheme for
 every input certificate. The model form of uniform acceptance supplies the word and its bound.

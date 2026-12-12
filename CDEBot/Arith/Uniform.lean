@@ -1,13 +1,13 @@
 import CDEBot.Arith.SchemeModel
 
 /-!
-# Uniform acceptance of certificate schemes in PA (M20e)
+# Uniform acceptance of certificate schemes in PA
 
 PA proves, uniformly in the budget `k` and the input word, that a well-typed certificate scheme
 is accepted (Proposition 33, PA-uniform form): `⊢ ∀k > K (□*_{⌊k/D⌋} φ(k) → □*_{⌊k/D'⌋} χ(k))`
 at the cutoff `K` of the scheme, without the antecedent when the scheme does not use its input.
 
-The proof is semantic, as for erasure in M20c. The tail form is true in every model of PA, by
+The tail form is true in every model of PA, by
 the induction on schemes of `SchemeModel`, which holds in every model of `IΣ₁`. Completeness
 (`paThm_tr_of_sat`) then makes it a theorem of PA.
 

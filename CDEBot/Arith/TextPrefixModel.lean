@@ -3,7 +3,7 @@ import CDEBot.Arith.StackModel
 import CDEBot.Arith.TableTransport
 
 /-!
-# Success conditions for the model text reader (M22b)
+# Success conditions for the model text reader
 
 A successful prefix test splits the input into the recognized prefix and a word suffix.
 The line reader stores words at each occupied position of its stack.

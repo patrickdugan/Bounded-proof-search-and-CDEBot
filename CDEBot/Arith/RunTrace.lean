@@ -2,7 +2,7 @@ import CDEBot.Abstract.Run
 import Mathlib.Logic.Function.Iterate
 
 /-!
-# A return witnessed by a step count (M21c)
+# A return witnessed by a step count
 
 The first-return trace has a terminal configuration at its number of transitions. Conversely,
 a run at a given count can be stopped at the first halt since a halt is absorbing.

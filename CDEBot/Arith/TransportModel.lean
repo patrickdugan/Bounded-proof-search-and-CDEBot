@@ -3,11 +3,11 @@ import CDEBot.Arith.TableModel
 import CDEBot.Arith.CertProg
 
 /-!
-# Transport of the checker table inside a model (M20b)
+# Transport of the checker table inside a model
 
 A certificate placed inside a larger word keeps its checker entries, shifted by its position.
 This file proves that inside an arbitrary model of `IΣ₁`, for words and positions that may be
-nonstandard, as a spike for the full transport of M20e:
+nonstandard.
 
 * `WireProg.sepM_spec`: a separator found inside the word is the first one;
 * `WireProg.sliceM_shift`, `HexProg.chunkM_shift`, `HexProg.hexFieldM_shift`: slices, chunks

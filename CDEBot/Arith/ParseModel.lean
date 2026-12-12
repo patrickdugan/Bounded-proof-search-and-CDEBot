@@ -2,7 +2,7 @@ import CDEBot.Arith.FiniteStack
 import CDEBot.Arith.ParseProg
 
 /-!
-# Positional parsing with model budgets (M22a)
+# Positional parsing with model budgets
 
 The table reads tags and indentation levels. Guard budgets are carried in the classified rows
 and are available in the parse output.

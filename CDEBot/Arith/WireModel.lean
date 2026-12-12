@@ -2,7 +2,7 @@ import CDEBot.Arith.HexProg
 import CDEBot.Arith.WordModel
 
 /-!
-# The wire fields inside a model (M20b)
+# The wire fields inside a model
 
 The field readers of the wire format on words of an arbitrary model of `IΣ₁`, where a field may
 sit at a nonstandard position of a nonstandard word:

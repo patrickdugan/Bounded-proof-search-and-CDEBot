@@ -1,20 +1,20 @@
 import CDEBot.Statements.Bytes
 
 /-!
-# Surface terms (Appendix B; the fragment needed in M3)
+# Surface terms and their wire encoding
 
 The ground term signature of Appendix B extends arithmetic (`0`, `S`, `+`, `·`) by word
 concatenation, decimal printing, word length, integer quotient, formula self-substitution `d`,
 numeral instantiation `inst`, and the source readers `β` and `good`. Words are represented by their
-sentinel codes. The thirteen term tags are `0` to `c` in the wire encoding (`tags` and `encode` in
-`definitions.py`); a variable is `0`, its index in binary, and `.`.
+sentinel codes. The thirteen term tags are `0` to `c` in the wire encoding. A variable is `0`, its
+index in binary, and `.`.
 
 This file fixes the term syntax, its wire encoding, the binary Horner numerals `num` and the values
-of the word fragment (`evalWord`, as `teval` in `definitions.py` on that fragment). Formulas, the
-remaining operations and the full wire format are in `Formula.lean` and later files (M4).
+of the word fragment (`evalWord`). Formula syntax is defined in `Formula.lean`, and full term
+evaluation is in `Eval.lean`.
 
 Besides the thirteen constructors, a term may be a template argument `param j` (`?j.` on the
-wire, node `(30, j)` in `definitions.py`). It only occurs inside the body of a payload
+wire). It only occurs inside the body of a payload
 declaration and is replaced when the declaration is used.
 -/
 
@@ -57,7 +57,7 @@ def binary (n : ℕ) : Bytes :=
 termination_by n
 decreasing_by omega
 
-/-- The wire encoding of a term (`encode` in `definitions.py`, on terms). -/
+/-- The wire encoding of a term. -/
 def encode : Term → Bytes
   | var i => b!"0" ++ (binary i ++ b!".")
   | zero => b!"1"
@@ -78,14 +78,14 @@ def encode : Term → Bytes
 def two : Term := succ (succ zero)
 
 /-- The binary Horner numeral of `n`: `0`, and `t ↦ (SS0 · t) + d` for each bit `d` from the most
-significant one (`num` in `definitions.py`). -/
+significant one. -/
 def num (n : ℕ) : Term :=
   if n = 0 then zero else add (mul two (num (n / 2))) (if n % 2 = 1 then succ zero else zero)
 termination_by n
 decreasing_by omega
 
 /-- The value of a term of the arithmetic and word fragment (`0, S, +, ·`, concatenation, decimal
-printing, length, quotient), as `teval` in `definitions.py`; `none` outside the fragment. Word
+printing, length, quotient). It returns `none` outside the fragment. Word
 operations return zero on invalid codes. -/
 def evalWord : Term → Option ℕ
   | zero => some 0

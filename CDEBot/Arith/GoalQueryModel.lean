@@ -4,7 +4,7 @@ import CDEBot.Arith.LiteralProg
 import CDEBot.Arith.TemplateText
 
 /-!
-# The canonical root query with a model identifier (M22b)
+# The canonical root query with a model identifier
 
 The printed guard uses the other port even when the caller's identifier has nonstandard length.
 The reserved-word check separates the two port syntaxes, and the menu label follows a fixed suffix.

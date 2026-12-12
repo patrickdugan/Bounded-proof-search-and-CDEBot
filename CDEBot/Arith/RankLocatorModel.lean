@@ -2,7 +2,7 @@ import CDEBot.Arith.IterationModel
 import CDEBot.Arith.RankProg
 
 /-!
-# Shortlex length classes at model ranks (M22b and M22c)
+# Shortlex length classes at model ranks
 
 The locator subtracts each earlier class once and keeps the first class containing the rank.
 The scan has a word at every rank below the end of its budget's last length class.

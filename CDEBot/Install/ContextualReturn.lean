@@ -5,7 +5,7 @@ import CDEBot.Install.ContextualPremise
 import CDEBot.Install.OpponentReturn
 
 /-!
-# Contextual returns and the concrete installation (M22b)
+# Contextual returns and the concrete installation
 
 The first accepting ranks for the two prefixed certificates produce the counted returns in
 the concrete PA model. The resulting premise completes Lemma 25 and the installation.

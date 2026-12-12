@@ -1,9 +1,9 @@
 import CDEBot.Arith.Extension
 
 /-!
-# Registry entries from Σ₁ definitions (M17b)
+# Registry entries from Σ₁ definitions
 
-The toolkit of decision 2 produces Foundation formulas: a function is defined in every model of
+The graph compiler produces Foundation formulas. A function is defined in every model of
 `IΣ₁` by a Σ₁ formula `φ` with its value in slot `0` and its inputs after it. This file turns
 such a formula into a registry entry and proves the per-entry laws of `GraphProvider`:
 

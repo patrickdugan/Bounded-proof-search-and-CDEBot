@@ -1,7 +1,7 @@
 import CDEBot.Arith.Hilbert
 
 /-!
-# Propositional completeness of the payload calculus (M19)
+# Propositional completeness of the payload calculus
 
 The schemes `0`, `1`, `2` and modus ponens derive every propositional tautology in `→` and `⊥`
 whose atoms are ordinary formulas (`hprov_of_taut`), by Kalmár's argument: `PDer` is the

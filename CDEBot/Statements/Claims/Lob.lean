@@ -2,11 +2,10 @@ import CDEBot.Statements.Claims.Support
 import Foundation.FirstOrder.Syntax
 
 /-!
-# The setting of the Phase 3 statements (M6)
+# The setting for abstract bounded Löb
 
-Phase 3 proves bounded Löb over an abstract certificate calculus with provability as a parameter
-(decision D5: Foundation's formula syntax, never its provability). This file fixes the setting in
-which the Phase 3 statements are written:
+The abstract certificate calculus uses Foundation's formula syntax and a parameter for
+provability. The following definitions express its proof and budget statements.
 
 * `toSemiterm`, `toSemiformula`: the ordinary surface syntax (`=`, `⊥`, `→`, `∀` over `0`, `S`,
   `+`, `·`) as Foundation's `Semiformula ℒₒᵣ Empty n`, with `S t` read as `t + 1`;
@@ -19,7 +18,7 @@ which the Phase 3 statements are written:
   (`Premise8`).
 
 The interface laws that make Lemma 17 provable are the structure `CertLaws` of
-`Claims/Calculus.lean` (M13).
+`Claims/Calculus.lean`.
 -/
 
 namespace CDEBot.Claims
@@ -65,9 +64,9 @@ def toSemiformula : (n : ℕ) → Formula → Option (Semisentence ℒₒᵣ n)
 
 /-! ## The data of a bounded-Löb installation -/
 
-/-- A theory's provability on Foundation sentences (instantiated by PA in Phase 5) together with
-the formulas of an installation: the verifier `V`, the ground registry, and the installed return
-formulas `R_{S_*}` and `R_loc`. -/
+/-- An installation's provability predicate on Foundation sentences, verifier `V`, ground
+registry, and return formulas `R_{S_*}` and `R_loc`. `Claims/Phase5.lean` specializes the
+predicate to provability in PA. -/
 structure LobData where
   prov : Sentence ℒₒᵣ → Prop
   vf : Formula

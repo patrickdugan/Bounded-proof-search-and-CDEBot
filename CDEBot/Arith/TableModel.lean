@@ -2,9 +2,9 @@ import CDEBot.Arith.ReadProg
 import CDEBot.Arith.WordModel
 
 /-!
-# Stacks and tables inside a model (M20b)
+# Stacks and tables inside a model
 
-The pair stacks of M20a and the table programs `tableP Step Size` in an arbitrary model of
+The encoded pair stacks and the table programs `tableP Step Size` in an arbitrary model of
 `IΣ₁`:
 
 * `dropM`, `nthM` with `nthM_push_zero`, `nthM_push_succ`, `nthM_nil`: a stack is a list;

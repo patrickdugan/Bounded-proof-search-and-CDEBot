@@ -3,7 +3,7 @@ import CDEBot.Abstract.Support
 import CDEBot.Meta.Headline
 
 /-!
-# Return-label analysis (M7)
+# Return-label analysis
 
 The return-label box `Ret` of Section 4 for a fixed printed tree:
 

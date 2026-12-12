@@ -1,9 +1,9 @@
 import CDEBot.Abstract.Combs
 
 /-!
-# Substitution and closed syntax (M13)
+# Substitution and closed syntax
 
-Syntactic facts used throughout Phase 3:
+Syntactic facts for certificate schemes and bounded Löb:
 
 * `Term.bind_bind`, `Formula.bind_bind`: composition of substitutions, at any two depths;
 * `Term.bind_congr`, `Formula.bind_congr`: a substitution depends only on the variables in scope;

@@ -1,7 +1,7 @@
 import CDEBot.Arith.TransportModel
 
 /-!
-# Transport of the checker table into larger words (M20e)
+# Transport of the checker table into larger words
 
 A certificate placed inside a larger word keeps all its checker entries, shifted by its position,
 at any larger number of rounds: the model companion of `cert_transport`. This file proves it

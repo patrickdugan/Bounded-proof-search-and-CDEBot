@@ -1,4 +1,5 @@
 import CDEBot.Install.Benchmarks
+import CDEBot.Install.SharedReturn
 
 /-! The explicit family in Section 3's cutoff lower bound. -/
 
@@ -68,13 +69,13 @@ theorem fallbackBenchmark_name_length (n k : ℕ) :
 
 /-- Both searched goals contain the full benchmark name. -/
 theorem fallbackBenchmark_goal_length (n k a : ℕ) :
-    let R := (dC cdeMenu).ret
+    let R := (dShared cdeMenu).ret
     let x := (ladder k cdeMenu, fallbackBenchmark n k)
     (n + 1) * ell k ≤ (queryJ R x a).encode.length ∧
       (n + 1) * ell k ≤ (queryY R x.swap a).encode.length := by
-  let R := (dC cdeMenu).ret
+  let R := (dShared cdeMenu).ret
   let x : Frame := (ladder k cdeMenu, fallbackBenchmark n k)
-  have hFree := (Arith.retFormula_frees .closed (dC cdeMenu).vf gsC cdeMenu).2
+  have hFree := (Arith.SelectorReturn.retFormula_frees gsC cdeMenu).2
   have hName := encode_many_ge (args := [name x.1, name x.2, Term.num a]) (j := 1)
     (fun l => Lob.Term.name_shift x.2 l 0) rfl hFree
   change (name x.2).encode.length ≤ (queryX R x a).encode.length at hName
@@ -95,9 +96,9 @@ private theorem fallback_budget (p : Bytes) (n k : ℕ) :
 
 /-- Section 3's explicit diagonal has no successful search at any positive budget. -/
 @[headline] theorem fallbackBenchmark_diagonal (k : ℕ) (hk : 0 < k) :
-    Coordinates (dC cdeMenu).closedI cdeMenu (ladder k cdeMenu)
+    Coordinates (dShared cdeMenu).closedI cdeMenu (ladder k cdeMenu)
       (fallbackBenchmark k k) b!"E" := by
-  let I := (dC cdeMenu).closedI
+  let I := (dShared cdeMenu).closedI
   let x : Frame := (ladder k cdeMenu, fallbackBenchmark k k)
   have hm : Installed.menugood cdeMenu = true := by decide
   have hGrow : k < (k + 1) * ell k := by
@@ -114,7 +115,7 @@ private theorem fallback_budget (p : Bytes) (n k : ℕ) :
     apply List.find?_eq_none.mpr
     intro w hw
     simp only [decide_eq_true_eq]
-    change I.decode x w ≠ some (queryJ (dC cdeMenu).ret x (Installed.aid a))
+    change I.decode x w ≠ some (queryJ (dShared cdeMenu).ret x (Installed.aid a))
     exact hNo x _ (fallbackBenchmark_goal_length k k (Installed.aid a)).1 w hw
   apply Prod.ext
   · change returnSet I cdeMenu x = {b!"E"}
@@ -156,16 +157,16 @@ private theorem fallback_budget (p : Bytes) (n k : ℕ) :
 
 /-- For each fixed fallback tree, the cooperation tests hit above a cutoff. -/
 @[headline] theorem fallbackBenchmark_tail (n : ℕ) :
-    ∃ K, ∀ k, K < k → Coordinates (dC cdeMenu).closedI cdeMenu (ladder k cdeMenu)
+    ∃ K, ∀ k, K < k → Coordinates (dShared cdeMenu).closedI cdeMenu (ladder k cdeMenu)
       (fallbackBenchmark n k) b!"C" := by
-  obtain ⟨K, _, _, _, hK⟩ := firstEligible_tail_dC (by decide) (fallback_first n)
+  obtain ⟨K, _, _, _, hK⟩ := firstEligible_tail_shared (by decide) (fallback_first n)
   have hC : act cdeMenu 1 = b!"C" := by decide
   exact ⟨K, fun k hk => by
     simpa only [templateFrame, hC, fallbackBenchmark] using (hK k hk).1⟩
 
 /-- A single cutoff cannot serve all the printed fallback trees in the family. -/
 theorem fallbackBenchmark_no_uniform_cutoff :
-    ¬ ∃ K, ∀ n k, K < k → Coordinates (dC cdeMenu).closedI cdeMenu (ladder k cdeMenu)
+    ¬ ∃ K, ∀ n k, K < k → Coordinates (dShared cdeMenu).closedI cdeMenu (ladder k cdeMenu)
       (fallbackBenchmark n k) b!"C" := by
   rintro ⟨K, hK⟩
   have h₁ := hK (K + 1) (K + 1) (by omega)

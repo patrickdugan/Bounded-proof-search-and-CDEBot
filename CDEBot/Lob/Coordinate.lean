@@ -1,10 +1,9 @@
 import CDEBot.Lob.Scan
 
 /-!
-# Positive coordination from accepted scans (M14)
+# Positive coordination from accepted scans
 
-Operational facts about the encounters of Phase 3, for any installation that rejects short
-words:
+These operational facts apply to any installation that rejects short words.
 
 * `ladderMap_print`: against the print of a root `node(k, a_i, leaf a_i, V)` whose fallback leaves
   come after position `i` (a recognized opponent, or any text the recognizer `good` accepts), the

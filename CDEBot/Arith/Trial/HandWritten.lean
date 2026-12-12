@@ -4,10 +4,9 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 
 /-!
-# M17a trial, approach C: hand-written Σ₁ definitions in the style of Foundation
+# Hand-written Σ₁ definitions for word operations
 
-The trial benchmark of M17a, written by hand in the style of Foundation's bootstrapping: every
-function is a function on an arbitrary model `V` of `IΣ₁`, defined from Foundation's division,
+The functions are defined on an arbitrary model `V` of `IΣ₁`, defined from Foundation's division,
 remainder, `exp` and `log` or by a primitive-recursion `PR.Construction`, with a Σ₁ graph written
 in Foundation's formula notation and a `Defined` proof.
 
@@ -488,7 +487,7 @@ theorem rdec_dec (n : V) : rdec (dec n) = n + 1 := by
 
 end Model
 
-/-! ## Agreement with the frozen definitions in ℕ
+/-! ## Agreement with the definitions in ℕ
 
 At `V = ℕ` the functions above use Foundation's division, remainder, subtraction and `exp`, which
 are defined by choice; the first lemmas identify them with Lean's operations on `ℕ`. -/

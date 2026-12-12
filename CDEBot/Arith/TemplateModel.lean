@@ -2,7 +2,7 @@ import CDEBot.Arith.RunModel
 import CDEBot.Arith.PrintModel
 
 /-!
-# The machine on printed words inside a model (M20d)
+# The machine on printed words inside a model
 
 The template principle: in a model of `IΣ₁` the instance machine reads a printed formula
 (`fPrintM`), with numeral codes in some of its free slots, exactly as it reads the encoding of a

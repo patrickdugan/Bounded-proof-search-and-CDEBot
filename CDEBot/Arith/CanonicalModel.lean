@@ -1,7 +1,7 @@
 import CDEBot.Arith.TemplateText
 
 /-!
-# The canonical guard fields in a model (M22a)
+# The canonical guard fields in a model
 
 The byte position of a delimiter may be nonstandard. The decimal contains no comma, and the
 fixed pieces preserve the identifier, action, and indentation.

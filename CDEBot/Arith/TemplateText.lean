@@ -3,7 +3,7 @@ import CDEBot.Arith.Template
 import CDEBot.Arith.TextFold
 
 /-!
-# Lines and decimal fields in model words (M22a)
+# Lines and decimal fields in model words
 -/
 
 namespace CDEBot.Arith.TextModel

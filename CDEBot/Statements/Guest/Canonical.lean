@@ -2,7 +2,7 @@ import CDEBot.Statements.Guest.Tree
 import CDEBot.Statements.Menu
 
 /-!
-# The canonical printer and parser of opponent trees (Appendix D, M3)
+# The canonical printer and parser of opponent trees (Appendix D)
 
 Fix the identifier `p` and the menu `A`. With `4j` leading spaces, the leaf, guard and else lines
 `r_j(a)`, `g_j(d, b)`, `e_j` have bodies `return a`,
@@ -10,10 +10,9 @@ Fix the identifier `p` and the menu `A`. With `4j` leading spaces, the leaf, gua
 Appendix G). The print of a tree `T` is the header `def p(opp_source):` followed by `E_1(T)`, each
 line with its final newline.
 
-The parser classifies a line as in the canonical mode of `normrows` in `definitions.py`: the
-indentation must be exactly `4j` spaces, a leaf label and a guard label must belong to the menu, and
-a guard budget must be a canonical decimal (`canonask`). The full parser `parseText` (`P_A`) checks
-UTF-8, splits at line feeds, validates the header and requires an empty final suffix.
+The parser requires exactly `4j` spaces of indentation, labels from the menu, and canonical
+decimal budgets (`canonask`). The full parser `parseText` (`P_A`) checks UTF-8, splits at line
+feeds, validates the header and requires an empty final suffix.
 
 ## Main results
 
@@ -46,7 +45,7 @@ def askSuffix : Bytes := b!"\"):"
 def askBody (p : Bytes) (d : ℕ) (b : Bytes) : Bytes :=
   askPrefix ++ (decimal d ++ (askMid p ++ (b ++ askSuffix)))
 
-/-- The query `opp(p.source) == b` of a guard (`other` in `definitions.py`). -/
+/-- The query `opp(p.source) == b` of a guard. -/
 def oppQuery (p b : Bytes) : Bytes := b!"opp(" ++ (p ++ (b!".source) == " ++ b))
 
 /-- The body of a classified line, without its indentation. -/
@@ -69,10 +68,10 @@ def print (p : Bytes) (T : Tree Bytes Bytes) : Bytes := unlines (header p :: bod
 
 /-! ## The line classifier -/
 
-/-- Space and tab (`white` in `definitions.py`). -/
+/-- Space and tab. -/
 def isBlank (c : UInt8) : Bool := c == 32 || c == 9
 
-/-- Read a canonical guard body: its budget and its label (`canonask` in `definitions.py`). -/
+/-- Read a canonical guard body: its budget and its label. -/
 def canonask (w p : Bytes) : Option (ℕ × Bytes) :=
   match stripPrefix askPrefix w with
   | none => none
@@ -108,15 +107,14 @@ def parseBody (p : Bytes) (m : List Bytes) (j : ℕ) (v : List Bytes) :
     Option (Tree Bytes Bytes × List Bytes) :=
   parse (classify p m) j v
 
-/-- The identifier of a header line (`headname` in `definitions.py`). -/
+/-- The identifier of a header line. -/
 def headname (line : Bytes) : Option Bytes :=
   match stripPrefix b!"def " line with
   | none => none
   | some r =>
     if r.drop (identPrefix r).length = b!"(opp_source):" then some (identPrefix r) else none
 
-/-- The full-consumption parser `P_A`: the identifier and the tree of a complete canonical print
-(`parsetree(w, m, 0)` in `definitions.py`, which returns the compiled tree `C_0(T)`). -/
+/-- Parse a complete canonical print into its source identifier and tree. -/
 def parseText (m : List Bytes) (t : Bytes) : Option (Bytes × Tree Bytes Bytes) :=
   if validtext t = true ∧ 3 ≤ (splitOn newline t).length ∧ (splitOn newline t).getLast? = some []
   then

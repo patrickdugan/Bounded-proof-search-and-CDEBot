@@ -1,7 +1,7 @@
 import CDEBot.Arith.Graph
 
 /-!
-# The definitional extension by the ground symbols (M17b, Appendix B)
+# The definitional extension by the ground symbols (Appendix B)
 
 Let `gs` be a graph provider (`Claims.GraphProvider`). In every model `M` of PA its laws give:
 
@@ -10,8 +10,7 @@ Let `gs` be a graph provider (`Claims.GraphProvider`). In every model `M` of PA 
 * from the numeral law and single-valuedness, these functions take the standard values at
   numerals, so a ground term denotes the numeral of its standard value (`tval_ground`).
 
-With the value-graph semantics of `Graph.lean`, soundness and completeness then give the two
-frozen statements of M17b:
+Soundness and completeness for the value-graph semantics of `Graph.lean` give two conclusions.
 
 * `valueGraphUnique`: PA proves `∃!v D_S(v)` for every ground term `S`;
 * `translation15`: PA proves the translation identity (15), `(F[S/x])° ↔ F°[n̄/x]` with
@@ -261,12 +260,12 @@ theorem tval_ground (hP : GraphProvider gs) :
 
 end Provider
 
-/-! ## The two statements of M17b -/
+/-! ## Ground uniqueness and the translation identity -/
 
 theorem ground_iff {S : Term} : S.ground = true ↔ S.scope = 0 ∧ S.noParam = true := by
   simp [Term.ground]
 
-/-- **PA proves `∃!v D_S(v)`** for the value graph of every ground term (M17b). -/
+/-- **PA proves `∃!v D_S(v)`** for the value graph of every ground term. -/
 @[headline] theorem valueGraphUnique : ValueGraphUnique := by
   intro gs hP S hS
   obtain ⟨hsc, hnp⟩ := ground_iff.mp hS
@@ -284,7 +283,7 @@ theorem ground_iff {S : Term} : S.ground = true ↔ S.scope = 0 ∧ S.noParam = 
     simp only [sat, sat_graph hR S hnp, tval, cons_zero, cons_succ]
     exact ⟨_, rfl, fun x' hx' => by rw [hx', tval_of_scope_zero _ hsc]⟩
 
-/-- **The translation identity (15)** (M17b): `PA ⊢ (F[S/x])° ↔ F°[n̄/x]` for a formula `F` in
+/-- **The translation identity (15)**: `PA ⊢ (F[S/x])° ↔ F°[n̄/x]` for a formula `F` in
 the slot `x` and a ground term `S` with value `n`. -/
 @[headline] theorem translation15 : Translation15 := by
   intro gs hP F S hF hFp hS

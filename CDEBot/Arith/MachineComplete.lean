@@ -1,7 +1,7 @@
 import CDEBot.Arith.Machine
 
 /-!
-# The reading machine accepts exactly the encodings (M18)
+# The reading machine accepts exactly the encodings
 
 * `lang_of_accepts` (completeness): a word the machine of `Arith/Machine.lean` accepts encodes a
   formula. With `run_formula` (soundness) this gives `accepts_iff`.

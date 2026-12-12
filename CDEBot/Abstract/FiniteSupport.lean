@@ -3,7 +3,7 @@ import CDEBot.Abstract.Returns
 import CDEBot.Abstract.Names
 
 /-!
-# Effective finite support (M11)
+# Effective finite support
 
 For a single-end installation the ladder's scan accepts at most one partner per word: an accepted
 word decodes to the joint query `J_a(s_k, t)`, and the return formula `R` mentions the partner

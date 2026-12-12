@@ -1,7 +1,8 @@
 import CDEBot.Install.Benchmarks
+import CDEBot.Install.SharedReturn
 
 /-!
-# The budget-one outcomes (M23, Appendix D)
+# The budget-one outcomes (Appendix D)
 
 At budget one the ladder's scans exhaust their words and the printed opponent takes its
 fallback branch. The proof uses the word-length bound before any arithmetic formula is read.
@@ -59,7 +60,7 @@ private theorem tree_defaults_one {I : Installation} {m : List Bytes} {p a b : B
 /-- **Appendix D**. At budget one the two concrete checkers yield `(E, D)` against `DU`
 and `(E, E)` against `EU`. -/
 @[headline] theorem budget_one :
-    ∀ I ∈ [(dC cdeMenu).closedI, (dC cdeMenu).contextualI],
+    ∀ I ∈ [(dShared cdeMenu).closedI, (dC cdeMenu).contextualI],
       Out I cdeMenu (ladder 1 cdeMenu) (du b!"DU" 1) = ({b!"E"}, {b!"D"}) ∧
       Out I cdeMenu (ladder 1 cdeMenu) (eu b!"EU" 1) = ({b!"E"}, {b!"E"}) := by
   intro I hI
@@ -78,7 +79,7 @@ and `(E, E)` against `EU`. -/
 
 /-- The budget-one row of the manuscript's ordinary-ladder CUPOD proposition. -/
 @[headline] theorem cupod_budget_one :
-    Out (dC cdeMenu).closedI cdeMenu (ladder 1 cdeMenu) (cu b!"CU" 1) =
+    Out (dShared cdeMenu).closedI cdeMenu (ladder 1 cdeMenu) (cu b!"CU" 1) =
       ({b!"E"}, {b!"C"}) := by
   have hm : Installed.menugood cdeMenu = true := by decide
   have hp : Printed b!"CU" cdeMenu (.node 1 b!"D" (.leaf b!"D") (.leaf b!"C")) :=
@@ -88,7 +89,7 @@ and `(E, E)` against `EU`. -/
 /-- The two searches in a literal encounter find shortest words with logarithmic lengths
 and the players return the same action. -/
 def LiteralEncounter (t : Bytes) (a : Bytes) (k c C : ℕ) : Prop :=
-  let d := dC cdeMenu
+  let d := dShared cdeMenu
   let x : Frame := (ladder k cdeMenu, t)
   Coordinates d.closedI cdeMenu x.1 x.2 a ∧
     ∃ w v,
@@ -97,18 +98,18 @@ def LiteralEncounter (t : Bytes) (a : Bytes) (k c C : ℕ) : Prop :=
       ell k ≤ c * w.length ∧ w.length ≤ C * ell k ∧
       ell k ≤ c * v.length ∧ v.length ≤ C * ell k
 
-/-- Theorem 1.4 for the closed ordinary installation. One cutoff covers the two literal
+/-- Theorem 1.4 for the shared return predicate. One cutoff covers the two literal
 encounters and all four shortest-word estimates. -/
 @[headline] theorem cdebot_literal :
     (∃ K c₁ C₁ c₂ C₂ : ℕ, 0 < c₁ ∧ 0 < c₂ ∧ ∀ k, K < k →
       LiteralEncounter (du b!"DU" k) b!"C" k c₁ C₁ ∧
       LiteralEncounter (eu b!"EU" k) b!"D" k c₂ C₂) ∧
-    Out (dC cdeMenu).closedI cdeMenu (ladder 1 cdeMenu) (du b!"DU" 1) = ({b!"E"}, {b!"D"}) ∧
-    Out (dC cdeMenu).closedI cdeMenu (ladder 1 cdeMenu) (eu b!"EU" 1) = ({b!"E"}, {b!"E"}) := by
+    Out (dShared cdeMenu).closedI cdeMenu (ladder 1 cdeMenu) (du b!"DU" 1) = ({b!"E"}, {b!"D"}) ∧
+    Out (dShared cdeMenu).closedI cdeMenu (ladder 1 cdeMenu) (eu b!"EU" 1) = ({b!"E"}, {b!"E"}) := by
   have hm : Installed.menugood cdeMenu = true := by decide
-  obtain ⟨K₁, c₁, C₁, hc₁, ht₁⟩ := firstEligible_tail_dC hm
+  obtain ⟨K₁, c₁, C₁, hc₁, ht₁⟩ := firstEligible_tail_shared hm
     (Lob.FirstEligible.ofRecognized hm (recognized_du (by decide : validid b!"DU" cdeMenu = true)))
-  obtain ⟨K₂, c₂, C₂, hc₂, ht₂⟩ := firstEligible_tail_dC hm
+  obtain ⟨K₂, c₂, C₂, hc₂, ht₂⟩ := firstEligible_tail_shared hm
     (Lob.FirstEligible.ofRecognized hm (recognized_eu (by decide : validid b!"EU" cdeMenu = true)))
   refine ⟨⟨max K₁ K₂, c₁, C₁, c₂, C₂, hc₁, hc₂, fun k hk => ?_⟩,
     budget_one _ List.mem_cons_self⟩

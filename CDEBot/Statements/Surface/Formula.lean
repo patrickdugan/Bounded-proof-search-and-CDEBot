@@ -1,7 +1,7 @@
 import CDEBot.Statements.Surface.Name
 
 /-!
-# Surface formulas and their syntax operations (Appendix B, M4)
+# Surface formulas and their syntax operations (Appendix B)
 
 Formulas have the eight tags of Appendix B in order: equality, strict order, falsity, implication,
 conjunction, disjunction, universal and existential quantification (wire tags `0` to `7`).
@@ -9,16 +9,15 @@ Variables are de Bruijn indices: index `0` is the innermost binder, and an index
 number of enclosing binders is free. A formula may also be a template argument `param j`
 (`?j.`), inside the body of a payload declaration.
 
-`definitions.py` implements every substitution on syntax (`shift`, `plug`, `subst`, `many`) by one
+The substitution operations on syntax (`shift`, `plug`, `subst`, `many`) use one
 traversal that replaces variables and template arguments and counts the binders passed. Terms
 contain no binders, so each of these is an instance of a simultaneous replacement `Term.bind` on
 terms and `Formula.bind` on formulas, which passes the current binder depth to the replacement.
 
 ## Main definitions
 
-* `Term.shift`, `Formula.shift`, `Formula.plug`, `Formula.subst` (with its three modes),
-  `Formula.many`, `Formula.general`, `Formula.instantiate` (`instance`): the operations of
-  `definitions.py`.
+* `Term.shift`, `Formula.shift`, `Formula.plug`, `Formula.subst`, `Formula.many`, `Formula.general`,
+  and `Formula.instantiate` implement shifting, substitution, and instantiation.
 * `Formula.frees`, `Formula.scope`: freeness test and number of free slots.
 * `Formula.lower`: the classical lowering of `<, ∧, ∨, ∃` to the ordinary signature.
 * `Term.numer`: the partial inverse of the Horner numerals `num`.
@@ -193,7 +192,7 @@ def substVar (index : ℕ) (term : Term) (mode : ℕ) (n q : ℕ) : Term :=
   else if mode = 1 ∧ n + index < q then .var (q - 1)
   else .var q
 
-/-- `subst(t, index, term, mode, 0)` of `definitions.py`. -/
+/-- Substitute a term into a formula at binder depth zero. -/
 def subst (index : ℕ) (term : Term) (mode : ℕ) (f : Formula) : Formula :=
   f.bind (substVar index term mode) (fun _ j => .param j) (fun _ j => param j) 0
 

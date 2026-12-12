@@ -1,7 +1,7 @@
 import CDEBot.Arith.Equality
 
 /-!
-# Foundation's formulas as surface formulas (M19)
+# Foundation's formulas as surface formulas
 
 The translation `tr2 e φ` of a formula of `ℒₒᵣ` into the ordinary surface signature, together with
 the translation of its negation (`tr2_neg`). Bound variables keep their de Bruijn indices; a free

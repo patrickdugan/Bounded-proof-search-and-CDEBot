@@ -1,7 +1,7 @@
 import CDEBot.Arith.Return
 
 /-!
-# Functionality of the return predicate in PA (M21d)
+# Functionality of the return predicate in PA
 
 Two accepting step counts are comparable in a model of PA. The run has already reached the
 first halt at the smaller count, and a halt is absorbing for the remaining steps.

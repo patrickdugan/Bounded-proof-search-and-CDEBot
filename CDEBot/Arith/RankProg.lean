@@ -2,7 +2,7 @@ import CDEBot.Arith.LadderProg
 import CDEBot.Statements.Words
 
 /-!
-# The shortlex scan word (M21b)
+# The shortlex scan word
 
 `rankwordP` finds the length class of a rank and prints its digits in the fixed printable alphabet.
 -/

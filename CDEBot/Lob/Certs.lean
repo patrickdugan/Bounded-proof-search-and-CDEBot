@@ -2,7 +2,7 @@ import CDEBot.Lob.Length
 import CDEBot.Abstract.Checker
 
 /-!
-# Certificate printers decode to their ends (M13)
+# Certificate printers decode to their ends
 
 The closed checker accepts each certificate printer of `Claims/Calculus.lean` at the expected end:
 

@@ -2,7 +2,7 @@ import CDEBot.Lob.Syntax
 import CDEBot.Meta.Headline
 
 /-!
-# The length calculus (M13)
+# The length calculus
 
 The external parts of Appendix B.2:
 

@@ -2,7 +2,7 @@ import CDEBot.Arith.TemplatePA
 import CDEBot.Arith.TemplateParse
 
 /-!
-# The range of a fixed opponent template in PA (M22a)
+# The range of a fixed opponent template in PA
 -/
 
 namespace CDEBot.Arith

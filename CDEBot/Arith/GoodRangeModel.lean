@@ -2,7 +2,7 @@ import CDEBot.Arith.GoodModel
 import CDEBot.Arith.TemplateRange
 
 /-!
-# Return labels in a recognized opponent's model stack (M22b)
+# Return labels in a recognized opponent's model stack
 
 The guard-query rewrite leaves every leaf unchanged. The root leaf admits the selected label,
 and each fallback leaf must be in the strict suffix of the menu tested by `good`.

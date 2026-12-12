@@ -1,7 +1,7 @@
 import CDEBot.Arith.JointTemplate
 
 /-!
-# The contextual template with budget and source slots (M22b)
+# The contextual template with budget and source slots
 
 The ladder name is shifted under the universal source binder. Substituting a budget numeral
 leaves the source variable bound and produces the exact instance required by `ContextualGoal`.

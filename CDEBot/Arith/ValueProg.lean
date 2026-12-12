@@ -3,7 +3,7 @@ import CDEBot.Arith.BetaProg
 import CDEBot.Arith.EntryModel
 
 /-!
-# Ground evaluation of surface terms (M21b)
+# Ground evaluation of surface terms
 
 An entry of the table stores the position after a term and its value. The tags for the eight
 ground operations use the same programs and arithmetic functions as the concrete registry.
@@ -503,7 +503,7 @@ theorem numcodeM_value : ∀ n : V, IsValueBlock (InstProg.numcodeM n) n := by
     have hB := addBlock hmul h₁
     simpa only [h] using hB
 
-/-! The remaining term symbols (M24). Each block lemma has the shape in which the printer
+/-! Evaluation of the extended term symbols. Each block lemma has the shape in which the printer
 `tPrintM` writes the term: the tag, then the argument blocks. -/
 
 /-- The term `0`. -/
@@ -564,7 +564,7 @@ theorem IsValueBlock.beta {u a : V} (h : IsValueBlock u a) :
     intro p T w hb
     simp [valueStepP, byteAt, byteM_eval, hb])
 
-/-- The ground evaluator from M21b in an arbitrary model. -/
+/-- The ground evaluator in an arbitrary model. -/
 noncomputable def tevalM (u : V) : V := tevalP.eval ![u]
 
 theorem IsValueBlock.teval {u a : V} (h : IsValueBlock u a) : tevalM u = a := by

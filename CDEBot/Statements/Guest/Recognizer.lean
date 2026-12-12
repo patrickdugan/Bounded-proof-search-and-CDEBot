@@ -2,10 +2,9 @@ import CDEBot.Statements.Guest.Comb
 import CDEBot.Statements.Guest.Literal
 
 /-!
-# The ladder print and the recognizers `lad`, `head`, `β` and `good` (Section 9.1, M3)
+# The ladder print and the recognizers `lad`, `head`, `β` and `good` (Section 9.1)
 
-The priority program `L_k` is printed by `ladder` (`ladder_source` in Appendix G, `ladder` in
-`definitions.py`). Section 9.1 defines three readers on finite syntax:
+The priority program `L_k` is printed by `ladder`. Three readers inspect the source syntax.
 
 * `lad(s)` decodes the candidate menu and budget of a ladder and checks them by exact reprinting
   (`ladread`);
@@ -84,7 +83,7 @@ decreasing_by
   simp only [List.length_drop, List.length_cons] at this ⊢
   omega
 
-/-- `lad(s)`: the budget and menu of an exact ladder print (`ladread` in `definitions.py`). -/
+/-- `lad(s)`: the budget and menu of an exact ladder print. -/
 def ladread (w : Bytes) : Option (ℕ × List Bytes) :=
   match splitOn newline w with
   | [_, row, _, _, _, line, _, _, _] =>
@@ -129,7 +128,7 @@ def beta (w : Bytes) : ℕ :=
   | some (k, _) => k
   | none => (head w).getD 0
 
-/-- `β` on sentinel codes, as `beta` in `definitions.py`. -/
+/-- The budget reader on sentinel codes. -/
 def betaCode (s : ℕ) : ℕ :=
   match decodeWord s with
   | some w => beta w
@@ -148,7 +147,7 @@ def good (m : List Bytes) (i k : ℕ) (t : Bytes) : Bool :=
     | _ => false
   else false
 
-/-- The recognizer on codes, as `good(mc, i, k, t)` in `definitions.py`. -/
+/-- The opponent recognizer on menu, priority, budget and source codes. -/
 def goodCode (mc i k t : ℕ) : Bool :=
   match Installed.getmenu mc, decodeWord t with
   | some m, some w => good m i k w

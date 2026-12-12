@@ -1,7 +1,7 @@
 import CDEBot.Arith.Semantics
 
 /-!
-# Value graphs and the graph translation in a model (M17b)
+# Value graphs and the graph translation in a model
 
 Let `o` interpret the eight ground symbols in `M` by the functions whose graphs are the registry
 entries (`Realizes o gs`). Then the value graph `D_t(v)` of Appendix B holds exactly at the value

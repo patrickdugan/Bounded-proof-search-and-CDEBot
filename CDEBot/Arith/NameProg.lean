@@ -4,7 +4,7 @@ import CDEBot.Arith.ValueProg
 import CDEBot.Statements.Surface.Name
 
 /-!
-# The naming fold as a program (M21b)
+# The naming fold as a program
 
 The program reads successive maximal runs of digits or nondigits. A canonical decimal run is
 encoded as a decimal-printing term, and all other runs are encoded as numerals of their word codes.
@@ -243,7 +243,7 @@ private theorem nameStateM_inv (w : V) (hw : IsWord w) :
       rw [hp]
       exact ⟨hB, hb, heq, hval.cat (nameChunk_value (π₁ run))⟩
 
-/-- The naming program of M21b in any model of arithmetic. -/
+/-- The naming program in any model of arithmetic. -/
 noncomputable def nameM (w : V) : V := nameP.eval ![w]
 
 theorem nameM_value {w : V} (hw : IsWord w) : IsValueBlock (nameM w) w := by

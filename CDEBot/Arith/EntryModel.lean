@@ -2,7 +2,7 @@ import CDEBot.Arith.NodeModel
 import CDEBot.Arith.TableTransport
 
 /-!
-# Entries of printed nodes inside a model (M20e)
+# Entries of printed nodes inside a model
 
 In every model of `IΣ₁`, the entry of the checker table at a node word that a certificate scheme
 prints is computed once for each kind of node. The tag, the fields and the children are read off
@@ -272,7 +272,21 @@ theorem entry_leaf {W u a r f y : V} (hWu : HasAt W u a)
     nthM a (tabM (f + 1) ⟪W, r⟫) = ⟪a + wlen u, y⟫ + 1 := by
   exact leaf_transport hWu ((add_le_add_iff_right 1).mpr hf) h
 
-/-- **The entry of a modus ponens node word.** -/
+/-- The entry of a modus ponens node with a model-valued conclusion code. -/
+theorem entry_mp_code {W r f a H F u v : V} (hF : IsWord F) (hAccept : acceptM F ≠ 0)
+    (hClosed : instM F 0 = F) (hu : IsWord u) (hv : IsWord v)
+    (hW : HasAt W (mpWordM F u v) a) (hf : wlen (mpWordM F u v) ≤ f)
+    (ihu : ∀ a' f', HasAt W u a' → wlen u ≤ f' →
+      nthM a' (tabM (f' + 1) ⟪W, r⟫) = ⟪a' + wlen u, impM H F⟫ + 1)
+    (ihv : ∀ a' f', HasAt W v a' → wlen v ≤ f' →
+      nthM a' (tabM (f' + 1) ⟪W, r⟫) = ⟪a' + wlen v, H⟫ + 1) :
+    nthM a (tabM (f + 1) ⟪W, r⟫) = ⟪a + wlen (mpWordM F u v), F⟫ + 1 := by
+  obtain ⟨htag, t, hend, hWu, hWv, hq⟩ := mp_window hF hu hv hW
+  obtain ⟨f', rfl, hfu, hfv⟩ := mp_fuel hu hv hf
+  rw [← hq]
+  exact mp_node_code hAccept hClosed htag hend (ihu _ _ hWu hfu) (ihv _ _ hWv hfv)
+
+/-- The entry of a modus ponens node specialized at a budget. -/
 theorem entry_mp {W r f a k u v : V} {H F : Formula} (hF : F.noParam = true) (hs : F.scope ≤ 1)
     (hu : IsWord u) (hv : IsWord v) (hW : HasAt W (mpWordM (atM F k) u v) a)
     (hf : wlen (mpWordM (atM F k) u v) ≤ f)
@@ -281,12 +295,24 @@ theorem entry_mp {W r f a k u v : V} {H F : Formula} (hF : F.noParam = true) (hs
     (ihv : ∀ a' f', HasAt W v a' → wlen v ≤ f' →
       nthM a' (tabM (f' + 1) ⟪W, r⟫) = ⟪a' + wlen v, atM H k⟫ + 1) :
     nthM a (tabM (f + 1) ⟪W, r⟫) = ⟪a + wlen (mpWordM (atM F k) u v), atM F k⟫ + 1 := by
-  obtain ⟨htag, t, hend, hWu, hWv, hq⟩ := mp_window (isWord_atM F k) hu hv hW
-  obtain ⟨f', rfl, hfu, hfv⟩ := mp_fuel hu hv hf
-  rw [← hq]
-  exact mp_node hF hs htag hend (ihu _ _ hWu hfu) (ihv _ _ hWv hfv)
+  exact entry_mp_code (isWord_atM F k) (by rw [acceptM_atM hF]; exact _root_.one_ne_zero)
+    (instM_atM_zero hF hs k) hu hv hW hf ihu ihv
 
-/-- **The entry of a specialization node word.** -/
+/-- The entry of a specialization node with a model-valued conclusion code. -/
+theorem entry_spec_code {W r f a E F n u : V} (hF : IsWord F) (hAccept : acceptM F ≠ 0)
+    (hClosed : instM F 0 = F) (hE : byteM E 0 = 54)
+    (hn : IsWord n) (hNum : numerM n ≠ 0)
+    (hInst : instM (sliceM E 1 (wlen E)) (numerM n - 1) = F)
+    (hu : IsWord u) (hW : HasAt W (specWordM F n u) a) (hf : wlen (specWordM F n u) ≤ f)
+    (ihu : ∀ a' f', HasAt W u a' → wlen u ≤ f' →
+      nthM a' (tabM (f' + 1) ⟪W, r⟫) = ⟪a' + wlen u, E⟫ + 1) :
+    nthM a (tabM (f + 1) ⟪W, r⟫) = ⟪a + wlen (specWordM F n u), F⟫ + 1 := by
+  obtain ⟨htag, t, t', hend, hnum, hWu, hq⟩ := spec_window hF hn hu hW
+  obtain ⟨f', rfl, hfu⟩ := spec_fuel hu hf
+  rw [← hq]
+  exact spec_node_code hAccept hClosed htag hend hnum hNum (ihu _ _ hWu hfu) hE hInst
+
+/-- The entry of a specialization node at the same numeral as its child's instance. -/
 theorem entry_spec {W r f a k u : V} {H : Formula} (hH : H.noParam = true)
     (hs : (H.instantiate (.var 0)).scope ≤ 1) (hu : IsWord u)
     (hW : HasAt W (specWordM (atM (H.instantiate (.var 0)) k) (numcodeM k) u) a)
@@ -296,11 +322,23 @@ theorem entry_spec {W r f a k u : V} {H : Formula} (hH : H.noParam = true)
     nthM a (tabM (f + 1) ⟪W, r⟫) =
       ⟪a + wlen (specWordM (atM (H.instantiate (.var 0)) k) (numcodeM k) u),
         atM (H.instantiate (.var 0)) k⟫ + 1 := by
-  obtain ⟨htag, t, t', hend, hnum, hWu, hq⟩ :=
-    spec_window (isWord_atM _ k) (isWord_numcodeM k) hu hW
-  obtain ⟨f', rfl, hfu⟩ := spec_fuel hu hf
-  rw [← hq]
-  exact spec_node hH hs htag hend hnum (ihu _ _ hWu hfu)
+  have hHi := Lob.Formula.noParam_instantiate hH (show (Term.var 0).noParam = true from rfl)
+  refine entry_spec_code (isWord_atM _ k) (by rw [acceptM_atM hHi]; exact _root_.one_ne_zero)
+    (instM_atM_zero hHi hs k) (byteM_atM_all H k) (isWord_numcodeM k)
+    (numerM_numcodeM_ne_zero k) ?_ hu hW hf ihu
+  rw [sliceM_atM_all]
+  exact instM_specBody k _ (numerM_spec (numerM_numcodeM_ne_zero k)) (fNoParam_of_noParam hH)
+
+/-- The entry of a comparison of two model-valued numeral codes. -/
+theorem entry_cmp_code {W r f a F X Y : V} (hF : IsWord F) (hX : IsWord X) (hY : IsWord Y)
+    (hAccept : acceptM F ≠ 0) (hClosed : instM F 0 = F)
+    (hx : numerM X ≠ 0) (hy : numerM Y ≠ 0) (hlt : numerM X - 1 < numerM Y - 1)
+    (hEnd : F = wcat (wordnum b!"1" : V) (wcat X Y)) (hW : HasAt W (cmpWordM F X Y) a) :
+    nthM a (tabM (f + 1) ⟪W, r⟫) = ⟪a + wlen (cmpWordM F X Y), F⟫ + 1 := by
+  obtain ⟨htag, t, t', hend, hFirst, hSecond⟩ := cmp_window hF hX hY hW
+  rw [nthM_tabM_succ_node hend (by rw [htag]; norm_num) (by rw [htag]; norm_num) hAccept hClosed,
+    htag, dispM_51]
+  exact b51P_fwd hFirst hSecond hx hy hlt hEnd
 
 /-- **The entry of a comparison node word.** It has no children, so it needs no fuel. -/
 theorem entry_cmp {W r f a k : V} {j : ℕ} (hjk : (j : V) < k)

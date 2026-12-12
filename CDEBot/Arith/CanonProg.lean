@@ -1,7 +1,7 @@
 import CDEBot.Arith.MenuProg
 
 /-!
-# The canonical line classifier as programs (M21a)
+# The canonical line classifier as programs
 
 The canonical prints of guarded trees (`Guest/Canonical.lean`) are read line by line: the header
 gives the identifier (`headname`), and each body line is classified as a leaf, a guard or an

@@ -2,7 +2,7 @@ import CDEBot.Statements.Guest.Canonical
 import Mathlib.Data.List.Nodup
 
 /-!
-# The fallback combs of Section 8 (M3)
+# The fallback combs of Section 8
 
 Fix `i < r`. For a bit string `u`, the fallback comb `T_u` is defined by: `T_ε` is a leaf
 returning `a_r`; `T_{bv}` is a guard node whose positive arm returns `a_r` and whose negative arm

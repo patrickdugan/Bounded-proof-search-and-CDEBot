@@ -70,6 +70,35 @@ theorem finite_selection_model (q : Rule) (hValid : (language gsC).valid q = tru
   exact fixed_trial_response graphProvider_gsC concreteOps_gsC (j : M) k u v hu hv w hRank
     (fun raw => (SelectorGuard.testP_iff_encoded k u v raw).mp)
 
+/-- Bounded words for the literal joint target and the selector's individual target
+give both returns at an applicable fixed rule. -/
+theorem finite_selection_returns_of_checks (q : Rule) (hValid : (language gsC).valid q = true)
+    (k v joint individual : M) (hv : TrialC.IsWord v) (hk : (q.encode.length : M) ≤ k)
+    (hGuard : sat (provOps M gsC) (cons v (cons (sourceM k) (cons k (fun _ => 0)))) q.guard)
+    (hjL : TrialC.wlen joint ≤ k) (hiL : TrialC.wlen individual ≤ k)
+    (hJoint : (CertProg.checkCP false (TrProg.gsCode gsC)).eval
+      ![(wordnum (Verifier.verifier false gsC).encode : M), joint,
+        GoalProg.queryJP.eval ![(wordnum (retFormula gsC).encode : M), pair (sourceM k) v,
+          (q.action.id : M)]] = 1)
+    (hIndividual : (CertProg.checkCP false (TrProg.gsCode gsC)).eval
+      ![(wordnum (Verifier.verifier false gsC).encode : M), individual,
+        SelectorLanguage.targetP.eval ![(wordnum (retFormula gsC).encode : M), sourceM k, v,
+          (q.action.id : M)]] = 1) :
+    sat (provOps M gsC) (envM [sourceM k, v, (q.action.id : M)]) (retFormula gsC) ∧
+      sat (provOps M gsC) (envM [v, sourceM k, (q.action.id : M)]) (retFormula gsC) := by
+  let u := sourceM k
+  let vf := (wordnum (Verifier.verifier false gsC).encode : M)
+  let code := (wordnum (retFormula gsC).encode : M)
+  let goal := GoalProg.queryJP.eval ![code, pair u v, (q.action.id : M)]
+  have hu : TrialC.IsWord u := TrialC.isWord_wcat (TrialC.isWord_cast (V := M) _).1
+    (TrialC.isWord_wcat (decimal_word k).1 (TrialC.isWord_cast (V := M) _).1)
+  have hScan := (BoundedSearch.scanP_hit (TrProg.gsCode gsC) k vf goal).mpr ⟨joint, hjL, hJoint⟩
+  have hHit := (SelectorLanguage.sat_individualHit_iff graphProvider_gsC concreteOps_gsC
+    (retFormula gsC) q.action k u v).mpr ⟨individual, hiL, hIndividual⟩
+  exact ⟨finite_selection_model q hValid k v hv hk hScan hGuard hHit,
+    SelectorLanguage.response_of_model_check graphProvider_gsC concreteOps_gsC (retFormula_scope gsC)
+      hValid k u v individual hu hv hGuard hiL hIndividual⟩
+
 end Model
 
 private def selectorSourceAt (k : Term) : Term :=
@@ -134,7 +163,7 @@ theorem sat_jointHitFormula {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 
   sat_jointScan (provOps M gsC) (TrProg.gsCode gsC) (wordnum (retFormula gsC).encode)
     (wordnum (Verifier.verifier false gsC).encode) a k u v
 
-private theorem guard_scope {g : Formula} (h : guardShape g = true) : g.scope ≤ 3 := by
+theorem guard_scope {g : Formula} (h : guardShape g = true) : g.scope ≤ 3 := by
   have hTerm : ∀ t : Term, guardTerm t = true → t.scope ≤ 3 := by
     intro t
     induction t <;> simp_all [guardTerm, Term.scope, Bool.and_eq_true]
@@ -166,10 +195,10 @@ private theorem unary_positive_shape (f : Fn 1) :
   simp only [Formula.scope, Term.scope]
   omega
 
-private theorem sourcePredicate_shape : SelectorLanguage.sourcePredicate.noParam = true ∧
+theorem sourcePredicate_shape : SelectorLanguage.sourcePredicate.noParam = true ∧
     SelectorLanguage.sourcePredicate.scope ≤ 1 := unary_positive_shape InstProg.wordTestP
 
-private theorem individualHit_shape_of (L : Guest.Selector.Language) (a : Action)
+theorem individualHit_shape_of (L : Guest.Selector.Language) (a : Action)
     (hTN : L.targetGraph.noParam = true) (hTS : L.targetGraph.scope ≤ 5)
     (hVN : L.verifier.noParam = true) (hVS : L.verifier.scope ≤ 2) :
     (L.individualHit a).noParam = true ∧ (L.individualHit a).scope ≤ 3 := by
@@ -188,7 +217,7 @@ private theorem individualHit_shape_of (L : Guest.Selector.Language) (a : Action
   change (max 5 (max (T.many args).scope (vf.many [.var 1, .var 0]).scope)) - 1 - 1 ≤ 3
   omega
 
-private theorem individualHit_shape (a : Action) :
+theorem individualHit_shape (a : Action) :
     ((language gsC).individualHit a).noParam = true ∧ ((language gsC).individualHit a).scope ≤ 3 :=
   individualHit_shape_of (language gsC) a (graphOf_props SelectorLanguage.targetP.graph).2.1
     (graphOf_props SelectorLanguage.targetP.graph).2.2 (Verifier.verifier_noParam false gsC)

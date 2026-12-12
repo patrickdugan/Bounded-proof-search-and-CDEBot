@@ -1,7 +1,7 @@
 import CDEBot.Lob.Contextual
 
 /-!
-# Contextual sections and the fixed-endpoint comparison (M15)
+# Contextual sections and the fixed-endpoint comparison
 
 * **Section 9.3**: no common tail carries closed certificates within budget of the joint queries
   for all combs at once. The closed checker ignores the frame, so such certificates would give an

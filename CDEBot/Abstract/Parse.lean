@@ -1,7 +1,7 @@
 import CDEBot.Statements
 
 /-!
-# What the source parsers accept (M7)
+# What the source parsers accept
 
 Two facts about the syntax view `treeview` of Section 4 that the return-label analysis uses:
 

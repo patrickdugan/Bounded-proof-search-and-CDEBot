@@ -3,7 +3,7 @@ import CDEBot.Arith.TemplateText
 import Mathlib.Data.List.TakeWhile
 
 /-!
-# Naming across a run boundary (M22a)
+# Naming across a run boundary
 
 The naming step reads a model-length decimal run as one chunk. Fixed neighboring runs use the
 same boundary calculation.

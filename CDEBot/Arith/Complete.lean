@@ -2,7 +2,7 @@ import CDEBot.Arith.Simulate
 import CDEBot.Arith.Encode
 
 /-!
-# Completeness of the payload calculus for PA (M19)
+# Completeness of the payload calculus for PA
 
 Every sentence that PA proves has a derivable translation, so the lowering of every surface
 sentence that PA proves is the end of an accepted payload (`payload_of_paThm`); with soundness
