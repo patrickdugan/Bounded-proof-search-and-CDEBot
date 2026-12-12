@@ -1,18 +1,33 @@
-name = "Bounded proof search and CDEBot"
+name = "CDEBot"
 version = "0.1.0"
-keywords = ["math"]
-defaultTargets = ["«Bounded proof search and CDEBot»"]
+keywords = ["math", "logic", "game theory", "provability"]
+defaultTargets = ["CDEBot"]
+# Project files are plain (no `module` header). Mathlib marks itself as designed for the module
+# system, so without this Lake warns on every plain file that imports it.
+allowNonModules = true
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
 relaxedAutoImplicit = false
-weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
 
+# The toolchain, Mathlib and Foundation must move together: Foundation pins its own Mathlib.
+# Foundation at the commit below pins Lean and Mathlib v4.36.0.
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.37.0-rc2"
+rev = "v4.36.0"
 
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "175a8c13eef6b4f768821cda0b9c1d6c344ae8ff"
+
+# One library. `CDEBot.lean` imports every file except `CDEBot/Audit.lean`, which imports it
+# and checks the axioms of every `@[headline]` declaration. The second glob builds both.
 [[lean_lib]]
-name = "«Bounded proof search and CDEBot»"
+name = "CDEBot"
+globs = ["CDEBot", "CDEBot.+"]
