@@ -1,14 +1,14 @@
-import CDEBot.Abstract.Protection
+import CDEBot.Abstract.Search
 import CDEBot.Abstract.Returns
 
 /-!
 # Runs of printed trees
 
-Every guard of a printed tree is a bounded scan, so the run of a printed tree halts at one of its
-leaves against every argument (`returns_print`). A guard of identifier `p` with label `b` asks the
-goal `Y_b`: by soundness an accepting word certifies that the partner returns `b` against the
-tree. On the combs this gives the outcome `(a_r, a_r)` whenever the ladder defaults
-(`coordinates_comb`).
+Every guard of a printed tree is a bounded scan. A scan takes its success continuation exactly
+when some searched word passes its trial (`path_scan_any`). When every test of a canonical print
+misses, the run follows the failure branches and returns the failure leaf
+(`returnSet_print_exhausted`). A guard of a valid identifier `p` with label `b` asks the goal
+`Y_b`, which says that the partner returns `b` against the tree (`eventgoal_opp`).
 -/
 
 namespace CDEBot.Abstract
@@ -61,25 +61,6 @@ theorem filterMap_range'_zero (k : ℕ) :
   rw [← List.range_eq_range']
   rfl
 
-/-- **The run of a located subtree** halts at one of its leaves. -/
-theorem path_tree {p : Bytes} {T₀ : Tree Bytes Bytes} (hv : treeview m x.1 = some (p, T₀)) :
-    ∀ (T : Tree Bytes Bytes) (o : ℕ), LocatedAt (compile 0 T₀) o T →
-      ∃ a ∈ T.leaves, ∃ l, Path I m x (.pc o) (.halt (Installed.aid a)) l
-  | .leaf a, o, h => ⟨a, by simp [Tree.leaves], _, .step (by simp [Config.IsHalt])
-      (by rw [step_pc_of_treeview hv, h.leaf]) (.refl _)⟩
-  | .node d b U V, o, h => by
-    obtain ⟨hc, hU, hV⟩ := h.node
-    have hs : Interpreter.step I m x (.pc o) =
-        .scan b d 0 (.pc (o + 1)) (.pc (o + 1 + U.size)) p := by
-      rw [step_pc_of_treeview hv, hc]
-    obtain ⟨l, hl⟩ := path_scan_any (I := I) (m := m) (x := x) (q := b) (who := p) (k := d)
-      (y := .pc (o + 1)) (n := .pc (o + 1 + U.size)) (Words.searchSize 100 d) 0 (by omega)
-    split at hl
-    · obtain ⟨a, ha, l', hl'⟩ := path_tree hv U (o + 1) hU
-      exact ⟨a, by simp [Tree.leaves, ha], _, .step (by simp [Config.IsHalt]) hs (hl.trans hl')⟩
-    · obtain ⟨a, ha, l', hl'⟩ := path_tree hv V _ hV
-      exact ⟨a, by simp [Tree.leaves, ha], _, .step (by simp [Config.IsHalt]) hs (hl.trans hl')⟩
-
 /-- The leaf reached by taking every failed test in a tree. -/
 def failureLeaf : Tree Bytes Bytes → Bytes
   | .leaf a => a
@@ -117,18 +98,6 @@ theorem returnSet_print_exhausted (hm : Installed.menugood m = true) {p : Bytes}
   obtain ⟨_, h⟩ := path_tree_exhausted (I := I) hv _ 0 (locatedAt_compile _) hMiss
   exact returnSet_eq_singleton hm hLeaf
     (.step (by simp [Config.IsHalt]) (step_init_of_treeview hv) h)
-
-/-- **A printed tree returns one of its leaves** against every argument, under every
-installation. -/
-theorem returns_print (hm : Installed.menugood m = true) {p : Bytes} {T : Tree Bytes Bytes}
-    (hP : Printed p m T) (t : Bytes) :
-    ∃ a ∈ T.leaves, Returns I m (print p T, t) (Installed.aid a) := by
-  have hv : treeview m (print p T, t).1 = some (p, T.mapGuards (oppQuery p)) := treeview_print hP
-  obtain ⟨a, ha, l, hl⟩ := path_tree (I := I) hv _ 0 (locatedAt_compile _)
-  rw [leaves_mapGuards] at ha
-  have ham := hP.labels.1 a ha
-  exact ⟨a, ha, Path.returns (.step (by simp [Config.IsHalt]) (step_init_of_treeview hv) hl)
-    (Installed.aid_mem_Icc hm ham).1 (Installed.aid_mem_Icc hm ham).2⟩
 
 /-! ## The goal of a guard -/
 
@@ -173,10 +142,6 @@ theorem ne_opp_of_validid {p : Bytes} (hp : validid p m = true) : p ≠ b!"opp" 
   have hr : b!"opp" ∈ reserved := by decide
   simp [validid, hr] at hp
 
-theorem ident_of_validid {p : Bytes} (hp : validid p m = true) : ident p = true := by
-  simp only [validid, Bool.and_eq_true] at hp
-  exact hp.1.1
-
 /-! ## Menu positions -/
 
 theorem act_eq {i : ℕ} (hi : 1 ≤ i) (hil : i ≤ m.length) : act m i = m[i - 1] := by
@@ -185,67 +150,5 @@ theorem act_eq {i : ℕ} (hi : 1 ≤ i) (hil : i ≤ m.length) : act m i = m[i -
 theorem act_mem {i : ℕ} (hi : 1 ≤ i) (hil : i ≤ m.length) : act m i ∈ m := by
   rw [act_eq hi hil]
   exact List.getElem_mem _
-
-theorem act_mem_dropLast {i : ℕ} (hi : 1 ≤ i) (hil : i < m.length) : act m i ∈ m.dropLast := by
-  rw [act_eq hi hil.le, ← List.getElem_dropLast (by simp; omega)]
-  exact List.getElem_mem _
-
-theorem act_ne_dflt (hm : Installed.menugood m = true) {i : ℕ} (hi : 1 ≤ i) (hil : i < m.length) :
-    act m i ≠ dflt m := by
-  intro e
-  exact not_mem_dropLast_dflt hm (e ▸ act_mem_dropLast hi hil)
-
-/-! ## The combs -/
-
-theorem printed_comb' (hm : Installed.menugood m = true) {i : ℕ} {p : Bytes} (hi : 1 ≤ i)
-    (hil : i < m.length) (hp : validid p m = true) (k : ℕ) (u : List Bool) :
-    Printed p m (comb k (act m i) (dflt m) u) :=
-  printed_comb hp (fun _ ha => Installed.ident_of_menugood hm ha) (act_mem hi hil.le)
-    (dflt_mem hm) k u
-
-/-- **The comb against the ladder.** When the ladder defaults against a comb, the comb's root
-guard fails (an accepting word would certify that the ladder returns `a_i`), and every fallback
-leaf returns `a_r`: the encounter coordinates at `a_r`. -/
-theorem coordinates_comb (hm : Installed.menugood m = true) (hsound : Sound I)
-    (hR : ReturnSpec I m) (hr : RejectsShort I) {i : ℕ} {p : Bytes} (hi : 1 ≤ i)
-    (hil : i < m.length) (hp : validid p m = true) {k : ℕ} {u : List Bool}
-    (hd : ladderMap I m k (ladder k m, combText p k (act m i) (dflt m) u) = dflt m) :
-    Coordinates I m (ladder k m) (combText p k (act m i) (dflt m) u) (dflt m) := by
-  set t := combText p k (act m i) (dflt m) u
-  set s := ladder k m
-  have hL : returnSet I m (s, t) = {dflt m} := by
-    rw [actionAdequacy I m hm hr, hd]
-  refine Prod.ext hL ?_
-  have hP := printed_comb' hm hi hil hp k u
-  have hv : treeview m (t, s).1 = some (p, (comb k (act m i) (dflt m) u).mapGuards (oppQuery p)) :=
-    treeview_print hP
-  obtain ⟨hc, -, hV⟩ := (locatedAt_compile ((comb k (act m i) (dflt m) u).mapGuards
-    (oppQuery p))).node
-  have hs : Interpreter.step I m (t, s) (.pc 0) =
-      .scan (oppQuery p (act m i)) k 0 (.pc 1) (.pc 2) p := by
-    rw [step_pc_of_treeview hv, hc]
-    rfl
-  obtain ⟨l, hl⟩ := path_scan_any (I := I) (m := m) (x := (t, s)) (q := oppQuery p (act m i))
-    (who := p) (k := k) (y := .pc 1) (n := .pc 2) (Words.searchSize 100 k) 0 (by omega)
-  have hno : ((List.range' 0 (Words.searchSize 100 k)).filterMap (Words.rankword k)).any
-      (trial I m (t, s) (oppQuery p (act m i)) p) = false := by
-    rw [filterMap_range'_zero, List.any_eq_false]
-    intro w _ hw
-    simp only [trial, decide_eq_true_eq] at hw
-    obtain ⟨-, -, hdw⟩ := hw
-    rw [eventgoal_opp _ _ (ident_of_validid hp) (ne_opp_of_validid hp) (act_mem hi hil.le)] at hdw
-    have hY := returns_of_true hR (hsound _ _ _ hdw)
-    have : act m i ∈ returnSet I m (s, t) := ⟨act_mem hi hil.le, hY⟩
-    rw [hL, Set.mem_singleton_iff] at this
-    exact act_ne_dflt hm hi hil this
-  rw [hno] at hl
-  simp only [Bool.false_eq_true, ↓reduceIte] at hl
-  obtain ⟨a, ha, l', hl'⟩ := path_tree (I := I) hv _ _ hV
-  rw [leaves_mapGuards] at ha
-  have hae : a = dflt m := leaves_combTail k _ _ u a ha
-  subst hae
-  exact returnSet_eq_singleton hm (dflt_mem hm)
-    (.step (by simp [Config.IsHalt]) (step_init_of_treeview hv)
-      (.step (by simp [Config.IsHalt]) hs (hl.trans hl')))
 
 end CDEBot.Abstract

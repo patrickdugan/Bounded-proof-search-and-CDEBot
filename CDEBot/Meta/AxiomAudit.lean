@@ -74,7 +74,7 @@ syntax (name := auditHeadlinesCmd) "#audit_headlines" : command
 def elabAuditHeadlines : CommandElab := fun _ => do
   let decls := headlineDecls (← getEnv)
   if decls.isEmpty then
-    logInfo "no declaration is tagged @[headline] yet"
+    logError "no declaration tagged @[headline] is in scope"
     return
   let mut lines : Array MessageData := #[]
   let mut failures : Array MessageData := #[]

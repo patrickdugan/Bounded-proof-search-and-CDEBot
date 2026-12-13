@@ -3,9 +3,9 @@ import CDEBot.Arith.ParseProg
 /-!
 # The recognizer `good` as a program
 
-The recognizer (10), `good(⌜A⌝, i, k, t)` on codes (`goodCode`), accepts exactly the prints of
+The recognizer `good(⌜A⌝, i, k, t)` on codes (`goodCode`) accepts the texts `t` that parse as
 `node(k, a_i, leaf(a_i), V)` with every budget of `V` equal to `k` and every leaf of `V` after
-position `i` (`good_print`, `eq_of_good`). This is ground symbol `7` of the registry.
+position `i` (`Guest.good`). This is ground symbol `7` of the registry.
 
 The program decodes the menu (`getmenuP`), parses `t` (`parseTextP`), and reads the shape off the
 classified lines of the tree: `ops 1 (node d b (leaf a) V)` is

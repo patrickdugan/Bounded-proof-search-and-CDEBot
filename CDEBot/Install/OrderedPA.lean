@@ -130,20 +130,6 @@ private theorem return_iff_joint_hit_pa {m : List Bytes} {R : Formula} {U W : Te
   intro M _ _ k
   exact (hRun M k).trans (sat_hit hF.1 k _).symm
 
-/-- The object-language PA equivalence between the first return and the first joint
-hit for two ladder orders. -/
-@[headline] theorem ladder_first_search_pa {m l r : List Bytes} {a : Bytes}
-    (hm : Installed.menugood m = true) (hm2 : 2 ≤ m.length) (hl : l.Perm m) (hr : r.Perm m)
-    (ha : l.head? = some a) :
-    let d := dC m
-    let U := ladderName l
-    let W := ladderName r
-    let u := Installed.aid a
-    d.Thm (.all (iff (d.ret.many [U, W, Term.num u]) (hit (jointTemplate d.ret U W u)))) :=
-  return_iff_joint_hit_pa (m := m) (retFormula_noParam .closed (dC m).vf gsC m)
-    (retFormula_scope .closed (dC m).vf gsC m) (ladderName_shape l) (ladderName_shape r) _
-    (fun _ _ _ k => ladder_first_search_model hm hm2 hl hr ha k)
-
 /-- The first-search table in PA for the shared selector and ordinary return predicate. -/
 @[headline] theorem ladder_first_search_shared_pa {m l r : List Bytes} {a : Bytes}
     (hm : Installed.menugood m = true) (hm2 : 2 ≤ m.length) (hl : l.Perm m) (hr : r.Perm m)
@@ -156,20 +142,6 @@ hit for two ladder orders. -/
   return_iff_joint_hit_pa (m := m) (SelectorReturn.retFormula_noParam gsC m)
     (SelectorReturn.retFormula_scope gsC m) (ladderName_shape l) (ladderName_shape r) _
     (fun _ _ _ k => ladder_first_search_shared_model hm hm2 hl hr ha k)
-
-/-- The object-language PA equivalence for a ladder facing any fixed printed benchmark
-with a common budget in its tests. -/
-@[headline] theorem benchmark_first_search_pa {m : List Bytes} {p : Bytes} {i : ℕ}
-    {T : Tree Bytes Bytes} (hm : Installed.menugood m = true) (hi : 1 ≤ i) (hil : i < m.length)
-    (h : Printed p m (.node 0 (act m i) (.leaf (act m i)) T)) :
-    let d := dC m
-    let U := ladderName m
-    let W := opponentName p (act m i) T
-    let u := Installed.aid (act m (Lob.firstEligibleIndex m (act m i) T))
-    d.Thm (.all (iff (d.ret.many [U, W, Term.num u]) (hit (jointTemplate d.ret U W u)))) :=
-  return_iff_joint_hit_pa (m := m) (retFormula_noParam .closed (dC m).vf gsC m)
-    (retFormula_scope .closed (dC m).vf gsC m) (ladderName_shape m) (opponentName_shape p (act m i) T) _
-    (fun _ _ _ k => benchmark_first_search_model hm hi hil h k)
 
 /-- The first-search table against a fixed printed benchmark in the shared installation. -/
 @[headline] theorem benchmark_first_search_shared_pa {m : List Bytes} {p : Bytes} {i : ℕ}
@@ -540,16 +512,6 @@ consistency implication. The last four conjuncts give a cycle of PA implications
         (ρ := envM [u, w, c]) (σ := envM [u, w, e]) rfl rfl hc he)
       (show a ≠ b by decide)
   exact ⟨hPair, paired_exclusion_consistency (m := cdeMenu) hBad hF hG hPair hConflict⟩
-
-/-- Cofinal exclusion of the literal CUPOD outcome (C,D) implies checker consistency. -/
-@[headline] theorem cupod_cofinal_exclusion :
-    let d := dShared cdeMenu
-    let U := ladderName cdeMenu
-    let W := opponentName b!"CU" b!"D" (.leaf b!"C")
-    let Bad := Formula.and (d.ret.many [U, W, Term.num (Installed.aid b!"C")])
-      (d.ret.many [W, U, Term.num (Installed.aid b!"D")])
-    d.Thm (.imp (cofinallyAt Bad.neg) checkerConsistent) :=
-  cupod_consistency_equivalences.2.2.2.2
 
 /-- The instances of uniform trace certification needed for one orientation of a ladder pair. -/
 def LadderReplay (m l r : List Bytes) : Prop :=

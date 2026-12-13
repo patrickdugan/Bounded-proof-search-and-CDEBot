@@ -4,7 +4,7 @@ import CDEBot.Arith.Semantics
 # Value graphs and the graph translation in a model
 
 Let `o` interpret the eight ground symbols in `M` by the functions whose graphs are the registry
-entries (`Realizes o gs`). Then the value graph `D_t(v)` of Appendix B holds exactly at the value
+entries (`Realizes o gs`). Then the value graph `D_t(v)` of Appendix A holds exactly at the value
 of `t` (`sat_graph`), and the graph translation `F°` is equivalent to `F` (`sat_tr`). The value
 graph of a term is assembled by `graphNode` from the graphs of its children; `sat_graphNode`
 reads such a node, given the values its children define.

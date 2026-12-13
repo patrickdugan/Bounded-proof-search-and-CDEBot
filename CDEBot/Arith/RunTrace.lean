@@ -48,7 +48,7 @@ private theorem path_of_iterate (a : ℕ) (n : ℕ) (c : Config)
       exact ⟨_, .cons hc hl⟩
 
 /-- A first-return trace exists exactly when some iteration halts with an in-range identifier. -/
-theorem returns_iff_iterate (I : Installation) (m : List Bytes) (x : Frame) (a : ℕ) :
+@[headline] theorem returns_iff_iterate (I : Installation) (m : List Bytes) (x : Frame) (a : ℕ) :
     Returns I m x a ↔
       1 ≤ a ∧ a ≤ m.length ∧ ∃ n, (step I m x)^[n] .init = .halt a := by
   constructor

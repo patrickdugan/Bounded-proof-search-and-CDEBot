@@ -3,11 +3,12 @@ import CDEBot.Statements
 /-!
 # What the source parsers accept
 
-Two facts about the syntax view `treeview` of Section 4 that the return-label analysis uses:
+Two facts about the syntax view `treeview`, the parser that computes the return labels `Ret` of
+Definition 1.3:
 
 * `leaves_treeview`: every leaf of a recognized tree, canonical or literal, is a menu label;
 * `treeview_ladder`: a ladder print is not recognized as a tree at any menu, so it is an opaque
-  source and `Ret` admits the whole menu on it (`ret_ladder`).
+  source and `Ret` admits the whole menu on it (`ret_ladder`), as stated after Definition 3.4.
 
 `ladread_sound` is the converse of `ladread_ladder`: the ladder reader accepts only exact prints
 over a good menu.
@@ -391,6 +392,7 @@ theorem treeview_ladder {mm : List Bytes} (hid : ∀ a ∈ mm, ident a = true) (
   simp [treeview, parseText_ladder hid, parseRaw_ladder hid]
 
 /-- `Ret` admits the whole menu on a ladder print. -/
+@[headline]
 theorem ret_ladder {mm : List Bytes} (hid : ∀ a ∈ mm, ident a = true) (m : List Bytes) (k : ℕ) :
     ret m (ladder k mm) = m :=
   ret_of_treeview_none (treeview_ladder hid m k)

@@ -315,9 +315,4 @@ lemma digSumA_eq (x i : V) : digSumA x i = digSum x i := by
       simp [digSumA, digSumP, rdigA, pow10A]
     rw [this, ih, rdigA_eq, pow10A_eq, digSum_succ]
 
-/-- The internal reasoning of approach C transfers to the programs: reading back the digits of a
-printed prefix. -/
-theorem digSumA_decPreA (n D i : V) (hi : i ≤ D) : digSumA (decPreA n D) i = n % pow10A i := by
-  rw [digSumA_eq, decPreA_eq, pow10A_eq, digSum_decPre n D i hi]
-
 end CDEBot.Arith.TrialA

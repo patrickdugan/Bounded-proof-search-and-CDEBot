@@ -1,7 +1,5 @@
 import CDEBot.Statements.Claims.Phase2
 import CDEBot.Statements.Claims.Phase3
-import CDEBot.Statements.Claims.Compared
-import CDEBot.Statements.Claims.Main
 import CDEBot.Statements.Claims.Phase5
 
 /-!

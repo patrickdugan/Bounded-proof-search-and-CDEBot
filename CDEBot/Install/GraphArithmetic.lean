@@ -430,7 +430,7 @@ theorem cat_printer {k : ℕ} (f g : Fn k) (hf : ∃ p, PrintsGraph f p) (hg : �
 
 /-- Every fixed primitive-recursive program has a primitive-recursive printer of its
 ground graph proofs, verified at all its inputs in every model of PA. -/
-theorem program_printer {k : ℕ} (f : Fn k) : ∃ p, PrintsGraph f p := by
+@[headline] theorem program_printer {k : ℕ} (f : Fn k) : ∃ p, PrintsGraph f p := by
   induction f with
   | zero => exact zero_printer _
   | one => exact one_printer _

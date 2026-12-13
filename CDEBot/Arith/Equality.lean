@@ -6,7 +6,7 @@ import CDEBot.Lob.Syntax
 
 Derived rules of `HProv` used by the completeness argument:
 
-* the quantifier rules in de Bruijn form: introduction (`hprov_all_of_inst`, `hprov_imp_all`),
+* the quantifier rules in de Bruijn form: introduction under a hypothesis (`hprov_imp_all`),
   instantiation (`hprov_spec`) and congruence (`hprov_all_congr`), each through a fresh variable
   and the named-variable schemes `3` and `4` (`general_instantiate`, `subst_instantiate`);
 * equality: symmetry, transitivity and congruence from schemes `5` and `6`;
@@ -114,12 +114,6 @@ theorem scope_general_le {f : Formula} {v : ℕ} (h : f.scope ≤ v + 1) :
   omega
 
 /-! ## Quantifier rules -/
-
-/-- **`∀`-introduction** at a fresh variable. -/
-theorem hprov_all_of_inst {X : Formula} {v : ℕ} (h : HProv (X.instantiate (.var v)))
-    (hX : X.scope ≤ v + 1) : HProv (.all X) := by
-  have := HProv.gen v h
-  rwa [general_instantiate hX] at this
 
 /-- **`∀`-instantiation.** -/
 theorem hprov_spec {X : Formula} {t : Term} (hX : X.ordinary = true) (ht : t.ordinary = true) :

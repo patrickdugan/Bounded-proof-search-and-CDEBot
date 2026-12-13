@@ -245,7 +245,6 @@ theorem tevalP_nat (t : Term) : tevalP.eval ![wordnum t.encode] = teval t := by
     ⟨[], [], t, by simp, rfl, le_rfl, by simp⟩
   simp [tevalP, wlen_wordnum, h]
 
-
 /-! ## Evaluation inside a model -/
 
 section Model
@@ -416,57 +415,6 @@ theorem IsValueBlock.dec {u a : V} (h : IsValueBlock u a) :
     intro p T w hb
     simp [valueStepP, byteAt, byteM_eval, hb])
 
-/-- A `good` term whose four arguments carry their values computes the installed recognizer. -/
-theorem IsValueBlock.good {A B C D a b c d : V} (hA : IsValueBlock A a)
-    (hB : IsValueBlock B b) (hC : IsValueBlock C c) (hD : IsValueBlock D d) :
-    IsValueBlock (wcat (tagWord 99 : V) (wcat A (wcat B (wcat C D))))
-      (GoodProg.goodP.eval ![a, b, c, d]) := by
-  let s := (tagWord 99 : V)
-  let wCD := wcat C D
-  let wBCD := wcat B wCD
-  let args := wcat A wBCD
-  let code := wcat s args
-  have hS : IsWord s := tagWord_isWord _
-  have hwCD : IsWord wCD := isWord_wcat hC.1 hD.1
-  have hwBCD : IsWord wBCD := isWord_wcat hB.1 hwCD
-  have hargs : IsWord args := isWord_wcat hA.1 hwBCD
-  have hlen : wlen code = wlen A + wlen B + wlen C + wlen D + 1 := by
-    simp only [code, args, wBCD, wCD, wlen_wcat hS hargs, wlen_wcat hA.1 hwBCD,
-      wlen_wcat hB.1 hwCD, wlen_wcat hC.1 hD.1, s, tagWord_len]
-    ring
-  refine ⟨isWord_wcat hS hargs, ?_, fun w p f hw hf => ?_⟩
-  · rw [hlen]; exact lt_of_lt_of_le _root_.zero_lt_one le_add_self
-  have hs := hw.of_wcat_left hS hargs
-  have hp : p < wlen w := by
-    simpa using hs.lt (i := (0 : V)) (by rw [tagWord_len]; exact _root_.zero_lt_one)
-  have hone : (1 : V) ≤ wlen code := by rw [hlen]; exact le_add_self
-  obtain ⟨f, rfl⟩ := exists_add_of_le (hone.trans hf)
-  rw [add_comm (1 : V) f] at hf ⊢
-  have hf' : wlen A + wlen B + wlen C + wlen D ≤ f := by
-    rwa [hlen, add_le_add_iff_right] at hf
-  have hwArgs := hw.of_wcat_right hS hargs
-  rw [show wlen s = 1 from tagWord_len 99] at hwArgs
-  have hwRest := hwArgs.of_wcat_right hA.1 hwBCD
-  have hwTail := hwRest.of_wcat_right hB.1 hwCD
-  have ha := hA.2.2 _ _ _ (hwArgs.of_wcat_left hA.1 hwBCD)
-    (le_self_add.trans (le_self_add.trans (le_self_add.trans hf')))
-  have hb := hB.2.2 _ _ _ (hwRest.of_wcat_left hB.1 hwCD)
-    (le_add_self.trans (le_self_add.trans (le_self_add.trans hf')))
-  have hc := hC.2.2 _ _ _ (hwTail.of_wcat_left hC.1 hD.1)
-    (le_add_self.trans (le_self_add.trans hf'))
-  have hd := hD.2.2 _ _ _ (hwTail.of_wcat_right hC.1 hD.1) (le_add_self.trans hf')
-  rw [valueAtM_eq] at ha hb hc hd
-  let T := tableM valueStepP valueSizeP f w
-  change nthM _ T = _ at ha hb hc hd
-  have hstep : valueStepP.eval ![p, T, w] = goodValueP.eval ![p, T, w] := by
-    simp [valueStepP, byteAt, byteM_eval, tag_at hs]
-  rw [valueAtM_succ hp, hstep, hlen]
-  simp only [goodValueP, argP, Fn.eval_pr, Fn.eval_fst, Fn.eval_snd, Fn.eval_call₂,
-    Fn.eval_call₃, Fn.eval_add, Fn.eval_one, Fn.eval_var, Matrix.cons_val_zero,
-    Matrix.cons_val_one, nthM_eval, ha, hb, hc, hd, pi₁_pair, pi₂_pair, GoodProg.goodP]
-  congr 1
-  ring
-
 /-- Horner numerals evaluate to their value in every model of `IΣ₁`. -/
 theorem numcodeM_value : ∀ n : V, IsValueBlock (InstProg.numcodeM n) n := by
   apply ISigma1.pi1_order_induction
@@ -505,64 +453,6 @@ theorem numcodeM_value : ∀ n : V, IsValueBlock (InstProg.numcodeM n) n := by
 
 /-! Evaluation of the extended term symbols. Each block lemma has the shape in which the printer
 `tPrintM` writes the term: the tag, then the argument blocks. -/
-
-/-- The term `0`. -/
-theorem IsValueBlock.zero : IsValueBlock (tagWord 49 : V) 0 := zeroBlock
-
-/-- A successor term. -/
-theorem IsValueBlock.succ {u a : V} (h : IsValueBlock u a) :
-    IsValueBlock (wcat (tagWord 50) u) (a + 1) := succBlock h
-
-/-- A sum. -/
-theorem IsValueBlock.add {u v a b : V} (hu : IsValueBlock u a) (hv : IsValueBlock v b) :
-    IsValueBlock (wcat (tagWord 51) (wcat u v)) (a + b) := by
-  rw [← wcat_assoc (tagWord_isWord _) hu.1 hv.1]
-  exact addBlock hu hv
-
-/-- A product. -/
-theorem IsValueBlock.mul {u v a b : V} (hu : IsValueBlock u a) (hv : IsValueBlock v b) :
-    IsValueBlock (wcat (tagWord 52) (wcat u v)) (a * b) := by
-  rw [← wcat_assoc (tagWord_isWord _) hu.1 hv.1]
-  exact mulBlock hu hv
-
-/-- Word length on a value block. -/
-theorem IsValueBlock.len {u a : V} (h : IsValueBlock u a) :
-    IsValueBlock (wcat (tagWord 55) u) (wlen a) := by
-  let op : Fn 1 := .len (.var 0)
-  simpa [op] using unaryBlock 55 op h (by
-    intro p T w hb
-    simp [valueStepP, byteAt, byteM_eval, hb, op])
-
-/-- Integer quotient on value blocks. -/
-theorem IsValueBlock.quot {u v a b : V} (hu : IsValueBlock u a) (hv : IsValueBlock v b) :
-    IsValueBlock (wcat (tagWord 56) (wcat u v)) (a / b) := by
-  let op : Fn 2 := .div (.var 0) (.var 1)
-  rw [← wcat_assoc (tagWord_isWord _) hu.1 hv.1]
-  simpa [op] using binaryBlock 56 op hu hv (by
-    intro p T w hb
-    simp [valueStepP, byteAt, byteM_eval, hb, op])
-
-/-- Formula self-substitution on a value block. -/
-theorem IsValueBlock.d {u a : V} (h : IsValueBlock u a) :
-    IsValueBlock (wcat (tagWord 57) u) (InstProg.dP.eval ![a]) :=
-  unaryBlock 57 InstProg.dP h (by
-    intro p T w hb
-    simp [valueStepP, byteAt, byteM_eval, hb])
-
-/-- Numeral instantiation on value blocks. -/
-theorem IsValueBlock.inst {u v a b : V} (hu : IsValueBlock u a) (hv : IsValueBlock v b) :
-    IsValueBlock (wcat (tagWord 97) (wcat u v)) (instP.eval ![a, b]) := by
-  rw [← wcat_assoc (tagWord_isWord _) hu.1 hv.1]
-  exact binaryBlock 97 instP hu hv (by
-    intro p T w hb
-    simp [valueStepP, byteAt, byteM_eval, hb])
-
-/-- The budget reader on a value block. -/
-theorem IsValueBlock.beta {u a : V} (h : IsValueBlock u a) :
-    IsValueBlock (wcat (tagWord 98) u) (BetaProg.betaP.eval ![a]) :=
-  unaryBlock 98 BetaProg.betaP h (by
-    intro p T w hb
-    simp [valueStepP, byteAt, byteM_eval, hb])
 
 /-- The ground evaluator in an arbitrary model. -/
 noncomputable def tevalM (u : V) : V := tevalP.eval ![u]

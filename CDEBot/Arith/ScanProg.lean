@@ -162,15 +162,8 @@ def outP (H : Fn 3) : Fn 3 :=
     (.call₃ (pieceP H) (.call₃ scanP (.var 1) (.var 2) (.fst (.var 3)))
       (.call₂ InstProg.byteP (.var 2) (.var 1)) (.snd (.var 3))))
 
-/-- `1` on an accepting state, else `0`. -/
-def acceptP : Fn 1 :=
-  .ite eS .zero (.ite ivS .zero (.ite tcS .zero (.ite fsS .zero .one)))
-
 /-- The flag `ord` of a state. -/
 def ordP : Fn 1 := ordS
-
-/-- The flag `np` of a state. -/
-def npP : Fn 1 := npS
 
 end Programs
 
@@ -390,22 +383,8 @@ theorem outP_nat (H : Fn 3) (h : ℕ → ℕ → ℕ → Bytes) (y : ℕ)
       List.take_succ_eq_append_getElem (by omega), Scan.runP_append, Scan.render_append]
     simp [Scan.runP, Scan.render]
 
-theorem acceptP_nat (s : Scan.St) :
-    acceptP.eval ![encS s] = if Scan.accepts s then 1 else 0 := by
-  rcases s with ⟨err, tc, td, fs, iv, ik, va, vl, vf, ord, np⟩
-  simp only [acceptP, eS, ivS, tcS, fsS, proj, Fn.eval_ite, Fn.eval_fst, Fn.eval_snd, Fn.eval_var,
-    Fn.eval_zero, Fn.eval_one, Matrix.cons_val_zero, encS, pi₁_pair, pi₂_pair, Scan.accepts,
-    encL_eq_zero]
-  cases err <;> cases iv
-  all_goals simp
-  split_ifs
-  all_goals simp_all
-
 theorem ordP_nat (s : Scan.St) : ordP.eval ![encS s] = b2n s.ord :=
   (eval_comps (k := 0) s ![]).2.2.2.2.2.2.2.2.2.1
-
-theorem npP_nat (s : Scan.St) : npP.eval ![encS s] = b2n s.np :=
-  (eval_comps (k := 0) s ![]).2.2.2.2.2.2.2.2.2.2
 
 end Nat
 

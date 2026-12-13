@@ -278,46 +278,6 @@ theorem b49P_inv {x T F p q c : V} (h : b49P.eval ![x, T, ⟪F, p⟫] = ⟪q, c�
 theorem dispM_49 (x T y : V) : dispM x T ⟪49, y⟫ = b49P.eval ![x, T, y] := by
   simp [dispM, dispP]
 
-/-! ## Transport -/
-
-/-- **Transport of a modus ponens node**: when the entries of the children of a modus ponens node
-of `u` move into `W`, shifted by the position `a` of the window, so does its own entry. -/
-theorem mp_transport {W u a r f fW e q c : V} (hWu : HasAt W u a)
-    (he : nthM e (tabM (f + 1) ⟪u, r⟫) = ⟪q, c⟫ + 1) (htag : byteM u e = 49)
-    (ih : ∀ p q' c', nthM p (tabM f ⟪u, r⟫) = ⟪q', c'⟫ + 1 →
-      nthM (a + p) (tabM fW ⟪W, r⟫) = ⟪a + q', c'⟫ + 1) :
-    nthM (a + e) (tabM (fW + 1) ⟪W, r⟫) = ⟪a + q, c⟫ + 1 := by
-  have heu : e < wlen u := by
-    by_contra hn
-    rw [tabM_ge (by simpa using not_lt.mp hn)] at he
-    exact absurd he.symm (succ_ne_zero_model _)
-  rw [tabM_succ (by simpa using heu)] at he
-  rcases eq_or_ne (hexFieldM u (e + 1)) 0 with h0 | h0
-  · rw [stepCM_nofield (by simpa using h0)] at he
-    exact absurd he.symm (succ_ne_zero_model _)
-  obtain ⟨t, c0, hH⟩ : ∃ t c0, hexFieldM u (e + 1) = ⟪t, c0⟫ + 1 :=
-    ⟨_, _, by rw [pair_unpair, tsub_add_cancel_of_le (pos_iff_one_le.mp (pos_iff_ne_zero.mpr h0))]⟩
-  rw [stepCM_field (by simpa using hH)] at he
-  split_ifs at he with hcond
-  swap
-  · exact absurd he.symm (succ_ne_zero_model _)
-  obtain ⟨-, -, -, hacc, hcl⟩ := hcond
-  simp only [pi₁_pair] at he
-  rw [htag, dispM_49] at he
-  obtain ⟨q1, A, B, hA, hB, himp, rfl⟩ := b49P_inv he
-  have hAW := ih _ _ _ hA
-  have hBW := ih _ _ _ hB
-  have heW : a + e < wlen W := hWu.lt heu
-  rw [tabM_succ (by simpa using heW)]
-  have hHW : hexFieldM W (a + e + 1) = ⟪a + t, c⟫ + 1 := by
-    rw [add_assoc]
-    exact hexFieldM_shift hWu hH
-  rw [stepCM_field (by simpa using hHW)]
-  have htagW : byteM W (a + e) = 49 := by rw [hWu.2 _ heu, htag]
-  simp only [pi₁_pair]
-  rw [htagW, ite_eq_left ⟨heW, by norm_num, by norm_num, hacc, hcl⟩, dispM_49]
-  exact b49P_fwd hAW hBW himp
-
 end CertProg
 
 end CDEBot.Arith

@@ -198,12 +198,6 @@ def fNoParam : Formula → Prop
   | .all p | .ex p => fNoParam p
   | .param _ => False
 
-theorem cons_add_lit (k : ℕ) (ρ : ℕ → ℕ) (i n : ℕ) (h : 0 < n) :
-    Env.cons k ρ (i + n) = ρ (i + (n - 1)) := by
-  rw [cons_pos k ρ (by omega)]
-  congr 1
-  omega
-
 /-- A child graph inside a value graph: shifted past the witnesses and instantiated at its
 witness. -/
 theorem holds_child (ρ : ℕ → ℕ) (b j : ℕ) (g : Formula) :

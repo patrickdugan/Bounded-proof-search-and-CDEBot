@@ -1,7 +1,18 @@
 import CDEBot.Install.Benchmarks
 import CDEBot.Install.SharedReturn
 
-/-! The explicit family in Section 3's cutoff lower bound. -/
+/-!
+# The fallback-tree family: the cutoff depends on the template
+
+The explicit family `B_{n,k}` in Section 3's cutoff lower bound: one cooperation test, then `n`
+defection tests, then the leaf `E` (`fallbackBenchmark`).
+
+* `fallbackBenchmark_goal_length`: every target tested by either player has at least
+  `(n + 1) ℓ(k)` bytes;
+* `fallbackBenchmark_tail`: for each fixed `n` both players return `C` above a cutoff;
+* `fallbackBenchmark_diagonal`: at `n = k ≥ 1` every search misses and both players return `E`;
+* `fallbackBenchmark_no_uniform_cutoff`: no single cutoff serves the whole family.
+-/
 
 namespace CDEBot.Install
 
@@ -60,7 +71,7 @@ private theorem fallback_fields (p : Bytes) (n j : ℕ) :
   | succ n ih => simp [defectFallback, ops, Lob.budgetFields, lineBlock, ih, Nat.add_comm]
 
 /-- The name of the benchmark contains one binary numeral for each printed guard. -/
-theorem fallbackBenchmark_name_length (n k : ℕ) :
+@[headline] theorem fallbackBenchmark_name_length (n k : ℕ) :
     (n + 1) * ell k ≤ (name (fallbackBenchmark n k)).encode.length := by
   rw [fallbackBenchmark, opponent_eq]
   simpa [opponentBlocks, ops, Lob.budgetFields, lineBlock, fallback_fields, Nat.add_comm] using
@@ -68,7 +79,7 @@ theorem fallbackBenchmark_name_length (n k : ℕ) :
       (opponentBlocks_ok _ _ _) k
 
 /-- Both searched goals contain the full benchmark name. -/
-theorem fallbackBenchmark_goal_length (n k a : ℕ) :
+@[headline] theorem fallbackBenchmark_goal_length (n k a : ℕ) :
     let R := (dShared cdeMenu).ret
     let x := (ladder k cdeMenu, fallbackBenchmark n k)
     (n + 1) * ell k ≤ (queryJ R x a).encode.length ∧
@@ -165,7 +176,7 @@ private theorem fallback_budget (p : Bytes) (n k : ℕ) :
     simpa only [templateFrame, hC, fallbackBenchmark] using (hK k hk).1⟩
 
 /-- A single cutoff cannot serve all the printed fallback trees in the family. -/
-theorem fallbackBenchmark_no_uniform_cutoff :
+@[headline] theorem fallbackBenchmark_no_uniform_cutoff :
     ¬ ∃ K, ∀ n k, K < k → Coordinates (dShared cdeMenu).closedI cdeMenu (ladder k cdeMenu)
       (fallbackBenchmark n k) b!"C" := by
   rintro ⟨K, hK⟩

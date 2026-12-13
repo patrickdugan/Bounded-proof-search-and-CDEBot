@@ -26,14 +26,14 @@ private theorem initial_read (own other : M) (i : Fin 2) :
   fin_cases i <;> rfl
 
 /-- At its return instruction the compiled program retains both original input words. -/
-theorem compiled_inputs_preserved (f : Fn 2) (own other : M) (i : Fin 2) :
+@[headline] theorem compiled_inputs_preserved (f : Fn 2) (own other : M) (i : Fin 2) :
     read i.val ((compiledBlock f).result (stackM [own, other])) = (![own, other] : Fin 2 → M) i := by
   exact ((Compiled.compile f).result M inputLayout (stackM [own, other]) (i.isLt.trans (by decide))).trans
     ((ite_eq_right i.isLt.ne).trans (initial_read own other i))
 
 /-- The literal register source terminates at the action selected by the arithmetic body,
 with no restriction on the model budget. -/
-theorem compiled_halt (vf r : Formula) (gs : List Formula) (m : List Bytes) (f : Fn 2)
+@[headline] theorem compiled_halt (vf r : Formula) (gs : List Formula) (m : List Bytes) (f : Fn 2)
     (k other : M) {a : ℕ} (hPos : 0 < a) (hBound : a - 1 < m.length)
     (hEval : f.eval ![RegisterBenchmark.sourceM (compiledProgram f) k, other] = (a : M)) :
     ∃ n : M,

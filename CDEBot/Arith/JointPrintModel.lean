@@ -54,15 +54,6 @@ private theorem tPrintM_shift_slots (L : List (Option V))
   rw [varM_some (c := u) (n := n) (by omega) (by simpa using hu),
     varM_some (n := 0) (c := u) (by omega) (by simpa using hu)]
 
-/-- The shifted ladder context continues to use the budget slot after the source slot is filled. -/
-theorem tPrintM_shift_source (s k : V) (t : Term) (ht : t.scope ≤ 1) :
-    tPrintM [some s, some k] 0 (t.shift 1 0) = tPrintM [some k] 0 t := by
-  apply tPrintM_shift_of_vars _ _ 0 1 1 _ t ht
-  intro i hi
-  have h : i = 0 := by omega
-  subst i
-  simp [varM]
-
 private theorem tPrintM_many_slots (L : List (Option V))
     (hL : ∀ j < L.length, ∃ c, L.getD j none = some c) (args : List Term)
     (ha : ∀ t ∈ args, t.scope ≤ L.length) (n : ℕ) (t : Term) (ht : t.scope ≤ n + args.length) :
@@ -165,6 +156,7 @@ theorem ladderName_code (m : List Bytes) (k : V) :
 
 /-- For a fixed opponent template, the installed single and joint goals have the corresponding
 budget instance codes. -/
+@[headline]
 theorem query_codes_at_budget_action (R : Formula) (hR : Abstract.fNoParam R) (hs : R.scope ≤ 3)
     (m : List Bytes) (p a : Bytes) (T : Tree Bytes Bytes) (i : ℕ) (k : V) :
     let s := LadderProg.ladderP.eval ![k, (MenuProg.wordsCode m : V)]
@@ -193,7 +185,7 @@ theorem query_codes_at_budget (R : Formula) (hR : Abstract.fNoParam R) (hs : R.s
 
 /-- For two fixed ladder orders, the installed joint goal has the budget instance code of the
 joint template for that orientation. -/
-theorem ladderJoint_code (R : Formula) (hR : Abstract.fNoParam R) (hs : R.scope ≤ 3)
+@[headline] theorem ladderJoint_code (R : Formula) (hR : Abstract.fNoParam R) (hs : R.scope ≤ 3)
     (l r : List Bytes) (a : ℕ) (k : V) :
     let s := LadderProg.ladderP.eval ![k, (MenuProg.wordsCode l : V)]
     let t := LadderProg.ladderP.eval ![k, (MenuProg.wordsCode r : V)]

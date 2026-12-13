@@ -376,18 +376,6 @@ theorem entry_qhole {W f a k w gsc : V} {vf φ : Formula} {D : ℕ} (hvf : vf.no
 
 /-! ## Acceptance -/
 
-/-- The code of a verifier without template arguments and of scope at most `2` passes the
-acceptance test and the scope test of the checker. -/
-theorem vf_code_facts {vf : Formula} (hvf : vf.noParam = true) (hvs : vf.scope ≤ 2) :
-    acceptM ((wordnum vf.encode : ℕ) : V) ≠ 0 ∧
-      fscopeLeP.eval ![((wordnum vf.encode : ℕ) : V), 2] ≠ 0 := by
-  refine ⟨acceptM_cast_ne hvf, ?_⟩
-  have h := fscopeLeP_cast (V := V) hvs
-  have e : ((2 : ℕ) : V) = 2 := by norm_num
-  rw [e] at h
-  rw [h]
-  exact _root_.one_ne_zero
-
 /-- The decoder of words is nonzero at a word. -/
 private theorem decodeP_ne_zero {x : V} (hx : IsWord x) : decodeP.eval ![x] ≠ 0 := by
   have h1 : wordTestP.eval ![x] = x := by

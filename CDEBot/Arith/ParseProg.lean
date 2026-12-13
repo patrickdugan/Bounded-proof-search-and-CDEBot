@@ -3,7 +3,7 @@ import CDEBot.Arith.CanonProg
 /-!
 # The tree parser and `parseText` as programs
 
-The parser `P_j` of Appendix D (`Guest/Tree.lean`, `parseWith`) consumes classified lines. Run on
+The tree parser `parseWith` of `Statements/Guest/Tree.lean` consumes classified lines. Run on
 lines that are already classified (the identity classifier), it only needs positions: from a
 position and a level it either fails or stops at the position of the rest. `parseAtP` computes
 this with the table device of `ReadProg.lean`, so no tree is ever coded. A successful parse
@@ -11,8 +11,8 @@ consumes exactly the classified lines of its tree (`parseWith_ops`, `eq_of_parse
 tree is read back as the stack of those lines.
 
 * `parseAtP`: `parse` on a stack of classified lines (`optOp` codes), by position;
-* `parseTextP`: the full-consumption parser `P_A` of canonical prints (`parseText`), whose result
-  is the identifier with the classified lines of the tree, `ops 1 T` (`optPT`).
+* `parseTextP`: the full-consumption parser of canonical prints (`parseText`), whose result is
+  the identifier with the classified lines of the tree, `ops 1 T` (`optPT`).
 
 The literal parser runs the same `parseAtP` on the rows it classifies.
 -/

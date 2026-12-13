@@ -81,11 +81,6 @@ noncomputable def traceTemplateTestP (trace : Fn 3) (m : List Bytes) (R : Formul
   .call₃ trace (traceInputsP (MenuProg.wordsCode m) (TrProg.gsCode gsC) verifier.encode R.encode
     (termP U) (termP W)) (.var 0) (.num a)
 
-/-- On inputs count and budget, compute the ordinary trace test for the supplied return code. -/
-noncomputable def returnTemplateTestP (mode : StepProg.Mode) (m : List Bytes) (R : Formula)
-    (U W : Term) (a : ℕ) : Fn 2 :=
-  traceTemplateTestP (RunProg.trCP mode) m R U W a
-
 theorem eval_traceTemplateTestP {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
     (trace : Fn 3) (m : List Bytes) (R : Formula) (U W : Term) (a : ℕ) (n k : M) :
     let o := provOps M gsC
@@ -99,15 +94,9 @@ theorem eval_traceTemplateTestP {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] �
   simp only [traceTemplateTestP, Fn.eval_call₃, eval_traceInputsP, Fn.eval_var,
     Fn.eval_num, Matrix.cons_val_zero, eval_termP, hEnv, returnDataM]
 
-theorem sat_returnTemplateTestP {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    (mode : StepProg.Mode) (m : List Bytes) (R : Formula) (U W : Term) (a : ℕ) (n k : M) :
-    sat (provOps M gsC) (cons n (cons k (fun _ => 0)))
-      (returnTraceTemplateWith mode verifier gsC m R U W a) ↔
-      (returnTemplateTestP mode m R U W a).eval ![n, k] = 1 := by
-  rw [sat_returnTraceTemplateWith, returnTemplateTestP, eval_traceTemplateTestP]
-
 /-- Every accepting trace has a primitive-recursively computed certificate of its
 literal ground instance. The checker accepts it in every model of PA. -/
+@[headline]
 theorem ground_test_printer {D : Formula} (hD : D.noParam = true ∧ D.scope ≤ 2) (test : Fn 2)
     (hSem : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔], ∀ n k : M,
       sat (provOps M gsC) (cons n (cons k (fun _ => 0))) D ↔ test.eval ![n, k] = 1) :
@@ -187,16 +176,5 @@ theorem ground_test_printer {D : Formula} (hD : D.noParam = true ∧ D.scope ≤
   have hEnd : instanceM D xs = at₂M D n k :=
     CertProg.instanceM_append [n, k] [1] hD.2
   simpa only [hVals, hEnd, ρ] using hOut
-
-/-- Apply the ground computation printer to the ordinary trace formula. -/
-theorem ground_trace_printer (mode : StepProg.Mode) (m : List Bytes) (R : Formula)
-    {U W : Term} (hU : U.noParam = true ∧ U.scope ≤ 1) (hW : W.noParam = true ∧ W.scope ≤ 1) (a : ℕ) :
-    let D := returnTraceTemplateWith mode verifier gsC m R U W a
-    ∃ p : Fn 2, ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔], ∀ n k : M,
-      sat (provOps M gsC) (cons n (cons k (fun _ => 0))) D →
-      (checkCP false (TrProg.gsCode gsC)).eval
-        ![(wordnum verifier.encode : M), p.eval ![n, k], at₂M D n k] = 1 :=
-  ground_test_printer (returnTraceTemplateWith_shape mode verifier gsC m R hU hW a)
-    (returnTemplateTestP mode m R U W a) (fun _ _ _ => sat_returnTemplateTestP mode m R U W a)
 
 end CDEBot.Install

@@ -177,13 +177,6 @@ theorem runP_append : ∀ (s : St) (w v : Bytes), runP s (w ++ v) = runP s w ++ 
 theorem render_append (h : ℕ → ℕ → ℕ → Bytes) (ps qs : List Piece) :
     render h (ps ++ qs) = render h ps ++ render h qs := by simp [render]
 
-theorem step_err {s : St} (he : s.err = true) (b : UInt8) : step s b = (s, .lit []) := by
-  simp [step, he]
-
-theorem runS_err : ∀ (w : Bytes) {s : St}, s.err = true → runS s w = s
-  | [], _, _ => rfl
-  | b :: w, s, h => by rw [runS_cons, step_err h, runS_err w h]
-
 /-! ## Printing with holes -/
 
 /-- The encoding of a term under `n` binders with its variables and template arguments printed

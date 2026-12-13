@@ -6,7 +6,9 @@ import CDEBot.Lob.BoundedTransform
 # Transforming an accepted closed word in the concrete installation
 
 The fixed logical implication yields the same specialization and modus ponens scheme for
-every input certificate. The model form of uniform acceptance supplies the word and its bound.
+every input certificate. The model form of uniform acceptance supplies the word and its bound
+(`closed_transform_model`). `halfBudget_transform_pa` is the resulting PA theorem (2) in
+Lemma 2.2.
 -/
 
 namespace CDEBot.Install
@@ -18,26 +20,6 @@ open scoped FFL.FirstOrder.Arithmetic
 open CertProg (checkCP atM)
 open Verifier (verifier verifier_noParam verifier_scope)
 open TrialC (wlen)
-
-/-- Interpret a verified halt as the literal closed return at the budget. -/
-theorem sat_closed_of_halt {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    (m : List Bytes) (k : M) (F G : Term) (f g l : M) (u : ℕ)
-    (hF : tval (provOps M gsC) (cons k (fun _ => 0)) F = f)
-    (hG : tval (provOps M gsC) (cons k (fun _ => 0)) G = g)
-    (hf : TrialC.IsWord f) (hg : TrialC.IsWord g) (hpos : 0 < (u : M)) (hle : (u : M) ≤ (m.length : M))
-    (he : RunProg.iterM .closed l (returnDataM (dC m).vf gsC m (wordnum (dC m).ret.encode : M) f g)
-      (pair 0 0) = pair 5 (u : M)) :
-    sat (provOps M gsC) (cons k (fun _ => 0)) ((dC m).ret.many [F, G, Term.num u]) := by
-  let d := dC m
-  let args := [F, G, Term.num u]
-  have hs : d.ret.scope ≤ args.length := retFormula_scope .closed d.vf gsC m
-  change sat (provOps M gsC) (cons k (fun _ => 0)) (d.ret.many args)
-  rw [sat_many_env _ _ _ _ hs]
-  change sat (provOps M gsC) _ (retFormula .closed d.vf gsC m)
-  rw [(retIff graphProvider_gsC M .closed d.vf m).iff_]
-  simp only [args, List.map_cons, List.map_nil, envM, List.getD_cons_zero, List.getD_cons_succ,
-    hF, hG, tval_num]
-  exact ⟨l, RunProg.trCP_of_halt .closed d.vf d.ret gsC m f g l (u : M) hf hg hpos hle he⟩
 
 /-- In a model of PA, the half-budget bound implies the full-budget bound. -/
 theorem model_half_le {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔] (k : M) :

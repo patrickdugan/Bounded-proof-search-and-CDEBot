@@ -3,8 +3,7 @@ import CDEBot.Lob.HalfBudget
 /-!
 # Certificate schemes in ℕ
 
-Syntactic facts about the certificate schemes of Proposition 33, used by the proof of
-`CertLaws.uniform` inside PA:
+The proof of uniform acceptance in PA uses these syntactic facts about certificate schemes.
 
 * `typed_wf`: the end of a scheme has no template arguments and at most one free slot, the budget
   slot;
@@ -22,49 +21,6 @@ namespace CDEBot.Lob
 
 open CDEBot.Bytes CDEBot.Surface CDEBot.Surface.Wire CDEBot.Claims
   CDEBot.Abstract
-
-/-! ## Moving the depth of a substitution -/
-
-/-- A substitution started at depth `n + k` is the substitution with the depths moved by `k`,
-started at depth `n`. -/
-theorem Formula.bind_add_depth (σ πt : ℕ → ℕ → Term) (πf : ℕ → ℕ → Formula) (k : ℕ) :
-    ∀ (f : Formula) (n : ℕ), f.bind σ πt πf (n + k) =
-      f.bind (fun m => σ (m + k)) (fun m => πt (m + k)) (fun m => πf (m + k)) n := by
-  intro f
-  induction f with
-  | eq a b => intro n; rfl
-  | lt a b => intro n; rfl
-  | falsum => intro n; rfl
-  | imp p q ihp ihq => intro n; simp only [Formula.bind, ihp n, ihq n]
-  | and p q ihp ihq => intro n; simp only [Formula.bind, ihp n, ihq n]
-  | or p q ihp ihq => intro n; simp only [Formula.bind, ihp n, ihq n]
-  | all p ih => intro n; simp only [Formula.bind, Nat.add_right_comm n k 1, ih (n + 1)]
-  | ex p ih => intro n; simp only [Formula.bind, Nat.add_right_comm n k 1, ih (n + 1)]
-  | param j => intro n; rfl
-
-/-! ## The end of a specialization node -/
-
-/-- The body of the instance `(∀H)(t)`. -/
-def specBody (H : Formula) (t : Term) : Formula :=
-  H.bind (Formula.substVar 0 t 1) (fun _ j => .param j) (fun _ j => .param j) 1
-
-/-- **The end of a specialization node**: `(∀H)(t) = ∀H'` with `H'(t) = (H(x/x))(t)`, for a
-closed `t` and a body `H` with at most two free slots. -/
-theorem spec_end {H : Formula} (hH : H.scope ≤ 2) {t : Term} (ht : t.scope = 0) :
-    (Formula.all H).instantiate t = .all (specBody H t) ∧
-      (specBody H t).instantiate t = (H.instantiate (.var 0)).instantiate t := by
-  refine ⟨rfl, ?_⟩
-  unfold specBody Formula.instantiate Formula.subst
-  rw [Formula.bind_bind, Formula.bind_bind, show (1 : ℕ) = 0 + 1 from rfl,
-    Formula.bind_add_depth]
-  refine Formula.bind_congr H 0 (fun m i _ hi => ?_) (fun _ _ => rfl) (fun _ _ => rfl)
-  have hi2 : i < m + 2 := by omega
-  simp only [Nat.add_zero, Nat.add_sub_cancel, Nat.sub_zero]
-  rcases Nat.lt_trichotomy i m with h | rfl | h
-  · simp [Formula.substVar, Term.bind, h, Nat.lt_succ_of_lt h]
-  · simp [Formula.substVar, Term.bind, Term.shift]
-  · obtain rfl : i = m + 1 := by omega
-    simp [Formula.substVar, Term.bind, Term.shift_closed ht, Term.bind_closed ht]
 
 /-! ## Well-formed ends -/
 

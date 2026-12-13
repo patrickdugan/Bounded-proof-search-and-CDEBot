@@ -171,39 +171,4 @@ theorem ladderRangeP_model (m : List Bytes) {order : List Bytes}
   simp only [ladderViewP, Fn.eval_call₂, Fn.eval_var, Fn.eval_num, Matrix.cons_val_zero] at h
   simp [ladderRangeP, LiteralProg.retP, h]
 
-private theorem paThm_ladder_program (prog : Fn 1) (out : ℕ)
-    (h : ∀ (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔],
-      ∀ k : M, prog.eval ![k] = (out : M)) :
-    paThm (.all ((graphOf prog.graph).many [.var 0, Term.num out])) := by
-  let args : List Term := [.var 0, Term.num out]
-  have hh (t : Term) (ht : t ∈ args) : t.ordinary = true ∧ t.scope ≤ 1 := by
-    simp only [args, List.mem_cons, List.not_mem_nil, or_false] at ht
-    rcases ht with rfl | rfl
-    · exact ⟨rfl, le_rfl⟩
-    · exact ⟨Term.ordinary_num _, (Term.scope_num _).le.trans (by decide)⟩
-  have hg := graphOf_props prog.graph
-  refine paThm_of_sat (Formula.ordTerms_many hg.1 fun t ht => (hh t ht).1)
-    (Nat.sub_eq_zero_of_le (Formula.scope_many_le hg.2.2 fun t ht => (hh t ht).2))
-    fun M _ _ => ?_
-  intro k
-  let ρ : ℕ → M := cons k (fun _ => 0)
-  change sat (Ops.zero M) ρ ((graphOf prog.graph).many
-    (List.ofFn ![Term.var 0] ++ [Term.num out]))
-  apply (sat_programGraph _ _ _ _ _).2
-  have he : (fun i : Fin 1 => tval (Ops.zero M) ρ (![Term.var 0] i)) = ![k] := by
-    funext i
-    rw [Fin.fin_one_eq_zero i]; rfl
-  rw [he, tval_num]
-  exact (h M k).symm
-
-/-- PA proves that a printed ladder is opaque at every budget. -/
-@[headline] theorem ladderOpaque_pa (m : List Bytes) {order : List Bytes}
-    (hm : Installed.menugood order = true) : paThm (ladderOpaqueFormula m order) :=
-  paThm_ladder_program _ _ fun _ _ _ k => ladderViewP_model m hm k
-
-/-- PA proves that the return-range calculation admits every action against a ladder. -/
-@[headline] theorem ladderRange_pa (m : List Bytes) {order : List Bytes}
-    (hm : Installed.menugood order = true) : paThm (ladderRangeFormula m order) :=
-  paThm_ladder_program _ _ fun _ _ _ k => ladderRangeP_model m hm k
-
 end CDEBot.Arith

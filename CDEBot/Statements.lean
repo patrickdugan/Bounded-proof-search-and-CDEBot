@@ -2,16 +2,12 @@ import CDEBot.Statements.Basic
 import CDEBot.Statements.Bytes
 import CDEBot.Statements.Claims
 import CDEBot.Statements.Claims.Calculus
-import CDEBot.Statements.Claims.Compared
-import CDEBot.Statements.Claims.Games
 import CDEBot.Statements.Claims.Lob
-import CDEBot.Statements.Claims.Main
 import CDEBot.Statements.Claims.Phase2
 import CDEBot.Statements.Claims.Phase3
 import CDEBot.Statements.Claims.Phase5
 import CDEBot.Statements.Claims.Support
 import CDEBot.Statements.Guest.Canonical
-import CDEBot.Statements.Guest.Comb
 import CDEBot.Statements.Guest.Literal
 import CDEBot.Statements.Guest.Recognizer
 import CDEBot.Statements.Guest.RegisterMachine

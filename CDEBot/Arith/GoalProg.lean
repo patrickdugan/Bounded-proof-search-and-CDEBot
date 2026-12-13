@@ -3,7 +3,7 @@ import CDEBot.Arith.CertProg
 import CDEBot.Arith.FiniteStack
 import CDEBot.Arith.IterationModel
 import CDEBot.Arith.NameProg
-import CDEBot.Lob.Literal
+import CDEBot.Lob.Instantiation
 
 /-!
 # Codes of instances and interpreter goals
@@ -338,95 +338,5 @@ theorem eventgoalP_nat (R : Formula) (hR : R.noParam = true) (x : Frame) (m : Li
   cases o <;>
     simp [pickCode, Orientation.code, Orientation.form, optW, queryXP_nat R hR x a,
       hy, queryJP_nat R hR x a, queryY, Frame.swap]
-
-section ModelSelection
-
-open LadderProg (iterateM iterateM_zero iterateM_head)
-
-variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
-
-private noncomputable def selectStateM (q who : V) (m : List Bytes) (c : V) : V :=
-  pair (pair q who) (pair (wordsCode m : V) c)
-
-private theorem selectStepP_model (q who : V) (a : Bytes) (m : List Bytes) :
-    selectStepP.eval ![selectStateM q who (a :: m) 0] =
-      selectStateM q who m (recognizeP.eval ![q, who, (wordnum a : V)]) := by
-  have hn (x : V) : x + 1 ≠ 0 := ne_of_gt (lt_of_lt_of_le one_pos le_add_self)
-  have hw : (wordsCode (a :: m) : V) = pair (wordnum a : V) (wordsCode m : V) + 1 := by
-    have h : wordsCode (a :: m) = pair (wordnum a) (wordsCode m) + 1 := rfl
-    rw [h, Nat.cast_add, Nat.cast_one, pair_model_cast]
-  simp [selectStepP, selectStateM, hw, hn]
-
-private theorem selectIterM_fixed (q who c : V) (m : List Bytes) (hc : c ≠ 0) (n : ℕ) :
-    iterateM selectStepP (n : V) (selectStateM q who m c) = selectStateM q who m c := by
-  induction n with
-  | zero => rw [Nat.cast_zero, iterateM_zero]
-  | succ n ih =>
-    rw [Nat.cast_succ, iterateM_head]
-    simpa [selectStepP, selectStateM, hc] using ih
-
-private theorem selectIterM_unique (q who c : V) (a : Bytes) (hc : c ≠ 0) :
-    ∀ m : List Bytes, a ∈ m →
-      (∀ b ∈ m, recognizeP.eval ![q, who, (wordnum b : V)] = if b = a then c else 0) →
-      π₂ (π₂ (iterateM selectStepP (m.length : V) (selectStateM q who m 0))) = c := by
-  intro m
-  induction m with
-  | nil => simp
-  | cons b m ih =>
-    intro ha hrec
-    rw [List.length_cons, Nat.cast_succ, iterateM_head, selectStepP_model,
-      hrec b List.mem_cons_self]
-    split
-    · rw [selectIterM_fixed _ _ _ _ hc]
-      simp [selectStateM]
-    · rename_i hb
-      exact ih ((List.mem_cons.mp ha).resolve_left (Ne.symm hb))
-        (fun b hb => hrec b (List.mem_cons_of_mem _ hb))
-
-/-- If the canonical guard only matches the other port and its own label, the installed scan
-selects that port at any model identifier. -/
-theorem selectedP_other_model {m : List Bytes} {a : Bytes} (ha : a ∈ m) (q who : V)
-    (hown : ∀ b ∈ m, q ≠ (ownP (.var 0) (.var 1) : Fn 2).eval ![who, (wordnum b : V)])
-    (hother : ∀ b ∈ m, q = (otherP (.var 0) (.var 1) : Fn 2).eval ![who, (wordnum b : V)] ↔ b = a)
-    (hjoint : ∀ b ∈ m, q ≠ (jointQueryP (.var 0) (.var 1) : Fn 2).eval ![who, (wordnum b : V)]) :
-    selectedP.eval ![(wordsCode m : V), pair q who] = pair 1 (Installed.aid a : V) + 1 := by
-  let c := pair (1 : V) (Installed.aid a : V) + 1
-  have hc : c ≠ 0 := ne_of_gt (lt_of_lt_of_le one_pos le_add_self)
-  have hrec (b : Bytes) (hb : b ∈ m) :
-      recognizeP.eval ![q, who, (wordnum b : V)] = if b = a then c else 0 := by
-    have ownEq : (ownP (.var 1) (.var 2) : Fn 3).eval ![q, who, (wordnum b : V)] =
-        (ownP (.var 0) (.var 1) : Fn 2).eval ![who, (wordnum b : V)] := by
-      simp [ownP, InstProg.eval_wordC]
-    have otherEq : (otherP (.var 1) (.var 2) : Fn 3).eval ![q, who, (wordnum b : V)] =
-        (otherP (.var 0) (.var 1) : Fn 2).eval ![who, (wordnum b : V)] := by
-      simp [otherP, InstProg.eval_wordC]
-    have jointEq : (jointQueryP (.var 1) (.var 2) : Fn 3).eval ![q, who, (wordnum b : V)] =
-        (jointQueryP (.var 0) (.var 1) : Fn 2).eval ![who, (wordnum b : V)] := by
-      simp [jointQueryP, ownP, otherP, InstProg.eval_wordC]
-    have hadi : aidP.eval ![(wordnum b : V)] = (Installed.aid b : V) := by
-      rw [← InstProg.eval_cast₁, aidP_nat]
-    simp only [recognizeP, InstProg.eval_ifEq₂, Fn.eval_var, Fn.eval_call₁, Fn.eval_pr,
-      Fn.eval_add, Fn.eval_zero, Fn.eval_one, Matrix.cons_val_zero, Matrix.cons_val_two,
-      Matrix.head_cons, Matrix.tail_cons, ownEq, otherEq, jointEq, hown b hb, hother b hb,
-      hjoint b hb, hadi, ↓reduceIte]
-    split
-    · rename_i he
-      subst b
-      rfl
-    · rfl
-  have hlen : TextProg.lenLP.eval ![(wordsCode m : V)] = (m.length : V) := by
-    rw [← InstProg.eval_cast₁]
-    simp [TextProg.lenLP_nat, wordsCode]
-  simpa [selectedP, iterateM, selectStateM, ← hlen, c] using
-    selectIterM_unique q who c a hc m ha hrec
-
-/-- The model other-port selection produces the return formula in swapped frame order. -/
-theorem eventgoalP_other_of_selected {m : List Bytes} (r s t q who id : V)
-    (h : selectedP.eval ![(wordsCode m : V), pair q who] = pair 1 id + 1) :
-    eventgoalP.eval ![pair r (pair s t), (wordsCode m : V), pair q who] =
-      queryXP.eval ![r, pair t s, id] + 1 := by
-  simp [eventgoalP, h]
-
-end ModelSelection
 
 end CDEBot.Arith.GoalProg

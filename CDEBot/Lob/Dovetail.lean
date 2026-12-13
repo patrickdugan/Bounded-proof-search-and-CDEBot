@@ -3,8 +3,8 @@ import CDEBot.Lob.Quotation
 /-!
 # The dovetailing printer
 
-Appendix F.4: the dovetailing search over pairs `(K, p)` halts on every formula with a tail
-theorem, because base encoding gives an ordinary payload for the tail; and the instance words
+The search over pairs `(K, p)` in Section 3 halts on every formula with a tail theorem, since
+base encoding gives an ordinary payload for that theorem. The instance words
 `tail(p, K, k) = MP(spec(base(p), k̄), compare(K̄, k̄))` certify `F(k̄)` for `k > K`. They are
 printed by a printer expression without hole (`tailPrinter`), so their length is `a + b ℓ(k)`.
 -/
@@ -27,7 +27,7 @@ theorem mem_bytesUpTo : ∀ (n : ℕ) (p : Bytes), p.length ≤ n → p ∈ byte
 
 /-- **The dovetailing search halts** at stage `K + |p|` once `p` is a payload for the tail at
 `K`, with a pair whose payload is a payload for its own tail. -/
-theorem dovetail_complete {gs : List Formula} {F : Formula} {K : ℕ} {p : Bytes}
+@[headline] theorem dovetail_complete {gs : List Formula} {F : Formula} {K : ℕ} {p : Bytes}
     (h : payload p (tr gs (tailForm K F)).lower = true) :
     ∃ K' p', dovetail gs F (K + p.length) = some (K', p') ∧
       payload p' (tr gs (tailForm K' F)).lower = true := by
@@ -81,6 +81,7 @@ theorem tailPrinter_m (F : Formula) (K : ℕ) (p : Bytes) : (tailPrinter F K p).
   simp [tailPrinter, Printer.lam, formulaPrinter_m]
 
 /-- **The instance words certify the instances** beyond the cutoff of the tail. -/
+@[headline]
 theorem decode_tailWord {vf : Formula} {gs : List Formula} {F : Formula} {K k : ℕ} {p : Bytes}
     (hF : F.scope ≤ 1) (hFp : F.noParam = true)
     (hp : payload p (tr gs (tailForm K F)).lower = true) (hk : K < k) :
@@ -96,7 +97,7 @@ theorem decode_tailWord {vf : Formula} {gs : List Formula} {F : Formula} {K k : 
     (by simp [Formula.noParam, hFkp]) (Term.ground_num k) hb (instantiate_tail_body F K k)
   exact decode_mpWord hFk hFkp hs (decode_cmpWord hk)
 
-/-- **The dovetailing printer** (Appendix F.4). -/
+/-- **The dovetailing printer** (Section 3, dependence on the template). -/
 @[headline] theorem dovetailPrinter : DovetailPrinter := by
   intro d hd F K hF hFp hT
   obtain ⟨p, hp⟩ := hd.base (tailForm_scope hF K) (tailForm_noParam hFp K) hT

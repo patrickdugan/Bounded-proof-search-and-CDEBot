@@ -157,22 +157,6 @@ at the semantic level. -/
 def Returns (I : Installation) (m : List Bytes) (x : Frame) (a : ℕ) : Prop :=
   ∃ z, Trace I m x z a
 
-/-- The members of `H_D`: a frame, its first-return trace and the returned action. -/
-structure FirstReturn (I : Installation) (m : List Bytes) where
-  frame : Frame
-  trace : List Config
-  action : ℕ
-  isTrace : Trace I m frame trace action
-
-/-- **The map `m : H_D → Γ` is monic.** -/
-theorem firstReturn_frame_injective (I : Installation) (m : List Bytes) :
-    Function.Injective (FirstReturn.frame (I := I) (m := m)) := by
-  rintro ⟨x, z, a, h⟩ ⟨x', z', a', h'⟩ hx
-  simp only at hx
-  subst hx
-  obtain ⟨rfl, rfl⟩ := trace_unique h h'
-  rfl
-
 /-- The computed return set `e(s, t)` as action identifiers. -/
 def retCodes (I : Installation) (m : List Bytes) (x : Frame) : Set ℕ := {a | Returns I m x a}
 
@@ -181,29 +165,12 @@ theorem retCodes_subsingleton (I : Installation) (m : List Bytes) (x : Frame) :
   rintro a ⟨z, h⟩ a' ⟨z', h'⟩
   exact (trace_unique h h').2
 
-/-- `e(s, t) ∈ Part(A)`: the menu actions returned at `x` (Definition 4). -/
+/-- `e(s, t) ∈ Part(A)`: the menu actions returned at `x`. -/
 def returnSet (I : Installation) (m : List Bytes) (x : Frame) : Set Bytes :=
   {a | a ∈ m ∧ Returns I m x (Installed.aid a)}
 
-/-- The encounter `𝓔(x) = (e(x), e(τx))` (Proposition 6): the outcome pair. -/
+/-- The encounter `𝓔(x) = (e(x), e(τx))`: the outcome pair. -/
 def Out (I : Installation) (m : List Bytes) (s t : Bytes) : Set Bytes × Set Bytes :=
   (returnSet I m (s, t), returnSet I m (t, s))
-
-/-- Observational equality `s ≃_D s'` (Definition 4): equal computed return sets against every
-argument. -/
-def ObsEq (I : Installation) (m : List Bytes) (s s' : Bytes) : Prop :=
-  ∀ t, returnSet I m (s, t) = returnSet I m (s', t)
-
-/-- Run at most `fuel` steps from `c`: the returned action identifier, if reached. -/
-def run (I : Installation) (m : List Bytes) (x : Frame) : ℕ → Config → Option ℕ
-  | _, .halt a => some a
-  | 0, _ => none
-  | fuel + 1, c => run I m x fuel (step I m x c)
-
-/-- The trace of at most `fuel` steps from `c`, up to the first halt. -/
-def traceFrom (I : Installation) (m : List Bytes) (x : Frame) : ℕ → Config → List Config
-  | _, .halt a => [.halt a]
-  | 0, c => [c]
-  | fuel + 1, c => c :: traceFrom I m x fuel (step I m x c)
 
 end CDEBot.Interpreter

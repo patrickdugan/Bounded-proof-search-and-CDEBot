@@ -9,12 +9,12 @@ import Mathlib.Tactic.Ring
 /-!
 # Submitted words and their shortlex enumeration
 
-Each enabled search enumerates its supply of words in shortlex order (Definition 1). The proof of
-*Action adequacy at the installed name* (Section 5) fixes the enumeration used by the scan (6):
+Each search enumerates its supply of words in shortlex order, first by length and then
+lexicographically (Definition 1.1). This file fixes the enumeration used by the interpreter's scan:
 with an ordered alphabet of size `b`, put `S_m = ∑_{d=1}^m b^d`, let `N = S_k` if `k > 0` and
 `N = 1` if `k = 0`; for `j < N` the word `w_j` is `ε` at `k = 0`, and otherwise `j - S_{m-1}`
-printed in exactly `m` base-`b` digits for the unique `m` with `S_{m-1} ≤ j < S_m`. Section 8
-writes `N_b(k) = ∑_{j=1}^k b^j` for the number of candidate words at a positive budget.
+printed in exactly `m` base-`b` digits for the unique `m` with `S_{m-1} ≤ j < S_m`. The number of
+candidate words at a positive budget is `N_b(k) = ∑_{j=1}^k b^j`.
 
 Words are lists of letters `Fin b`, ordered by their index. The concrete alphabet has the 100
 characters of Python's `string.printable`, in that order (`alphabet`).
@@ -22,27 +22,25 @@ characters of Python's `string.printable`, in that order (`alphabet`).
 ## Main results
 
 * `unrank_eq_some_iff`: `w_j` is the unique searched word of rank `j`.
-* `rankEquiv`: the searched words at budget `k` are in bijection with `Fin N`.
-* `card_nonemptyWord`: there are `N_b(k)` nonempty words of length at most `k`; with the empty word,
-  `card_word` gives `|W_k| = 1 + N_b(k)` for the set `W_k` of Section 3.
+* `unrank_isSome_iff`: the ranks that name a word are exactly those below `N`.
 * `shortlex_iff_rank_lt`: the rank is an order isomorphism from shortlex order on nonempty words.
 * `rankword`: the enumeration over the concrete alphabet.
 
 ## The zero-budget convention
 
 A search at `k > 0` enumerates the nonempty words of length at most `k`; at `k = 0` it tests the
-empty word alone (Section 1.2). `SearchWord b k` is this set.
+empty word alone.
 -/
 
 namespace CDEBot.Words
 
 open Finset
 
-/-- `N_b(k) = ∑_{j=1}^k b^j`, the number of nonempty words of length at most `k` (Section 8). It is
-also `S_k` of the scan (6). -/
+/-- `N_b(k) = ∑_{j=1}^k b^j`, the number of nonempty words of length at most `k`. It is also `S_k`
+of the scan. -/
 def wordCount (b k : ℕ) : ℕ := ∑ j ∈ Icc 1 k, b ^ j
 
-/-- `N` of the scan (6): the number of words tried at budget `k`. -/
+/-- `N` of the scan: the number of words tried at budget `k`. -/
 def searchSize (b k : ℕ) : ℕ := if k = 0 then 1 else wordCount b k
 
 /-- `span b m n = b^m + b^(m+1) + ⋯ + b^(m+n-1)`. -/
@@ -69,8 +67,6 @@ theorem wordCount_eq_span (b k : ℕ) : wordCount b k = span b 1 k := by
   | succ k ih =>
     rw [wordCount, sum_Icc_succ_top (by omega), ← wordCount, ih, span_succ]
     rw [show 1 + k = k + 1 by omega]
-
-theorem wordCount_zero (b : ℕ) : wordCount b 0 = 0 := by simp [wordCount]
 
 theorem wordCount_succ (b k : ℕ) : wordCount b (k + 1) = wordCount b k + b ^ (k + 1) := by
   rw [wordCount_eq_span, wordCount_eq_span, span_succ, show 1 + k = k + 1 by omega]
@@ -148,10 +144,6 @@ theorem fixedDigits_value [NeZero b] (w : List (Fin b)) :
     rw [hdiv, ih]
     congr
 
-theorem fixedDigits_injective [NeZero b] {m n n' : ℕ} (hn : n < b ^ m) (hn' : n' < b ^ m)
-    (h : fixedDigits b m n = fixedDigits b m n') : n = n' := by
-  rw [← value_fixedDigits hn, ← value_fixedDigits hn', h]
-
 /-! ## Rank inversion -/
 
 /-- Find the length class of rank `j`, trying lengths `m, m+1, …` for at most `fuel` steps. This
@@ -203,7 +195,7 @@ theorem locate_isSome {fuel m j : ℕ} (h : j < span b m fuel) : (locate b fuel 
 def unrankPos (b : ℕ) [NeZero b] (k j : ℕ) : Option (List (Fin b)) :=
   (locate b k 1 j).map fun p => fixedDigits b p.1 p.2
 
-/-- `w_j` of the scan (6) at budget `k`: the empty word at `k = 0` (rank `0` only), otherwise the
+/-- `w_j` of the scan at budget `k`: the empty word at `k = 0` (rank `0` only), otherwise the
 nonempty word of shortlex rank `j` among the words of length at most `k`. Ranks `j ≥ N` give
 `none`. -/
 def unrank (b : ℕ) [NeZero b] (k j : ℕ) : Option (List (Fin b)) :=
@@ -264,117 +256,6 @@ theorem unrank_isSome_iff {k j : ℕ} : (unrank b k j).isSome ↔ j < searchSize
       obtain ⟨⟨h0, hk⟩, rfl⟩ := unrankPos_eq_some_iff.1 hw
       exact rank_lt_wordCount h0 hk
     · exact unrankPos_isSome
-
-/-! ## The bijection and the counts -/
-
-/-- The words a search at budget `k` tries: the empty word at `k = 0`, otherwise the nonempty
-words of length at most `k`. -/
-def SearchWord (b k : ℕ) : Type :=
-  {w : List (Fin b) // if k = 0 then w = [] else 0 < w.length ∧ w.length ≤ k}
-
-/-- The rank of a searched word. -/
-def searchRank {k : ℕ} (w : SearchWord b k) : ℕ := if k = 0 then 0 else rank b w.1
-
-omit [NeZero b] in
-theorem searchRank_lt {k : ℕ} (w : SearchWord b k) : searchRank w < searchSize b k := by
-  obtain ⟨w, hw⟩ := w
-  unfold searchRank searchSize
-  split
-  · simp
-  · simp only [‹¬ k = 0›, ↓reduceIte] at hw; exact rank_lt_wordCount hw.1 hw.2
-
-theorem unrank_searchRank {k : ℕ} (w : SearchWord b k) : unrank b k (searchRank w) = some w.1 := by
-  obtain ⟨w, hw⟩ := w
-  rw [unrank_eq_some_iff]
-  unfold searchRank
-  by_cases hk : k = 0
-  · simp only [hk, ↓reduceIte] at hw ⊢; exact ⟨hw, trivial⟩
-  · simp only [hk, ↓reduceIte] at hw ⊢; exact ⟨hw, trivial⟩
-
-theorem unrank_get_spec {k : ℕ} (j : Fin (searchSize b k)) :
-    if k = 0 then (unrank b k j).get (unrank_isSome_iff.2 j.2) = [] ∧ j.val = 0
-    else (0 < ((unrank b k j).get (unrank_isSome_iff.2 j.2)).length ∧
-        ((unrank b k j).get (unrank_isSome_iff.2 j.2)).length ≤ k) ∧
-      rank b ((unrank b k j).get (unrank_isSome_iff.2 j.2)) = j :=
-  unrank_eq_some_iff.1 (Option.some_get _).symm
-
-/-- **The rank-to-word bijection** between the searched words at budget `k` and `Fin N`. -/
-def rankEquiv (b k : ℕ) [NeZero b] : SearchWord b k ≃ Fin (searchSize b k) where
-  toFun w := ⟨searchRank w, searchRank_lt w⟩
-  invFun j :=
-    ⟨(unrank b k j).get (unrank_isSome_iff.2 j.2), by
-      have h := unrank_get_spec j
-      by_cases hk : k = 0
-      · simp only [hk, ↓reduceIte] at h ⊢; exact h.1
-      · simp only [hk, ↓reduceIte] at h ⊢; exact h.1⟩
-  left_inv w := by
-    apply Subtype.ext
-    apply Option.some_injective
-    rw [Option.some_get]
-    exact unrank_searchRank w
-  right_inv j := by
-    apply Fin.ext
-    have h := unrank_get_spec j
-    simp only [searchRank]
-    by_cases hk : k = 0
-    · simp only [hk, ↓reduceIte] at h ⊢; exact h.2.symm
-    · simp only [hk, ↓reduceIte] at h ⊢; exact h.2
-
-instance (k : ℕ) : Fintype (SearchWord b k) := Fintype.ofEquiv _ (rankEquiv b k).symm
-
-theorem card_searchWord (k : ℕ) : Fintype.card (SearchWord b k) = searchSize b k := by
-  rw [Fintype.card_congr (rankEquiv b k), Fintype.card_fin]
-
-/-- Nonempty words of length at most `k`. -/
-def NonemptyWord (b k : ℕ) : Type := {w : List (Fin b) // 0 < w.length ∧ w.length ≤ k}
-
-/-- The shortlex rank as a bijection from nonempty words of length at most `k` onto
-`Fin (N_b(k))`. -/
-def nonemptyRankEquiv (b k : ℕ) [NeZero b] : NonemptyWord b k ≃ Fin (wordCount b k) where
-  toFun w := ⟨rank b w.1, rank_lt_wordCount w.2.1 w.2.2⟩
-  invFun j :=
-    ⟨(unrankPos b k j).get (unrankPos_isSome j.2),
-      (unrankPos_eq_some_iff.1 (Option.some_get (unrankPos_isSome j.2)).symm).1⟩
-  left_inv w := by
-    apply Subtype.ext
-    have : unrankPos b k (rank b w.1) = some w.1 := unrankPos_eq_some_iff.2 ⟨w.2, rfl⟩
-    simp [this]
-  right_inv j := by
-    apply Fin.ext
-    exact (unrankPos_eq_some_iff.1 (Option.some_get (unrankPos_isSome j.2)).symm).2
-
-instance (k : ℕ) : Fintype (NonemptyWord b k) := Fintype.ofEquiv _ (nonemptyRankEquiv b k).symm
-
-/-- **`N_b(k)` counts the candidate words.** There are `N_b(k) = ∑_{j=1}^k b^j` nonempty words of
-length at most `k`. -/
-theorem card_nonemptyWord (k : ℕ) : Fintype.card (NonemptyWord b k) = wordCount b k := by
-  rw [Fintype.card_congr (nonemptyRankEquiv b k), Fintype.card_fin]
-
-/-- `W_k = {w ∈ Σ* : |w| ≤ k}`, the finite wire of submitted words at grade `k` (Section 3). -/
-def Word (b k : ℕ) : Type := {w : List (Fin b) // w.length ≤ k}
-
-/-- A word of length at most `k` is empty or a nonempty word of length at most `k`. -/
-def wordEquivOption (b k : ℕ) : Word b k ≃ Option (NonemptyWord b k) where
-  toFun w := if h : w.1 = [] then none else some ⟨w.1, List.length_pos_iff.2 h, w.2⟩
-  invFun o := match o with
-    | none => ⟨[], by simp⟩
-    | some w => ⟨w.1, w.2.2⟩
-  left_inv w := by
-    obtain ⟨w, hw⟩ := w
-    apply Subtype.ext
-    by_cases h : w = []
-    · simp [h]
-    · simp [h]
-  right_inv o := by
-    rcases o with _ | ⟨w, h0, hk⟩
-    · simp
-    · simp [List.length_pos_iff.1 h0]
-
-instance (k : ℕ) : Fintype (Word b k) := Fintype.ofEquiv _ (wordEquivOption b k).symm
-
-/-- `|W_k| = 1 + N_b(k)`: the empty word and the `N_b(k)` candidates. -/
-theorem card_word (k : ℕ) : Fintype.card (Word b k) = wordCount b k + 1 := by
-  rw [Fintype.card_congr (wordEquivOption b k), Fintype.card_option, card_nonemptyWord]
 
 /-! ## Shortlex order -/
 
@@ -464,21 +345,11 @@ def alphabet : Bytes :=
 
 theorem alphabet_length : alphabet.length = 100 := by decide
 
-theorem alphabet_nodup : alphabet.Nodup := by decide
-
 /-- The byte of a letter. -/
 def letter (i : Fin 100) : UInt8 := alphabet[i.val]'(by rw [alphabet_length]; exact i.isLt)
 
-theorem letter_injective : Function.Injective letter := by
-  intro i j h
-  have := (List.Nodup.getElem_inj_iff alphabet_nodup).1 h
-  exact Fin.ext this
-
 /-- The bytes of a word. -/
 def toBytes (w : List (Fin 100)) : Bytes := w.map letter
-
-theorem toBytes_injective : Function.Injective toBytes :=
-  List.map_injective_iff.2 letter_injective
 
 /-- The searched word at rank `j` and budget `k`, as bytes. -/
 def rankword (k j : ℕ) : Option Bytes := (unrank 100 k j).map toBytes

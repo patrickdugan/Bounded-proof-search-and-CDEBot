@@ -22,7 +22,7 @@ The verifier is irreducible, and the facts about the checker formula are proved 
 code `c` (`holds_verG`, `sat_verG`): a definitional unfolding of `⌜V⌝` would compute the encoding
 of the whole graph of the checker.
 
-**Erasure** (Proposition 32). In every model of PA the end of every accepted closed node is true
+**Erasure** (Lemma A.1). Each end accepted from a standard closed word is true in every model of PA
 (`certM_true`), by induction on the certificate as in `Abstract.cert_true`, for every verifier
 formula that holds at the pairs the checker accepts (`VerifierSat`). A payload node is true by
 soundness of the payload calculus in PA. A quotation node is true by `sat_verifier` at the slice
@@ -34,9 +34,9 @@ quotation nodes are true since a term denotes, at the casts of an assignment, th
 
 ## Main results
 
-* `Verifier.verifierSpec_closed`, `Verifier.verifierSpec_padded`: (16) in ℕ, `VerifierSpec false
+* `Verifier.verifierSpec_closed`, `Verifier.verifierSpec_padded` give `VerifierSpec false
   gs V` and `VerifierSpec true gs V†`;
-* `Verifier.verifier_paThm`: (16) in PA;
+* `Verifier.verifier_paThm` gives the fixed-point equation in PA;
 * `Verifier.decode_paThm`, `Verifier.certLaws_erasure`: erasure;
 * `Verifier.certLaws_wf_vf`: the verifier part of the field `wf` of `CertLaws`.
 -/
@@ -116,7 +116,7 @@ theorem holds_verG (pad : Bool) (gs : List Formula) (c w f : ℕ) :
     Fin.isValue, List.getD_cons_zero, List.getD_cons_succ, Abstract.cons_zero, Abstract.cons_succ]
   cases checkC pad gs c w f <;> simp [b2n]
 
-/-- **(16) in ℕ**: `V(w, f) ↔ C(⌜V⌝, w, f)` for every registry. -/
+/-- **The checker equation in ℕ** (Appendix A): `V(w, f) ↔ C(⌜V⌝, w, f)` for every registry. -/
 @[headline] theorem verifierSpec (pad : Bool) (gs : List Formula) :
     VerifierSpec pad gs (verifier pad gs) := by
   refine ⟨verifier_scope pad gs, fun w f => ?_⟩
@@ -136,15 +136,12 @@ theorem holds_verG (pad : Bool) (gs : List Formula) (c w f : ℕ) :
     rw [hu]
   rw [key, holds_verG]
 
-/-- **(16) in ℕ, closed mode**: `VerifierSpec false gs V`. -/
+/-- **The fixed-point equation in ℕ, closed mode** `VerifierSpec false gs V`. -/
 theorem verifierSpec_closed (gs : List Formula) : VerifierSpec false gs (verifier false gs) :=
   verifierSpec false gs
 
-/-- **(16) in ℕ, padded mode**: `VerifierSpec true gs V†`. -/
-theorem verifierSpec_padded (gs : List Formula) : VerifierSpec true gs (verifier true gs) :=
-  verifierSpec true gs
-
-/-- **(16) in PA**: `PA ⊢ ∀w ∀f (V(w, f) ↔ C(⌜V⌝, w, f))`, the checker read through its graph. -/
+/-- **The checker equation in PA** (Appendix A): `PA ⊢ ∀w ∀f (V(w, f) ↔ C(⌜V⌝, w, f))`, the
+checker read through its graph. -/
 @[headline] theorem verifier_paThm {gs : List Formula} (hP : GraphProvider gs) (pad : Bool) :
     paThm (tr gs (foralln 2 (iff (verifier pad gs)
       ((verG pad gs).instantiate (Term.num (wordnum (verifier pad gs).encode)))))) := by
@@ -475,7 +472,7 @@ end Model
 
 /-! ## Erasure -/
 
-/-- **Erasure** (Proposition 32): the end of an accepted closed certificate for `V` is a theorem
+/-- **Erasure** (Lemma A.1): the end of an accepted closed certificate for `V` is a theorem
 of PA, the ground symbols read through the provider's graphs. -/
 @[headline] theorem decode_paThm {gs : List Formula} (hP : GraphProvider gs) {w : Bytes}
     {F : Formula} (h : decode w (verifier false gs) gs false = some F) : paThm (tr gs F) := by

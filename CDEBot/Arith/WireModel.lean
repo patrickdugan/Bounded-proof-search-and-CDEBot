@@ -56,9 +56,6 @@ theorem prefM_spec {a n : V} (ha : IsWord a) (hn : n ≤ wlen a) :
   conv_lhs => rw [hc, ht, pow256_add]
   exact div_mul_add_self _ _ (pow256_pos t)
 
-theorem isWord_prefM {a n : V} (ha : IsWord a) (hn : n ≤ wlen a) : IsWord (prefM a n) :=
-  (prefM_spec ha hn).1
-
 theorem wlen_prefM {a n : V} (ha : IsWord a) (hn : n ≤ wlen a) : wlen (prefM a n) = n :=
   (prefM_spec ha hn).2
 

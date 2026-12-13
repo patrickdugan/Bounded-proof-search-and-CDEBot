@@ -31,11 +31,6 @@ open InstProg (wordC ifEq ifEq₂)
 def targetP : Fn 4 :=
   .call₃ GoalProg.queryXP (.var 0) (.pr (.var 1) (.var 2)) (.var 3)
 
-theorem targetP_nat (r : Formula) (hr : r.noParam = true) (x : Frame) (a : ℕ) :
-    targetP.eval ![wordnum r.encode, wordnum x.1, wordnum x.2, a] =
-      wordnum (queryX r x a).encode := by
-  simpa [targetP] using GoalProg.queryXP_nat r hr x a
-
 /-- Interpret a successful rule trial's value as an action identifier. If every trial in
 the supplied prefix fails, return cooperation. -/
 def winnerActionP (trial : Fn 2) : Fn 2 :=
@@ -59,7 +54,7 @@ noncomputable def selectorP (gs : ℕ) (ruleTrial : Fn 2) : Fn 3 :=
     (.ite (joint .defect) (.num Action.defect.id) (.num (Installed.aid b!"E")))
 
 /-- The rule scan returns the action of its first applicable rank, or cooperation on exhaustion. -/
-theorem winnerActionP_model {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+@[headline] theorem winnerActionP_model {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
     (trial : Fn 2) (count data : M) :
     let out := (winnerActionP trial).eval ![count, data]
     (¬ ∃ j < count, trial.eval ![j, data] ≠ 0) ∧ out = (Action.coop.id : M) ∨
@@ -404,7 +399,7 @@ private theorem decode_of_valid {gs : List Formula} {r : Formula} {q : Rule}
   exact of_decide_eq_true (Bool.and_eq_true_iff.mp h).2
 
 /-- Erase the certificate of a fixed valid rule to a PA proof of its response sentence. -/
-theorem valid_paThm {gs : List Formula} (hP : GraphProvider gs) {r : Formula} {q : Rule}
+@[headline] theorem valid_paThm {gs : List Formula} (hP : GraphProvider gs) {r : Formula} {q : Rule}
     (h : (language gs r).valid q = true) : paThm (tr gs ((language gs r).ruleEnd q)) :=
   Verifier.decode_paThm hP (decode_of_valid h)
 

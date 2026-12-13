@@ -219,14 +219,6 @@ theorem fNoParam_of_noParam : ∀ {F : Formula}, F.noParam = true → Abstract.f
   intro F
   induction F <;> simp_all [Formula.noParam, Abstract.fNoParam]
 
-/-- **The instance equation** in every model of `IΣ₁`: for a fixed formula `F` without template
-arguments and every `k`, `inst(⌜F⌝, k)` concatenates the fixed pieces of the encoding of `F`,
-with `num(k)` for each occurrence of the free slot. -/
-theorem instM_formula (F : Formula) (hF : F.noParam = true) (k : V) :
-    instM (wordnum F.encode : V) k = joinM (numcodeM k) (Machine.runP Machine.init F.encode) :=
-  instM_eq _ ((Machine.accepts_iff _).mpr ⟨F, Abstract.readFormulaAll_encode
-    (fNoParam_of_noParam hF)⟩) k
-
 end Model
 
 /-! ## Values in ℕ -/

@@ -10,7 +10,7 @@ formula in ℕ (`Machine.run_term`, `Machine.run_formula`). Between the slots th
 standard state and reads standard bytes, so ℕ computes it (`runA_cast`); each slot is a numeral
 block (`isBlock_numcodeM`). The output fills the first open slot with the substituted term.
 
-* `run_termM`, `run_formulaM`: **the machine reads a printed term or formula**;
+* `run_formulaM`: **the machine reads a printed formula**;
 * `acceptAtP_fPrintM`: a printed formula is accepted;
 * `instM_fPrintM`: `inst` of a printed formula fills its first open slot with the numeral;
 * the three facts the checker uses on ends that contain the budget numeral:
@@ -42,15 +42,6 @@ theorem BlockSlots.wordSlots {L : List (Option V)} (hL : BlockSlots L) : WordSlo
 
 theorem blockSlots_fillFirst {L : List (Option V)} (hL : BlockSlots L) {c : V} (hc : IsBlock c) :
     BlockSlots (fillFirst L c) := by
-  intro j d h
-  rw [getD_fillFirst] at h
-  split_ifs at h
-  · cases h
-    exact hc
-  · exact hL j d h
-
-theorem wordSlots_fillFirst {L : List (Option V)} (hL : WordSlots L) {c : V} (hc : IsWord c) :
-    WordSlots (fillFirst L c) := by
   intro j d h
   rw [getD_fillFirst] at h
   split_ifs at h
@@ -261,19 +252,6 @@ private theorem kterms_tPrintM {L : List (Option V)} (hL : BlockSlots L) {c : V}
     exact kterms_tag hc _ (by decide) (by decide) (by decide)
       (kterms_wcat hc (iha ha n fs) (kterms_wcat hc (ihb hb n fs)
         (kterms_wcat hc (ihe he n fs) (ihf hf n fs))))
-
-/-- **The machine reads a printed term**: from a standard term state at the printing depth, it
-uses up one pending term, and its output fills the first open slot with `c`. -/
-theorem run_termM {L : List (Option V)} (hL : BlockSlots L) {c : V} (hc : IsWord c) :
-    ∀ t : Term, Abstract.tNoParam t → ∀ (tc n : ℕ) (fs : List ℕ), 0 < tc →
-      runA ((encS (Machine.N tc n fs) : ℕ) : V) (tPrintM L n t) =
-          ((encS (Machine.N (tc - 1) n fs) : ℕ) : V) ∧
-        outA ((encS (Machine.N tc n fs) : ℕ) : V) (tPrintM L n t) c =
-          tPrintM (fillFirst L c) n t := by
-  intro t ht tc n fs htc
-  obtain ⟨m, rfl⟩ : ∃ m, tc = m + 1 := ⟨tc - 1, by omega⟩
-  rw [Nat.add_sub_cancel]
-  exact (kterms_tPrintM hL hc t ht n fs).2 m
 
 /-! ### Formulas -/
 

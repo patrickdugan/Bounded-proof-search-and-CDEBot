@@ -27,8 +27,7 @@ open TrialA (Fn)
 open InstProg (encL b2n ifEq ifEq₂ ltP c256 wordC varCodeP)
 open SubstProg (nthP fsubstP generalP ffreesP fordP tordP)
 open WireProg (byteAt optN optNN optNB hexFieldP numFieldP numfieldP)
-open ReadProg (pushP lookP revP readTermAllP readFormulaAllP readSynAllP optW optS declCode
-  dsCode)
+open ReadProg (pushP lookP revP readTermAllP readFormulaAllP optW optS declCode dsCode)
 
 namespace PayloadProg
 
@@ -570,10 +569,6 @@ theorem tc_succ' (a : Term) : catCode (wordnum Formula.falsum.encode) (wordnum a
     wordnum (Term.succ a).encode := by
   simp [Term.encode, Formula.encode, catCode_wordnum]
 
-theorem tc_succ (a : Term) : wordnum (Term.succ a).encode =
-    catCode (wordnum [50]) (wordnum a.encode) := by
-  simp [Term.encode, catCode_wordnum]
-
 theorem tc_add (a b : Term) : wordnum (Term.add a b).encode =
     catCode (wordnum [51]) (catCode (wordnum a.encode) (wordnum b.encode)) := by
   simp [Term.encode, catCode_wordnum]
@@ -678,15 +673,6 @@ theorem argsP_nat (w : Bytes) (ds : List Decl) (sig : Bytes) (q : ℕ) :
 
 theorem argI_nat (i : ℕ) (l : List ℕ) (j : ℕ) : (argI i).eval ![j, encL l] = l.getD i 0 := by
   simp [argI, TableProg.nthP_getD]
-
-theorem sargs_two {args : List SArg} {s0 s1 : UInt8} (h : args.map SArg.sortB = [s0, s1]) :
-    ∃ a0 a1, args = [a0, a1] ∧ a0.sortB = s0 ∧ a1.sortB = s1 := by
-  rcases args with _ | ⟨a0, _ | ⟨a1, _ | ⟨a2, args⟩⟩⟩
-  · simp at h
-  · simp at h
-  · simp only [List.map_cons, List.map_nil, List.cons.injEq, and_true] at h
-    exact ⟨a0, a1, rfl, h⟩
-  · simp at h
 
 theorem optW_ite {α : Type} (enc : α → Bytes) (c : Prop) [Decidable c] (x : α) :
     optW enc (if c then none else some x) = if c then 0 else wordnum (enc x) + 1 := by

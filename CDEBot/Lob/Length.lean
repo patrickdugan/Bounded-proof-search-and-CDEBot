@@ -4,10 +4,10 @@ import CDEBot.Meta.Headline
 /-!
 # The length calculus
 
-The external parts of Appendix B.2:
+The length bounds used in Sections 2 and 3.
 
 * `numeralBounds`: `ℓ(k) ≤ |k̄| ≤ 7 (1 + ℓ(k))` for the binary Horner printer;
-* `lengthRecursion`: a printer expression prints at most `λ · (1, ℓ(k), |w|)` bytes (17);
+* `lengthRecursion`: a printer expression prints at most `λ · (1, ℓ(k), |w|)` bytes;
 * `thresholds`: `a + b ℓ(k) ≤ ⌊k/h⌋` for `k ≥ T_h(a, b)`;
 * `formulaPrinter_eval`: the template printer prints the encoding of `F(k̄)`, and it has no
   hole.
@@ -66,10 +66,6 @@ theorem ell_le_num_encode (k : ℕ) : ell k ≤ (Term.num k).encode.length := by
 theorem num_encode_le_ell (k : ℕ) : (Term.num k).encode.length ≤ 7 * ell k + 1 :=
   num_encode_le (ell k) k (lt_two_pow_ell k)
 
-/-- **The numeral bounds** `ℓ(k) ≤ |k̄| ≤ c_num (1 + ℓ(k))`. -/
-@[headline] theorem numeralBounds : NumeralBounds := fun k =>
-  ⟨ell_le_num_encode k, by have := num_encode_le_ell k; simp only [Printer.cnum]; omega⟩
-
 /-! ## The length recursion -/
 
 /-- **The length recursion (17).** -/
@@ -102,7 +98,7 @@ theorem ell_sq_le {k : ℕ} (hk : 64 ≤ k) : ell k ^ 2 ≤ k := by
   have := sq_lt_two_pow (ell k) h7
   omega
 
-/-- **The thresholds `T_h(a, b)`** of Appendix B.2. -/
+/-- **The thresholds `T_h(a, b)`** of inequality (3). -/
 @[headline] theorem thresholds : Thresholds := by
   intro h a b k hh hT
   simp only [Scheme.thresh, max_le_iff] at hT

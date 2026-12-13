@@ -34,7 +34,7 @@ private theorem fixed_rank_word (n j : ℕ) (hj : j < RankProg.wordCountM n) (k 
 
 /-- A fixed valid rule supplies the selector's action at every model budget where it fits,
 its guard holds, and its two required searches hit. -/
-theorem finite_selection_model (q : Rule) (hValid : (language gsC).valid q = true)
+@[headline] theorem finite_selection_model (q : Rule) (hValid : (language gsC).valid q = true)
     (k v : M) (hv : TrialC.IsWord v) (hk : (q.encode.length : M) ≤ k)
     (hJoint : (BoundedSearch.scanP (TrProg.gsCode gsC)).eval
       ![k, (wordnum (Verifier.verifier false gsC).encode : M),

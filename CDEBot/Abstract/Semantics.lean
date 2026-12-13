@@ -105,11 +105,6 @@ theorem holds_shift (ρ : ℕ → ℕ) (b dep : ℕ) (f : Formula) :
       · rw [show i + 1 + b = i + b + 1 by omega, cons_succ]
       · rfl
 
-theorem holds_shift_one (ρ : ℕ → ℕ) (k : ℕ) (f : Formula) :
-    (f.shift 1 0).Holds (Env.cons k ρ) ↔ f.Holds ρ := by
-  rw [holds_shift]
-  simp
-
 theorem cons_add_succ (k : ℕ) (ρ : ℕ → ℕ) (j n : ℕ) : Env.cons k ρ (j + (n + 1)) = ρ (j + n) := by
   rw [show j + (n + 1) = j + n + 1 by omega, cons_succ]
 
@@ -409,11 +404,6 @@ theorem holds_congr_scope (f : Formula) (ρ ρ' : ℕ → ℕ) (h : ∀ i < f.sc
     f.Holds ρ ↔ f.Holds ρ' :=
   holds_congr f 0 ρ ρ' (fun _ h => absurd h (Nat.not_lt_zero _))
     fun i hi => by simpa using h i (by simpa using lt_scope_of_anyVar f 0 i hi)
-
-/-- A sentence is true at every assignment as soon as it is true. -/
-theorem holds_of_scope_zero {f : Formula} (h : f.scope = 0) (ρ ρ' : ℕ → ℕ) :
-    f.Holds ρ ↔ f.Holds ρ' :=
-  holds_congr_scope f ρ ρ' fun i hi => absurd hi (by omega)
 
 /-- Truth of `f.many args` for at most `args.length` free slots: the slots read the values of
 the arguments. -/

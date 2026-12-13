@@ -85,12 +85,12 @@ theorem tmpl_subst (bs : List Block) (k : ℕ) (h : ∀ b ∈ bs, b.Ok) :
   rw [plug_budget_subst _ (tmpl_closed _ _ _ (Term.scope_num _))]
   exact (Abstract.name_flatMap bs h k).symm
 
-theorem ladderName_subst (m : List Bytes) (k : ℕ) :
+@[headline] theorem ladderName_subst (m : List Bytes) (k : ℕ) :
     Term.subst 0 (Term.num k) 1 (ladderName m) = name (ladder k m) := by
   rw [Abstract.ladder_eq]
   exact tmpl_subst _ _ (Abstract.ladderBlocks_ok m)
 
-theorem opponentName_subst (p a : Bytes) (T : Tree Bytes Bytes) (k : ℕ) :
+@[headline] theorem opponentName_subst (p a : Bytes) (T : Tree Bytes Bytes) (k : ℕ) :
     Term.subst 0 (Term.num k) 1 (opponentName p a T) = name (opponent p a T k) := by
   rw [Abstract.opponent_eq]
   exact tmpl_subst _ _ (Abstract.opponentBlocks_ok p a T)
@@ -123,7 +123,7 @@ theorem jointTemplate_uniform {R : Formula} (hR : R.scope ≤ 3) {U W : Term} {x
   exact fun k => jointTemplate_instance_of_names hR k a (hU' k) (hW' k)
 
 /-- The chosen joint formula has the exact closed instances for the ladder and printed tree. -/
-theorem opponentJoint_uniform {R : Formula} (hR : R.scope ≤ 3) (m : List Bytes)
+@[headline] theorem opponentJoint_uniform {R : Formula} (hR : R.scope ≤ 3) (m : List Bytes)
     (p a : Bytes) (T : Tree Bytes Bytes) :
     Uniform (jointTemplate R (ladderName m) (opponentName p a T) (Installed.aid a))
       (fun k => queryJ R (templateFrame m p a T k) (Installed.aid a)) :=
@@ -131,6 +131,7 @@ theorem opponentJoint_uniform {R : Formula} (hR : R.scope ≤ 3) (m : List Bytes
     (ladderName_subst m) (opponentName_subst p a T)
 
 /-- The same joint formula specializes to the two fixed ladder orders. -/
+@[headline]
 theorem ladderJoint_uniform {R : Formula} (hR : R.scope ≤ 3) (l r : List Bytes) (a : Bytes) :
     Uniform (jointTemplate R (ladderName l) (ladderName r) (Installed.aid a))
       (fun k => queryJ R (ladder k l, ladder k r) (Installed.aid a)) :=

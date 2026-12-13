@@ -24,7 +24,7 @@ theorem opponentName_shape (p a : Bytes) (T : Tree Bytes Bytes) :
   templateName_shape (opponentBlocks p a T)
 
 /-- Through the registry, the name reads the text of its model-valued budget instance. -/
-theorem opponentName_value {V : Type} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗣𝗔]
+@[headline] theorem opponentName_value {V : Type} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗣𝗔]
     (p a : Bytes) (T : Tree Bytes Bytes) (ρ : ℕ → V) :
     tval (provOps V gsC) ρ (opponentName p a T) =
       (templatePrintP (opponentBlocks p a T)).eval ![ρ 0] :=

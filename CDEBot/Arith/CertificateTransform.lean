@@ -259,39 +259,8 @@ theorem transformAt₂P_accept {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] �
     (by rw [acceptM_at₂M hG]; exact _root_.one_ne_zero) (instM_at₂M_zero hG hGs n k)
     (checkCP_spec_two_word n k hv hvs hn hs hword) hw
 
-/-- The primitive-recursive certificate map, with inputs budget and certificate word. -/
-def transformP (F G : Formula) (word : Bytes) : Fn 2 :=
-  let k : Fn 2 := .var 0
-  let specialized := Fn.call₁ (specializeP (.imp F G) word) k
-  mpNodeP (instanceP G k) specialized (.var 1)
-
-/-- The two-input program uses distinct input slots for the two certificate words. -/
-def transformTwoP (F G B : Formula) (word : Bytes) : Fn 3 :=
-  mpNodeP (instanceP B (.var 0)) (.call₂ (transformP F (.imp G B) word) (.var 0) (.var 1)) (.var 2)
-
-theorem eval_transformP {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
-    {F G : Formula} (hn : (Formula.imp F G).noParam = true) (word : Bytes) (k w : V) :
-    (transformP F G word).eval ![k, w] = transformM F G word k w := by
-  have hG := (Bool.and_eq_true_iff.mp hn).2
-  simp only [transformP, mpNodeP, instanceP, Fn.eval_cat, Fn.eval_call₁, Fn.eval_call₂,
-    Fn.eval_var, Matrix.cons_val_zero, Matrix.cons_val_one, eval_wordC, eval_specializeP hn]
-  change mpWordM (instM (wordnum G.encode : V) k)
-    (specWordM (atM (.imp F G) k) (numcodeM k) (wordnum word : V)) w = _
-  rw [instM_cast_atM hG, transformM]
-
-theorem eval_transformTwoP {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
-    {F G B : Formula} (hn : (Formula.imp F (.imp G B)).noParam = true) (word : Bytes) (k w v : V) :
-    (transformTwoP F G B word).eval ![k, w, v] =
-      mpWordM (atM B k) (transformM F (.imp G B) word k w) v := by
-  have hB := (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp hn).2).2
-  simp only [transformTwoP, mpNodeP, instanceP, Fn.eval_cat, Fn.eval_call₁, Fn.eval_call₂,
-    Fn.eval_var, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, eval_wordC]
-  change mpWordM (instM (wordnum B.encode : V) k)
-    ((transformP F (.imp G B) word).eval ![k, w]) v = _
-  rw [instM_cast_atM hB, eval_transformP hn]
-
 /-- Certificate transformation with no bound on either the input or the output. -/
-theorem transformM_accept {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+@[headline] theorem transformM_accept {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
     {vf F G : Formula} {gs : List Formula} {word : Bytes} {k w : V}
     (hv : vf.noParam = true) (hvs : vf.scope ≤ 2)
     (hs : (Formula.imp F G).scope ≤ 1) (hn : (Formula.imp F G).noParam = true)
@@ -309,7 +278,7 @@ def transformCost (F G : Formula) (word : Bytes) : Cost :=
   ⟨word.length + 7 + 2 * (premise.a + endCode.a), 14 + 2 * (premise.d + endCode.d), 1⟩
 
 /-- Exactly one input word contributes to the length bound. -/
-theorem transformM_length {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+@[headline] theorem transformM_length {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
     (F G : Formula) (word : Bytes) (k w : V) (hw : IsWord w) :
     wlen (transformM F G word k w) ≤ wlen w + ((transformCost F G word).a : V) +
       ((transformCost F G word).d : V) * ‖k‖ := by
@@ -341,7 +310,7 @@ theorem transformM_fits {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* �
     ((add_assoc _ _ _).le.trans ((add_le_add hLen hOverhead).trans hBudget))
 
 /-- A second modus ponens combines a second input with the result of the first transformation. -/
-theorem transformTwoM_accept {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+@[headline] theorem transformTwoM_accept {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
     {vf F G B : Formula} {gs : List Formula} {word : Bytes} {k w v : V}
     (hv : vf.noParam = true) (hvs : vf.scope ≤ 2)
     (hs : (Formula.imp F (.imp G B)).scope ≤ 1) (hn : (Formula.imp F (.imp G B)).noParam = true)
@@ -356,7 +325,7 @@ theorem transformTwoM_accept {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧
     (transformM_accept hv hvs hs hn hword hw) hg
 
 /-- The second input adds its length and the final modus ponens header. -/
-theorem transformTwoM_length {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
+@[headline] theorem transformTwoM_length {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
     (F G B : Formula) (word : Bytes) (k w v : V) (hw : IsWord w) (hv : IsWord v) :
     let cost := transformCost F (.imp G B) word
     let endCode := (formulaPrinter 0 B).lam

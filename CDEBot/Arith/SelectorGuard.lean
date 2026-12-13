@@ -429,7 +429,7 @@ theorem testP_iff (k u v : M) (w : Bytes) :
     simp [hRead, formulaEntry, readEntry, hEnd, hShape, truthValue, hTruth, ρ, assignment]
 
 /-- The arithmetic test reads exactly a well-formed, true guard encoded by its surface syntax. -/
-theorem testP_iff_encoded (k u v : M) (w : Bytes) :
+@[headline] theorem testP_iff_encoded (k u v : M) (w : Bytes) :
     testP.eval ![(wordnum w : M), pair v (pair u k)] ≠ 0 ↔
       ∃ g, guardShape g = true ∧ g.encode = w ∧
         sat (provOps M gsC) (cons v (cons u (cons k (fun _ => 0)))) g := by

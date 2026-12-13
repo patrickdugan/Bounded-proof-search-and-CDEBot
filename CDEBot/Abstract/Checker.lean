@@ -7,7 +7,12 @@ import CDEBot.Meta.Headline
 `cert_succ` restates one step of the certificate checker `cert` with explicit binds, one function
 per node kind. A node reads only the bytes it consumes (`cert_transport`), so the slice of a child
 decodes on its own to the child's end (`decode_slice`). By induction on the certificate every end
-is true (`cert_true`), and the contextual instructions preserve truth (`elaborate_true`).
+is true (`cert_true`), and the contextual instructions preserve truth (`elaborate_true`). Together
+these give `checkerSoundness`.
+
+An accepted closed word is more than twice as long as the encoding of its end
+(`length_of_decode`), so the closed checker rejects every word of fewer than three bytes
+(`rejectsShort_closed`).
 -/
 
 namespace CDEBot.Abstract
@@ -87,7 +92,7 @@ def certBody (tag : UInt8) (fend : Formula) (p : ℕ) : Option (ℕ × Formula) 
 
 end Step
 
-/-- The padding test of the padded checker after the end field at `p`. -/
+/-- The padding test after the end field at `p`, applied when the `pad` flag is set. -/
 def padTest (w raw : Bytes) (p : ℕ) : Option ℕ :=
   if w.length < p + 2 ^ raw.length then none
   else if (slice w p (p + 2 ^ raw.length)).all (· == 48) = true then some (p + 2 ^ raw.length)
@@ -576,7 +581,7 @@ theorem cert_of_decode {w : Bytes} {vf : Formula} {gs : List Formula} {pad : Boo
   · simp at h
 
 /-- **An accepted closed word is more than twice as long as the encoding of its end.** -/
-theorem length_of_decode {w : Bytes} {vf : Formula} {gs : List Formula} {pad : Bool}
+@[headline] theorem length_of_decode {w : Bytes} {vf : Formula} {gs : List Formula} {pad : Bool}
     {e : Formula} (h : decode w vf gs pad = some e) : 2 * e.encode.length + 2 ≤ w.length := by
   have := (cert_transport w vf gs pad _ _ _ _ (cert_of_decode h)).1
   omega
@@ -592,9 +597,6 @@ def RecTrue (w : Bytes) (vf : Formula) (gs : List Formula) (pad : Bool)
     (rec : ℕ → Option (ℕ × Formula)) : Prop :=
   ∀ x y e, rec x = some (y, e) →
     e.True' ∧ decode (slice w x y) vf gs pad = some e ∧ x < y ∧ y ≤ w.length
-
-theorem readFormulaAll_vf {vf : Formula} (h : fNoParam vf) :
-    readFormulaAll vf.encode = some vf := readFormulaAll_encode h
 
 /-- `v(⌜w₀⌝, ⌜F₀⌝)` holds for the slice `w₀` of an accepted child with end `F₀`. -/
 theorem verifier_holds (hv : VerifierSpec pad gs vf) (hvp : fNoParam vf) {u : Bytes}
@@ -829,7 +831,9 @@ theorem elaborate_true {vf : Formula} {gs : List Formula} (hg : GroundSpec gs)
   split_ifs at h with hs
   exact foldr_elab_true _ _ _ h fun e₀ h₀ => decode_true hg hv h₀
 
-/-- **Soundness of both checkers in ℕ** (the semantic halves of Proposition 32 and Lemma 26). -/
+/-- **Soundness of both checkers in ℕ**: every end accepted by the closed checker is true, and
+without padding so is every end accepted by the contextual checker. The proof of Lemma 1.5 uses
+this soundness in the natural numbers. -/
 @[headline] theorem checkerSoundness : CheckerSoundness := by
   intro pad vf R gs hg hv
   refine ⟨fun x w F h => decode_true hg hv h, fun hpad x w F h => ?_⟩
@@ -837,11 +841,6 @@ theorem elaborate_true {vf : Formula} {gs : List Formula} (hg : GroundSpec gs)
   exact elaborate_true hg hv h
 
 /-! ## Short words are rejected -/
-
-theorem foldr_elab_none {s t : Bytes} :
-    ∀ l : Bytes, l.foldr (fun ins acc => acc.bind (elabStep s t ins)) none = none
-  | [] => rfl
-  | ins :: l => by rw [List.foldr_cons, foldr_elab_none l]; rfl
 
 theorem rejectsShort_closed (vf : Formula) (gs : List Formula) (R : Formula) (pad : Bool) :
     RejectsShort (.closed vf gs R pad) := by
@@ -854,28 +853,6 @@ theorem rejectsShort_closed (vf : Formula) (gs : List Formula) (R : Formula) (pa
     have := encode_ne_nil e
     have : 1 ≤ e.encode.length := List.length_pos_iff.2 this
     omega
-
-theorem rejectsShort_contextual (vf : Formula) (gs : List Formula) (R : Formula) :
-    RejectsShort (.contextual vf gs R) := by
-  intro x w hw
-  change elaborate w x.1 x.2 vf gs = none
-  unfold elaborate
-  split_ifs with hs
-  · rfl
-  · cases hd : decode (w.drop (Wire.sep w 0 64 + 1)) vf gs false with
-    | none => exact foldr_elab_none _
-    | some e =>
-      have h1 := length_of_decode hd
-      have h2 : 1 ≤ e.encode.length := List.length_pos_iff.2 (encode_ne_nil e)
-      simp only [List.length_drop] at h1
-      omega
-
-theorem rejectsShort_principal {vf : Formula} {gs : List Formula} {R : Formula}
-    {I : Installation} (hI : I ∈ principal vf gs R) : RejectsShort I := by
-  simp only [principal, List.mem_cons, List.not_mem_nil, or_false] at hI
-  rcases hI with rfl | rfl
-  · exact rejectsShort_closed vf gs R false
-  · exact rejectsShort_contextual vf gs R
 
 theorem sound_principal {vf : Formula} {gs : List Formula} {R : Formula} {I : Installation}
     (hI : I ∈ principal vf gs R) (hg : GroundSpec gs) (hv : VerifierSpec false gs vf) :

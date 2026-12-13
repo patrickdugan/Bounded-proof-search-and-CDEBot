@@ -1,7 +1,7 @@
 import CDEBot.Statements.Guest.Canonical
 
 /-!
-# The literal-variant scanner and the return-label box (Appendix A, Section 4)
+# The literal-variant scanner and the return-label box (Definition 1.3)
 
 Besides the canonical printer, the interpreter recognizes a literal variant of the guest language
 (Appendix A): ASCII identifiers, horizontal whitespace, unsigned decimal budgets and single- or
@@ -13,14 +13,14 @@ parser is shared with canonical prints.
 
 A source is viewed as a tree whose guards carry query texts: the canonical parse when it
 succeeds, with each guard label `b` shown as its query `opp(p.source) == b`, and otherwise the
-literal parse (`treeview`). The return-label box `Ret` of Section 4 collects the leaf labels of
+literal parse (`treeview`). The return-label box `Ret` collects the leaf labels of
 that tree, and admits the whole menu when neither parse succeeds.
 
 ## Main results
 
 * `treeview_print`: a canonical print is viewed as its own tree.
 * `ret_print`, `mem_ret_root`: on a canonical print `Ret` is the set of leaf labels; for the root
-  `node(k, a_i, leaf a_i, V)` of Section 4 it is `{a_i} ∪ L(V)` (the identity (4)).
+  `node(k, a_i, leaf a_i, V)` of Definition 3.4 it is `{a_i} ∪ L(V)`.
 -/
 
 namespace CDEBot.Guest
@@ -190,13 +190,6 @@ def ret (m : List Bytes) (t : Bytes) : List Bytes :=
   | some (_, T) => m.filter (· ∈ T.leaves)
   | none => m
 
-theorem ret_subset (m : List Bytes) (t : Bytes) : ∀ a ∈ ret m t, a ∈ m := by
-  intro a ha
-  unfold ret at ha
-  split at ha
-  · exact List.mem_of_mem_filter ha
-  · exact ha
-
 theorem leaves_mapGuards {G G' X : Type} (f : G → G') (T : Tree G X) :
     (T.mapGuards f).leaves = T.leaves := by
   induction T with
@@ -210,10 +203,9 @@ theorem treeview_print {p : Bytes} {m : List Bytes} {T : Tree Bytes Bytes} (h : 
 /-- On a canonical print, `Ret` is the set of leaf labels. -/
 theorem ret_print {p : Bytes} {m : List Bytes} {T : Tree Bytes Bytes} (h : Printed p m T) :
     ret m (print p T) = m.filter (· ∈ T.leaves) := by
-  simp [ret, treeview_print h, leaves_mapGuards]
+  simp [ret, treeview_print h]
 
-/-- **The identity (4)**, `Ret(t_k) = {a_i} ∪ supp(T)`, for the print of the root
-`node(k, a_i, leaf a_i, V)` with fallback `V`. -/
+/-- The return labels for a benchmark root are its success label and the leaves of its fallback. -/
 theorem mem_ret_root {p : Bytes} {m : List Bytes} {k : ℕ} {ai : Bytes} {V : Tree Bytes Bytes}
     (h : Printed p m (.node k ai (.leaf ai) V)) (a : Bytes) :
     a ∈ ret m (print p (.node k ai (.leaf ai) V)) ↔ a ∈ m ∧ (a = ai ∨ a ∈ V.leaves) := by

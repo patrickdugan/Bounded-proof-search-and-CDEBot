@@ -11,7 +11,7 @@ remainder, `exp` and `log` or by a primitive-recursion `PR.Construction`, with a
 in Foundation's formula notation and a `Defined` proof.
 
 The functions are the word layer under the budget reader `β` (Section 9.1) and the ground
-operations `len`, `cat` and `dec` (Appendix B):
+operations `len`, `cat` and `dec` (Appendix A):
 
 * `pow256`, `pow10`: `256^i` and `10^i`;
 * `IsWord`, `wlen`, `wcat`: sentinel word codes, word length and concatenation;
@@ -327,56 +327,11 @@ for anything else. -/
 noncomputable def rdec (x : V) : V :=
   if IsWord x ∧ 0 < wlen x ∧ AllDigits x then digSum x (wlen x) + 1 else 0
 
-/-- The graph of `rdec`, with the negative branch written positively (a Δ₁ form). -/
-def rdecDef : 𝚺ᴬ₁.Semisentence 2 := .mkSigma
-  “y x. ∃ l, !wlenDef l x ∧
-    ((!isWordDef x ∧ 0 < l ∧ (∀ j < l, ∃ d, !rdigDef d x j ∧ 48 ≤ d ∧ d ≤ 57) ∧
-        ∃ s, !digSumDef s x l ∧ y = s + 1) ∨
-      ((¬!isWordDef x ∨ l = 0 ∨ ∃ j < l, ∃ d, !rdigDef d x j ∧ (d < 48 ∨ 57 < d)) ∧ y = 0))”
-
 lemma rdec_of_pos {x : V} (h : IsWord x ∧ 0 < wlen x ∧ AllDigits x) :
     rdec x = digSum x (wlen x) + 1 := ite_eq_left h
 
 lemma rdec_of_neg {x : V} (h : ¬(IsWord x ∧ 0 < wlen x ∧ AllDigits x)) : rdec x = 0 :=
   ite_eq_right h
-
-set_option linter.flexible false in
-instance rdec_defined : 𝚺ᴬ₁-Function₁ (rdec : V → V) via rdecDef := .mk fun v ↦ by
-  simp [rdecDef, numeral_eq_natCast]
-  by_cases h : IsWord (v 1) ∧ 0 < wlen (v 1) ∧ AllDigits (v 1)
-  · rw [rdec_of_pos h]
-    have hn : ¬(¬IsWord (v 1) ∨ wlen (v 1) = 0 ∨
-        ∃ x < wlen (v 1), rdig (v 1) x < 48 ∨ 57 < rdig (v 1) x) := by
-      rintro (h1 | h1 | ⟨x, hx, h1 | h1⟩)
-      · exact h1 h.1
-      · exact pos_iff_ne_zero.mp h.2.1 h1
-      · exact not_le.mpr h1 (h.2.2 x hx).1
-      · exact not_le.mpr h1 (h.2.2 x hx).2
-    constructor
-    · rintro (⟨_, _, _, hv⟩ | ⟨hd, _⟩)
-      · exact hv
-      · exact absurd hd hn
-    · intro hv
-      exact Or.inl ⟨h.1, h.2.1, h.2.2, hv⟩
-  · rw [rdec_of_neg h]
-    have hn : ¬IsWord (v 1) ∨ wlen (v 1) = 0 ∨
-        ∃ x < wlen (v 1), rdig (v 1) x < 48 ∨ 57 < rdig (v 1) x := by
-      by_cases h1 : IsWord (v 1)
-      · by_cases h2 : wlen (v 1) = 0
-        · exact Or.inr (Or.inl h2)
-        · refine Or.inr (Or.inr ?_)
-          by_contra hc
-          refine h ⟨h1, pos_iff_ne_zero.mpr h2, fun x hx ↦ ?_⟩
-          by_contra hx'
-          rw [not_and_or, not_le, not_le] at hx'
-          exact hc ⟨x, hx, hx'⟩
-      · exact Or.inl h1
-    constructor
-    · rintro (⟨h1, h2, h3, _⟩ | ⟨_, hv⟩)
-      · exact absurd ⟨h1, h2, h3⟩ h
-      · exact hv
-    · intro hv
-      exact Or.inr ⟨hn, hv⟩
 
 /-! ## The round trip in every model -/
 

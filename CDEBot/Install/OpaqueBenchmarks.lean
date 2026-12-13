@@ -3,7 +3,19 @@ import CDEBot.Arith.RegisterNames
 import CDEBot.Arith.SelectorRuleProof
 import CDEBot.Install.SharedReturn
 
-/-! The selector and the compiled DUPOC, EUPOD and CUPOD register programs. -/
+/-!
+# The selector against the register benchmarks
+
+The selector and the compiled DUPOC, EUPOD and CUPOD register programs of Proposition 4.3.
+
+* `register_benchmark_model`: in every model of PA each compiled program returns its designated
+  action on a bounded certificate and its fallback on exhaustion;
+* `register_rule_certificate`: a fixed base word certifies the response rule of each program;
+* `register_halfBudget_premise`: the half-budget premise (4) for each joint target;
+* `register_benchmark_dovetail`: dovetailing finds a tail proof and computes a cutoff from it;
+* `selector_register_outcomes`: the three pairs of returns above a single cutoff;
+* `register_cupod_cooperates`: register CUPOD cooperates with every unconditional cooperator.
+-/
 
 namespace CDEBot.Install
 
@@ -205,7 +217,7 @@ private theorem halfBudget_premise_of_model (m : List Bytes) (P : Formula) (K : 
 
 /-- The PA half-budget premise for the two literal source names, with room for the fixed rule
 and the projection certificate. -/
-theorem register_halfBudget_premise (b : Benchmark) (p : Bytes)
+@[headline] theorem register_halfBudget_premise (b : Benchmark) (p : Bytes)
     (hValid : (SelectorReturn.language gsC).valid (registerRule b p) = true) :
     ∃ K : ℕ, (dShared menu).Thm (tailForm K (.imp (boxHalf (dShared menu).vf (registerJoint b))
       (registerJoint b))) := by
@@ -311,7 +323,7 @@ theorem register_returns_from_tail (b : Benchmark) (K : ℕ) (p : Bytes)
 
 /-- Dovetailing finds a tail payload for each compiled encounter. Its instance printer
 computes a cutoff from the first accepted pair. -/
-theorem register_benchmark_dovetail (b : Benchmark) : ∃ stage K p,
+@[headline] theorem register_benchmark_dovetail (b : Benchmark) : ∃ stage K p,
     dovetail gsC (registerJoint b) stage = some (K, p) ∧
     ∀ k > registerTailCutoff (registerJoint b) K p,
     let L := SelectorReturn.language gsC

@@ -34,8 +34,8 @@ theorem dShared_selector_installation :
     (dShared Selector.menu).closedI = (SelectorReturn.language gsC).installation := rfl
 
 /-- Half-budget lifting for the installation shared by the ordinary and selector programs. -/
-theorem halfBudget_lifting_shared (m : List Bytes) : HalfBudgetLifting (dShared m) :=
-  Lob.lemma17 _ (certLaws_dShared m)
+@[headline] theorem halfBudget_lifting_shared (m : List Bytes) : HalfBudgetLifting (dShared m) :=
+  Lob.halfBudgetLifting _ (certLaws_dShared m)
 
 section Model
 
@@ -211,7 +211,7 @@ theorem benchmark_root_check_shared_model {m : List Bytes} (hm : Installed.menug
 end Model
 
 /-- On an ordinary source, truth of the shared return has the executable count semantics. -/
-theorem shared_return_nat (m : List Bytes) (x : Frame) (a : ℕ)
+@[headline] theorem shared_return_nat (m : List Bytes) (x : Frame) (a : ℕ)
     (hOrd : SelectorReturn.readBudgetP.eval ![wordnum x.1] = 0) :
     ((dShared m).ret).Holds (envM [wordnum x.1, wordnum x.2, a]) ↔
       Returns (dShared m).closedI m x a := by
@@ -252,7 +252,7 @@ theorem shared_returns_of_true {m : List Bytes} {x : Frame} {a : ℕ}
   exact (shared_return_nat m x a hOrd).mp h
 
 /-- A nondefault ladder return certifies its ordinary partner's matching return. -/
-theorem shared_partner_of_ladder {m : List Bytes} (hm : Installed.menugood m = true)
+@[headline] theorem shared_partner_of_ladder {m : List Bytes} (hm : Installed.menugood m = true)
     (k : ℕ) (t a : Bytes) (ha : a ∈ m.dropLast)
     (hOrd : SelectorReturn.readBudgetP.eval ![wordnum t] = 0)
     (h : a ∈ returnSet (dShared m).closedI m (ladder k m, t)) :
@@ -267,7 +267,7 @@ theorem shared_partner_of_ladder {m : List Bytes} (hm : Installed.menugood m = t
   exact ⟨List.mem_of_mem_dropLast ha, shared_returns_of_true hOrd hJoint.2⟩
 
 /-- The ladder's label test preserves the first accepted joint goal at the shared code. -/
-theorem shared_ladderMap_first_joint {m : List Bytes} (hm : Installed.menugood m = true)
+@[headline] theorem shared_ladderMap_first_joint {m : List Bytes} (hm : Installed.menugood m = true)
     (k : ℕ) (x : Frame) :
     let d := dShared m
     ladderMap d.closedI m k x =
@@ -349,7 +349,7 @@ theorem proof_of_standard_shared_return (m : List Bytes) (x : Frame) (a : ℕ)
     returnDataM, ElabProg.checkData, ElabProg.frameCode, nat_cast_pair] using hCast
 
 /-- Two orders with the same first action have the half-budget premise for the shared code. -/
-theorem ladderExchange_shared {m : List Bytes} (hm : Installed.menugood m = true)
+@[headline] theorem ladderExchange_shared {m : List Bytes} (hm : Installed.menugood m = true)
     (hm2 : 2 ≤ m.length) : LadderExchangePremise (dShared m) m := by
   apply ladderExchange_of (dShared m).ret (SelectorReturn.retFormula_noParam gsC m)
     (SelectorReturn.retFormula_scope gsC m)
@@ -357,16 +357,17 @@ theorem ladderExchange_shared {m : List Bytes} (hm : Installed.menugood m = true
   exact (ladder_first_search_shared_model hm hm2 hl hr ha k).mpr ⟨w, hw, hChk⟩
 
 /-- A single cutoff serves every pair of orders with the same first action at the shared code. -/
+@[headline]
 theorem ladder_common_first_cutoff_shared {m : List Bytes} (hm : Installed.menugood m = true)
     (hm2 : 2 ≤ m.length) :
     ∃ K, ∀ k, K < k → ∀ l r a, l.Perm m → r.Perm m → l.head? = some a → r.head? = some a →
       Coordinates (dShared m).closedI m (ladder k l) (ladder k r) a :=
-  Lob.corollary20 _ m (certLaws_dShared m) hm hm2 (ladderExchange_shared hm hm2)
+  Lob.commonFirstCutoff _ m (certLaws_dShared m) hm hm2 (ladderExchange_shared hm hm2)
 
 /-- The half-budget premise for the matching ladder and tree at the selector's return code. -/
-theorem firstEligible_sharedPremise {m : List Bytes} (hm : Installed.menugood m = true)
+@[headline] theorem firstEligible_sharedPremise {m : List Bytes} (hm : Installed.menugood m = true)
     {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes} (h : Lob.FirstEligible m p i T) :
-    Premise8 (dShared m) (dShared m).ret (templateFrame m p (act m i) T) (act m i) := by
+    HalfBudgetPremise (dShared m) (dShared m).ret (templateFrame m p (act m i) T) (act m i) := by
   let R := (dShared m).ret
   have hParam : R.noParam = true := SelectorReturn.retFormula_noParam gsC m
   have hScope : R.scope ≤ 3 := SelectorReturn.retFormula_scope gsC m
@@ -389,7 +390,7 @@ theorem firstEligible_sharedPremise {m : List Bytes} (hm : Installed.menugood m 
 
 /-- A matching ladder and tree coordinate on a tail using the selector's literal search goals.
 Both shortest certificates satisfy the logarithmic length bounds on that same tail. -/
-theorem firstEligible_tail_shared {m : List Bytes} (hm : Installed.menugood m = true)
+@[headline] theorem firstEligible_tail_shared {m : List Bytes} (hm : Installed.menugood m = true)
     {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes} (h : Lob.FirstEligible m p i T) :
     ∃ K c C : ℕ, 0 < c ∧ ∀ k, K < k →
       let d := dShared m
@@ -407,13 +408,5 @@ theorem firstEligible_tail_shared {m : List Bytes} (hm : Installed.menugood m = 
   exact ⟨Lob.coordinates_firstEligible hm (Abstract.rejectsShort_closed _ _ _ _) h (k := k)
     (Option.isSome_iff_exists.mpr ⟨w₁, hw₁⟩) (Option.isSome_iff_exists.mpr ⟨w₂, hw₂⟩),
     w₁, w₂, hw₁, hw₂, hLen⟩
-
-/-- A recognized opponent coordinates with the ladder beyond the cutoff for its shared goals. -/
-theorem closed_tail_shared {m : List Bytes} (hm : Installed.menugood m = true)
-    {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes} (h : Recognized m p i T) :
-    ∃ K, ∀ k, K < k →
-      Coordinates (dShared m).closedI m (ladder k m) (opponent p (act m i) T k) (act m i) := by
-  obtain ⟨K, _, _, _, hTail⟩ := firstEligible_tail_shared hm (Lob.FirstEligible.ofRecognized hm h)
-  exact ⟨K, fun k hk => (hTail k hk).1⟩
 
 end CDEBot.Install

@@ -94,15 +94,6 @@ theorem lenLP_stackM (xs : List V) : TextProg.lenLP.eval ![stackM xs] = (xs.leng
   change lengthStepsM (stackM xs) (stackM xs) = _
   rw [lengthStepsM_stackM, min_eq_right hb]
 
-theorem stackM_cast (xs : List ℕ) :
-    (InstProg.encL xs : V) = stackM (xs.map fun i : ℕ => (i : V)) := by
-  induction xs with
-  | nil => simp [InstProg.encL]
-  | cons a as ih =>
-    have hp := InstProg.eval_cast₂ (V := V) (Fn.pr (.var 0) (.var 1)) a (InstProg.encL as)
-    simp only [Fn.eval_pr, Fn.eval_var, Matrix.cons_val_zero, Matrix.cons_val_one] at hp
-    simp only [InstProg.encL, List.map_cons, stackM_cons, Nat.cast_add, Nat.cast_one, hp, ih]
-
 /-- The pairing code agrees with the standard pairing on two literal values. -/
 theorem pair_model_cast (a b : ℕ) : ((pair a b : ℕ) : V) = pair (a : V) (b : V) := by
   simpa using InstProg.eval_cast₂ (V := V) (Fn.pr (.var 0) (.var 1)) a b

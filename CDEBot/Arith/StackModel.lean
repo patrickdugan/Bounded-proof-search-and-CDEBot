@@ -21,9 +21,6 @@ variable {V : Type*} [ORingStructure V] [V↓[ℒₒᵣ] ⊧* 𝗜𝚺₁]
 /-- Read a lookup evaluation as the named model operation. -/
 theorem nthP_eval_eq_nthM (i s : V) : SubstProg.nthP.eval ![i, s] = nthM i s := rfl
 
-/-- Read a drop evaluation as the named model operation. -/
-theorem dropP_eval_eq_dropM (i s : V) : SubstProg.dropP.eval ![i, s] = dropM i s := rfl
-
 theorem dropM_eq_nil_of_le (s : V) {j : V} (h : s ≤ j) : dropM j s = 0 := by
   have hb : ∀ i : V, dropM i s ≠ 0 → dropM i s + i ≤ s := by
     intro i
@@ -125,65 +122,5 @@ theorem nthM_tabulateP (get : Fn 2) {n x i : V} (hi : i < n) :
   change nthM i (TableProg.rowM step size 0 (pair n x)) = _
   rw [TableProg.nthM_rowM_lt step size h]
   simp [TableProg.stepM, step]
-
-private noncomputable def tailSteps (test : Fn 3) (j s p : V) : V :=
-  (allTailG test).eval ![j, s, p]
-
-private instance tailSteps_definable (test : Fn 3) :
-    𝚺ᴬ₁-Function₃ (tailSteps test : V → V → V → V) :=
-  (Fn.defined₃ (allTailG test) fun _ _ _ => rfl).to_definable
-
-private theorem tailSteps_succ (test : Fn 3) (j s p : V) :
-    tailSteps test (j + 1) s p =
-      let i := lenLP.eval ![s] - 1 - j
-      test.eval ![nthM i s, dropM (i + 1) s, p] * tailSteps test j s p := by
-  dsimp only
-  rw [nthM_eq, dropM_succ]
-  simp [tailSteps, allTailG, dropM]
-
-/-- Success of the suffix test gives success of every entry's test at its actual tail. -/
-theorem allTailP_apply (test : Fn 3) {s p i : V} (hi : i < lenLP.eval ![s])
-    (h : (allTailP test).eval ![s, p] ≠ 0) :
-    test.eval ![nthM i s, dropM (i + 1) s, p] ≠ 0 := by
-  let l := lenLP.eval ![s]
-  obtain ⟨j, hj⟩ := le_iff_exists_add.mp (succ_le_iff_lt.mpr hi)
-  have hj' : l = i + j + 1 := hj.trans (add_right_comm i 1 j)
-  have hzero (n : V) : tailSteps test (j + 1) s p = 0 → tailSteps test (j + 1 + n) s p = 0 := by
-    intro hz
-    induction n using ISigma1.sigma1_succ_induction
-    · definability
-    case zero => simpa using hz
-    case succ n ih => rw [← add_assoc, tailSteps_succ, ih, mul_zero]
-  have hn : tailSteps test (j + 1) s p ≠ 0 := by
-    intro hz
-    have he := hzero i hz
-    rw [add_comm (j + 1), ← add_assoc, ← hj'] at he
-    exact h (show tailSteps test l s p = 0 from he)
-  rw [tailSteps_succ] at hn
-  have hidx : l - 1 - j = i := by rw [hj', add_tsub_cancel_right, add_tsub_cancel_right]
-  dsimp only at hn
-  change test.eval ![nthM (l - 1 - j) s, dropM (l - 1 - j + 1) s, p] * _ ≠ 0 at hn
-  rw [hidx] at hn
-  exact fun hz => hn (by rw [hz, zero_mul])
-
-/-- If all entry tests return one, the suffix test returns one. -/
-theorem allTailP_of_forall (test : Fn 3) (s p : V)
-    (h : ∀ i < lenLP.eval ![s], test.eval ![nthM i s, dropM (i + 1) s, p] = 1) :
-    (allTailP test).eval ![s, p] = 1 := by
-  let l := lenLP.eval ![s]
-  have he : ∀ j ≤ l, tailSteps test j s p = 1 := by
-    intro j
-    induction j using ISigma1.sigma1_succ_induction
-    · definability
-    case zero => intro _; simp [tailSteps, allTailG]
-    case succ j ih =>
-      intro hj
-      have hj' := succ_le_iff_lt.mp hj
-      have hlt : l - 1 - j < l :=
-        lt_of_le_of_lt tsub_le_self (tsub_lt_self (zero_le.trans_lt hj') one_pos)
-      rw [tailSteps_succ, ih hj'.le]
-      change test.eval ![nthM (l - 1 - j) s, dropM (l - 1 - j + 1) s, p] * 1 = 1
-      rw [h _ hlt, mul_one]
-  exact he l le_rfl
 
 end CDEBot.Arith

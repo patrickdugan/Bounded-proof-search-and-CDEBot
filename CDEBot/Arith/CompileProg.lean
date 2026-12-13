@@ -134,12 +134,6 @@ private theorem elseCountP_nat (ls : List (Op Bytes Bytes)) (j : ℕ) :
     elseCountP.eval ![encL (ls.map opCode), j] = untilElse j ls := by
   simp [elseCountP, lenLP_nat, elseCountG_nat ls j _ le_rfl]
 
-theorem elseCountP_two_leaves (a b : Bytes) :
-    elseCountP.eval ![encL ([.leaf 2 a, .els 1, .leaf 2 b].map opCode), 1] = 1 := by
-  rw [elseCountP_nat]
-  simp [untilElse]
-  rfl
-
 /-- Compile one classified row, pushing emitted instructions onto the accumulator. -/
 def instructionStepP : Fn 1 :=
   let cfg : Fn 1 := .var 0

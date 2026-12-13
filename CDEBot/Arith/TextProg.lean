@@ -4,12 +4,12 @@ import CDEBot.Statements.Guest.Recognizer
 /-!
 # A text toolkit as programs
 
-The guest parsers of Section 9.1 and Appendix D read text line by line, by prefixes, by runs of a
-byte class, and by identifiers. This file gives those readers as programs on word codes, with
-their values in ℕ, in the style of `Wire.lean`:
+The parsers of the guest language read text line by line, by prefixes, by runs of a byte class,
+and by identifiers. This file gives those readers as programs on word codes, with their values
+in ℕ, in the style of `Wire.lean`:
 
-* byte classes (`blankC`, `digitC`, `alphaC`, `identCharC`, `neC b`), each a closed program of
-  arity one with value `1` or `0`;
+* byte classes (`blankC`, `digitC`, `alphaC`, `identCharC`), each a closed program of arity one
+  with value `1` or `0`;
 * `scanP cls`: the first position at or after `p` whose byte fails the class `cls`;
 * `atP`: whether a word occurs at a position, and `stripPrefix_drop`, `stripSuffix_eq` to read
   `stripPrefix`/`stripSuffix` through it;
@@ -100,9 +100,6 @@ def alphaC : Fn 1 :=
 /-- A byte that may continue an identifier (`isIdentChar`). -/
 def identCharC : Fn 1 := orP alphaC digitC
 
-/-- A byte other than `b`. -/
-def neC (b : ℕ) : Fn 1 := ifEq (.var 0) b .zero .one
-
 theorem blankC_nat (c : UInt8) : blankC.eval ![c.toNat] = b2n (Canonical.isBlank c) := by
   have h32 : c.toNat = 32 ↔ c = 32 := by
     change c.toNat = (32 : UInt8).toNat ↔ _
@@ -125,11 +122,6 @@ theorem alphaC_nat (c : UInt8) : alphaC.eval ![c.toNat] = b2n (isAlpha c) := by
 
 theorem identCharC_nat (c : UInt8) : identCharC.eval ![c.toNat] = b2n (isIdentChar c) :=
   orP_nat _ _ _ (alphaC_nat c) (digitC_nat c)
-
-theorem neC_nat (b c : UInt8) : (neC b.toNat).eval ![c.toNat] = b2n (c != b) := by
-  simp only [neC, eval_ifEq_nat, Fn.eval_var, Matrix.cons_val_zero, UInt8.toNat_inj,
-    Fn.eval_one, Fn.eval_zero, b2n, bne_iff_ne]
-  by_cases h : c = b <;> simp [h]
 
 /-! ## Folds on the bytes of a word -/
 

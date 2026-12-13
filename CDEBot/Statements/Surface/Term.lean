@@ -3,7 +3,7 @@ import CDEBot.Statements.Bytes
 /-!
 # Surface terms and their wire encoding
 
-The ground term signature of Appendix B extends arithmetic (`0`, `S`, `+`, `·`) by word
+The ground term signature of Appendix A extends arithmetic (`0`, `S`, `+`, `·`) by word
 concatenation, decimal printing, word length, integer quotient, formula self-substitution `d`,
 numeral instantiation `inst`, and the source readers `β` and `good`. Words are represented by their
 sentinel codes. The thirteen term tags are `0` to `c` in the wire encoding. A variable is `0`, its

@@ -67,7 +67,7 @@ theorem ruleFieldsP_nat (w : Bytes) : ruleFieldsP.eval ![wordnum w] = ruleFields
           pi₁_pair, pi₂_pair, Option.bind_some, hEnd, ruleFieldsCode]
 
 /-- The lexical tests of a fixed candidate have the same result in a PA model. -/
-theorem ruleFieldsP_model {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (w : Bytes) :
+@[headline] theorem ruleFieldsP_model {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗜𝚺₁] (w : Bytes) :
     ruleFieldsP.eval ![(wordnum w : M)] = (ruleFieldsCode (Rule.fields w) : M) := by
   rw [← InstProg.eval_cast₁, ruleFieldsP_nat]
 

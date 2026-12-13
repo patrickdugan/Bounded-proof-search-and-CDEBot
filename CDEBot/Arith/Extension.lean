@@ -1,7 +1,7 @@
 import CDEBot.Arith.Graph
 
 /-!
-# The definitional extension by the ground symbols (Appendix B)
+# The definitional extension by the ground symbols (Appendix A, naming and syntax)
 
 Let `gs` be a graph provider (`Claims.GraphProvider`). In every model `M` of PA its laws give:
 
@@ -10,11 +10,11 @@ Let `gs` be a graph provider (`Claims.GraphProvider`). In every model `M` of PA 
 * from the numeral law and single-valuedness, these functions take the standard values at
   numerals, so a ground term denotes the numeral of its standard value (`tval_ground`).
 
-Soundness and completeness for the value-graph semantics of `Graph.lean` give two conclusions.
+The steps are:
 
-* `valueGraphUnique`: PA proves `∃!v D_S(v)` for every ground term `S`;
-* `translation15`: PA proves the translation identity (15), `(F[S/x])° ↔ F°[n̄/x]` with
-  `n = teval S`.
+* `existsUnique_of_total`: a graph whose totality sentence holds defines a function of its inputs;
+* `provOp_spec`: a registry entry holds exactly at the value that `provOp` picks;
+* `provOp_cast`: at the casts of standard inputs that value is the cast of the standard one.
 -/
 
 namespace CDEBot.Arith
@@ -260,54 +260,9 @@ theorem tval_ground (hP : GraphProvider gs) :
 
 end Provider
 
-/-! ## Ground uniqueness and the translation identity -/
+/-! ## Ground terms -/
 
 theorem ground_iff {S : Term} : S.ground = true ↔ S.scope = 0 ∧ S.noParam = true := by
   simp [Term.ground]
-
-/-- **PA proves `∃!v D_S(v)`** for the value graph of every ground term. -/
-@[headline] theorem valueGraphUnique : ValueGraphUnique := by
-  intro gs hP S hS
-  obtain ⟨hsc, hnp⟩ := ground_iff.mp hS
-  have hord : ∀ n < 8, (graphAt gs n).ordTerms = true := fun n hn => ordTerms_of_provider hP hn
-  have hgo := ordTerms_graph hord S
-  have hfo : (Formula.ex (.and (graph gs S) (.all (.imp (graph gs S)
-      (.eq (.var 0) (.var 1)))))).ordTerms = true := by
-    simp [Formula.ordTerms, hgo, Term.ordinary]
-  refine paThm_of_sat hfo ?_ fun M _ _ => ?_
-  · have := scope_graph hP.spec.1 S
-    simp only [Formula.scope, Term.scope]
-    omega
-  · rw [sat_ops_congr _ (provOps M gs) _ _ hfo]
-    have hR : Realizes (provOps M gs) gs := realizes hP
-    simp only [sat, sat_graph hR S hnp, tval, cons_zero, cons_succ]
-    exact ⟨_, rfl, fun x' hx' => by rw [hx', tval_of_scope_zero _ hsc]⟩
-
-/-- **The translation identity (15)**: `PA ⊢ (F[S/x])° ↔ F°[n̄/x]` for a formula `F` in
-the slot `x` and a ground term `S` with value `n`. -/
-@[headline] theorem translation15 : Translation15 := by
-  intro gs hP F S hF hFp hS
-  obtain ⟨hsc, hnp⟩ := ground_iff.mp hS
-  have hord : ∀ n < 8, (graphAt gs n).ordTerms = true := fun n hn => ordTerms_of_provider hP hn
-  have hsb : ScopeBound gs := hP.spec.1
-  have hIp : (F.instantiate S).noParam = true := Formula.noParam_instantiate hFp hnp
-  have hA := ordTerms_tr hord _ hIp
-  have hB := Formula.ordTerms_instantiate (ordTerms_tr hord F hFp) (Term.ordinary_num (teval S))
-  have hAs : (tr gs (F.instantiate S)).scope ≤ 0 :=
-    (scope_tr hsb _).trans (Formula.scope_instantiate_le (B := 0) hF (by omega))
-  have hBs : ((tr gs F).instantiate (Term.num (teval S))).scope ≤ 0 :=
-    Formula.scope_instantiate_le ((scope_tr hsb F).trans hF) (by simp)
-  have hio : (iff (tr gs (F.instantiate S)) ((tr gs F).instantiate (Term.num (teval S)))).ordTerms
-      = true := by
-    simp [iff, Formula.ordTerms, hA, hB]
-  refine paThm_of_sat hio (by simp only [iff, Formula.scope]; omega) fun M _ _ => ?_
-  rw [sat_ops_congr _ (provOps M gs) _ _ hio]
-  have hR : Realizes (provOps M gs) gs := realizes hP
-  have key : sat (provOps M gs) (fun _ => 0) (tr gs (F.instantiate S)) ↔
-      sat (provOps M gs) (fun _ => 0) ((tr gs F).instantiate (Term.num (teval S))) := by
-    rw [sat_tr hR _ hIp, sat_instantiate, sat_instantiate, sat_tr hR F hFp, tval_num,
-      tval_ground hP S hsc hnp]
-  simp only [iff, sat]
-  exact ⟨key.mp, key.mpr⟩
 
 end CDEBot.Arith

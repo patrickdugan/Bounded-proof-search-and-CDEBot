@@ -52,12 +52,6 @@ noncomputable def opponentRangeP (m : List Bytes) (p a : Bytes) (T : Tree Bytes 
 def opponentRange (m : List Bytes) (a : Bytes) (T : Tree Bytes Bytes) : List Bytes :=
   m.filter (fun b => decide (b = a ∨ b ∈ T.leaves))
 
-/-- Equation (4), as a universally quantified PA sentence. -/
-noncomputable def opponentRangeFormula (m : List Bytes) (p a : Bytes) (T : Tree Bytes Bytes) :
-    Formula :=
-  .all ((graphOf (opponentRangeP m p a T).graph).many
-    [.var 0, Term.num (wordsCode (opponentRange m a T))])
-
 /-- The instance code of the ladder name is the name of the actual ladder print. -/
 noncomputable def ladderNameFormula (m : List Bytes) : Formula :=
   let emitted : Fn 1 :=

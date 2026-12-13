@@ -86,39 +86,12 @@ private theorem scanRunM_le (cls : Fn 1) (w : V) : ∀ j, scanRunM cls j w ≤ j
     · exact zero_le
     · exact (add_le_add_iff_right _).mpr ih
 
-private theorem scanRunM_extend (cls : Fn 1) (n w : V) :
-    ∀ j, scanRunM cls (n + j) w ≤ scanRunM cls n w + j := by
-  intro j
-  induction j using ISigma1.sigma1_succ_induction
-  · definability
-  case zero => simp
-  case succ j ih =>
-    rw [← add_assoc, scanRunM_succ, ← add_assoc]
-    split
-    · exact zero_le
-    · exact add_le_add_left ih 1
-
 private theorem scanP_zero_eq_run (cls : Fn 1) {w : V} (hw : IsWord w) (hl : 0 < wlen w) :
     (scanP cls).eval ![w, 0] = scanRunM cls (wlen w) w := by
   have hs : WireProg.sliceP.eval ![w, 0, wlen w] = w := by
     change sliceM w 0 (wlen w) = w
     simpa using sliceM_hasAt hw (hasAt_self w)
   simp [scanP, hl, TextProg.dropWordP, hs, foldWordRP, scanRunM, scanRunP]
-
-/-- A scan that consumes the whole word has checked every byte in the word. -/
-theorem scanP_zero_all (cls : Fn 1) {w : V} (hw : IsWord w)
-    (hscan : (scanP cls).eval ![w, 0] = wlen w) {i : V} (hi : i < wlen w) :
-    cls.eval ![byteM w i] ≠ 0 := by
-  intro hbad
-  obtain ⟨j, hj⟩ := le_iff_exists_add.mp (succ_le_iff_lt.mpr hi)
-  have hlen : wlen w = j + 1 + i := by rw [hj]; ring
-  have hidx : wlen w - 1 - j = i := by
-    rw [hlen, show j + 1 + i = i + j + 1 by ring, add_tsub_cancel_right, add_tsub_cancel_right]
-  have hzero : scanRunM cls (j + 1) w = 0 := by
-    rw [scanRunM_succ, hidx, ite_eq_left hbad]
-  have hle := scanRunM_extend cls (j + 1) w i
-  rw [← hlen, hzero, zero_add, ← scanP_zero_eq_run cls hw (zero_le.trans_lt hi), hscan] at hle
-  exact (not_le_of_gt hi) hle
 
 /-- A scan from the left is bounded by the word length and advances when its first byte passes. -/
 theorem scanP_zero_bounds (cls : Fn 1) {w : V} (hw : IsWord w) (hl : 0 < wlen w)

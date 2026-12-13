@@ -106,9 +106,6 @@ decreasing_by
       congr 1
       omega
 
-theorem listint_injective : Function.Injective listint := fun a b h => by
-  simpa using congrArg unlist h
-
 /-- A register-machine instruction. -/
 inductive RMInstr where
   /-- `[0, i, j]`: increment register `i` and jump to `j`. -/
@@ -150,24 +147,5 @@ def rmProgram (t : Bytes) : Option ℕ :=
   match stripPrefix b!"RM:" t with
   | some w => readCanonical w
   | none => none
-
-/-- The text of a program given by its instruction codes. -/
-def rmText (prog : List ℕ) : Bytes := b!"RM:" ++ decimal (listint prog)
-
-theorem rmProgram_rmText (prog : List ℕ) : rmProgram (rmText prog) = some (listint prog) := by
-  simp only [rmProgram, rmText, stripPrefix_append, readCanonical_decimal]
-
-theorem eq_rmText_of_rmProgram {t : Bytes} {n : ℕ} (h : rmProgram t = some n) :
-    t = rmText (unlist n) := by
-  unfold rmProgram at h
-  split at h
-  · rename_i w hw
-    rw [eq_of_stripPrefix hw, rmText, listint_unlist, decimal_of_readCanonical h]
-  · simp at h
-
-/-- The program `q_∞ = RM:0`: the empty instruction list, which loops at once. -/
-theorem rmProgram_loop : rmProgram b!"RM:0" = some 0 := by
-  have h : rmText [] = b!"RM:0" := by simp only [rmText, listint, decimal_zero]; rfl
-  rw [← h, rmProgram_rmText]; rfl
 
 end CDEBot.Guest

@@ -7,22 +7,22 @@ Lean 4 formalization of *A bounded proof-search solution to the CDEBot problem* 
 ## Results
 
 The paper constructs a bounded proof-search program that eventually cooperates with DUPOC
-and defects with EUPOD, using the same certificate checker and the same character budget for
-both searches. The formalization proves the outcomes and the logarithmic bounds on shortest
+and defects with EUPOD, using one certificate checker and a common character budget. The
+formalization proves the outcomes and the logarithmic bounds on shortest
 certificates. It also covers ordered menus, the connection between agreement and checker
 consistency in Peano arithmetic (PA), and a certified selector against three compiled register
 benchmarks.
 
 | Manuscript | Lean entry points |
 | --- | --- |
-| Sections 1–2, the CDEBot construction and certificate transformations | [CDEBot theorem and budget-one outcomes](CDEBot/Install/BudgetOne.lean), [certificate transformations](CDEBot/Arith/CertificateTransform.lean) |
-| Section 3, ordered searches and agreement | [Ordered menus in PA](CDEBot/Install/OrderedPA.lean), [uniform search failure](CDEBot/Install/SearchFailure.lean), [fallback-tree lower bound](CDEBot/Install/FallbackTree.lean) |
+| Sections 1–2, the CDEBot construction and certificate transformations | [CDEBot theorem and budget-one outcomes](CDEBot/Install/LiteralEncounters.lean), [certificate transformations](CDEBot/Arith/CertificateTransform.lean) |
+| Section 3, bounded Löb, ordered searches, and agreement | [Half-budget lifting](CDEBot/Lob/HalfBudget.lean), [ordered menus in PA](CDEBot/Install/OrderedPA.lean), [uniform search failure](CDEBot/Install/SearchFailure.lean), [fallback-tree lower bound](CDEBot/Install/FallbackTree.lean) |
 | Section 4, certified selection and register benchmarks | [Finite selection in PA](CDEBot/Arith/SelectorPA.lean), [compiled benchmark outcomes](CDEBot/Install/OpaqueBenchmarks.lean) |
 | Appendix A, the checker, scan correctness, and trace replay | [Verifier and erasure](CDEBot/Arith/Verifier.lean), [scan correctness](CDEBot/Arith/ScanPA.lean), [uniform replay and common-default agreement](CDEBot/Install/TraceGraphCertificate.lean) |
 
-Appendix A describes trace witnesses as configuration lists. The PA encoding in Lean uses
-step counts, and the formalization proves that the two representations give the same returns in
-the standard model. [Trace correspondence](CDEBot/Arith/RunTrace.lean)
+The declaration index maps each numbered result to Lean and explains the encoding conventions,
+including how the checker represents the paper’s configuration traces by step counts.
+[Reading the Lean statements](DECLARATIONS.md#reading-the-lean-statements)
 
 ## Build and audit
 
@@ -39,8 +39,10 @@ LEAN_NUM_THREADS=1 lake env lean -j 1 CDEBot/Audit.lean
 ```
 
 The thread limit reduces memory use during the build. `lake exe cache get` can download the
-Mathlib build cache. The standalone audit checks every declaration tagged `@[headline]`
-against Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+Mathlib build cache. The standalone audit prints the axioms of each declaration tagged
+`@[headline]`, including the main theorems of the paper. The audit accepts only Lean’s standard
+axioms `propext`, `Classical.choice`, and `Quot.sound`. CI builds the library and runs the audit.
+[CI workflow](.github/workflows/lean_action_ci.yml)
 
 The paper source has an inline bibliography and diagrams. To rebuild the PDF with a TeX
 installation that provides the packages listed in the source, run pdfLaTeX twice.
@@ -65,5 +67,4 @@ pdflatex Bounded_proof_search_and_CDEBot.tex
 ## Provenance
 
 The initial Lean sources came from `PrioritizedCooperationUnderBoundedProofSearch` at commit
-`9e02862ede701d2a0b86e9a408b53a78f513536c`. Some supporting declarations and comments retain names,
-result numbers, and appendix references from that development.
+`9e02862ede701d2a0b86e9a408b53a78f513536c`.

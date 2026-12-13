@@ -175,11 +175,6 @@ theorem sat_shift (ρ : ℕ → M) (b dep : ℕ) (f : Formula) :
       · rw [show i + 1 + b = i + b + 1 by omega, cons_succ]
       · rfl
 
-theorem sat_shift_one (ρ : ℕ → M) (x : M) (f : Formula) :
-    sat o (cons x ρ) (f.shift 1 0) ↔ sat o ρ f := by
-  rw [sat_shift]
-  simp
-
 /-- `instance`: instantiate the outermost free slot by `t` and close it. -/
 theorem sat_instantiate (ρ : ℕ → M) (t : Term) (f : Formula) :
     sat o ρ (f.instantiate t) ↔ sat o (cons (tval o ρ t) ρ) f := by
@@ -284,14 +279,6 @@ theorem sat_congr : ∀ (f : Formula) (ρ ρ' : ℕ → M), (∀ i < f.scope, ρ
     rcases i with _ | i
     · rfl
     · exact h i (by simp only [Formula.scope]; omega)
-
-theorem sat_of_scope_zero {f : Formula} (h : f.scope = 0) (ρ ρ' : ℕ → M) :
-    sat o ρ f ↔ sat o ρ' f :=
-  sat_congr o f ρ ρ' fun i hi => absurd hi (by omega)
-
-theorem tval_of_scope_zero {t : Term} (h : t.scope = 0) (ρ ρ' : ℕ → M) :
-    tval o ρ t = tval o ρ' t :=
-  tval_congr o t ρ ρ' fun i hi => absurd hi (by omega)
 
 /-- Truth of `f.many args` for at most `args.length` free slots. -/
 theorem sat_many_env (ρ : ℕ → M) (args : List Term) (f : Formula)

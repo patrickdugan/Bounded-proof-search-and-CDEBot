@@ -43,38 +43,6 @@ def source (program : List RMInstr) (k : ℕ) : Bytes :=
 theorem instr_code_pos (i : RMInstr) : 0 < i.code := by
   cases i <;> simp [RMInstr.code, RMInstr.toList, listint]
 
-theorem programNumber_eq_listint (program : List RMInstr) (k : ℕ) :
-    programNumber program k = listint (program.map RMInstr.code ++ 0 :: unlist k) := by
-  induction program with
-  | nil => simp [programNumber, listint]
-  | cons i is ih => simp [programNumber, listint, ih]
-
-@[simp] theorem unlist_programNumber (program : List RMInstr) (k : ℕ) :
-    unlist (programNumber program k) = program.map RMInstr.code ++ 0 :: unlist k := by
-  rw [programNumber_eq_listint, unlist_listint]
-
-/-- Decode the data beginning after the first zero head. -/
-def readData : List ℕ → Option ℕ
-  | [] => none
-  | 0 :: rest => some (listint rest)
-  | (_ + 1) :: rest => readData rest
-
-def readBudget (s : Bytes) : Option ℕ := do
-  let n ← rmProgram s
-  readData (unlist n)
-
-private theorem readData_prefix (program : List RMInstr) (k : ℕ) :
-    readData (program.map RMInstr.code ++ 0 :: unlist k) = some k := by
-  induction program with
-  | nil => simp [readData]
-  | cons i is ih =>
-    obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (instr_code_pos i))
-    simp [hn, readData, ih]
-
-@[simp] theorem readBudget_source (program : List RMInstr) (k : ℕ) :
-    readBudget (source program k) = some k := by
-  simp [readBudget, readData_prefix]
-
 /-- The number of low bits contributed by the fixed prefix, including the zero marker. -/
 def prefixBits : List RMInstr → ℕ
   | [] => 1
@@ -97,12 +65,5 @@ theorem programNumber_zero_lt (program : List RMInstr) :
     simp only [programNumber, prefixBits, Nat.pow_add, Nat.pow_one]
     rw [Nat.mul_assoc]
     exact Nat.mul_lt_mul_of_pos_left (by omega) (Nat.two_pow_pos _)
-
-/-- At an address within the fixed prefix, the interpreter fetches the original instruction. -/
-theorem decode_programNumber_at (program : List RMInstr) (k address : ℕ)
-    (h : address < program.length) :
-    ((unlist (programNumber program k))[address]?).bind RMInstr.decode = program[address]? := by
-  rw [unlist_programNumber, List.getElem?_append_left (by simpa using h)]
-  simp [List.getElem?_map, List.getElem?_eq_getElem h]
 
 end CDEBot.Guest.RegisterBenchmark

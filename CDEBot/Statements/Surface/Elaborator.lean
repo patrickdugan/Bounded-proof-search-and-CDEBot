@@ -51,10 +51,4 @@ def elaborate (word s t : Bytes) (vf : Formula) (gs : List Formula) : Option For
     (word.take (Wire.sep word 0 64)).foldr (fun ins acc => acc.bind (elabStep s t ins))
       (decode (word.drop (Wire.sep word 0 64 + 1)) vf gs false)
 
-/-- **An empty prefix elaborates to the closed end** (the converse half of Lemma 26): a closed
-word `w` of end `H` gives the contextual certificate `@w` of `H` at every frame. -/
-theorem elaborate_at (w s t : Bytes) (vf : Formula) (gs : List Formula) :
-    elaborate (64 :: w) s t vf gs = decode w vf gs false := by
-  simp [elaborate, Wire.sep]
-
 end CDEBot.Surface

@@ -137,13 +137,6 @@ theorem runP_append : ∀ (s : St) (w v : Bytes), runP s (w ++ v) = runP s w ++ 
 theorem render_append (c : Bytes) (ps qs : List Piece) :
     render c (ps ++ qs) = render c ps ++ render c qs := by simp [render]
 
-theorem step_err {s : St} (h : s.err = true) (b : UInt8) : step s b = (s, some []) := by
-  simp [step, h]
-
-theorem runS_err : ∀ (w : Bytes) {s : St}, s.err = true → runS s w = s
-  | [], _, _ => rfl
-  | b :: w, s, h => by rw [runS_cons, step_err h, runS_err w h]
-
 /-! ## Printing with a substituted slot -/
 
 /-- The encoding of a term under `n` binders with the outermost free slot printed as `c`. -/

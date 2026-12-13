@@ -4,7 +4,7 @@ import CDEBot.Arith.CanonProg
 /-!
 # `head` and `β` as programs
 
-Section 9.1 reads the budget of a source in two ways: from a ladder (`lad`), and from a
+The budget of a source is read in two ways: from a ladder (`lad`), and from a
 well-formed first guard after a header (`head`). `β` takes the first that succeeds, and is zero
 otherwise; `betaCode` applies it to sentinel codes. This is ground symbol `6` of the registry.
 

@@ -3,16 +3,15 @@ import CDEBot.Statements.Bytes
 /-!
 # Guarded trees, their line structure, and instruction addresses
 
-Appendix D works with decorated trees `T` built from `leaf(a)` and `node(d, b, U, V)`, where `d` is
-a budget and `b` the label of the guard query; `U` is the true arm and `V` the false arm. They are
-the terms of `T_G X = μZ (X + G × Z × Z)` of Section 4, decorated with a budget at each guard.
+A benchmark template in Definition 3.4 uses trees built from `leaf(a)` and `node(d, b, U, V)`.
+Here `d` is the scan budget, `b` is the query's label, and `U` and `V` are the two branches.
 
 This file is independent of bytes. It has:
 
 * `Tree G X` with `n(T)` (`Tree.size`), the leaf labels `L(T)` and the guard budgets `B(T)`;
 * the body printer `E_j` at the level of classified lines (`ops`): each line is a leaf, a guard or
   an `else` at an indentation level;
-* the parser `P_j`, for any classifier of lines (`parseWith`), with parse-after-print (18) and its
+* the parser `P_j`, for any classifier of lines (`parseWith`), with parse-after-print and its
   converse (`parseWith_ops`, `eq_of_parseWith`);
 * the compiler `C_o` and the address lemma (19) (`compile`, `length_compile`, `LocatedAt.node`).
 
@@ -65,9 +64,6 @@ def mapGuards {G' : Type} (f : G → G') : Tree G X → Tree G' X
     (T.mapGuards f).guards = T.guards.map f := by
   induction T <;> simp_all [mapGuards, guards]
 
-theorem size_pos (T : Tree G X) : 0 < T.size := by
-  cases T <;> simp only [size] <;> omega
-
 end Tree
 
 /-- A classified line at an indentation level: a leaf, a guard with its budget and label, or an
@@ -86,7 +82,7 @@ def Op.level : Op G X → ℕ
   | .guard j _ _ => j
   | .els j => j
 
-/-- The body printer `E_j` of Appendix D on classified lines:
+/-- The body printer `E_j` on classified lines:
 `E_j(leaf a) = [r_j(a)]` and `E_j(node(d, b, U, V)) = [g_j(d, b)] E_{j+1}(U) [e_j] E_{j+1}(V)`. -/
 def ops : ℕ → Tree G X → List (Op G X)
   | j, .leaf a => [.leaf j a]
@@ -115,7 +111,7 @@ theorem mem_ops {j : ℕ} {T : Tree G X} {o : Op G X} (h : o ∈ ops j T) :
       exact ⟨fun j' a e => by simp [Tree.leaves, h1 j' a e],
         fun j' d b e => by simp [Tree.guards, h2 j' d b e]⟩
 
-/-- The parser `P_j` of Appendix D, for a classifier `cls` of lines. It consumes a first line before
+/-- The parser `P_j`, for a classifier `cls` of lines. It consumes a first line before
 descending and threads the residual suffix through the false arm. The fuel bounds the number of
 lines read; `P_j` itself uses the length of its input (`parse`). -/
 def parseWith {L : Type} (cls : L → Option (Op G X)) : ℕ → ℕ → List L → Option (Tree G X × List L)

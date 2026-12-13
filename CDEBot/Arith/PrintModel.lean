@@ -13,13 +13,13 @@ the encoding of `χ` with the code of `k̄` in its free slot.
   slot with the word `c`, `none` leaves it open; slots past the end of `L` are open). Open slots
   are renumbered among themselves.
 * `tPrintM`, `fPrintM`: **the printed word** of a term or a formula under `n` binders.
-* `fPrintM_nil`, `fPrintM_single_cast`: with nothing, or a standard word, in the slots, the
-  printed word is the code of the encoding (of `fEncodeAt`).
+* `tPrintM_nil`, `fPrintM_nil`: with no slot assigned, the printed word of a term or a formula
+  is the code of its encoding.
 * `fPrintM_succ`: one more binder is one more open slot in front: the body of `∀x H` is `H`
   printed with its bound variable as the first open slot.
 * `fPrintM_append_of_scope`, `fPrintM_instantiate_var0`: slots past the scope do not matter, and
   `H(#0, #0)` printed with `c` in its slot is `H` printed with `c` in its first two slots.
-* `printerM`, `printerM_formulaPrinter`, `printerM_cast`: printer expressions (Appendix B.2)
+* `printerM`, `printerM_formulaPrinter`, `printerM_cast`: printer expressions (`Claims.Printer`)
   evaluated in `V`; the printer of `χ(k̄)` evaluates to the printed word of `χ` with the numeral
   code in its slot, and at standard values printing commutes with the embedding of ℕ.
 -/
@@ -339,41 +339,6 @@ theorem fPrintM_nil (n : ℕ) (G : Formula) :
   | imp p q ihp ihq | and p q ihp ihq | or p q ihp ihq =>
     simp only [fPrintM, Formula.encode, ihp, ihq, wcat_cast]
   | all p ih | ex p ih => simp only [fPrintM, Formula.encode, ih, wcat_cast]
-
-/-- A standard word in the slot: the variable prints as `Machine.varPiece`. -/
-theorem varM_single_cast (C : Bytes) (n i : ℕ) :
-    varM [some ((wordnum C : ℕ) : V)] n i =
-      ((wordnum ((Machine.varPiece i n).getD C) : ℕ) : V) := by
-  rw [varM_single]
-  rcases lt_trichotomy i n with h | rfl | h
-  · simp [Machine.varPiece, h, h.ne]
-  · simp [Machine.varPiece]
-  · simp [Machine.varPiece, h.ne', Nat.not_lt.mpr h.le]
-
-theorem tPrintM_single_cast (C : Bytes) (n : ℕ) (t : Term) :
-    tPrintM [some ((wordnum C : ℕ) : V)] n t = ((wordnum (Machine.tEncodeAt C n t) : ℕ) : V) := by
-  induction t with
-  | var i => simp only [tPrintM, Machine.tEncodeAt, varM_single_cast]
-  | param j => simp only [tPrintM, Machine.tEncodeAt, Term.encode]
-  | zero => simp only [tPrintM, Machine.tEncodeAt]
-  | succ t ih | dec t ih | len t ih | d t ih | beta t ih =>
-    simp only [tPrintM, Machine.tEncodeAt, ih, wcat_cast]
-  | add t u iht ihu | mul t u iht ihu | cat t u iht ihu | quot t u iht ihu
-  | inst t u iht ihu =>
-    simp only [tPrintM, Machine.tEncodeAt, iht, ihu, wcat_cast]
-  | good t u v w iht ihu ihv ihw =>
-    simp only [tPrintM, Machine.tEncodeAt, iht, ihu, ihv, ihw, wcat_cast]
-
-/-- A standard word in the first slot: the printed word is the code of `fEncodeAt`. -/
-theorem fPrintM_single_cast (C : Bytes) (n : ℕ) (G : Formula) :
-    fPrintM [some ((wordnum C : ℕ) : V)] n G = ((wordnum (Machine.fEncodeAt C n G) : ℕ) : V) := by
-  induction G generalizing n with
-  | eq a b | lt a b => simp only [fPrintM, Machine.fEncodeAt, tPrintM_single_cast, wcat_cast]
-  | falsum => simp only [fPrintM, Machine.fEncodeAt]
-  | param j => simp only [fPrintM, Machine.fEncodeAt, Formula.encode]
-  | imp p q ihp ihq | and p q ihp ihq | or p q ihp ihq =>
-    simp only [fPrintM, Machine.fEncodeAt, ihp, ihq, wcat_cast]
-  | all p ih | ex p ih => simp only [fPrintM, Machine.fEncodeAt, ih, wcat_cast]
 
 /-- One more binder is one more open slot in front, for a variable. -/
 theorem varM_succ (L : List (Option V)) (n i : ℕ) : varM L (n + 1) i = varM (none :: L) n i := by

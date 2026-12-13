@@ -1,7 +1,7 @@
 import CDEBot.Statements.Surface.Reader
 
 /-!
-# The ordinary line-list payload (Appendix B)
+# The ordinary line-list payload (Appendix A)
 
 A base certificate carries an ordinary Hilbert derivation in PA: a concatenation of records, read
 to the end, with proof lines and declarations numbered separately from zero.

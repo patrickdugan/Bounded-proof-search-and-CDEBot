@@ -131,10 +131,6 @@ theorem iterM_succ (mode : Mode) (n ctx c : V) :
 theorem stepM_halt (mode : Mode) (ctx a : V) : stepM mode ctx (pair 5 a) = pair 5 a := by
   simp [stepM, stepP, InstProg.eval_ifEq]
 
-/-- The sink is absorbing in every model. -/
-theorem stepM_sink (mode : Mode) (ctx : V) : stepM mode ctx (pair 6 0) = pair 6 0 := by
-  simp [stepM, stepP, InstProg.eval_ifEq]
-
 /-- Composing step counts adds them. -/
 theorem iterM_add (mode : Mode) (ctx c i j : V) :
     iterM mode (i + j) ctx c = iterM mode j ctx (iterM mode i ctx c) := by

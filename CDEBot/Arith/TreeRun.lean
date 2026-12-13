@@ -84,43 +84,6 @@ theorem iterM_tree_entry (mode : Mode) (vf r : Formula) (gs : List Formula) (m :
   · rw [htree, h₁]
     simp [treeInstrP, StepProg.haltC, hn, ha]
 
-/-- A single-test tree halts at the positive leaf on acceptance and the fallback
-leaf on exhaustion. The two continuations share the same test and budget. -/
-theorem iterM_tree_two_leaves (mode : Mode) (vf r : Formula) (gs : List Formula) (m : List Bytes)
-    (s t who k q : V) (a b : Bytes)
-    (hL : LadderProg.ladreadP.eval ![s] = 0)
-    (hview : LiteralProg.treeviewP.eval ![(wordsCode m : V), s] =
-      pair who (stackM [pair 1 (pair 1 (pair k q)), pair 0 (pair 2 (wordnum a : V)),
-        pair 2 1, pair 0 (pair 2 (wordnum b : V))]) + 1) :
-    let ctx := returnDataM vf gs m (wordnum r.encode : V) s t
-    iterM mode 2 ctx (pair 0 0) = scanConfig q k 0 (pair 2 1) (pair 2 2) who ∧
-      stepM mode ctx (pair 2 1) = pair 5 (Installed.aid a : V) ∧
-      stepM mode ctx (pair 2 2) = pair 5 (Installed.aid b : V) := by
-  let ctx := returnDataM vf gs m (wordnum r.encode : V) s t
-  let rows := stackM [pair 1 (pair 1 (pair k q)), pair 0 (pair 2 (wordnum a : V)),
-    pair 2 1, pair 0 (pair 2 (wordnum b : V))]
-  have hn (z : V) : z + 1 ≠ 0 := ne_of_gt (lt_of_lt_of_le one_pos le_add_self)
-  have hinit : stepM mode ctx (pair 0 0) = pair 2 0 := by
-    simp [stepM, stepP, ctx, returnDataM, initP, initTreeP, hL, hview, hn, StepProg.pcC]
-  have htree (j : V) : stepM mode ctx (pair 2 j) =
-      treeInstrP.eval ![j, who, nthM j (CompileProg.compileP.eval ![(0 : V), rows])] := by
-    simp [stepM, stepP, ctx, returnDataM, treeP, hview, hn, CompileProg.fetchP,
-      nthP_eval_eq_nthM, rows]
-  obtain ⟨h₀, h₁, h₂⟩ := CompileProg.compileP_two_leaves k q a b
-  change nthM 0 (CompileProg.compileP.eval ![(0 : V), rows]) = _ at h₀
-  change nthM 1 (CompileProg.compileP.eval ![(0 : V), rows]) = _ at h₁
-  change nthM 2 (CompileProg.compileP.eval ![(0 : V), rows]) = _ at h₂
-  have ha (c : Bytes) : aidP.eval ![(wordnum c : V)] = (Installed.aid c : V) := by
-    rw [← InstProg.eval_cast₁, MenuProg.aidP_nat]
-  refine ⟨?_, ?_, ?_⟩
-  · conv_lhs => rw [show (2 : V) = (0 + 1) + 1 by norm_num]
-    rw [iterM_succ, iterM_succ, iterM_zero, hinit, htree, h₀]
-    simp [treeInstrP, StepProg.scanC, StepProg.pcC, scanConfig, hn]
-  · rw [htree, h₁]
-    simp [treeInstrP, StepProg.haltC, hn, ha]
-  · rw [htree, h₂]
-    simp [treeInstrP, StepProg.haltC, hn, ha]
-
 /-- A parsed tree starts at its first instruction and fetches the compiled row at each address. -/
 theorem model_tree_instructions (mode : Mode) (vf r : Formula) (gs : List Formula)
     (m : List Bytes) (s t who : V) (T : Tree Bytes Bytes) (budget : ℕ → V)

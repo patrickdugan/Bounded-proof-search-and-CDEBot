@@ -16,12 +16,12 @@ of the numeral `k̄` in its slot `0` (`atM`), as `Claims.formulaPrinter` does.
 * `nthM_tabM_succ_node`: one round of the table at a node whose end field holds such a formula;
 * `b50P_fwd`, `b51P_fwd`, `b52P_fwd`: the specialization, comparison and bounded quotation
   constructors on the values of their fields and the entries of their children;
-* **the node equations** `mp_node`, `spec_node`, `cmp_node`, `qhole_node`: the entry of a node
-  after `f + 1` rounds, from its fields and from the entries of its children after `f` rounds;
+* **the node equations** `mp_node_code`, `spec_node_code`, `cmp_node`, `qhole_node`: the entry of
+  a node after `f + 1` rounds, from its fields and from the entries of its children after `f`
+  rounds;
 * **the leaves** `word_leaf` and `input_leaf`: the entry of a standard certificate in its own
   table is the cast of its entry in ℕ, and a word the checker program accepts at `(v, w, y)` has
-  the entry `(|w|, y)` in its own table. In a model of PA, `input_leaf_verifier` reads it off the
-  verifier.
+  the entry `(|w|, y)` in its own table.
 -/
 
 namespace CDEBot.Arith
@@ -73,9 +73,6 @@ theorem atM_closed {G : Formula} (hs : G.scope = 0) (k : V) :
     (hs.trans_le (Nat.zero_le _))
   rw [List.nil_append] at h
   rw [atM, h, fPrintM_nil]
-
-theorem atM_imp (H F : Formula) (k : V) : atM (.imp H F) k = impM (atM H k) (atM F k) := by
-  rfl
 
 theorem atM_all (H : Formula) (k : V) :
     atM (.all H) k = wcat ((wordnum b!"6" : ℕ) : V) (fPrintM [some (numcodeM k)] 1 H) := by
@@ -464,16 +461,6 @@ theorem mp_node_code {W r f e t q1 q H F : V}
     htag, dispM_49]
   exact b49P_fwd hS hT rfl
 
-/-- Modus ponens at the instances of two fixed formulas. -/
-theorem mp_node {W r f e t q1 q k : V} {H F : Formula} (hF : F.noParam = true)
-    (hs : F.scope ≤ 1) (htag : byteM W e = 49)
-    (hend : hexFieldM W (e + 1) = ⟪t, atM F k⟫ + 1)
-    (hS : nthM t (tabM f ⟪W, r⟫) = ⟪q1, atM (.imp H F) k⟫ + 1)
-    (hT : nthM q1 (tabM f ⟪W, r⟫) = ⟪q, atM H k⟫ + 1) :
-    nthM e (tabM (f + 1) ⟪W, r⟫) = ⟪q, atM F k⟫ + 1 := by
-  exact mp_node_code (by rw [acceptM_atM hF]; exact _root_.one_ne_zero)
-    (instM_atM_zero hF hs k) htag hend hS hT
-
 /-- A specialization node at a model numeral with an arbitrary closed instance code. -/
 theorem spec_node_code {W r f e t t' q n E F : V}
     (hF : acceptM F ≠ 0) (hs : instM F 0 = F) (htag : byteM W e = 50)
@@ -485,21 +472,6 @@ theorem spec_node_code {W r f e t t' q n E F : V}
   rw [nthM_tabM_succ_node hend (by rw [htag]; norm_num) (by rw [htag]; norm_num) hF hs,
     htag, dispM_50]
   exact b50P_fwd hnum hn hS hE hInst
-
-/-- **The specialization node** at the budget numeral: from the entry `∀H` of its child, it ends
-in `H(x/x)` printed at `k̄`. -/
-theorem spec_node {W r f e t t' q k : V} {H : Formula} (hH : H.noParam = true)
-    (hs : (H.instantiate (.var 0)).scope ≤ 1) (htag : byteM W e = 50)
-    (hend : hexFieldM W (e + 1) = ⟪t, atM (H.instantiate (.var 0)) k⟫ + 1)
-    (hnum : hexFieldM W t = ⟪t', numcodeM k⟫ + 1)
-    (hS : nthM t' (tabM f ⟪W, r⟫) = ⟪q, atM (.all H) k⟫ + 1) :
-    nthM e (tabM (f + 1) ⟪W, r⟫) = ⟪q, atM (H.instantiate (.var 0)) k⟫ + 1 := by
-  have hHi : (H.instantiate (.var 0)).noParam = true := Lob.Formula.noParam_instantiate hH rfl
-  refine spec_node_code (by rw [acceptM_atM hHi]; exact _root_.one_ne_zero)
-    (instM_atM_zero hHi hs k) htag hend hnum (numerM_numcodeM_ne_zero k) hS
-    (byteM_atM_all H k) ?_
-  rw [sliceM_atM_all]
-  exact instM_specBody k _ (numerM_spec (numerM_numcodeM_ne_zero k)) (fNoParam_of_noParam hH)
 
 /-- **The comparison node** `j̄ < k̄`, for `j < k`. -/
 theorem cmp_node {W r f e t t2 t3 k : V} {j : ℕ} (hjk : (j : V) < k) (htag : byteM W e = 51)
@@ -680,21 +652,5 @@ theorem input_leaf {gsC : ℕ} {v w y : V} (h : (checkCP false gsC).eval ![v, w,
   rw [← hy, tsub_add_cancel_of_le (pos_iff_one_le.mp (pos_iff_ne_zero.mpr h6))]
 
 end CertProg
-
-namespace Verifier
-
-open CertProg SubstProg
-
-/-- **The input leaf in a model of PA**: a pair at which the verifier holds gives the entry of
-the word in its own table, under the code of the verifier. The code stays a symbolic cast. -/
-theorem input_leaf_verifier {gs : List Formula} (hP : Claims.GraphProvider gs) {M : Type*}
-    [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔] (ρ : ℕ → M)
-    (h : sat (provOps M gs) ρ (verifier false gs)) :
-    IsWord (ρ 0) ∧ nthM 0 (tabM (wlen (ρ 0) + 1)
-      ⟪ρ 0, ⟪((wordnum (verifier false gs).encode : ℕ) : M), ((gsCode gs : ℕ) : M)⟫⟫) =
-      ⟪wlen (ρ 0), ρ 1⟫ + 1 := by
-  exact input_leaf ((sat_verifier_iff hP false ρ).mp h)
-
-end Verifier
 
 end CDEBot.Arith

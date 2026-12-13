@@ -37,76 +37,6 @@ def budgetP : Fn 1 :=
   let data := Fn.call₂ (iterateP dataStepP) p p
   .ite program (.div data (.num 2)) .zero
 
-private theorem dataStepP_nat (p : ℕ) : dataStepP.eval ![p] =
-    if (oddPart p).1 = 0 then p else (oddPart p).2 / 2 := by
-  simp [dataStepP, RegisterProg.oddPartP_nat]
-
-private theorem dataStepP_marker (k : ℕ) : dataStepP.eval ![2 * k + 1] = 2 * k + 1 := by
-  have h := oddPart_pow_mul (u := 0) (v := k)
-  have he : oddPart (2 * k + 1) = (0, 2 * k + 1) := by simpa using h
-  simp [dataStepP_nat, he]
-
-private theorem dataStepP_cons (i : RMInstr) (program : List RMInstr) (k : ℕ) :
-    dataStepP.eval ![Guest.RegisterBenchmark.programNumber (i :: program) k] =
-      Guest.RegisterBenchmark.programNumber program k := by
-  simp only [dataStepP_nat, Guest.RegisterBenchmark.programNumber, oddPart_pow_mul]
-  rw [if_neg (Nat.ne_of_gt (Guest.RegisterBenchmark.instr_code_pos i))]
-  omega
-
-private theorem dataIter_nat (program : List RMInstr) (k fuel : ℕ) (h : program.length ≤ fuel) :
-    (iterateP dataStepP).eval ![fuel, Guest.RegisterBenchmark.programNumber program k] =
-      2 * k + 1 := by
-  induction program generalizing fuel with
-  | nil =>
-    clear h
-    simp only [Guest.RegisterBenchmark.programNumber]
-    induction fuel with
-    | zero => rw [iterateP_zero]
-    | succ i ih =>
-      rw [iterateP_succ, ih, dataStepP_marker]
-  | cons i program ih =>
-    cases fuel with
-    | zero => simp at h
-    | succ fuel =>
-      rw [iterateP_head, dataStepP_cons]
-      exact ih fuel (by simpa using h)
-
-private theorem prefixLength_le_number (program : List RMInstr) (k : ℕ) :
-    program.length ≤ Guest.RegisterBenchmark.programNumber program k := by
-  induction program with
-  | nil => simp
-  | cons i program ih =>
-    have h := Nat.le_mul_of_pos_left (2 * Guest.RegisterBenchmark.programNumber program k + 1)
-      (Nat.two_pow_pos i.code)
-    simp only [List.length_cons, Guest.RegisterBenchmark.programNumber]
-    omega
-
-theorem budgetP_nat (program : List RMInstr) (k : ℕ) :
-    budgetP.eval ![wordnum (Guest.RegisterBenchmark.source program k)] = k := by
-  have hd := RegisterProg.rmProgramP_nat (Guest.RegisterBenchmark.source program k)
-  have hData := dataIter_nat program k _ (prefixLength_le_number program k)
-  simp only [Guest.RegisterBenchmark.rmProgram_source, WireProg.optN] at hd
-  simp only [budgetP, Fn.eval_ite, Fn.eval_call₁, Fn.eval_call₂, Fn.eval_var, Fn.eval_num,
-    Fn.eval_sub, Fn.eval_div, Fn.eval_one, Matrix.cons_val_zero, hd,
-    Nat.add_one_ne_zero, ↓reduceIte, TrialC.fsub_nat, TrialC.fdiv_nat, Nat.add_sub_cancel, hData]
-  omega
-
-/-- In any model of PA the standard encoded source has the same decoded budget. -/
-theorem budgetP_standard {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    (program : List RMInstr) (k : ℕ) :
-    budgetP.eval ![(wordnum (Guest.RegisterBenchmark.source program k) : M)] = (k : M) := by
-  rw [← InstProg.eval_cast₁, budgetP_nat]
-
-/-- At a fixed address, the actual register instruction fetch reads the compiled prefix
-before the zero marker. This holds in every PA model for each standard packed source. -/
-theorem prefix_fetch_standard {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    (program : List RMInstr) (k pc : ℕ) (hpc : pc < program.length) :
-    (RegisterProg.rmFetchP).eval ![(Guest.RegisterBenchmark.programNumber program k : M), (pc : M)] =
-      (RegisterProg.optRMInstr program[pc]? : M) := by
-  rw [← InstProg.eval_cast₂, RegisterProg.rmFetchP_nat]
-  dsimp only
-  rw [Guest.RegisterBenchmark.decode_programNumber_at program k pc hpc]
-
 section Model
 
 open RegisterProg (consM)
@@ -132,9 +62,6 @@ theorem programNumberM_cast (program : List RMInstr) (k : ℕ) :
       Nat.cast_add, Nat.cast_mul]
   | cons i is ih => simp [programNumberM, consM, Guest.RegisterBenchmark.programNumber, ih,
       Nat.cast_add, Nat.cast_mul]
-
-theorem programNumberM_pos (program : List RMInstr) (k : M) : 0 < programNumberM program k := by
-  cases program <;> exact RegisterProg.consM_pos _ _
 
 /-- The fixed prefix gives an affine program number at any model budget. -/
 theorem programNumberM_affine (program : List RMInstr) (k : M) :

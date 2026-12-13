@@ -1,6 +1,6 @@
 import CDEBot.Arith.BoundedSearch
 import CDEBot.Arith.VerifierModel
-import CDEBot.Abstract.Combs
+import CDEBot.Abstract.Sizes
 
 /-! The arithmetic scan checks the same literal certificate words as executable search. -/
 
@@ -76,7 +76,7 @@ private theorem scanP_iff_search_of_verifier (gs : List Formula) (vf r F : Formu
     exact (TrialC.fle_nat _ _).mpr (Abstract.length_le_of_mem_searchWords hMem)
 
 /-- The arithmetic scan detects exactly the literal words accepted by executable search. -/
-theorem scanP_iff_search (gs : List Formula) (r F : Formula) (x : Frame) (k : ℕ) :
+@[headline] theorem scanP_iff_search (gs : List Formula) (r F : Formula) (x : Frame) (k : ℕ) :
     (BoundedSearch.scanP (TrProg.gsCode gs)).eval
         ![k, wordnum (Verifier.verifier false gs).encode, wordnum F.encode] ≠ 0 ↔
       (search (Installation.closed (Verifier.verifier false gs) gs r) x k F).isSome :=

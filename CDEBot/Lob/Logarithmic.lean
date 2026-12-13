@@ -4,19 +4,11 @@ import CDEBot.Lob.Coordinate
 /-!
 # Logarithmic certificates in `S_*`
 
-From the premise (8) of a joint goal at frames `x_k`, Lemma 17 gives a tail theorem for its
-template `P = X ∧ Y`, and propositional logic the tail of the left conjunct `X(k) = Y_a(τx_k)`.
-The instance words of payloads for the two tails (`premise_words`) are closed certificates of
-`J_a(x_k)` and of `Y_a(τx_k)` of length `O(1 + ℓ(k))`; beyond the threshold `T_1` they are tried by
-the scan at budget `k`. Hence:
-
-* **Theorem 18**: the two certificates;
-* **Corollary 19**: the first accepted words have length `Θ(ℓ(k))`: at most the certificates, and
-  more than `ℓ(k)` since the queries hold the name of the ladder;
-* **Theorem 2(2)**: against each recognized template the two scans succeed, so the encounter
-  coordinates at `a_i`, with a common cutoff for finitely many templates;
-* **Corollary 20**: two orders of the menu with a common first action `a` coordinate at `a`, with
-  one cutoff for all pairs of orders.
+Lemma 3.1 gives a tail proof of the joint template `P = X ∧ Y` from the half-budget premise.
+Projecting the tail proof gives one for `X`. Specializing both proofs yields `premise_words`,
+which produces certificates of length `O(ℓ(k))` for the joint goal and the benchmark's individual
+goal. The certificate ends contain the ladder's budget numeral, giving the matching lower bound
+for the shortest words. These estimates support Theorem 1.4 and Proposition 3.5.
 -/
 
 namespace CDEBot.Lob
@@ -24,7 +16,7 @@ namespace CDEBot.Lob
 open CDEBot.Bytes CDEBot.Surface CDEBot.Surface.Wire CDEBot.Claims
   CDEBot.Abstract CDEBot.Interpreter CDEBot.Guest
 
-/-! ## The certificates of a premise (8) -/
+/-! ## Certificates from the half-budget premise -/
 
 theorem instantiate_eq_and {f : Formula} {t : Term} {A B : Formula}
     (h : f.instantiate t = .and A B) :
@@ -42,17 +34,30 @@ theorem taut_and_left (L X Y : Formula) : PropTaut (.imp (.imp L (.and X Y)) (.i
   simp only [propVal]
   cases propVal v L <;> cases propVal v X <;> cases propVal v Y <;> rfl
 
-/-- **The certificates of a premise (8)**: closed certificates of the joint query and of the
-root query, of length `A + B ℓ(k)`, tried by the scan at budget `k`, beyond a cutoff. -/
-theorem premise_words {d : LobData} (hd : CertLaws d) {x : ℕ → Frame} {a : Bytes}
-    (hP8 : Premise8 d d.ret x a) :
+/-- Half-budget lifting gives a tail proof for the template of the literal joint target. -/
+theorem joint_tail {d : LobData} (hd : CertLaws d) {x : ℕ → Frame} {a : Bytes}
+    (h : HalfBudgetPremise d d.ret x a) :
+    ∃ P K, Uniform P (fun k => queryJ d.ret (x k) (Installed.aid a)) ∧
+      d.Thm (tailForm K P) := by
+  obtain ⟨-, -, hrp, -⟩ := hd.wf
+  obtain ⟨P, K₀, hP, hPremise⟩ := h
+  have hParam : P.noParam = true := noParam_of_instantiate (t := Term.num 0) (by
+    rw [hP.2 0]
+    simp [queryJ, queryY, Formula.noParam, queryX_noParam hrp])
+  obtain ⟨K, hTail⟩ := halfBudget_tail hd hP.1 hParam hPremise
+  exact ⟨P, K, hP, hTail⟩
+
+/-- Closed certificates of the joint query
+and of the root query, of length `A + B ℓ(k)`, tried by the scan at budget `k`, beyond a cutoff. -/
+@[headline] theorem premise_words {d : LobData} (hd : CertLaws d) {x : ℕ → Frame} {a : Bytes}
+    (hP8 : HalfBudgetPremise d d.ret x a) :
     ∃ K A B : ℕ, ∃ gen : ℕ → Bytes × Bytes, ∀ k, K < k →
       decode (gen k).1 d.vf d.gs false = some (queryJ d.ret (x k) (Installed.aid a)) ∧
       decode (gen k).2 d.vf d.gs false = some (queryY d.ret (x k).swap (Installed.aid a)) ∧
       (gen k).1.length ≤ A + B * ell k ∧ (gen k).2.length ≤ A + B * ell k ∧
       (gen k).1 ∈ searchWords k ∧ (gen k).2 ∈ searchWords k := by
   obtain ⟨-, -, hrp, -⟩ := hd.wf
-  obtain ⟨P, K₀, ⟨hPs, hPk⟩, hP⟩ := hP8
+  obtain ⟨P, K, ⟨hPs, hPk⟩, hT⟩ := joint_tail hd hP8
   have hPp : P.noParam = true := noParam_of_instantiate (t := Term.num 0) (by
     rw [hPk 0]
     simp [queryJ, queryY, Formula.noParam, queryX_noParam hrp])
@@ -70,7 +75,6 @@ theorem premise_words {d : LobData} (hd : CertLaws d) {x : ℕ → Frame} {a : B
   have hYp : Y.noParam = true := by
     simp only [Formula.noParam, Bool.and_eq_true] at hPp
     exact hPp.2
-  obtain ⟨K, hT⟩ := halfBudget_tail hd hPs hPp hP
   have hTX : d.Thm (tailForm K X) :=
     hd.allMp (hd.taut (by simp only [Formula.scope, Term.scope] at hPs ⊢; simp; omega)
       (by simp [Formula.noParam, Term.noParam, hXp, hYp])
@@ -111,20 +115,12 @@ theorem premise_words {d : LobData} (hd : CertLaws d) {x : ℕ → Frame} {a : B
     mem_searchWords (by omega) (tailWord_printable _ _ _ _) (by omega) (by omega)
   exact ⟨hd₁, hd₂, hlen₁, hlen₂, hm₁, hm₂⟩
 
-/-! ## Theorem 18 and Corollary 19 -/
-
-/-- **Theorem 18** (logarithmic certificates in `S_*`). -/
-@[headline] theorem theorem18 : Theorem18 := by
-  intro d m p i T hd _ _ hP8
-  obtain ⟨K, A, B, gen, h⟩ := premise_words hd hP8
-  exact ⟨K, A, B, gen, fun k hk =>
-    let ⟨h1, h2, h3, h4, _, _⟩ := h k hk
-    ⟨h1, h2, h3, h4⟩⟩
+/-! ## Shortest certificates -/
 
 /-- The lengths of first accepted words depend only on the bounded premise and names. -/
 theorem shortest_template_words {d : LobData} {m : List Bytes} {p : Bytes} {i : ℕ}
     {T : Tree Bytes Bytes} (hd : CertLaws d)
-    (hP8 : Premise8 d d.ret (templateFrame m p (act m i) T) (act m i)) :
+    (hP8 : HalfBudgetPremise d d.ret (templateFrame m p (act m i) T) (act m i)) :
     ∃ K c C : ℕ, 0 < c ∧ ∀ k, K < k →
       let x := templateFrame m p (act m i) T k
       ∃ w₁ w₂, search d.closedI x k (queryJ d.ret x (Installed.aid (act m i))) = some w₁ ∧
@@ -161,16 +157,11 @@ theorem shortest_template_words {d : LobData} {m : List Bytes} {p : Bytes} {i : 
   · have : A ≤ A * ell k := Nat.le_mul_of_pos_right A hell
     nlinarith
 
-/-- **Corollary 19** (lengths of the first accepted words). -/
-@[headline] theorem corollary19 : Corollary19 := by
-  intro d m p i T hd _ _ hP8
-  exact shortest_template_words hd hP8
-
 /-- The first joint word has logarithmic length whenever its bounded premise holds
 and the source in its first slot is a ladder at the current budget. -/
 theorem shortest_joint_words {d : LobData} (hd : CertLaws d) {m : List Bytes}
     {x : ℕ → Frame} {a : Bytes} (hL : ∀ k, (x k).1 = ladder k m)
-    (hP8 : Premise8 d d.ret x a) :
+    (hP8 : HalfBudgetPremise d d.ret x a) :
     ∃ K C : ℕ, ∀ k, K < k → ∃ w,
       search d.closedI (x k) k (queryJ d.ret (x k) (Installed.aid a)) = some w ∧
       ell k ≤ w.length ∧ w.length ≤ C * ell k := by
@@ -194,9 +185,9 @@ theorem shortest_joint_words {d : LobData} (hd : CertLaws d) {m : List Bytes}
   refine ⟨w, hw, by omega, ?_⟩
   nlinarith
 
-/-! ## Theorem 2(2) and Corollary 20 -/
+/-! ## Common cutoffs -/
 
-theorem common_cutoff {α : Type} (S : List α) (P : α → ℕ → Prop)
+@[headline] theorem common_cutoff {α : Type} (S : List α) (P : α → ℕ → Prop)
     (h : ∀ c ∈ S, ∃ K, ∀ k, K < k → P c k) : ∃ K, ∀ k, K < k → ∀ c ∈ S, P c k := by
   induction S with
   | nil => exact ⟨0, fun _ _ c hc => absurd hc List.not_mem_nil⟩
@@ -208,20 +199,8 @@ theorem common_cutoff {α : Type} (S : List α) (P : α → ℕ → Prop)
     · exact h₁ k (lt_of_le_of_lt (le_max_left _ _) hk)
     · exact h₂ k (lt_of_le_of_lt (le_max_right _ _) hk) c' hc'
 
-/-- **Theorem 2(2)**. -/
-@[headline] theorem theorem2_2 : Theorem2_2 := by
-  intro d m hd hm S hS
-  refine common_cutoff S (fun c k => Coordinates d.closedI m (ladder k m)
-    (opponent c.1 (act m c.2.1) c.2.2 k) (act m c.2.1)) fun c hc => ?_
-  obtain ⟨hR, hP8⟩ := hS c hc
-  obtain ⟨K, A, B, gen, h⟩ := premise_words hd hP8
-  refine ⟨K, fun k hk => ?_⟩
-  obtain ⟨h1, h2, -, -, h5, h6⟩ := h k hk
-  exact coordinates_recognized hm (rejectsShort_closed d.vf d.gs d.ret false) hR
-    (search_of_mem h5 h1) (search_of_mem h6 h2)
-
-/-- **Corollary 20** (different priorities below a common first choice). -/
-@[headline] theorem corollary20 : Corollary20 := by
+/-- A common cutoff for all pairs of orders sharing a first action. -/
+@[headline] theorem commonFirstCutoff : CommonFirstCutoff := by
   intro d m hd hm hm2 hP
   have hr := rejectsShort_closed d.vf d.gs d.ret false
   have hcut : ∀ c ∈ m.permutations.flatMap (fun m₁ => m.permutations.map fun m₂ => (m₁, m₂)),

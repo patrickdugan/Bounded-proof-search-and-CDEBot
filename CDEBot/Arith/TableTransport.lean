@@ -19,8 +19,8 @@ the fuel, with the extra rounds fixed, then moves the whole table.
 * `CertProg.node_transport`: one round of the table moves;
 * `CertProg.tabM_moves`, `CertProg.tabM_transport`: **the entries of the checker table of `u` move
   into every word that holds `u`, shifted by its position, at every larger fuel**;
-* `CertProg.tabM_bounds`, `CertProg.tabM_mono`, `CertProg.leaf_transport`: the invariant, fuel
-  monotonicity, and the move of the root entry of a word from its own table.
+* `CertProg.tabM_bounds`, `CertProg.leaf_transport`: the invariant, and the move of the root
+  entry of a word from its own table.
 -/
 
 namespace CDEBot.Arith
@@ -421,12 +421,6 @@ theorem tabM_bounds {u r f p q c : V} (h : nthM p (tabM f ⟪u, r⟫) = ⟪q, c�
     p < q ∧ q ≤ wlen u := by
   obtain ⟨hpq, hqu, -⟩ := tabM_moves (hasAt_self u) 0 f p q c h
   exact ⟨hpq, hqu⟩
-
-/-- **Fuel monotonicity**: an entry stays at every larger fuel. -/
-theorem tabM_mono {u r f f' p q c : V} (hf : f ≤ f') (h : nthM p (tabM f ⟪u, r⟫) = ⟪q, c⟫ + 1) :
-    nthM p (tabM f' ⟪u, r⟫) = ⟪q, c⟫ + 1 := by
-  have h' := tabM_transport (hasAt_self u) hf h
-  rwa [zero_add, zero_add] at h'
 
 /-- **A leaf moves**: the root entry of a word in its own table is found in every word holding
 it, at its position, at every larger fuel. -/

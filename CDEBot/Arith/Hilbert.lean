@@ -4,9 +4,9 @@ import CDEBot.Abstract.Base
 /-!
 # The payload calculus and its soundness in PA
 
-A base certificate carries an ordinary Hilbert derivation (`payload`, Appendix B): instances of
-the fourteen schemes, modus ponens and generalization. `HProv` is that calculus as an inductive
-predicate.
+A base certificate carries an ordinary Hilbert derivation (`payload`, the base step of the checker
+construction in Appendix A): instances of the fourteen schemes, modus ponens and generalization.
+`HProv` is that calculus as an inductive predicate.
 
 * `lines_of` extends a property of the scheme instances to every line of an accepted payload when
   it is preserved by modus ponens and generalization. `Abstract.lines_valid` specializes this

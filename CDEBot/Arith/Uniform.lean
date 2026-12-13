@@ -4,7 +4,7 @@ import CDEBot.Arith.SchemeModel
 # Uniform acceptance of certificate schemes in PA
 
 PA proves, uniformly in the budget `k` and the input word, that a well-typed certificate scheme
-is accepted (Proposition 33, PA-uniform form): `⊢ ∀k > K (□*_{⌊k/D⌋} φ(k) → □*_{⌊k/D'⌋} χ(k))`
+is accepted: `⊢ ∀k > K (□*_{⌊k/D⌋} φ(k) → □*_{⌊k/D'⌋} χ(k))`
 at the cutoff `K` of the scheme, without the antecedent when the scheme does not use its input.
 
 The tail form is true in every model of PA, by
@@ -40,6 +40,7 @@ structure VerifierIff (M : Type) [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣�
     (CertProg.checkCP false (gsCode gs)).eval ![((wordnum vf.encode : ℕ) : M), ρ 0, ρ 1] = 1
 
 /-- The verifier `V` itself. -/
+@[headline]
 theorem verifierIff {gs : List Formula} (hP : GraphProvider gs) (M : Type) [ORingStructure M]
     [M↓[ℒₒᵣ] ⊧* 𝗣𝗔] : VerifierIff M gs (verifier false gs) :=
   ⟨verifier_noParam false gs, verifier_scope false gs, sat_verifier_iff hP false⟩
@@ -90,7 +91,7 @@ theorem uniform_model {gs : List Formula} (hP : GraphProvider gs) (hC : Concrete
       fun _ => ⟨hent, hwl⟩
     exact ⟨_, hl, hc⟩
 
-/-- **Uniform acceptance in PA** (Proposition 33, PA-uniform form) for the verifier `V` and a
+/-- **Uniform acceptance in PA** for the verifier `V` and a
 graph provider with concrete ground symbols. -/
 @[headline] theorem uniform_paThm {gs : List Formula} (hP : GraphProvider gs)
     (hC : ConcreteOps gs) {φ χ : Formula} {D D' : ℕ} (S : Scheme) (hφs : φ.scope ≤ 1)

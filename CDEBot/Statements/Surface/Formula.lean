@@ -1,9 +1,9 @@
 import CDEBot.Statements.Surface.Name
 
 /-!
-# Surface formulas and their syntax operations (Appendix B)
+# Surface formulas and their syntax operations (Appendix A)
 
-Formulas have the eight tags of Appendix B in order: equality, strict order, falsity, implication,
+The eight formula tags are equality, strict order, falsity, implication,
 conjunction, disjunction, universal and existential quantification (wire tags `0` to `7`).
 Variables are de Bruijn indices: index `0` is the innermost binder, and an index at or above the
 number of enclosing binders is free. A formula may also be a template argument `param j`
@@ -267,10 +267,5 @@ def encode : Formula → Bytes
   | param j => b!"?" ++ (Term.binary j ++ b!".")
 
 end Formula
-
-/-- The shift of a template argument. -/
-def Syn.shift (by_ depth : ℕ) : Syn → Syn
-  | .inl t => .inl (t.shift by_ depth)
-  | .inr f => .inr (f.shift by_ depth)
 
 end CDEBot.Surface

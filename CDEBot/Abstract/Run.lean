@@ -3,14 +3,16 @@ import CDEBot.Abstract.Parse
 /-!
 # Runs of the interpreter
 
-Tools for computing first-return traces of the transition (20) and their transcripts:
+Tools for computing first-return traces of the interpreter's transition and their transcripts:
 
 * `Path I m x c c' l`: from `c` the interpreter reaches `c'` by non-halting steps whose search
-  events are `l`; `Path.trace` turns a path from the initial configuration to a halt into a trace
-  (13) with transcript `l`, and `Path.transcript_eq` shows every trace has that transcript;
+  events are `l`; `Path.trace` turns a path from the initial configuration to a halt into a
+  first-return trace with transcript `l`;
 * `halt_of_trace`: an invariant of the transition holds at the halting configuration of every
   trace;
-* `returnSet_eq_singleton`: a path to `halt (aid b)` fixes the computed return set as `{b}`.
+* `returnSet_eq_singleton`: a path to `halt (aid b)` fixes the computed return set as `{b}`;
+* `step_init_of_treeview` and `step_pc_of_treeview`: the first step and the counter steps on a
+  source recognized as a tree.
 -/
 
 namespace CDEBot.Abstract
@@ -75,13 +77,6 @@ theorem returns {a : ℕ} {l : List Event} (h : Path I m x .init (.halt a) l) (h
     (h2 : a ≤ m.length) : Returns I m x a :=
   let ⟨z, hz, _⟩ := h.trace h1 h2
   ⟨z, hz⟩
-
-/-- Every trace at the frame has the transcript of the path. -/
-theorem transcript_eq {a a' : ℕ} {l : List Event} {z : List Config}
-    (h : Path I m x .init (.halt a) l) (h1 : 1 ≤ a) (h2 : a ≤ m.length)
-    (hz : Trace I m x z a') : transcript I m x z = l := by
-  obtain ⟨z₀, hz₀, ht⟩ := h.trace h1 h2
-  rw [(trace_unique hz hz₀).1, ht]
 
 end Path
 

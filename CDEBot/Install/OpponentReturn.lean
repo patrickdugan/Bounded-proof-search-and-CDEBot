@@ -160,25 +160,6 @@ theorem benchmark_root_trace_iff_return {M : Type} [ORingStructure M] [M↓[ℒ�
   simp only [List.map_cons, List.map_nil, opponentName_value, ladderName_value, tval_num, cons_zero]
   exact hRet
 
-/-- A benchmark root hit supplies the right-hand return, for any first eligible action
-on the left. -/
-theorem benchmark_root_return_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m : List Bytes} (hm : Installed.menugood m = true)
-    {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes}
-    (h : Printed p m (.node 0 (act m i) (.leaf (act m i)) T))
-    (k w : M) (hw : wlen w ≤ k)
-    (hc : (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), w,
-      atM ((dC m).ret.many [ladderName m, opponentName p (act m i) T,
-        Term.num (Installed.aid (act m i))]) k] = 1) :
-    sat (provOps M gsC) (cons k (fun _ => 0))
-      ((dC m).ret.many [opponentName p (act m i) T, ladderName m,
-        Term.num (Installed.aid (act m i))]) := by
-  have hScope := retFormula_scope .closed (dC m).vf gsC m
-  apply (benchmark_root_trace_iff_return m p (act m i) T k (dC m).ret hScope
-    ((retIff graphProvider_gsC M .closed (dC m).vf m).iff_ _)).mpr
-  exact benchmark_root_trace_of_hit hm h (dC m).ret
-    (retFormula_noParam .closed (dC m).vf gsC m) hScope k w hw hc
-
 /-- When the fallback tree has no root-action leaf, a root return requires
 an accepted individual certificate within the model budget. -/
 theorem benchmark_root_hit_of_trace {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
@@ -258,35 +239,6 @@ theorem benchmark_root_hit_of_trace {M : Type} [ORingStructure M] [M↓[ℒₒ�
     rw [Tree.leaves_mapGuards] at hb
     have hbM : b ∈ m := h.labels.1 b (by simp [Tree.leaves, hb])
     exact False.elim (haT ((Installed.aid_injOn hm ha hbM hEq).symm ▸ hb))
-
-/-- When the fallback tree has no root-action leaf, a root return requires
-an accepted individual certificate within the model budget. -/
-theorem benchmark_root_check_of_no_leaf {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m : List Bytes} (hm : Installed.menugood m = true)
-    {p a : Bytes} {T : Tree Bytes Bytes} (h : Printed p m (.node 0 a (.leaf a) T))
-    (haT : a ∉ T.leaves) (k : M)
-    (hRet : sat (provOps M gsC) (cons k (fun _ => 0))
-      ((dC m).ret.many [opponentName p a T, ladderName m, Term.num (Installed.aid a)])) :
-    ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
-      ![(wordnum (dC m).vf.encode : M), w,
-        atM ((dC m).ret.many [ladderName m, opponentName p a T, Term.num (Installed.aid a)]) k] = 1 :=
-  let hScope := retFormula_scope .closed (dC m).vf gsC m
-  benchmark_root_hit_of_trace hm h haT k (dC m).ret (retFormula_noParam .closed (dC m).vf gsC m)
-    hScope ((benchmark_root_trace_iff_return m p a T k (dC m).ret hScope
-      ((retIff graphProvider_gsC M .closed (dC m).vf m).iff_ _)).mp hRet)
-
-/-- A distinct single-leaf fallback is the simplest root-hit converse. -/
-theorem benchmark_root_check_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m : List Bytes} (hm : Installed.menugood m = true)
-    {p a b : Bytes} (h : Printed p m (.node 0 a (.leaf a) (.leaf b)))
-    (hab : a ≠ b) (k : M)
-    (hRet : sat (provOps M gsC) (cons k (fun _ => 0))
-      ((dC m).ret.many [opponentName p a (.leaf b), ladderName m, Term.num (Installed.aid a)])) :
-    ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
-      ![(wordnum (dC m).vf.encode : M), w,
-        atM ((dC m).ret.many [ladderName m, opponentName p a (.leaf b),
-          Term.num (Installed.aid a)]) k] = 1 :=
-  benchmark_root_check_of_no_leaf hm h (by simpa [Tree.leaves] using hab) k hRet
 
 /-- A closed return equation at a ladder and benchmark frame gives the exact first-search table. -/
 theorem benchmark_first_search_model_of {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
@@ -380,24 +332,6 @@ theorem benchmark_first_search_model_of {M : Type} [ORingStructure M] [M↓[ℒ�
     exact ⟨n, RunProg.trCP_of_halt .closed d.vf d.ret gsC m s t n (u : M)
       (by dsimp only [s]; rw [ladderP_template]; exact templatePrintP_word _ _)
       (templatePrintP_word _ _) (Nat.cast_pos.mpr hpos) (Nat.cast_le.mpr hle) hn⟩
-
-/-- A ladder returns its first eligible action against a printed benchmark exactly when the joint
-scan for that action succeeds. Its action may be a fallback leaf of the tree. -/
-theorem benchmark_first_search_model {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m : List Bytes} (hm : Installed.menugood m = true)
-    {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes} (hi : 1 ≤ i) (hil : i < m.length)
-    (h : Printed p m (.node 0 (act m i) (.leaf (act m i)) T)) (k : M) :
-    let d := dC m
-    let a := act m i
-    let b := act m (Lob.firstEligibleIndex m a T)
-    let U := ladderName m
-    let W := opponentName p a T
-    sat (provOps M gsC) (cons k (fun _ => 0)) (d.ret.many [U, W, Term.num (Installed.aid b)]) ↔
-      ∃ w, wlen w ≤ k ∧ (checkCP false (TrProg.gsCode gsC)).eval
-        ![(wordnum d.vf.encode : M), w, atM (jointTemplate d.ret U W (Installed.aid b)) k] = 1 :=
-  benchmark_first_search_model_of hm hi hil h k (dC m).ret
-    (retFormula_noParam .closed (dC m).vf gsC m) (retFormula_scope .closed (dC m).vf gsC m)
-    ((retIff graphProvider_gsC M .closed (dC m).vf m).iff_ _)
 
 /-- Bounded certificates for the two selected goals put both returns in the model of the
 supplied ordinary return equation. -/
@@ -498,47 +432,6 @@ theorem firstEligible_return_of_checks_of {M : Type} [ORingStructure M] [M↓[�
     exact (hRet t s (Or.inr ⟨rfl, rfl⟩)).mpr ⟨_,
       RunProg.trCP_of_halt .closed d.vf R gsC m t s _ (u : M) ht hs ha₁' ha₂' htR⟩
 
-/-- Bounded certificates for the two selected goals put both closed returns in the model. -/
-theorem firstEligible_return_of_checks {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m : List Bytes} (hm : Installed.menugood m = true) {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes}
-    (h : Lob.FirstEligible m p i T) (k w v : M) (hw : wlen w ≤ k) (hv : wlen v ≤ k)
-    (hW : (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), w,
-      atM (jointTemplate (dC m).ret (ladderName m) (opponentName p (act m i) T)
-        (Installed.aid (act m i))) k] = 1)
-    (hV : (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), v,
-      atM ((dC m).ret.many [ladderName m, opponentName p (act m i) T,
-        Term.num (Installed.aid (act m i))]) k] = 1) :
-    let a := act m i
-    let U := ladderName m
-    let W := opponentName p a T
-    let b := Term.num (Installed.aid a)
-    let ρ := cons k (fun _ => 0)
-    sat (provOps M gsC) ρ ((dC m).ret.many [U, W, b]) ∧
-      sat (provOps M gsC) ρ ((dC m).ret.many [W, U, b]) :=
-  firstEligible_return_of_checks_of hm h k w v hw hv (dC m).ret
-    (retFormula_noParam .closed (dC m).vf gsC m) (retFormula_scope .closed (dC m).vf gsC m)
-    (fun f g _ => (retIff graphProvider_gsC M .closed (dC m).vf m).iff_
-      (envM [f, g, (Installed.aid (act m i) : M)])) hW hV
-
-/-- The two scan traces for a strict-suffix benchmark. -/
-theorem opponent_return_of_checks {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
-    {m : List Bytes} (hm : Installed.menugood m = true) {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes}
-    (h : Recognized m p i T) (k w v : M) (hw : wlen w ≤ k) (hv : wlen v ≤ k)
-    (hW : (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), w,
-      atM (jointTemplate (dC m).ret (ladderName m) (opponentName p (act m i) T)
-        (Installed.aid (act m i))) k] = 1)
-    (hV : (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), v,
-      atM ((dC m).ret.many [ladderName m, opponentName p (act m i) T,
-        Term.num (Installed.aid (act m i))]) k] = 1) :
-    let a := act m i
-    let U := ladderName m
-    let W := opponentName p a T
-    let b := Term.num (Installed.aid a)
-    let ρ := cons k (fun _ => 0)
-    sat (provOps M gsC) ρ ((dC m).ret.many [U, W, b]) ∧
-      sat (provOps M gsC) ρ ((dC m).ret.many [W, U, b]) :=
-  firstEligible_return_of_checks hm (Lob.FirstEligible.ofRecognized hm h) k w v hw hv hW hV
-
 private theorem joint_left_taut (Q Y : Formula) : PropTaut (.imp (.and Q Y) Q) := by
   intro v
   simp only [propVal]
@@ -573,11 +466,11 @@ private theorem closedTail_of_checks (m : List Bytes) (P Q : Formula)
   obtain ⟨v, hv, hchk'⟩ := hword M k w hk hbnd hchk
   exact hret M k w v (hbnd.trans (model_half_le k)) hv hchk hchk'
 
-private theorem premise8_of_paTail (d : LobData) (hpa : d.prov = paProv) (R : Formula)
+private theorem halfBudgetPremise_of_paTail (d : LobData) (hpa : d.prov = paProv) (R : Formula)
     (x : ℕ → Frame) (a : Bytes) (P : Formula) (K : ℕ)
     (hUniform : Uniform P (fun k => queryJ R (x k) (Installed.aid a)))
     (hTail : paThm (tr d.gs (tailForm K (.imp (boxHalf d.vf P) P)))) :
-    Premise8 d R x a :=
+    HalfBudgetPremise d R x a :=
   ⟨P, K, hUniform, (thm_iff hpa).mpr hTail⟩
 
 private theorem opponent_formula_bounds (R : Formula) (hR : R.noParam = true)
@@ -621,7 +514,7 @@ theorem firstEligible_closedPremise_of {m : List Bytes} {p : Bytes} {i : ℕ} {T
       (checkCP false (TrProg.gsCode gsC)).eval ![(wordnum (dC m).vf.encode : M), v,
         atM (R.many [U, W, b]) k] = 1 →
       sat (provOps M gsC) ρ (R.many [U, W, b]) ∧ sat (provOps M gsC) ρ (R.many [W, U, b])) :
-    Premise8 { dC m with ret := R } R (templateFrame m p (act m i) T) (act m i) := by
+    HalfBudgetPremise { dC m with ret := R } R (templateFrame m p (act m i) T) (act m i) := by
   let d := { dC m with ret := R }
   let a := act m i
   let U := ladderName m
@@ -636,20 +529,6 @@ theorem firstEligible_closedPremise_of {m : List Bytes} {p : Bytes} {i : ℕ} {T
     intro M _ _ k w v hw hv hChk hProj
     exact (sat_joint_template d.ret U W u k).mpr
       (hReturns M k w v hw hv hChk hProj))
-  exact premise8_of_paTail d rfl d.ret (templateFrame m p a T) a P K hP hK
-
-/-- The half-budget premise for a benchmark whose root matches the ladder's first search. -/
-theorem firstEligible_closedPremise {m : List Bytes} (hm : Installed.menugood m = true)
-    {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes} (h : Lob.FirstEligible m p i T) :
-    Premise8 (dC m) (dC m).ret (templateFrame m p (act m i) T) (act m i) :=
-  firstEligible_closedPremise_of (m := m) (p := p) (i := i) (T := T) (dC m).ret
-    (retFormula_noParam .closed (dC m).vf gsC m) (retFormula_scope .closed (dC m).vf gsC m)
-    (fun _ _ _ k w v hw hv hW hV => firstEligible_return_of_checks hm h k w v hw hv hW hV)
-
-/-- Lemma 16 for the concrete closed interpretation, including both model return traces. -/
-@[headline] theorem lemma16_dC {m : List Bytes} (hm : Installed.menugood m = true) :
-    Lemma16 (dC m) m := by
-  intro p i T h
-  exact firstEligible_closedPremise hm (Lob.FirstEligible.ofRecognized hm h)
+  exact halfBudgetPremise_of_paTail d rfl d.ret (templateFrame m p a T) a P K hP hK
 
 end CDEBot.Install

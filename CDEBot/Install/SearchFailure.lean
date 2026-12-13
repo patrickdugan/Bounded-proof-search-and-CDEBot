@@ -151,7 +151,7 @@ private theorem uniform_half_failure {m : List Bytes} {F : Formula} (hFn : F.noP
     simp only [tailForm, Formula.neg, sat, tval, tval_num, cons_zero] at h ⊢
     intro k hk hHalf
     exact (h k hk hHalf).elim
-  obtain ⟨K, _, a, b, gen, hGen⟩ := Lob.lemma17 _ (certLaws_dC m) F N hFs hFn hPremise
+  obtain ⟨K, _, a, b, gen, hGen⟩ := Lob.halfBudgetLifting _ (certLaws_dC m) F N hFs hFn hPremise
   let k := max N (max K (Scheme.thresh 2 a b)) + 1
   have hkN : N < k := Nat.lt_succ_of_le (le_max_left _ _)
   have hkK : K < k := Nat.lt_succ_of_le ((le_max_left _ _).trans (le_max_right _ _))
@@ -395,14 +395,14 @@ private theorem contradiction_miss_of_consistency {m : List Bytes}
 
 /-- From a PA implication from cofinal truth to consistency and a proof of its antecedent,
 derive an object-language proof with the literal contradiction end. -/
-theorem refute_cofinal_property {m : List Bytes} {A : Formula}
+@[headline] theorem refute_cofinal_property {m : List Bytes} {A : Formula}
     (hImp : (dC m).Thm (.imp (cofinallyAt A) checkerConsistent))
     (hCof : (dC m).Thm (cofinallyAt A)) : (dC m).Thm contradictionEnd :=
   uniform_failure contradiction_noParam (contradiction_scope.le.trans (Nat.zero_le _)) 0
     (contradiction_miss_of_consistency ((certLaws_dC m).mp hImp hCof))
 
 /-- Eventual truth of a unary formula gives cofinal truth inside PA. -/
-theorem eventually_implies_cofinally {m : List Bytes} {A : Formula}
+@[headline] theorem eventually_implies_cofinally {m : List Bytes} {A : Formula}
     (hn : A.noParam = true) (hs : A.scope ≤ 1) :
     (dC m).Thm (.imp (eventuallyAt A) (cofinallyAt A)) := by
   refine proof_of_models ?_ ?_ ?_
@@ -466,7 +466,7 @@ theorem simultaneous_hits_contradict_consistency {m : List Bytes} {F G : Formula
 
 /-- If a cooperation hit excludes defection in PA, a proof of uniform defection gives a
 uniform miss of that search. The hypothesis is supplied by the scan and return determinism. -/
-theorem uniform_defection_failure {m : List Bytes} {F Defect : Formula}
+@[headline] theorem uniform_defection_failure {m : List Bytes} {F Defect : Formula}
     (hFn : F.noParam = true) (hFs : F.scope ≤ 1) (hDn : Defect.noParam = true)
     (N : ℕ) (hHit : (dC m).Thm (.all (.imp (hit F) (.neg Defect))))
     (hDefect : (dC m).Thm (tailForm N Defect)) : (dC m).Thm contradictionEnd := by
@@ -505,7 +505,7 @@ theorem contradictionPayloadAt_complete {m : List Bytes} (h : (dC m).Thm contrad
 
 /-- A checked proof payload for the premise of a refutation makes the contradiction
 payload search terminate. This applies to uniform misses and cofinal simultaneous misses. -/
-theorem contradictionPayloadAt_of_payload {m : List Bytes} {A : Formula} {p : Bytes}
+@[headline] theorem contradictionPayloadAt_of_payload {m : List Bytes} {A : Formula} {p : Bytes}
     (hs : A.scope = 0) (hn : A.noParam = true) (hp : payload p (tr gsC A).lower = true)
     (refute : (dC m).Thm A → (dC m).Thm contradictionEnd) :
     ∃ n q, contradictionPayloadAt n = some q ∧ payload q contradictionEnd = true :=

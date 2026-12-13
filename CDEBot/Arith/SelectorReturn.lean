@@ -393,42 +393,6 @@ theorem finite_selection_of_prefix {gs : List Formula} (hP : GraphProvider gs)
   | coop => simp [hJoint]
   | defect => simp [hJoint]
 
-/-- Finite selection at its literal selector source. A checked rule in the fixed rank
-prefix supplies the opponent's response through erasure, guard truth and its individual hit. -/
-theorem finite_selection_of_certified_prefix {gs : List Formula} (hP : GraphProvider gs)
-    (hC : Verifier.ConcreteOps gs) (k v : M) (hv : IsWord v) (a : Action) (bound : ℕ)
-    (hb : (bound : M) < RankProg.wordCountM k)
-    (hJoint : (BoundedSearch.scanP (TrProg.gsCode gs)).eval
-      ![k, (wordnum (Verifier.verifier false gs).encode : M),
-        GoalProg.queryJP.eval ![(wordnum (retFormula gs).encode : M), pair (sourceM k) v,
-          (a.id : M)]] ≠ 0)
-    (hRule : (SelectorLanguage.ruleTrialP gs).eval ![(bound : M),
-      pair k (pair (wordnum (retFormula gs).encode : M)
-        (pair (wordnum (Verifier.verifier false gs).encode : M) (pair (sourceM k) v)))] =
-      (a.id : M))
-    (hPrefix : ∀ j : ℕ, j ≤ bound →
-      let out := (SelectorLanguage.ruleTrialP gs).eval ![(j : M),
-        pair k (pair (wordnum (retFormula gs).encode : M)
-          (pair (wordnum (Verifier.verifier false gs).encode : M) (pair (sourceM k) v)))]
-      out ≠ 0 → ∃ q : Rule, (language gs).valid q = true ∧ (q.action.id : M) = out ∧
-        sat (provOps M gs) (cons v (cons (sourceM k) (cons k (fun _ => 0)))) q.guard ∧
-        ∃ w, wlen w ≤ k ∧ (CertProg.checkCP false (TrProg.gsCode gs)).eval
-          ![(wordnum (Verifier.verifier false gs).encode : M), w,
-            SelectorLanguage.targetP.eval ![(wordnum (retFormula gs).encode : M),
-              sourceM k, v, (q.action.id : M)]] = 1) :
-    sat (provOps M gs) (envM [sourceM k, v, (a.id : M)]) (retFormula gs) := by
-  have hSource : IsWord (sourceM k) := TrialC.isWord_wcat (TrialC.isWord_cast (V := M) _).1
-    (TrialC.isWord_wcat (decimal_word k).1 (TrialC.isWord_cast (V := M) _).1)
-  apply return_of_selector_value hP k v hv a
-  apply finite_selection_of_prefix hP k (sourceM k) v a bound hb hJoint hRule
-  intro j hj
-  dsimp only
-  intro hActive
-  obtain ⟨q, hValid, hAct, hGuard, w, hw, hCheck⟩ := hPrefix j hj hActive
-  rw [← hAct]
-  exact SelectorLanguage.response_of_model_check hP hC (retFormula_scope gs)
-    hValid k (sourceM k) v w hSource hv hGuard hw hCheck
-
 end Model
 
 /-- In the standard model the surface fixed point reads as the same count checker. -/
@@ -488,7 +452,7 @@ theorem ordinary_trace_nat (gs : List Formula) (s t n a : ℕ)
 
 /-- In the standard model, two accepted joint words for different selector actions
 would certify two different returns of the same frame. -/
-theorem no_double_joint_words {gs : List Formula} (hP : GraphProvider gs)
+@[headline] theorem no_double_joint_words {gs : List Formula} (hP : GraphProvider gs)
     (x : Frame) (w v : Bytes)
     (hw : decode w (Verifier.verifier false gs) gs false =
       some (queryJ (retFormula gs) x Action.coop.id))

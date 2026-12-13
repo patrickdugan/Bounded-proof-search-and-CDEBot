@@ -1,7 +1,7 @@
 import CDEBot.Statements.Surface.Formula
 
 /-!
-# Reading the wire format (Appendix B)
+# Reading the wire format (Appendix A)
 
 Syntax is printed in prefix form: one tag byte per node, the children following as raw
 self-delimiting subtrees. A variable is `0`, its index in binary, and `.`. Byte fields are two

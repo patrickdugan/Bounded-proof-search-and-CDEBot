@@ -52,17 +52,6 @@ def guardTest (k u v : ℕ) (g : Formula) : Bool :=
   | .and p q => guardTest k u v p && guardTest k u v q
   | _ => false
 
-/-- Guard evaluation agrees with surface truth on the guard grammar. -/
-theorem guardTest_iff {k u v : ℕ} {g : Formula} (h : guardShape g = true) :
-    guardTest k u v g = true ↔ g.Holds (env [v, u, k]) := by
-  induction g with
-  | eq s t => simp [guardTest, Formula.Holds]
-  | lt s t => simp [guardTest, Formula.Holds]
-  | and p q ihp ihq =>
-    have hpq : guardShape p = true ∧ guardShape q = true := Bool.and_eq_true_iff.mp h
-    simp [guardTest, Formula.Holds, ihp hpq.1, ihq hpq.2]
-  | falsum | imp | or | all | ex | param => simp [guardShape] at h
-
 structure Rule where
   action : Action
   guard : Formula
@@ -145,37 +134,6 @@ def Language.ruleAt (L : Language) (x : Frame) (k rank : ℕ) : Option Rule := d
 def Language.winner (L : Language) (x : Frame) (k : ℕ) : Option Rule :=
   (List.range (Words.searchSize 100 k)).findSome? (L.ruleAt x k)
 
-/-- The prefix through any applicable rule already determines the winner. -/
-theorem Language.winner_of_ruleAt {L : Language} {x : Frame} {k rank : ℕ} {q : Rule}
-    (hRank : rank < Words.searchSize 100 k) (hRule : L.ruleAt x k rank = some q) :
-    ∃ j ≤ rank, ∃ winner, L.ruleAt x k j = some winner ∧ L.winner x k = some winner := by
-  let ranks := List.range (rank + 1)
-  have hMem : rank ∈ ranks := List.mem_range.mpr (Nat.lt_succ_self _)
-  have hSome : (L.ruleAt x k rank).isSome := by rw [hRule]; rfl
-  have hFound : (ranks.findSome? (L.ruleAt x k)).isSome :=
-    List.findSome?_isSome_iff.mpr ⟨rank, hMem, hSome⟩
-  obtain ⟨winner, hWin⟩ := Option.isSome_iff_exists.mp hFound
-  have hPrefix : ranks <+: List.range (Words.searchSize 100 k) := by
-    refine ⟨(List.range (Words.searchSize 100 k - (rank + 1))).map (rank + 1 + ·), ?_⟩
-    rw [← List.range_add, Nat.add_sub_of_le (Nat.succ_le_of_lt hRank)]
-  obtain ⟨j, hj, hAt⟩ := List.exists_of_findSome?_eq_some hWin
-  exact ⟨j, Nat.le_of_lt_succ (List.mem_range.mp hj), winner, hAt,
-    hPrefix.findSome?_eq_some hWin⟩
-
-theorem Language.applies_of_ruleAt {L : Language} {x : Frame} {k rank : ℕ} {q : Rule}
-    (h : L.ruleAt x k rank = some q) : L.applies x k q = true := by
-  unfold ruleAt at h
-  cases hw : Words.rankword k rank with
-  | none => simp [hw] at h
-  | some w =>
-    cases hq : Rule.decode w with
-    | none => simp [hw, hq] at h
-    | some q' =>
-      by_cases ha : L.applies x k q' = true
-      · have he : q' = q := by simpa [hw, hq, ha] using h
-        exact he ▸ ha
-      · simp [hw, hq, ha] at h
-
 /-- The two joint searches share their frame, budget, verifier, and return formula. -/
 def Language.jointHit (L : Language) (x : Frame) (k : ℕ) (a : Action) : Bool :=
   (search L.installation x k (queryJ L.ret x a.id)).isSome
@@ -187,23 +145,6 @@ def Language.select (L : Language) (x : Frame) (k : ℕ) : Bytes :=
   | true, false => Action.coop.label
   | false, true => Action.defect.label
   | true, true => ((L.winner x k).map fun q => q.action.label).getD Action.coop.label
-
-/-- Finite selection reduces to the response of each applicable rule in the prefix through
-the supplied rank. `Response` can be interpreted at the frame in a model of arithmetic. -/
-theorem Language.select_of_ruleAt {L : Language} {x : Frame} {k rank : ℕ} {q : Rule}
-    (hRank : rank < Words.searchSize 100 k) (hAt : L.ruleAt x k rank = some q)
-    (hHit : L.jointHit x k q.action = true)
-    (Response : Action → Prop)
-    (hResponse : ∀ j ≤ rank, ∀ r, L.ruleAt x k j = some r → Response r.action)
-    (hDet : ∀ a b, Response a → Response b → a = b) :
-    L.select x k = q.action.label := by
-  obtain ⟨j, hj, r, hr, hWin⟩ := Language.winner_of_ruleAt hRank hAt
-  have he := hDet _ _ (hResponse j hj r hr) (hResponse rank le_rfl q hAt)
-  cases q with
-  | mk action guard proof =>
-    cases action with
-    | coop => cases hd : L.jointHit x k .defect <;> simp [select, hHit, hd, hWin, he]
-    | defect => cases hc : L.jointHit x k .coop <;> simp [select, hHit, hc, hWin, he]
 
 /-- The menu of the three-action selector. -/
 def menu : List Bytes := [b!"C", b!"D", b!"E"]

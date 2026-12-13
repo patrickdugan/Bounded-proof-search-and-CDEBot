@@ -134,7 +134,7 @@ both ladders reach their common default. -/
 
 /-- At every standard budget the ordinary ladder's cooperation cannot coincide with
 literal CUPOD returning defection. -/
-theorem cupod_bad_impossible_standard (k : ℕ) :
+@[headline] theorem cupod_bad_impossible_standard (k : ℕ) :
     let d := dShared cdeMenu
     let x : Frame := (ladder k cdeMenu, cu b!"CU" k)
     ¬ (b!"C" ∈ returnSet d.closedI cdeMenu x ∧ b!"D" ∈ returnSet d.closedI cdeMenu x.swap) := by

@@ -1,7 +1,7 @@
 import CDEBot.Statements.Surface.Payload
 
 /-!
-# The certificate checker `C(v, w, F)` (Appendix B)
+# The certificate checker `C(v, w, F)` (Appendix A)
 
 A certificate is a tree printed in prefix form. Each node has a tag `0`–`5` and its complete,
 closed surface end as a hexadecimal field; then, by constructor:
@@ -23,7 +23,7 @@ end `F` with `2^|F|` zero bytes.
 
 ## Main definitions
 
-* `graph`, `tr`: the value-graph translation `F°` of Appendix B.
+* `graph`, `tr`: the value-graph translation `F°` of Appendix A.
 * `cert`, `decode`: the closed decoder `∂*`.
 * `checkC`: the checker on codes.
 -/

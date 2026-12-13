@@ -3,7 +3,7 @@ import CDEBot.Lob.Certs
 /-!
 # Bounded and exact quotation
 
-The external parts of Proposition 33 (`boundedQuotation`):
+The quotation bounds used in Lemma 3.1 and Lemma A.1.
 
 * the bounded quotation of an accepted `w: φ(k̄)` with `|w| ≤ t(k)` is printed by the printer
   expression `quotPrinter`, which uses its input once; by the length recursion its length is
@@ -107,7 +107,7 @@ theorem quotPrinter_m (B φ : Formula) (ins : Bytes) : (quotPrinter B φ ins).la
   simp [quotPrinter, Printer.lam, formulaPrinter_m]
 
 /-- The length of a bounded quotation: `|w| + a + b ℓ(k)` for the length vector of the printer. -/
-theorem length_quot_le {B φ : Formula} {ins : Bytes} {k : ℕ} {w : Bytes} {E : Formula}
+@[headline] theorem length_quot_le {B φ : Formula} {ins : Bytes} {k : ℕ} {w : Bytes} {E : Formula}
     (hB : B.instantiate (Term.num k) = E) :
     (quotWord E φ k ins w).length ≤
       w.length + (quotPrinter B φ ins).lam.a + (quotPrinter B φ ins).lam.d * ell k := by
@@ -232,10 +232,10 @@ theorem length_many_two_le {vf : Formula} (hvf : vf.noParam = true) (hvs : vf.sc
   · rcases (show i - m = 0 ∨ i - m = 1 by omega) with h0 | h0 <;>
       simp [h0, Term.shift_closed ha, Term.shift_closed hb] <;> nlinarith
 
-/-! ## Proposition 33, external parts -/
+/-! ## Quotation bounds -/
 
-/-- **Proposition 33**, external parts: bounded quotation with a quotient or a literal bound,
-and exact quotation. -/
+/-- **Lemma A.1**, quotation: bounded quotation with a quotient or a literal bound, and exact
+quotation. -/
 @[headline] theorem boundedQuotation : BoundedQuotation := by
   intro vf gs hvf hvs
   refine ⟨fun φ D hφ hD => ?_, fun φ n hφ => ?_, ?_⟩

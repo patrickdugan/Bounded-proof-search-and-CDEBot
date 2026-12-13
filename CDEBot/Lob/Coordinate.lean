@@ -42,9 +42,6 @@ theorem printed_opponent {p ai : Bytes} {T : Tree Bytes Bytes}
   simp only [LabelsIn, Tree.leaves, Tree.guards, leaves_atBudget, guards_atBudget] at this ⊢
   exact this
 
-theorem opponent_eq_print (p ai : Bytes) (T : Tree Bytes Bytes) (k : ℕ) :
-    opponent p ai T k = print p (.node k ai (.leaf ai) (atBudget k T)) := rfl
-
 /-! ## The ladder against a printed root at priority `i` -/
 
 /-- The benchmark root and the first eligible ladder search have the same action.
@@ -104,7 +101,7 @@ theorem firstEligibleIndex_le {i : ℕ} {T : Tree Bytes Bytes}
 
 /-- The first eligible index is the root position exactly when no fallback leaf
 precedes that position. -/
-theorem firstEligibleIndex_eq_root {i : ℕ} {T : Tree Bytes Bytes}
+@[headline] theorem firstEligibleIndex_eq_root {i : ℕ} {T : Tree Bytes Bytes}
     (hm : Installed.menugood m = true) (hi : 1 ≤ i) (hil : i < m.length) :
     firstEligibleIndex m (act m i) T = i ↔ ∀ a ∈ m.take (i - 1), a ∉ T.leaves := by
   let eligible : Bytes → Bool := fun b => decide (b = act m i ∨ b ∈ T.leaves)
@@ -154,13 +151,6 @@ theorem not_mem_ret_print_of_noEarlier (hm : Installed.menugood m = true) (hi : 
       exact ⟨0, by simp; omega, by simp⟩
     exact List.disjoint_take_drop hnd le_rfl hb h1
   · exact hEarly b hb hb'
-
-/-- Earlier actions are absent from the return labels of a strict-suffix benchmark. -/
-theorem not_mem_ret_print (hm : Installed.menugood m = true) (hi : 1 ≤ i) (hil : i < m.length)
-    (hP : Printed p m (.node k (act m i) (.leaf (act m i)) V))
-    (hlow : ∀ a ∈ V.leaves, a ∈ m.drop i) {b : Bytes} (hb : b ∈ m.take (i - 1)) :
-    b ∉ ret m (print p (.node k (act m i) (.leaf (act m i)) V)) :=
-  not_mem_ret_print_of_noEarlier hm hi hil hP (noEarlier_of_lower hm hi hlow) hb
 
 /-- **The ladder commits to `a_i`** against such a print once the joint scan succeeds. -/
 theorem ladderMap_print_of_noEarlier (hm : Installed.menugood m = true) (hi : 1 ≤ i) (hil : i < m.length)
@@ -233,53 +223,9 @@ theorem coordinates_print_of_noEarlier (hm : Installed.menugood m = true) (hr : 
       (.step (by simp [Config.IsHalt]) hs (hl.trans
         (.step (by simp [Config.IsHalt]) (by rw [step_pc_of_treeview hv, hU.leaf]) (.refl _)))))
 
-/-- The strict-suffix instance of `ladderMap_print_of_noEarlier`. -/
-theorem ladderMap_print (hm : Installed.menugood m = true) (hi : 1 ≤ i) (hil : i < m.length)
-    (hP : Printed p m (.node k (act m i) (.leaf (act m i)) V))
-    (hlow : ∀ a ∈ V.leaves, a ∈ m.drop i)
-    (hJ : (search I (ladder k m, print p (.node k (act m i) (.leaf (act m i)) V)) k
-      (queryJ I.ret (ladder k m, print p (.node k (act m i) (.leaf (act m i)) V))
-        (Installed.aid (act m i)))).isSome) :
-    ladderMap I m k (ladder k m, print p (.node k (act m i) (.leaf (act m i)) V)) = act m i :=
-  ladderMap_print_of_noEarlier hm hi hil hP (noEarlier_of_lower hm hi hlow) hJ
-
-/-- The strict-suffix instance of `coordinates_print_of_noEarlier`. -/
-theorem coordinates_print (hm : Installed.menugood m = true) (hr : RejectsShort I) (hi : 1 ≤ i)
-    (hil : i < m.length) (hP : Printed p m (.node k (act m i) (.leaf (act m i)) V))
-    (hlow : ∀ a ∈ V.leaves, a ∈ m.drop i)
-    (hJ : (search I (ladder k m, print p (.node k (act m i) (.leaf (act m i)) V)) k
-      (queryJ I.ret (ladder k m, print p (.node k (act m i) (.leaf (act m i)) V))
-        (Installed.aid (act m i)))).isSome)
-    (hY : (search I (print p (.node k (act m i) (.leaf (act m i)) V), ladder k m) k
-      (queryY I.ret (print p (.node k (act m i) (.leaf (act m i)) V), ladder k m)
-        (Installed.aid (act m i)))).isSome) :
-    Coordinates I m (ladder k m) (print p (.node k (act m i) (.leaf (act m i)) V)) (act m i) :=
-  coordinates_print_of_noEarlier hm hr hi hil hP (noEarlier_of_lower hm hi hlow) hJ hY
-
 end Print
 
 /-! ## The ladder against a recognized opponent -/
-
-/-- **The ladder commits to `a_i`** against a recognized opponent once the joint scan succeeds. -/
-theorem ladderMap_recognized (hm : Installed.menugood m = true) {p : Bytes} {i : ℕ}
-    {T : Tree Bytes Bytes} (hR : Recognized m p i T) {k : ℕ}
-    (hJ : (search I (ladder k m, opponent p (act m i) T k) k
-      (queryJ I.ret (ladder k m, opponent p (act m i) T k) (Installed.aid (act m i)))).isSome) :
-    ladderMap I m k (ladder k m, opponent p (act m i) T k) = act m i :=
-  ladderMap_print hm hR.pos hR.lt (printed_opponent hR.printed k)
-    (by rw [leaves_atBudget]; exact hR.lower) hJ
-
-/-- **Coordination at `a_i`** against a recognized opponent: the ladder's joint scan and the
-opponent's root scan both succeed. -/
-theorem coordinates_recognized (hm : Installed.menugood m = true) (hr : RejectsShort I)
-    {p : Bytes} {i : ℕ} {T : Tree Bytes Bytes} (hR : Recognized m p i T) {k : ℕ}
-    (hJ : (search I (ladder k m, opponent p (act m i) T k) k
-      (queryJ I.ret (ladder k m, opponent p (act m i) T k) (Installed.aid (act m i)))).isSome)
-    (hY : (search I (opponent p (act m i) T k, ladder k m) k
-      (queryY I.ret (opponent p (act m i) T k, ladder k m) (Installed.aid (act m i)))).isSome) :
-    Coordinates I m (ladder k m) (opponent p (act m i) T k) (act m i) :=
-  coordinates_print hm hr hR.pos hR.lt (printed_opponent hR.printed k)
-    (by rw [leaves_atBudget]; exact hR.lower) hJ hY
 
 /-- A matching first search gives coordination even when a fallback leaf returns the
 root action. -/
@@ -296,6 +242,7 @@ theorem coordinates_firstEligible (hm : Installed.menugood m = true) (hr : Rejec
 /-! ## Ladders in other orders -/
 
 /-- **Installed menus are closed under permutation.** -/
+@[headline]
 theorem menugood_perm {m₁ : List Bytes} (h : m₁.Perm m) (hm : Installed.menugood m = true) :
     Installed.menugood m₁ = true := by
   simp only [Installed.menugood, decide_eq_true_eq] at hm ⊢

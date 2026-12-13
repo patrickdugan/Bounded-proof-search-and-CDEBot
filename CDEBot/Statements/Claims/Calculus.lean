@@ -5,37 +5,38 @@ import CDEBot.Statements.Claims.Lob
 
 The bounded Löb results use the laws of an abstract certificate calculus, collected in
 `CertLaws d`. Provability is the parameter `LobData.prov` on Foundation sentences.
-This file also defines the printer costs used by the uniform acceptance law.
+This file also defines the printer costs used by the uniform acceptance law, and the dovetailing
+search for a tail proof with its instance word.
 
 ## The charged and uncharged parts
 
 * **Charged** constructors are printed explicitly, with their length counted: the certificate
   printers (`baseWord`, `mpWord`, `specWord`, `cmpWord`), the printer expressions of the length
-  recursion (17) (`Printer`, `Printer.lam`), and the certificate schemes (`Scheme`) that combine
+  recursion (`Printer`, `Printer.lam`), and the certificate schemes (`Scheme`) that combine
   base, modus ponens, specialization at the budget numeral, comparison and bounded quotation of an
   input word.
 * **Uncharged** PA reasoning is assumed through the fields of `CertLaws`: the logic of the theory,
-  erasure and base encoding (Proposition 32), the diagonal lemma, and the PA-uniform acceptance of
-  certificate schemes (Proposition 33 with the checker equations (16), the length recursion and
-  the thresholds `T_h`, proved inside PA).
+  erasure and base encoding (Lemma A.1), the diagonal lemma, and the PA-uniform acceptance of
+  certificate schemes (with the checker equation of Appendix A, the length recursion and the
+  thresholds `T_h` of inequality (3), proved inside PA).
 
 ## Certificate-calculus laws
 
-* `wf`: the installed `V`, `R_{S_*}`, `R_loc` have no template arguments and at most
-  2, 3, 3 free slots, and `R(s, t, a) = ∃z Tr(s, t, z, a)` mentions both sources.
+* `wf`: the verifier formula `vf` and the return formulas `ret`, `retLoc` have no template
+  arguments and at most 2, 3, 3 free slots, and each return formula mentions both sources.
 * `mp`, `allMp`, `taut`: the theory is closed under modus ponens, `∀`-distribution and
   propositional tautologies, and the translation `F°` commutes with the connectives.
-* `spec`, `ltMono`, `groundEq`, `groundLt`: instantiation at a ground term by (15),
-  the order of numerals, and proofs of true ground equations and comparisons.
-* `erasure`, `base`: Proposition 32 in both directions. Accepted closed certificates
-  erase to theorems, and every theorem has an ordinary payload.
+* `spec`, `ltMono`, `groundEq`, `groundLt`: instantiation at a ground term, the order of
+  numerals, and proofs of true ground equations and comparisons.
+* `erasure`, `base`: accepted closed certificates erase to theorems (Lemma A.1), and conversely
+  every theorem has an ordinary payload.
 * `diag`: the parameterized diagonal lemma for the surface coding, through the term `d`.
 * `uniform`: PA proves, uniformly in the budget and the input word, that a well-typed
   certificate scheme is accepted and fits its budget beyond the threshold computed from its
   length vector.
 
-No field mentions the half-budget implication or its conclusion: Lemma 17 combines `diag`,
-`uniform` (twice) and `base` with the logic fields, as in Appendix B.2.
+No field mentions the half-budget implication or its conclusion: Lemma 3.1 combines `diag`,
+`uniform` (twice) and `base` with the logic fields.
 -/
 
 namespace CDEBot.Claims
@@ -78,7 +79,7 @@ def propVal (v : Formula → Bool) : Formula → Bool
 /-- A propositional tautology: true under every valuation of its atoms. -/
 def PropTaut (T : Formula) : Prop := ∀ v, propVal v T = true
 
-/-! ## Certificate printers (Appendix B) -/
+/-! ## Certificate printers (the nodes of the checker, Appendix A) -/
 
 /-- The base node `base(F, p)`: tag `0`, the end, and the ordinary payload `p`. -/
 def baseWord (F : Formula) (p : Bytes) : Bytes := b!"0" ++ xfield F.encode ++ xfield p
@@ -95,7 +96,7 @@ def cmpWord (j k : ℕ) : Bytes :=
   b!"3" ++ xfield (Formula.lt (Term.num j) (Term.num k)).encode ++ xfield (Term.num j).encode ++
     xfield (Term.num k).encode
 
-/-! ## The length recursion (17) -/
+/-! ## The length recursion -/
 
 /-- A length vector `λ = (a, d, m)`, standing for `a + d ℓ(k) + m |w|`. -/
 @[ext] structure Cost where
@@ -113,8 +114,8 @@ def bound (c : Cost) (k : ℕ) (w : Bytes) : ℕ := c.a + c.d * ell k + c.m * w.
 
 end Cost
 
-/-- **Printer expressions** (Appendix B.2): literals, the budget numeral `k̄`, the input word `w`
-(a raw proof hole), concatenation and terminated hexadecimal fields. -/
+/-- **Printer expressions**: literals, the budget numeral `k̄`, the input word `w` (a raw proof
+hole), concatenation and terminated hexadecimal fields. -/
 inductive Printer where
   | str (s : Bytes)
   | numeral
@@ -136,7 +137,7 @@ def eval (k : ℕ) (w : Bytes) : Printer → Bytes
 /-- The constant `c_num` of the numeral bound `ℓ(k) ≤ |k̄| ≤ c_num (1 + ℓ(k))`. -/
 def cnum : ℕ := 7
 
-/-- **The length recursion (17)**: `λ(lit s) = |s| e₀`, `λ(k̄) = c_num (e₀ + e₁)`,
+/-- **The length recursion**: `λ(lit s) = |s| e₀`, `λ(k̄) = c_num (e₀ + e₁)`,
 `λ(w) = e₂`, `λ(UV) = λU + λV`, `λ(hex U) = 2 λU + e₀`. -/
 def lam : Printer → Cost
   | str s => ⟨s.length, 0, 0⟩
@@ -183,7 +184,8 @@ def formulaPrinter : ℕ → Formula → Printer
 
 /-- **Certificate schemes**: constructor printers with the budget numeral and one input word.
 `word e` is a fixed closed word, `hole` the input word `w : φ(k̄)`, `qhole` its bounded
-quotation `Q_{φ,⌊·/D⌋,k}(w)` (Proposition 33), and `spec S` specializes `S` at `k̄`. -/
+quotation `Q_{φ,⌊·/D⌋,k}(w)` (bounded quotation in Appendix A), and `spec S`
+specializes `S` at `k̄`. -/
 inductive Scheme where
   | word (e : Bytes)
   | hole
@@ -234,9 +236,6 @@ def printer : Scheme → Printer
     .cat (.str b!"3") (.cat (.hex (formulaPrinter 0 (.lt (Term.num j) (.var 0))))
       (.cat (.hex (.str (Term.num j).encode)) (.hex .numeral)))
 
-/-- The scheme printed at the budget `k` and the input word `w`. -/
-def eval (k : ℕ) (w : Bytes) (S : Scheme) : Bytes := (printer vf gs φ D S).eval k w
-
 /-- The largest comparison bound in the scheme. -/
 def maxCmp : Scheme → ℕ
   | cmp j => j
@@ -244,7 +243,7 @@ def maxCmp : Scheme → ℕ
   | spec S => maxCmp S
   | _ => 0
 
-/-- The threshold `T_h(a, b) = max{64, 2ha, (2hb)²}` of Appendix B.2. -/
+/-- The threshold `T_h(a, b) = max{64, 2ha, (2hb)²}` of inequality (3). -/
 def thresh (h a b : ℕ) : ℕ := max 64 (max (2 * h * a) ((2 * h * b) ^ 2))
 
 /-- The cutoff of a scheme from input grade `⌊k/D⌋` to output grade `⌊k/D'⌋`: beyond every
@@ -290,17 +289,17 @@ structure CertLaws (d : LobData) : Prop where
   /-- A true ground comparison is a theorem. -/
   groundLt : ∀ {a b : Term}, a.ground = true → b.ground = true → teval a < teval b →
     d.Thm (.lt a b)
-  /-- **Erasure** (Proposition 32): the end of an accepted closed certificate is a theorem. -/
+  /-- **Erasure** (Lemma A.1): the end of an accepted closed certificate is a theorem. -/
   erasure : ∀ {w : Bytes} {F : Formula}, decode w d.vf d.gs false = some F → d.Thm F
-  /-- **Base encoding** (Proposition 32, converse): a theorem has an ordinary payload. -/
+  /-- **Base encoding** (the converse of erasure): a theorem has an ordinary payload. -/
   base : ∀ {F : Formula}, F.scope = 0 → F.noParam = true → d.Thm F →
     ∃ p, payload p (tr d.gs F).lower = true
   /-- **The diagonal lemma**: for `G(u, x)` (slot `0` the code `u`, slot `1` the budget `x`) a
   fixed point `ψ(x)` with `⊢ ∀x (ψ(x) ↔ G(⌜ψ⌝, x))`. -/
   diag : ∀ G : Formula, G.scope ≤ 2 → G.noParam = true → ∃ ψ : Formula, ψ.scope ≤ 1 ∧
     ψ.noParam = true ∧ d.Thm (.all (iff ψ (G.instantiate (Term.num (wordnum ψ.encode)))))
-  /-- **Uniform acceptance of certificate schemes** (Proposition 33, PA-uniform form, with the
-  checker equations, the length recursion and the thresholds proved inside PA): for an input
+  /-- **Uniform acceptance of certificate schemes** (PA-uniform form, with the checker
+  equation, the length recursion and the thresholds proved inside PA): for an input
   template `φ` at grade `⌊k/D⌋` and a scheme of end `χ` using its input `m` times with
   `m D' < D`, `⊢ ∀k > K (□*_{⌊k/D⌋} φ(k) → □*_{⌊k/D'⌋} χ(k))` at the computed cutoff `K` (without
   the antecedent when `m = 0`). -/
@@ -309,21 +308,23 @@ structure CertLaws (d : LobData) : Prop where
     S.typed d.vf d.gs φ D = some χ →
     d.Thm (tailForm (S.cutoff d.vf d.gs φ D D') (S.internal d.vf d.gs φ D χ D'))
 
-/-! ## The dovetailing printer (Appendix F.4) -/
+/-! ## The dovetailing printer -/
 
 /-- All byte strings of length at most `n`. -/
 def bytesUpTo : ℕ → List Bytes
   | 0 => [[]]
   | n + 1 => [] :: (List.range 256).flatMap fun c => (bytesUpTo n).map (UInt8.ofNat c :: ·)
 
-/-- **The dovetailing proof search** of Appendix F.4, through stage `n`: the first pair `(K, p)`,
-in the order of `K + |p|`, whose `p` is an ordinary payload for the tail `∀x (K̄ < x → F(x))`. -/
+/-- **The dovetailing proof search** of Section 3 (*Dependence on the template*), through stage
+`n`: the first pair `(K, p)`, in the order of `K + |p|`, whose `p` is an ordinary payload for the
+tail `∀x (K̄ < x → F(x))`. -/
 def dovetail (gs : List Formula) (F : Formula) (n : ℕ) : Option (ℕ × Bytes) :=
   ((List.range (n + 1)).flatMap fun N => (List.range (N + 1)).flatMap fun K =>
       (bytesUpTo (N - K)).map fun p => (K, p)).find? fun c =>
     payload c.2 (tr gs (tailForm c.1 F)).lower
 
-/-- The instance word `tail(p, K, k) = MP(spec(base(p), k̄), compare(K̄, k̄))` of Appendix B.2. -/
+/-- The instance word `tail(p, K, k) = MP(spec(base(p), k̄), compare(K̄, k̄))`: the certificate of
+step (7) in the proof of Lemma 3.1. -/
 def tailWord (F : Formula) (K : ℕ) (p : Bytes) (k : ℕ) : Bytes :=
   mpWord (F.instantiate (Term.num k))
     (specWord (.imp (.lt (Term.num K) (Term.num k)) (F.instantiate (Term.num k))) (Term.num k)

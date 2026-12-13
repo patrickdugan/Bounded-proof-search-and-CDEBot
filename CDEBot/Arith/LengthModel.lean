@@ -6,7 +6,7 @@ import CDEBot.Lob.Length
 /-!
 # Lengths of printed words inside a model
 
-The length calculus of Appendix B.2 inside an arbitrary model of `IΣ₁`, at a budget `k` that may
+The length estimates of Sections 2 and 3 in an arbitrary model of `IΣ₁`, at a budget `k` that may
 be nonstandard. The binary length `‖k‖` of the model takes the place of `ℓ(k)`: on ℕ it is at
 most `ℓ(k)`, and only upper bounds are used. Beyond the cutoff of a scheme, the scheme printed
 at the code of `k̄` and at an input word of at most `⌊k/D⌋` bytes has at most `⌊k/D'⌋` bytes.
@@ -15,7 +15,7 @@ at the code of `k̄` and at an input word of at most `⌊k/D⌋` bytes has at mo
 * `thresholdM`: `a + b‖k‖ ≤ ⌊k/h⌋` for `k ≥ T_h(a, b)`, the companion of `Lob.thresholds`;
 * `grade_step`, `cost_le_div`: `x + m⌊k/D⌋ ≤ ⌊k/D'⌋` for `x ≤ ⌊k/(DD')⌋` when `mD' < D`, and
   the cost `a + d‖k‖ + m|w|` of a length vector beyond its threshold;
-* `isWord_printerM`, `printerM_len`: **the length recursion (17) in a model**: at the code of
+* `isWord_printerM`, `printerM_len`: **the length recursion in a model**: at the code of
   `k̄`, a printer expression prints a word of at most `a + d‖k‖ + m|w|` bytes, the companion of
   `Lob.lengthRecursion`;
 * `schemeM_len`: **the length bound of a scheme beyond its cutoff**.
@@ -74,7 +74,7 @@ theorem length_sq_le {k : V} (hk : 64 ≤ k) : ‖k‖ ^ 2 ≤ k := by
 
 /-- **The thresholds `T_h(a, b)` in a model**: `a + b‖k‖ ≤ ⌊k/h⌋` for `k ≥ T_h(a, b)`, the
 companion of `Lob.thresholds`. -/
-theorem thresholdM {h a b : ℕ} (hh : 1 ≤ h) {k : V}
+@[headline] theorem thresholdM {h a b : ℕ} (hh : 1 ≤ h) {k : V}
     (hk : ((Claims.Scheme.thresh h a b : ℕ) : V) ≤ k) :
     (a : V) + (b : V) * ‖k‖ ≤ k / (h : V) := by
   have hT : 64 ≤ Claims.Scheme.thresh h a b ∧ 2 * h * a ≤ Claims.Scheme.thresh h a b ∧
@@ -147,7 +147,7 @@ theorem isWord_printerM {c w : V} (hc : IsWord c) (hw : IsWord w) (P : Claims.Pr
   | cat _ _ ih ih' => simp only [printerM]; exact isWord_wcat ih ih'
   | hex _ _ => rw [printerM_hex]; exact (HexProg.xfieldM_word _).1
 
-/-- **The length recursion (17) in a model**: at the code of `k̄`, a printer expression prints at
+/-- **The length recursion in a model**: at the code of `k̄`, a printer expression prints at
 most `a + d‖k‖ + m|w|` bytes for its length vector `(a, d, m)`, the companion of
 `Lob.lengthRecursion`. -/
 theorem printerM_len (k : V) {w : V} (hw : IsWord w) (P : Claims.Printer) :

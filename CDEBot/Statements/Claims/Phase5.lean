@@ -1,17 +1,13 @@
-import CDEBot.Statements.Claims.Main
+import CDEBot.Statements.Claims.Phase2
+import CDEBot.Statements.Claims.Phase3
 import Foundation.FirstOrder.Arithmetic.Schemata
 
 /-!
 # Statements for a concrete PA installation
 
-The abstract certificate calculus specializes to Foundation's Peano arithmetic.
-`GraphProvider` specifies the ground-symbol registry, including totality, single-valuedness
-and correctness at numeral inputs. `ValueGraphUnique` and `Translation15` state the main
-properties of the definitional extension by ground symbols.
-
-`ConcreteInstallation` collects the certificate laws, the standard-model specifications
-and the premises for fixed templates and contextual certificates. `ConcreteExists` and
-`Theorem2PA` state the resulting installation and coordination results.
+`paThm` expresses provability of a surface sentence in Foundation's PA. `GraphProvider`
+specifies the ground-symbol registry used in Appendix A, including totality, single-valuedness
+and correctness at numeral inputs.
 -/
 
 namespace CDEBot.Claims
@@ -50,8 +46,8 @@ def totalForm (G : Formula) (k : ℕ) : Formula :=
 /-- **A graph provider**: the registry `gs` consists of eight ordinary formulas without
 template arguments, correct in ℕ (`GroundSpec`). PA proves each of them total and single-valued in
 its inputs, and proves each of its true closed instances (Σ₁-completeness gives this for Σ₁
-graphs). Without the last law (15) can fail: a graph that PA proves total can take another value
-at numerals in some model of PA. -/
+graphs). The last law ensures that the numerical values of a PA-provably total graph agree
+across models of PA. -/
 structure GraphProvider (gs : List Formula) : Prop where
   spec : GroundSpec gs
   noParam : ∀ n < 8, (graphAt gs n).noParam = true
@@ -59,68 +55,5 @@ structure GraphProvider (gs : List Formula) : Prop where
   total : ∀ n < 8, paThm (totalForm (graphAt gs n) (graphInputs n))
   numerals : ∀ n < 8, ∀ ns : List ℕ, ns.length = graphArity.getD n 0 →
     (graphAt gs n).Holds (env ns) → paThm ((graphAt gs n).many (ns.map Term.num))
-
-/-! ## The definitional extension (Appendix B) -/
-
-/-- **PA proves `∃!v D_S(v)`** for the value graph of every ground term. -/
-def ValueGraphUnique : Prop :=
-  ∀ gs, GraphProvider gs → ∀ S : Term, S.ground = true →
-    paThm (.ex (.and (graph gs S) (.all (.imp (graph gs S) (.eq (.var 0) (.var 1))))))
-
-/-- **The translation identity (15)**: for a formula `F` in the slot `x` and a ground term
-`S` with value `n`, `PA ⊢ (F[S/x])° ↔ F°[n̄/x]`. -/
-def Translation15 : Prop :=
-  ∀ gs, GraphProvider gs → ∀ (F : Formula) (S : Term), F.scope ≤ 1 → F.noParam = true →
-    S.ground = true →
-    paThm (iff (tr gs (F.instantiate S)) ((tr gs F).instantiate (Term.num (teval S))))
-
-/-! ## The concrete installation -/
-
-/-- **A concrete installation for the menu `m`**: the data `d` proves with PA, its
-registry is a graph provider, it satisfies the certificate-calculus interface, the
-standard-model readings of (14) and (16) hold for the closed and the contextual installation
-, and Lemma 16 and Lemma 25 hold. -/
-structure ConcreteInstallation (m : List Bytes) (d : LobData) : Prop where
-  pa : d.prov = paProv
-  provider : GraphProvider d.gs
-  laws : CertLaws d
-  closed : StandardModel m false d.vf d.gs d.closedI
-  contextual : StandardModel m false d.vf d.gs d.contextualI
-  lemma16 : Lemma16 d m
-  lemma25 : Lemma25 d m
-
-/-- **Every installed menu has a concrete installation over PA**. -/
-def ConcreteExists : Prop :=
-  ∀ m : List Bytes, Installed.menugood m = true → ∃ d, ConcreteInstallation m d
-
-/-- **Theorem 2 over PA**: for every installed menu, a concrete installation over PA in which
-the four conclusions of Theorem 2 hold (protection; coordination of each recognized template with
-words of length `Θ(ℓ(k))` and a common cutoff for finite collections; finitely many exceptions at
-each budget and unbounded comb cutoffs; one contextual cutoff with a fixed pair of words per
-priority). The conclusions are those of `Theorem2`, verbatim. -/
-def Theorem2PA : Prop :=
-  ∀ m : List Bytes, Installed.menugood m = true → ∃ d, ConcreteInstallation m d ∧
-    (∀ I ∈ [d.closedI, d.contextualI], ∀ k q a, a ∈ m.dropLast →
-      a ∈ returnSet I m (ladder k m, q) → a ∈ returnSet I m (q, ladder k m)) ∧
-    (∀ p i T, Recognized m p i T → ∃ K c C : ℕ, 0 < c ∧ ∀ k, K < k →
-      let x := templateFrame m p (act m i) T k
-      Coordinates d.closedI m x.1 x.2 (act m i) ∧
-      ∃ w₁ w₂, search d.closedI x k (queryJ d.ret x (Installed.aid (act m i))) = some w₁ ∧
-        search d.closedI x.swap k (queryY d.ret x.swap (Installed.aid (act m i))) = some w₂ ∧
-        ell k ≤ c * w₁.length ∧ w₁.length ≤ C * ell k ∧
-        ell k ≤ c * w₂.length ∧ w₂.length ≤ C * ell k) ∧
-    (∀ S : List (Bytes × ℕ × Tree Bytes Bytes), (∀ c ∈ S, Recognized m c.1 c.2.1 c.2.2) →
-      ∃ K, ∀ k, K < k → ∀ c ∈ S,
-        Coordinates d.closedI m (ladder k m) (opponent c.1 (act m c.2.1) c.2.2 k) (act m c.2.1)) ∧
-    (∀ k, (exceptions d.closedI m k).Finite) ∧
-    (2 ≤ m.length → ∀ i p, 1 ≤ i → i < m.length → validid p m = true →
-      ∀ K, ∃ u, ∃ j, K < j ∧
-        ¬ Coordinates d.closedI m (ladder j m) (combText p j (act m i) (dflt m) u) (act m i)) ∧
-    (∃ K : ℕ, ∃ w₁ w₂ : ℕ → Bytes, ∀ k, K < k → ∀ i p T, Recognized m p i T →
-      let x := (ladder k m, opponent p (act m i) T k)
-      d.contextualI.decode x (w₁ i) = some (queryJ d.retLoc x (Installed.aid (act m i))) ∧
-      d.contextualI.decode x.swap (w₂ i) =
-        some (queryY d.retLoc x.swap (Installed.aid (act m i))) ∧
-      Coordinates d.contextualI m (ladder k m) (opponent p (act m i) T k) (act m i))
 
 end CDEBot.Claims

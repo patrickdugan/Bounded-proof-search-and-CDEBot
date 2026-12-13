@@ -4,14 +4,15 @@ import CDEBot.Meta.Headline
 /-!
 # Stage composition and adequacy
 
-The priority program `L_k` of Section 5 is the stage composite (5) in the exception monad: stage
-`h` skips `a_h` outside `Ret(t)`, else runs the scan (6) for the joint query of `a_h` and stops
-with `a_h` on acceptance; the default `a_r` closes the composite.
+The program `L_k` of Definition 1.3, and the ladder of an ordered menu in Definition 3.4, is a
+composite of stages in the exception monad: stage `h` skips `a_h` outside `Ret(t)`, else runs the
+shortlex scan for the joint query of `a_h` and stops with `a_h` on acceptance; the default `a_r`
+closes the composite. The function `ladderMap` computes its action.
 
-* `actionAdequacy` (Proposition 14): the interpreter run of the ladder print returns exactly the
-  action of the stage composite, `e(s_k, t) = {L_k(t)}`;
-* `traceAdequacy` (Proposition 35, Appendix E): the writer-exception lift `liftedLadder` logs
-  the transcript of the trace and erases to the stage composite.
+* `actionAdequacy` (Definition 1.3): the interpreter run of the ladder print `s_k` against `t`
+  returns exactly the action of the stage composite, so its return set is `{L_k(t)}`;
+* `liftedLadder_snd`: the writer-exception lift `liftedLadder`, which also logs the events of the
+  run, has the action of `ladderMap`.
 
 The proof computes the run stage by stage (`path_stage`), with the scan of one stage in
 `path_scan`, and compares it with the fold of the lifted stages.
@@ -57,7 +58,7 @@ theorem rankword_isSome_iff {k j : ℕ} :
     (Words.rankword k j).isSome ↔ j < Words.searchSize 100 k := by
   simp [Words.rankword, Words.unrank_isSome_iff]
 
-/-- **The scan (6) of one stage.** From trial `j`, the scan for a query whose goal is `H` accepts
+/-- **The scan of one stage.** From trial `j`, the scan for a query whose goal is `H` accepts
 at the first word that decodes to `H`, logging its trials and the commitment of the stage, or
 exhausts the words and passes to the next stage. -/
 theorem path_scan (hr : RejectsShort I) {x : Frame} {q who : Bytes} {H : Formula}
@@ -192,7 +193,7 @@ theorem ladderMap_eq (k : ℕ) (x : Frame) :
   cases List.find? (fun a => decide (a ∈ ret m x.2) &&
     (search I x k (queryJ I.ret x (Installed.aid a))).isSome) m.dropLast <;> rfl
 
-/-- **The lift erases to the stage composite** (the second half of Proposition 35). -/
+/-- **The lift erases to the stage composite.** -/
 theorem liftedLadder_snd (k : ℕ) (x : Frame) : (liftedLadder I m k x).2 = ladderMap I m k x := by
   rw [liftedLadder_eq, finish_foldl_snd, List.zipIdx_map_fst, ladderMap_eq]
 
@@ -296,23 +297,12 @@ theorem path_ladder (hm : Installed.menugood m = true) (hr : RejectsShort I) (k 
   rw [liftedLadder_eq]
   exact .cons' (by simp [Config.IsHalt]) (step_init_ladder hm k t) h (by simp [stepEvents])
 
-/-- **Proposition 14 (action adequacy).** The computation of the ladder print `s_k` against `t`
-returns exactly the action `L_k(t)` of the stage composite (5). -/
+/-- **Action adequacy** (Definition 1.3). The computation of the ladder print `s_k` against `t`
+returns exactly the action `L_k(t)` of the stage composite. -/
 @[headline] theorem actionAdequacy : ActionAdequacy := by
   intro I m hm hr k t
   have h := path_ladder (I := I) hm hr k t
   rw [liftedLadder_snd] at h
   exact returnSet_eq_singleton hm (ladderMap_mem hm k _) h
-
-/-- **Proposition 35 (trace adequacy).** The writer-exception lift of the stage composite logs the
-transcript of the first-return trace of the ladder print and erases to the composite. -/
-@[headline] theorem traceAdequacy : TraceAdequacy := by
-  intro I m hm hr
-  refine ⟨fun k t z a hz => ?_, fun k x => liftedLadder_snd k x⟩
-  have h := path_ladder (I := I) hm hr k t
-  have hb : (liftedLadder I m k (ladder k m, t)).2 ∈ m := by
-    rw [liftedLadder_snd]
-    exact ladderMap_mem hm k _
-  exact (h.transcript_eq (Installed.aid_mem_Icc hm hb).1 (Installed.aid_mem_Icc hm hb).2 hz).symm
 
 end CDEBot.Abstract

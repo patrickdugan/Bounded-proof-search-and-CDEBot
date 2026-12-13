@@ -14,7 +14,8 @@ operations.
   (`readCanonical`, which accepts exactly the outputs of `δ`);
 * identifiers and the reserved words (`ident`, `validid`);
 * the UTF-8 test (`validtext`);
-* the sentinel byte code `[c]` of Appendix B (`wordnum`) and its partial inverse (`decodeWord`).
+* the sentinel byte code `enc` of Definition 1.1 (`wordnum`) and its partial inverse
+  (`decodeWord`).
 -/
 
 namespace CDEBot
@@ -85,9 +86,6 @@ def startsWith (w pre : Bytes) : Bool := (stripPrefix pre w).isSome
 @[simp] theorem startsWith_append (pre w : Bytes) : startsWith (pre ++ w) pre = true := by
   simp [startsWith]
 
-theorem startsWith_iff {w pre : Bytes} : startsWith w pre = true ↔ ∃ r, w = pre ++ r := by
-  simp only [startsWith, Option.isSome_iff_exists, stripPrefix_eq_some_iff]
-
 /-! ## Lines -/
 
 /-- The line feed byte. -/
@@ -142,64 +140,6 @@ theorem splitOn_unlines {ls : List Bytes} (h : ∀ l ∈ ls, newline ∉ l) :
     simp only [List.forall_mem_cons] at h
     rw [unlines_cons, splitOn_append_cons h.1, ih h.2, List.cons_append]
 
-/-- Join pieces with the separator `c`, the inverse of `splitOn c`. -/
-def joinWith (c : UInt8) : List Bytes → Bytes
-  | [] => []
-  | [l] => l
-  | l :: l' :: ls => l ++ c :: joinWith c (l' :: ls)
-
-theorem joinWith_splitOn (c : UInt8) (w : Bytes) : joinWith c (splitOn c w) = w := by
-  induction w with
-  | nil => rfl
-  | cons x w ih =>
-    simp only [splitOn]
-    split
-    · subst_vars
-      rcases h : splitOn x w with _ | ⟨r, rs⟩
-      · exact absurd h (splitOn_ne_nil _ _)
-      · rw [h] at ih; simp [joinWith, ih]
-    · rcases h : splitOn c w with _ | ⟨r, _ | ⟨r', rs⟩⟩
-      · exact absurd h (splitOn_ne_nil _ _)
-      · rw [h] at ih
-        simp only [joinWith, List.cons.injEq] at ih ⊢
-        exact ⟨trivial, ih⟩
-      · rw [h] at ih; simp only [joinWith] at ih ⊢; rw [← ih]; rfl
-
-theorem joinWith_append_nil (ls : List Bytes) :
-    joinWith newline (ls ++ [[]]) = unlines ls := by
-  induction ls with
-  | nil => rfl
-  | cons l ls ih =>
-    cases ls with
-    | nil => simp [joinWith, unlines]
-    | cons l' ls =>
-      simp only [List.cons_append] at ih ⊢
-      simp only [joinWith]; rw [ih]; simp
-
-theorem eq_unlines_of_splitOn {w : Bytes} {ls : List Bytes}
-    (h : splitOn newline w = ls ++ [[]]) : w = unlines ls := by
-  rw [← joinWith_splitOn newline w, h, joinWith_append_nil]
-
-theorem not_mem_of_mem_splitOn {c : UInt8} {w l : Bytes} (hl : l ∈ splitOn c w) : c ∉ l := by
-  induction w generalizing l with
-  | nil => simp [splitOn] at hl; simp [hl]
-  | cons x w ih =>
-    simp only [splitOn] at hl
-    split at hl
-    · simp only [List.mem_cons] at hl
-      rcases hl with rfl | hl
-      · simp
-      · exact ih hl
-    · rename_i hx
-      rcases h : splitOn c w with _ | ⟨r, rs⟩
-      · exact absurd h (splitOn_ne_nil _ _)
-      · rw [h] at hl ih
-        simp only [List.mem_cons] at hl
-        rcases hl with rfl | hl
-        · simp only [List.mem_cons, not_or]
-          exact ⟨Ne.symm hx, ih (by simp)⟩
-        · exact ih (by simp [hl])
-
 /-! ## Canonical decimals -/
 
 /-- The ASCII byte of a decimal digit. -/
@@ -243,8 +183,6 @@ def readCanonical (w : Bytes) : Option ℕ :=
   | some n => if decimal n = w then some n else none
   | none => none
 
-theorem decimal_zero : decimal 0 = [48] := by rw [decimal]; rfl
-
 theorem decimal_ne_nil (n : ℕ) : decimal n ≠ [] := by
   rw [decimal]; split <;> simp
 
@@ -258,9 +196,6 @@ theorem isDigit_of_mem_decimal {n : ℕ} {c : UInt8} (h : c ∈ decimal n) : isD
       rcases h with h | rfl
       · exact ih _ (by omega) h
       · exact isDigit_digitByte (Nat.mod_lt _ (by omega))
-
-theorem not_mem_decimal {n : ℕ} {c : UInt8} (h : isDigit c = false) : c ∉ decimal n := by
-  intro hc; simp [isDigit_of_mem_decimal hc] at h
 
 theorem evalDigits_append_singleton (w : Bytes) (c : UInt8) :
     evalDigits (w ++ [c]) = 10 * evalDigits w + digitVal c := by
@@ -295,9 +230,6 @@ theorem decimal_of_readCanonical {w : Bytes} {n : ℕ} (h : readCanonical w = so
 
 theorem readCanonical_eq_some_iff {w : Bytes} {n : ℕ} : readCanonical w = some n ↔ decimal n = w :=
   ⟨decimal_of_readCanonical, fun h => h ▸ readCanonical_decimal n⟩
-
-theorem decimal_injective : Function.Injective decimal := fun m n h => by
-  simpa using congrArg evalDigits h
 
 theorem take_length_takeWhile (p : UInt8 → Bool) (l : Bytes) :
     l.take (l.takeWhile p).length = l.takeWhile p := by
@@ -356,9 +288,6 @@ theorem identPrefix_append {w r : Bytes} (hw : ident w = true)
     cases r with
     | nil => simp
     | cons x r => simp [hr x (by simp)]
-
-theorem ne_nil_of_ident {w : Bytes} (h : ident w = true) : w ≠ [] := by
-  rintro rfl; simp [ident] at h
 
 theorem isIdentChar_of_mem_ident {w : Bytes} (h : ident w = true) {c : UInt8} (hc : c ∈ w) :
     isIdentChar c = true := by
@@ -420,8 +349,8 @@ theorem validtext_of_ascii {w : Bytes} (h : ∀ c ∈ w, 0 < c.toNat ∧ c.toNat
 
 /-! ## The sentinel byte code -/
 
-/-- The sentinel byte code `[w]` of Appendix B: a bit `1` followed by the eight bits of each byte,
-that is, the base-256 number with digits `1, w₀, w₁, …` (Python `wordnum`). -/
+/-- The sentinel byte code `enc(w)` of Definition 1.1: a bit `1` followed by the eight bits of each
+byte, that is, the base-256 number with digits `1, w₀, w₁, …` (Python `wordnum`). -/
 def wordnum (w : Bytes) : ℕ := w.foldl (fun n c => 256 * n + c.toNat) 1
 
 /-- The inverse of `wordnum` on its image. -/
@@ -434,9 +363,6 @@ decreasing_by omega
 
 /-- Python `numword`: the bytes coded by `n`, or the empty string if `n` is not a code. -/
 def numword (n : ℕ) : Bytes := (decodeWord n).getD []
-
-/-- Python `validword`: whether `n` is a sentinel byte code. -/
-def validword (n : ℕ) : Bool := (decodeWord n).isSome
 
 theorem wordnum_append_singleton (w : Bytes) (c : UInt8) :
     wordnum (w ++ [c]) = 256 * wordnum w + c.toNat := by
@@ -465,9 +391,6 @@ theorem wordnum_injective : Function.Injective wordnum := fun v w h => by
 
 @[simp] theorem numword_wordnum (w : Bytes) : numword (wordnum w) = w := by
   simp [numword]
-
-@[simp] theorem validword_wordnum (w : Bytes) : validword (wordnum w) = true := by
-  simp [validword]
 
 theorem wordnum_decodeWord {n : ℕ} {w : Bytes} (h : decodeWord n = some w) : wordnum w = n := by
   induction n using Nat.strongRecOn generalizing w with

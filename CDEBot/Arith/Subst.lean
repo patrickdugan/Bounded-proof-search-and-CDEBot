@@ -8,14 +8,14 @@ with a program rendering its holes (`Arith/ScanProg.lean`). On the code of a for
 program computes the code of the result in ℕ:
 
 * `fshiftP`, `tshiftP`: `Formula.shift`, `Term.shift`;
-* `fsubstP`, `tsubstP`: `Formula.subst`, `Term.subst`, and so `finstP` (`instantiate`) and
-  `generalP` (`general`);
+* `fsubstP`: `Formula.subst`, and so `finstP` (`instantiate`) and `generalP` (`general`);
 * `fmanyP`: `Formula.many`;
 * `fplugP`, `tplugP`: `Formula.plug`, `Term.plug`;
-* `fscopeLeP`, `tscopeLeP`: the tests `scope ≤ s`, through `shift_eq_self_iff`: a formula is
+* `fscopeLeP`, `tscopeLeP`: the tests `scope ≤ s`, through `Syn.fshift_eq_self_iff`: a formula is
   unchanged by a shift at `s` exactly when its scope is at most `s`;
-* `ffreesP`: the test `frees`, through `subst_zero_eq_self_iff`;
-* `fordP`, `tordP`, `fnpP`, `tnpP`: `ordinary` and `noParam`, from the flags of the scanner.
+* `ffreesP`: the test `frees`, through `Syn.frees_iff`. These tests compare codes, so they use
+  the injectivity of the encodings (`Syn.tencode_injective`, `Syn.fencode_injective`);
+* `fordP`, `tordP`: `ordinary`, from the flag of the scanner.
 -/
 
 namespace CDEBot.Arith
@@ -25,7 +25,7 @@ open FFL FFL.FirstOrder FFL.FirstOrder.Arithmetic
 open scoped FFL.FirstOrder.Arithmetic
 open TrialA (Fn)
 open InstProg (b2n encL proj ifEq ifEq₂ ltP c256 wordC varCodeP binCodeP)
-open ScanProg (encS mk outP scanP acceptP ordP npP consP)
+open ScanProg (encS mk outP scanP ordP consP)
 
 /-! ## Syntax: shifts that change nothing, substitutions that change nothing -/
 
@@ -287,9 +287,6 @@ def substH : Fn 3 :=
 /-- **`Formula.subst`** (inputs `a`, `index`, `⟪term, mode⟫`). -/
 def fsubstP : Fn 3 := .call₃ (runOutP substH) (.var 0) (initFP .zero) (.pr (.var 1) (.var 2))
 
-/-- **`Term.subst`** (inputs `a`, `index`, `⟪term, mode⟫`). -/
-def tsubstP : Fn 3 := .call₃ (runOutP substH) (.var 0) (initTP .zero) (.pr (.var 1) (.var 2))
-
 /-- **`Formula.instantiate`** (inputs `a`, `term`). -/
 def finstP : Fn 2 := .call₃ fsubstP (.var 0) .zero (.pr (.var 1) .one)
 
@@ -356,12 +353,6 @@ def fordP : Fn 1 := .call₁ ordP (.call₂ endP (.var 0) (initFP .zero))
 
 /-- The flag `ordinary` of the term coded by `a`. -/
 def tordP : Fn 1 := .call₁ ordP (.call₂ endP (.var 0) (initTP .zero))
-
-/-- The flag `noParam` of the formula coded by `a`. -/
-def fnpP : Fn 1 := .call₁ npP (.call₂ endP (.var 0) (initFP .zero))
-
-/-- The flag `noParam` of the term coded by `a`. -/
-def tnpP : Fn 1 := .call₁ npP (.call₂ endP (.var 0) (initTP .zero))
 
 end Programs
 
@@ -494,21 +485,6 @@ theorem fsubstP_nat (f : Formula) (idx : ℕ) (tm : Term) (mode : ℕ) :
   rw [e, outF_nat substH (substHole idx tm mode) _ (fun k i n => substH_nat idx tm mode k i n),
     ← Scan.fEnc_bind hv (πt := fun _ j => .param j) (fun _ _ => rfl)
       (πf := fun _ j => .param j) (fun _ _ => rfl)]
-  rfl
-
-/-- **`Term.subst` in ℕ.** -/
-theorem tsubstP_nat (t : Term) (idx : ℕ) (tm : Term) (mode : ℕ) :
-    tsubstP.eval ![wordnum t.encode, idx, pair (wordnum tm.encode) mode] =
-      wordnum (Term.subst idx tm mode t).encode := by
-  have e : tsubstP.eval ![wordnum t.encode, idx, pair (wordnum tm.encode) mode] =
-      (runOutP substH).eval ![wordnum t.encode, encS (Scan.initT 0),
-        pair idx (pair (wordnum tm.encode) mode)] := by
-    simp [tsubstP, initTP_nat]
-  have hv : ∀ i, substHole idx tm mode 0 i 0 = (Formula.substVar idx tm mode 0 i).encode := by
-    intro i; simp [substHole]
-  rw [e, outT_nat substH (substHole idx tm mode) _ (fun k i n => substH_nat idx tm mode k i n),
-    ← Scan.tEnc_bind (σ := Formula.substVar idx tm mode) hv (πt := fun _ j => .param j)
-      (fun _ => rfl)]
   rfl
 
 /-- **`Formula.instantiate` in ℕ.** -/
@@ -715,12 +691,6 @@ theorem fordP_nat (f : Formula) : fordP.eval ![wordnum f.encode] = b2n f.ordinar
 
 theorem tordP_nat (t : Term) : tordP.eval ![wordnum t.encode] = b2n t.ordinary := by
   simp [tordP, initTP_nat, endP_nat, ordP_nat, (Scan.run_initT (fun _ _ _ => []) t 0).2.1]
-
-theorem fnpP_nat (f : Formula) : fnpP.eval ![wordnum f.encode] = b2n f.noParam := by
-  simp [fnpP, initFP_nat, endP_nat, npP_nat, (Scan.run_initF (fun _ _ _ => []) f 0).2.2.1]
-
-theorem tnpP_nat (t : Term) : tnpP.eval ![wordnum t.encode] = b2n t.noParam := by
-  simp [tnpP, initTP_nat, endP_nat, npP_nat, (Scan.run_initT (fun _ _ _ => []) t 0).2.2.1]
 
 end Nat
 

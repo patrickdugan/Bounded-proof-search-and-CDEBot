@@ -138,7 +138,7 @@ open RankProg (wordCountM rankwordP_word rankwordP_dead rankwordP_bounded_of_pri
 /-- A scan of the closed checker follows its rejecting prefix and then takes its first
 accepting continuation with a checked witness, or takes the exhaustion continuation. The
 budget and end code range over the arithmetic model. -/
-theorem iterM_closedScan {gs : ℕ} {vf : Formula} (k ctx q yes no who goal : V)
+@[headline] theorem iterM_closedScan {gs : ℕ} {vf : Formula} (k ctx q yes no who goal : V)
     (hV : vf.noParam = true) (hScope : vf.scope ≤ 2) (hEnd : IsWord goal)
     (hData : π₂(π₁ ctx) = pair (wordnum vf.encode : V) (gs : V))
     (hGoal : GoalProg.eventgoalP.eval ![π₂ ctx, π₁(π₁ ctx), pair q who] = goal + 1) :

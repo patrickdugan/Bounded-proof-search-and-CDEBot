@@ -17,8 +17,8 @@ arguments by the same loop and plugs them into the shifted body (`tplugP`, `fplu
 
 * `TableProg.table_spec`: the entries of a table that a step program computes from the table
   below.
-* `ReadProg.readTermAllP_nat`, `ReadProg.readFormulaAllP_nat`, `ReadProg.readSynAllP_nat`: the
-  readers in ℕ.
+* `ReadProg.readTermAllP_nat`, `ReadProg.readFormulaAllP_nat`: the readers of whole words as
+  terms and as formulas, in ℕ.
 -/
 
 namespace CDEBot.Arith
@@ -152,7 +152,6 @@ theorem readTerm_node (f p d : ℕ) {c : UInt8} (hc : w[p]? = some c) (h63 : c �
       unfold Machine.tArity
       split_ifs <;> omega
     simp [this]
-
 
 theorem readFormula_node (f p d : ℕ) {c : UInt8} (hc : w[p]? = some c) (h63 : c ≠ 63)
     (h126 : c ≠ 126) :
@@ -524,14 +523,6 @@ def readTermAllP : Fn 3 := readAllP 0
 /-- **`readFormulaAll`** (inputs `a`, `ds`, `params`). -/
 def readFormulaAllP : Fn 3 := readAllP 1
 
-/-- A reader result tagged with sort code `k`: `0 ↦ 0` and `c + 1 ↦ ⟪k, c⟫ + 1`. -/
-def tagRes (k : ℕ) (r : Fn 4) : Fn 4 := .ite r (.add (.pr (.num k) (.sub r .one)) .one) .zero
-
-/-- **`readSynAll`** (inputs `a`, `ds`, `params` and the sort byte `s`). -/
-def readSynAllP : Fn 4 :=
-  ifEq (.var 3) 84 (tagRes 0 (.call₃ readTermAllP (.var 0) (.var 1) (.var 2)))
-    (ifEq (.var 3) 70 (tagRes 1 (.call₃ readFormulaAllP (.var 0) (.var 1) (.var 2))) .zero)
-
 end Programs
 
 section Nat
@@ -605,7 +596,6 @@ theorem argsG_nat (f D d T q₀ : ℕ) (sig : Bytes) (hT : Looks w ds params f D
         · have hb70 : (sig[j]'(by omega)).toNat ≠ 70 := fun e => h70 (UInt8.toNat_inj.mp e)
           simp [hb84, hb70, h84, h70]
 
-
 theorem argsP_nat (f D d T q₀ : ℕ) (sig : Bytes) (hT : Looks w ds params f D d T) :
     argsP.eval ![T, pair D (pair (wordnum sig) (pair q₀ d))] =
       loopCode (Reader.readArgs w ds params f q₀ d sig) := by
@@ -661,7 +651,6 @@ theorem ctx_nat (p d s T : ℕ) (hd : d < w.length + 1) (hs : s < 2) :
     Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, xIn, pi₁_pair, pi₂_pair,
     wlen_wordnum, fmod_nat, fdiv_nat, h2]
   exact ⟨trivial, trivial, trivial, trivial, by omega, hdiv, hmod⟩
-
 
 /-- The code of the entry at fuel `f`, position `p`, depth `d` and sort `s`. -/
 noncomputable def entry (f p d s : ℕ) : ℕ :=
@@ -734,7 +723,6 @@ theorem varC_nat (f : ℕ) (hc : w[p]? = some 48) :
   · simp [optNN, optT, varCodeP_nat]
 
 end Pieces
-
 
 theorem sigTP_nat {k : ℕ} (c : Fn k) (u : Fin k → ℕ) :
     (sigTP c).eval u = if Machine.tArity (c.eval u) < 5 then
@@ -839,7 +827,6 @@ theorem nodeC_nat (f T : ℕ) (hv1 : v 1 = T) (hs : s < 2) {c : UInt8} (hc : w[p
           pi₂_pair, Option.map_some, optF, fOfTag_enc hf hsorts]
         rw [wcat_nat, show 256 + c.toNat = wordnum [c] by simp [wordnum], catCode_wordnum]
         rfl
-
 
 include hDS in
 theorem declC_nat (f T : ℕ) (hv1 : v 1 = T) (hs : s < 2) (hc : w[p]? = some 126)
@@ -1073,27 +1060,6 @@ theorem readFormulaAllP_nat :
 noncomputable def optS : Option Syn → ℕ
   | none => 0
   | some x => SubstProg.synCode x + 1
-
-/-- **`readSynAll` in ℕ.** -/
-theorem readSynAllP_nat (s : UInt8) :
-    readSynAllP.eval ![wordnum w, dsCode ds, wordnum params, s.toNat] =
-      optS (readSynAll w s ds params) := by
-  simp only [readSynAllP, eval_ifEq_nat, tagRes, Fn.eval_ite, Fn.eval_call₃, Fn.eval_var,
-    Fn.eval_add, Fn.eval_pr, Fn.eval_sub, Fn.eval_one, Fn.eval_zero, eval_num_nat,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.cons_val_three,
-    Matrix.head_cons, Matrix.tail_cons, readTermAllP_nat, readFormulaAllP_nat, fsub_nat]
-  unfold readSynAll
-  by_cases h1 : s = 84
-  · subst h1
-    simp only [show (84 : UInt8).toNat = 84 from rfl, ↓reduceIte]
-    rcases readTermAll w ds params with _ | t <;> simp [optW, optS, SubstProg.synCode]
-  · have h1' : s.toNat ≠ 84 := fun h => h1 (UInt8.toNat_inj.mp (by rw [h]; rfl))
-    by_cases h2 : s = 70
-    · subst h2
-      simp only [show (70 : UInt8).toNat = 70 from rfl, ↓reduceIte]
-      rcases readFormulaAll w ds params with _ | g <;> simp [optW, optS, SubstProg.synCode]
-    · have h2' : s.toNat ≠ 70 := fun h => h2 (UInt8.toNat_inj.mp (by rw [h]; rfl))
-      simp [h1, h2, h1', h2', optS]
 
 end Nat
 

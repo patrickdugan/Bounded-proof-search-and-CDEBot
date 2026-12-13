@@ -61,7 +61,7 @@ theorem Mode.decodeP_nat (mode : Mode) (w : Bytes) (x : Frame) (vf r : Formula)
 @[simp] theorem Mode.install_ret (mode : Mode) (vf : Formula) (gs : List Formula) (r : Formula) :
     (mode.install vf gs r).ret = r := by cases mode <;> rfl
 
-/-- The configuration carried by the iterator. Tags are those of Appendix D. -/
+/-- The configuration carried by the iterator. Tags are those listed at `Config`. -/
 noncomputable def configCode : Config → ℕ
   | .init => pair 0 0
   | .stage i => pair 1 i

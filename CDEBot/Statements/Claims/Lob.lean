@@ -10,14 +10,14 @@ provability. The following definitions express its proof and budget statements.
 * `toSemiterm`, `toSemiformula`: the ordinary surface syntax (`=`, `⊥`, `→`, `∀` over `0`, `S`,
   `+`, `·`) as Foundation's `Semiformula ℒₒᵣ Empty n`, with `S t` read as `t + 1`;
 * `LobData`: a provability predicate on Foundation sentences together with the formulas of an
-  installation (verifier, registry, the two installed return formulas);
-* `LobData.Thm d F`: the theory proves the surface sentence `F`, through the graph translation and
-  the logical lowering (`F°` of Appendix B);
-* the surface forms of the displays: the closed boxes `□*_{⌊k/D⌋} F(k)` (`boxDiv`, and
-  `boxHalf` at `D = 2`), tails `∀k (K < k → F(k))` (`tailForm`), and the premise (8) of Lemma 16
-  (`Premise8`).
+  installation (verifier, registry, closed return formula, and contextual return formula);
+* `LobData.Thm d F`: the theory proves the surface sentence `F`, through the graph translation
+  `F°` (the translation `θ ↦ θ†` of Appendix A) and the logical lowering;
+* the surface forms of the displays: bounded provability (1) at the bound `⌊k/D⌋`, the closed box
+  `□*_{⌊k/D⌋} F(k)` (`boxDiv`, and `boxHalf` at `D = 2`), tails `∀k (K < k → F(k))` (`tailForm`),
+  and the half-budget premise (4) for a joint target (`HalfBudgetPremise`).
 
-The interface laws that make Lemma 17 provable are the structure `CertLaws` of
+The interface laws that make Lemma 3.1 provable are the structure `CertLaws` of
 `Claims/Calculus.lean`.
 -/
 
@@ -64,9 +64,9 @@ def toSemiformula : (n : ℕ) → Formula → Option (Semisentence ℒₒᵣ n)
 
 /-! ## The data of a bounded-Löb installation -/
 
-/-- An installation's provability predicate on Foundation sentences, verifier `V`, ground
-registry, and return formulas `R_{S_*}` and `R_loc`. `Claims/Phase5.lean` specializes the
-predicate to provability in PA. -/
+/-- An installation's provability predicate on Foundation sentences, verifier formula `vf`, ground
+registry `gs`, and return formulas: `ret` for the closed installation `S_*` and `retLoc` for the
+contextual one. Provability in PA is `paProv` of `Claims/Phase5.lean`. -/
 structure LobData where
   prov : Sentence ℒₒᵣ → Prop
   vf : Formula
@@ -84,16 +84,13 @@ def Thm (d : LobData) (F : Formula) : Prop :=
 /-- The closed installation `S_*` of the data. -/
 def closedI (d : LobData) : Installation := .closed d.vf d.gs d.ret
 
-/-- The contextual installation `D_loc` of the data. -/
-def contextualI (d : LobData) : Installation := .contextual d.vf d.gs d.retLoc
-
 end LobData
 
 /-! ## Surface forms of the displays -/
 
 /-- The closed box `□*_{⌊k/D⌋} F(k) = ∃z (len z < S⌊k/D⌋ ∧ V(z, inst(⌜F⌝, k)))` with `k` the free
-slot `0`: the bounded-quotation end `B^V_{t,F}` of Appendix B at `t(k) = ⌊k/D⌋`, whose instance at
-`k̄` is `boxend vf F k (quot(k̄, D̄))`. -/
+slot `0`: bounded provability (1) at the bound `β(k) = ⌊k/D⌋`. Its instance at `k̄` is the end
+`boxend vf F k (quot(k̄, D̄))` of a bounded quotation. -/
 def boxDiv (vf F : Formula) (D : ℕ) : Formula :=
   .ex (.and (.lt (.len (.var 0)) (.succ (.quot (.var 1) (Term.num D))))
     (vf.many [.var 0, .inst (Term.num (wordnum F.encode)) (.var 1)]))
@@ -108,26 +105,11 @@ def tailForm (K : ℕ) (F : Formula) : Formula := .all (.imp (.lt (Term.num K) (
 def Uniform (F : Formula) (G : ℕ → Formula) : Prop :=
   F.scope ≤ 1 ∧ ∀ k, F.instantiate (Term.num k) = G k
 
-/-- **The premise (8)** for the joint goal at the frames `x k`: a formula `P(k)` whose closed
-instances are the joint queries `J_a(x_k)`, and a cutoff `K₀` with
+/-- **The half-budget premise (4)** for the joint target at the frames `x k`: a formula `P(k)`
+whose closed instances are the joint targets `J_a(x_k)`, and a cutoff `K₀` with
 `⊢ ∀k > K₀ (□*_{⌊k/2⌋} P(k) → P(k))`. -/
-def Premise8 (d : LobData) (R : Formula) (x : ℕ → Frame) (a : Bytes) : Prop :=
+def HalfBudgetPremise (d : LobData) (R : Formula) (x : ℕ → Frame) (a : Bytes) : Prop :=
   ∃ P K₀, Uniform P (fun k => queryJ R (x k) (Installed.aid a)) ∧
     d.Thm (tailForm K₀ (.imp (boxHalf d.vf P) P))
-
-/-- `J_i(k, z) = R_loc(U(k), z, a_i) ∧ R_loc(z, U(k), a_i)` and
-`F_i(k) = ∀z (g_i(k, z) = 1 → J_i(k, z))` of Section 9.2, as a formula in the budget slot whose
-instances are the stated sentences. -/
-def ContextualGoal (d : LobData) (m : List Bytes) (i : ℕ) (F : Formula) : Prop :=
-  F.scope ≤ 1 ∧ ∀ k, F.instantiate (Term.num k) =
-    .all (.imp (.eq (.good (Term.num (Installed.menucode m)) (Term.num i) (Term.num k) (.var 0))
-        (Term.num 1))
-      (.and (d.retLoc.many [name (ladder k m), .var 0, Term.num (Installed.aid (act m i))])
-        (d.retLoc.many [.var 0, name (ladder k m), Term.num (Installed.aid (act m i))])))
-
-/-- **The contextual premise** of Theorem 27: `⊢ ∀k ≥ 8 (□*_{⌊k/2⌋} F_i(k) → F_i(k))`, which the
-manuscript derives from Lemma 25 and the first-accepting-rank construction. -/
-def ContextualPremise (d : LobData) (m : List Bytes) (i : ℕ) : Prop :=
-  ∃ F, ContextualGoal d m i F ∧ d.Thm (tailForm 7 (.imp (boxHalf d.vf F) F))
 
 end CDEBot.Claims

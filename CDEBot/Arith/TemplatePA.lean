@@ -141,7 +141,7 @@ theorem templateInstance_print (k : M) (bs : List Block) :
 end InstanceCode
 
 /-- The model prints the ladder at the value of the budget slot in its name context. -/
-theorem ladderName_value {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
+@[headline] theorem ladderName_value {M : Type} [ORingStructure M] [M↓[ℒₒᵣ] ⊧* 𝗣𝗔]
     (m : List Bytes) (ρ : ℕ → M) :
     tval (provOps M gsC) ρ (ladderName m) =
       LadderProg.ladderP.eval ![ρ 0, (MenuProg.wordsCode m : M)] := by

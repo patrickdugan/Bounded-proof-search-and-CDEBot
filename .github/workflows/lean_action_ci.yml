@@ -5,17 +5,20 @@ on:
   pull_request:
   workflow_dispatch:
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read # Read access to repository contents
-  pages: write # Write access to GitHub Pages
-  id-token: write # Write access to ID tokens
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: 1
 
     steps:
       - uses: actions/checkout@v7
+      # Builds every module, including `CDEBot/Audit.lean`, so a headline declaration that
+      # depends on a non-standard axiom fails this step.
       - uses: leanprover/lean-action@v1
-      - uses: leanprover-community/docgen-action@v1
+      # Prints the axioms of every `@[headline]` declaration in the job log.
+      - name: Print the headline axiom audit
+        run: lake env lean -j 1 CDEBot/Audit.lean

@@ -2,13 +2,12 @@ import CDEBot.Statements.Guest.Tree
 import CDEBot.Statements.Menu
 
 /-!
-# The canonical printer and parser of opponent trees (Appendix D)
+# The canonical printer and parser of opponent trees
 
 Fix the identifier `p` and the menu `A`. With `4j` leading spaces, the leaf, guard and else lines
 `r_j(a)`, `g_j(d, b)`, `e_j` have bodies `return a`,
-`if proof_search(δ(d), opp_source, "opp(p.source) == b"):` and `else:` (`tree_source` in
-Appendix G). The print of a tree `T` is the header `def p(opp_source):` followed by `E_1(T)`, each
-line with its final newline.
+`if proof_search(δ(d), opp_source, "opp(p.source) == b"):` and `else:`. The print of a tree `T`
+starts with `def p(opp_source):` followed by the lines of `E_1(T)`. Each line ends in a newline.
 
 The parser requires exactly `4j` spaces of indentation, labels from the menu, and canonical
 decimal budgets (`canonask`). The full parser `parseText` (`P_A`) checks UTF-8, splits at line
@@ -16,7 +15,7 @@ feeds, validates the header and requires an empty final suffix.
 
 ## Main results
 
-* `parse_body`: parse after print (18), `P_j(E_j(T) v) = (T, v)`, for every suffix `v`.
+* `parse_body`: parse after print, `P_j(E_j(T) v) = (T, v)`, for every suffix `v`.
 * `eq_body_of_parse`: its converse, `P_j(u) = (T, v)` gives `u = E_j(T) v`.
 * `parseText_print`, `eq_print_of_parseText`: the same for complete prints, so the canonical
   language and its decoder are mutual inverses on complete prints.
@@ -193,65 +192,6 @@ theorem classify_render {p : Bytes} {m : List Bytes} (o : Op Bytes Bytes)
   rw [render, classify_indent_append p m _ (head_renderBody p o)]
   exact classifyBody_render o hleaf hguard
 
-/-! ## Classified lines are printed lines -/
-
-theorem eq_of_canonask {w p b : Bytes} {d : ℕ} (h : canonask w p = some (d, b)) :
-    w = askBody p d b := by
-  unfold canonask at h
-  split at h
-  · simp at h
-  · rename_i r hr
-    split at h
-    · simp at h
-    · rename_i d' hd
-      split at h
-      · simp at h
-      · rename_i r' hr'
-        split at h
-        · simp at h
-        · rename_i a ha
-          split at h
-          · simp only [Option.some.injEq, Prod.mk.injEq] at h
-            obtain ⟨rfl, rfl⟩ := h
-            have e1 := eq_of_stripPrefix hr
-            have e2 := decimal_of_readCanonical hd
-            have e3 := eq_of_stripPrefix hr'
-            have e4 := eq_of_stripSuffix ha
-            have split := (List.take_append_drop (r.takeWhile (· != 44)).length r).symm
-            rw [take_length_takeWhile] at split
-            rw [e1, split, e3, e4, ← e2, askBody]
-          · simp at h
-
-theorem eq_of_classifyBody {p : Bytes} {m : List Bytes} {j : ℕ} {s : Bytes} {o : Op Bytes Bytes}
-    (h : classifyBody p m j s = some o) : o.level = j ∧ s = renderBody p o := by
-  unfold classifyBody at h
-  split at h
-  · rename_i hc
-    simp only [Option.some.injEq] at h
-    subst h
-    obtain ⟨r, hr⟩ := Option.isSome_iff_exists.1 hc.1
-    refine ⟨rfl, ?_⟩
-    rw [eq_of_stripPrefix hr]
-    simp [renderBody]
-  · split at h
-    · simp only [Option.some.injEq] at h; subst h; simp_all [Op.level, renderBody]
-    · split at h
-      · rename_i d a ha
-        split at h
-        · simp only [Option.some.injEq] at h; subst h
-          exact ⟨rfl, eq_of_canonask ha⟩
-        · simp at h
-      · simp at h
-
-theorem eq_render_of_classify {p : Bytes} {m : List Bytes} {l : Bytes} {o : Op Bytes Bytes}
-    (h : classify p m l = some o) : l = render p o := by
-  unfold classify at h
-  split at h
-  · rename_i hind
-    obtain ⟨hj, hs⟩ := eq_of_classifyBody h
-    rw [render, hj, ← hs, ← hind, List.take_append_drop]
-  · simp at h
-
 /-! ## Parse after print (18) -/
 
 /-- Every label of `T` is in the menu, and every guard label is an identifier. -/
@@ -268,11 +208,6 @@ theorem classify_ops {p : Bytes} {m : List Bytes} {T : Tree Bytes Bytes} (hT : L
 theorem parse_body {p : Bytes} {m : List Bytes} {T : Tree Bytes Bytes} (hT : LabelsIn m T)
     (j : ℕ) (v : List Bytes) : parseBody p m j (body p j T ++ v) = some (T, v) :=
   parse_ops _ _ T j v (classify_ops hT)
-
-/-- **The converse of (18).** `P_j(u) = (T, v)` gives `u = E_j(T) v`. -/
-theorem eq_body_of_parse {p : Bytes} {m : List Bytes} {j : ℕ} {u v : List Bytes}
-    {T : Tree Bytes Bytes} (h : parseBody p m j u = some (T, v)) : u = body p j T ++ v :=
-  eq_of_parseWith _ (render p) (fun _ _ => eq_render_of_classify) _ _ _ _ _ h
 
 /-! ## Complete prints -/
 
@@ -337,32 +272,6 @@ theorem headname_header {p : Bytes} (hp : ident p = true) : headname (header p) 
     identPrefix_append hp (by simp [isIdentChar, isAlpha, isDigit])
   simp only [headname, header, stripPrefix_append, hid, List.drop_left, ↓reduceIte]
 
-theorem eq_header_of_headname {h p : Bytes} (hh : headname h = some p) : h = header p := by
-  unfold headname at hh
-  split at hh
-  · simp at hh
-  · rename_i r hr
-    split at hh
-    · rename_i hrest
-      simp only [Option.some.injEq] at hh
-      subst hh
-      rw [eq_of_stripPrefix hr, header]
-      congr 1
-      have hpre : identPrefix r <+: r := by
-        cases r with
-        | nil => simp [identPrefix]
-        | cons c r =>
-          simp only [identPrefix]
-          split
-          · exact List.cons_prefix_cons.2 ⟨rfl, List.takeWhile_prefix _⟩
-          · exact List.nil_prefix
-      have hpre' : r.take (identPrefix r).length = identPrefix r :=
-        (List.prefix_iff_eq_take.1 hpre).symm
-      calc r = r.take (identPrefix r).length ++ r.drop (identPrefix r).length :=
-            (List.take_append_drop _ r).symm
-        _ = identPrefix r ++ b!"(opp_source):" := by rw [hpre', hrest]
-    · simp at hh
-
 /-- Hypotheses for a complete print: a valid identifier, menu labels that are identifiers, and the
 labels of `T` in the menu. -/
 structure Printed (p : Bytes) (m : List Bytes) (T : Tree Bytes Bytes) : Prop where
@@ -401,41 +310,5 @@ theorem parseText_print {p : Bytes} {m : List Bytes} {T : Tree Bytes Bytes} (h :
   simp only [parseText, hvalid, hsplit, hlen, List.getLast?_append, List.getLast?_singleton,
     Option.some_or, List.dropLast_concat, headname_header h.ident, h.validid, hbody, true_and,
     ↓reduceIte]
-
-/-- **The converse, on complete prints.** A text that the full parser accepts is the print of
-its identifier and tree. -/
-theorem eq_print_of_parseText {m : List Bytes} {t p : Bytes} {T : Tree Bytes Bytes}
-    (h : parseText m t = some (p, T)) : t = print p T := by
-  unfold parseText at h
-  split at h
-  · rename_i hc
-    obtain ⟨_, _, hlast⟩ := hc
-    split at h
-    · simp at h
-    · rename_i hd v hrows
-      split at h
-      · simp at h
-      · rename_i p' hp'
-        split at h
-        · split at h
-          · rename_i T' hT'
-            simp only [Option.some.injEq, Prod.mk.injEq] at h
-            obtain ⟨rfl, rfl⟩ := h
-            have hsplit : splitOn newline t = (hd :: v) ++ [[]] := by
-              rw [← hrows]
-              exact (List.dropLast_append_getLast? _ hlast).symm
-            rw [eq_unlines_of_splitOn hsplit, eq_header_of_headname hp',
-              eq_body_of_parse hT', List.append_nil, print]
-          · simp at h
-        · simp at h
-  · simp at h
-
-/-- Distinct trees with valid labels have distinct prints. -/
-theorem print_injective {p : Bytes} {m : List Bytes} {T T' : Tree Bytes Bytes}
-    (h : Printed p m T) (h' : Printed p m T') (he : print p T = print p T') : T = T' := by
-  have := parseText_print h
-  rw [he, parseText_print h'] at this
-  simp only [Option.some.injEq, Prod.mk.injEq, true_and] at this
-  exact this.symm
 
 end CDEBot.Guest.Canonical

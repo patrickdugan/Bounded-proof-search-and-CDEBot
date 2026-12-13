@@ -36,7 +36,7 @@ theorem implication_scheme {d : LobData} (hd : CertLaws d) {P Q : Formula}
 
 /-- Beyond the scheme cutoff, a half-budget certificate is transformed into a full-budget
 certificate of the consequent. -/
-theorem bounded_transform_of_proof {d : LobData} (hd : CertLaws d) {P Q : Formula}
+@[headline] theorem bounded_transform_of_proof {d : LobData} (hd : CertLaws d) {P Q : Formula}
     (hscope : (Formula.imp P Q).scope ≤ 1) (hparam : (Formula.imp P Q).noParam = true)
     (hproof : d.Thm (.all (.imp P Q))) :
     ∃ K, d.Thm (tailForm K (.imp (boxHalf d.vf P) (boxDiv d.vf Q 1))) := by
@@ -49,37 +49,5 @@ theorem bounded_transform_of_proof {d : LobData} (hd : CertLaws d) {P Q : Formul
   have h := hd.uniform (D := 2) (D' := 1) S hPs hPp (by decide) le_rfl
     (by rw [hm']; decide) ht
   simpa [Scheme.internal, boxHalf, hm'] using h
-
-/-- Beyond the scheme cutoff, a half-budget certificate implies a full-budget certificate
-of the consequent of a propositional implication. -/
-theorem bounded_transform {d : LobData} (hd : CertLaws d) {P Q : Formula}
-    (hscope : (Formula.imp P Q).scope ≤ 1) (hparam : (Formula.imp P Q).noParam = true)
-    (hlogic : PropTaut (.imp P Q)) :
-    ∃ K, d.Thm (tailForm K (.imp (boxHalf d.vf P) (boxDiv d.vf Q 1))) :=
-  bounded_transform_of_proof hd hscope hparam (hd.taut hscope hparam hlogic)
-
-/-- Projection of the joint goal supplies the opponent's full-budget certificate. -/
-theorem bounded_projection {d : LobData} (hd : CertLaws d) {X Y : Formula}
-    (hx : X.scope ≤ 1) (hy : Y.scope ≤ 1)
-    (hxp : X.noParam = true) (hyp : Y.noParam = true) :
-    ∃ K, d.Thm (tailForm K (.imp (boxHalf d.vf (.and X Y)) (boxDiv d.vf X 1))) := by
-  apply bounded_transform hd
-  · exact Nat.max_le.mpr ⟨Nat.max_le.mpr ⟨hx, hy⟩, hx⟩
-  · simp [Formula.noParam, hxp, hyp]
-  · intro v
-    simp only [propVal]
-    cases propVal v X <;> cases propVal v Y <;> rfl
-
-/-- Conjunction exchange supplies the reversed ladder frame with its full-budget certificate. -/
-theorem bounded_exchange {d : LobData} (hd : CertLaws d) {X Y : Formula}
-    (hx : X.scope ≤ 1) (hy : Y.scope ≤ 1)
-    (hxp : X.noParam = true) (hyp : Y.noParam = true) :
-    ∃ K, d.Thm (tailForm K (.imp (boxHalf d.vf (.and X Y)) (boxDiv d.vf (.and Y X) 1))) := by
-  apply bounded_transform hd
-  · exact Nat.max_le.mpr ⟨Nat.max_le.mpr ⟨hx, hy⟩, Nat.max_le.mpr ⟨hy, hx⟩⟩
-  · simp [Formula.noParam, hxp, hyp]
-  · intro v
-    simp only [propVal]
-    cases propVal v X <;> cases propVal v Y <;> rfl
 
 end CDEBot.Lob

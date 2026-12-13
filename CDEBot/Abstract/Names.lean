@@ -4,9 +4,10 @@ import CDEBot.Meta.Headline
 /-!
 # Names of templates
 
-Proposition 8 of the paper, external parts: the naming fold `Q` of (1) is a literal retraction,
-and the names of the ladder prints `s_k` and of the printed opponents `B^{i,T}_k` are one template
-term each, specialized at the numeral of `k`.
+The source name `Q` of Definition 1.1 and of the naming construction in Appendix A is a literal
+retraction. As in Lemma 2.1, the names of the ladder prints `s_k` and of the printed opponents
+`opponent p ai T k` are one template term each, specialized at the numeral of `k`. This file proves
+these facts outside arithmetic; `Arith/LiteralRetraction.lean` proves the retraction in PA.
 
 The budget `k` occurs in these prints only as the decimal `δ(k)` between a `(` and a `,`, so `δ(k)`
 is a maximal digit run (`runs_append`) and contributes the chunk `dec(k‾)` to the fold. A print is
@@ -263,7 +264,8 @@ theorem lineBlock_ok (p : Bytes) (o : Op Bytes Bytes) : (lineBlock p o).Ok := by
   | leaf j a => trivial
   | els j => trivial
 
-/-- The printed opponent `B^{i,T}_k` as blocks: the header, then one block per body line. -/
+/-- The printed opponent `opponent p ai T k` as blocks: the header, then one block per body
+line. -/
 def opponentBlocks (p ai : Bytes) (T : Tree Bytes Bytes) : List Block :=
   .lit (header p ++ [newline]) :: (ops 1 (.node 0 ai (.leaf ai) T)).map (lineBlock p)
 
@@ -283,9 +285,9 @@ theorem opponentBlocks_ok (p ai : Bytes) (T : Tree Bytes Bytes) :
   · trivial
   · exact lineBlock_ok p o
 
-/-! ## Proposition 8 -/
+/-! ## Literal retraction and specialization -/
 
-/-- **Proposition 8 (literal retraction and specialization), external parts.** `Q` evaluates to
+/-- **Literal retraction and specialization** (Appendix A), external parts. `Q` evaluates to
 the sentinel code, is injective with a computable partial inverse, and the names of the ladder
 prints and of the printed opponents are template terms specialized at the numeral of the
 budget. -/

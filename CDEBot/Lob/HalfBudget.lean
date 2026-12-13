@@ -3,7 +3,7 @@ import CDEBot.Lob.Dovetail
 /-!
 # Closed half-budget lifting
 
-**Lemma 17** over the interface `CertLaws` (Appendix B.2). From
+Lemma 3.1 over the interface `CertLaws`. From
 `⊢ ∀k > K₀ (□*_{⌊k/2⌋} F(k) → F(k))`:
 
 1. `diag` gives `ψ(x)` with `⊢ ∀x (ψ(x) ↔ (□*_{⌊x/8⌋} ψ(x) → F(x)))` (`diagG`);
@@ -171,7 +171,7 @@ theorem scope_lt_var (K : ℕ) : (Formula.lt (Term.num K) (.var 0)).scope = 1 :=
 theorem noParam_lt_var (K : ℕ) : (Formula.lt (Term.num K) (.var 0)).noParam = true := by
   simp [Formula.noParam, Term.noParam]
 
-/-! ## Lemma 17 -/
+/-! ## Half-budget lifting -/
 
 /-- The closed certificates of a tail theorem: the instance words of a payload for the tail. -/
 theorem tail_generator {d : LobData} (hd : CertLaws d) {F : Formula} {K : ℕ} (hF : F.scope ≤ 1)
@@ -186,8 +186,8 @@ theorem tail_generator {d : LobData} (hd : CertLaws d) {F : Formula} {K : ℕ} (
   rw [tailPrinter_eval] at h
   simpa [Cost.bound, tailPrinter_m] using h
 
-/-- **Lemma 17**, the tail theorem: half-budget reflection on a tail lifts to a tail theorem. -/
-theorem halfBudget_tail {d : LobData} (hd : CertLaws d) {F : Formula} {K₀ : ℕ}
+/-- **Lemma 3.1**, the tail theorem: half-budget reflection on a tail lifts to a tail theorem. -/
+@[headline] theorem halfBudget_tail {d : LobData} (hd : CertLaws d) {F : Formula} {K₀ : ℕ}
     (hF : F.scope ≤ 1) (hFp : F.noParam = true)
     (hP : d.Thm (tailForm K₀ (.imp (boxHalf d.vf F) F))) : ∃ K, d.Thm (tailForm K F) := by
   obtain ⟨hvp, hvs, -⟩ := hd.wf
@@ -249,8 +249,8 @@ theorem halfBudget_tail {d : LobData} (hd : CertLaws d) {F : Formula} {K₀ : �
       (tautB _ _ _ F _ ψ) (hd.ltMono (le_max_left _ K₂)) (hd.ltMono (le_max_right _ K₂)) hπ hU₂
       hD⟩
 
-/-- **Lemma 17** (closed half-budget lifting). -/
-@[headline] theorem lemma17 : Lemma17 := by
+/-- **Lemma 3.1** (half-budget lifting). -/
+@[headline] theorem halfBudgetLifting : HalfBudgetLiftingLaw := by
   intro d hd F K₀ hF hFp hP
   obtain ⟨K, hT⟩ := halfBudget_tail hd hF hFp hP
   exact ⟨K, hT, tail_generator hd hF hFp hT⟩

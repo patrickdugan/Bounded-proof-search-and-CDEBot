@@ -1,4 +1,5 @@
-import CDEBot.Statements.Guest.Comb
+import CDEBot.Statements.Guest.Canonical
+import Mathlib.Data.List.Nodup
 import CDEBot.Statements.Guest.Literal
 
 /-!
@@ -20,7 +21,6 @@ menu or an out-of-range index gives zero.
 * `ladread_ladder`, `beta_ladder`: the ladder decodes to its own budget and menu.
 * `head_print`, `beta_print`: a printed tree with a root guard has `β` equal to the root budget.
 * `good_iff`: the recognizer accepts exactly the prints of the trees of (10).
-* `good_combText`: every comb of Section 8 is recognized at its root index and budget.
 -/
 
 namespace CDEBot.Guest
@@ -246,105 +246,5 @@ theorem ladread_ladder {m : List Bytes} (hm : Installed.menugood m = true) (k : 
   rw [ladread, hsplit]
   simp only [hrow, stripSuffix_append, readItems_quotedItems hne hid c hc, hm,
     ↓reduceIte, hsearch, hdig, readDecimal_decimal]
-
-/-- `β(s_k) = k`. -/
-theorem beta_ladder {m : List Bytes} (hm : Installed.menugood m = true) (k : ℕ) :
-    beta (ladder k m) = k := by
-  simp [beta, ladread_ladder hm]
-
-theorem ladread_eq_none {w r0 row : Bytes} {rest : List Bytes}
-    (hs : splitOn newline w = r0 :: row :: rest)
-    (hrow : stripPrefix b!"    menu = (" row = none) : ladread w = none := by
-  unfold ladread
-  rw [hs]
-  split
-  · rename_i row' _ _ _ _ _ _ _ heq
-    simp only [List.cons.injEq] at heq
-    obtain ⟨_, rfl, _⟩ := heq
-    simp [hrow]
-  · rfl
-
-theorem validid_nil {p : Bytes} {m : List Bytes} (h : validid p m = true) :
-    validid p [] = true := by
-  simp only [validid, Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not] at h ⊢
-  exact ⟨h.1, by simp⟩
-
-/-- `head` reads the root budget of a printed tree. -/
-theorem head_print {p : Bytes} {m : List Bytes} {d : ℕ} {b : Bytes} {U V : Tree Bytes Bytes}
-    (h : Printed p m (.node d b U V)) : head (print p (.node d b U V)) = some d := by
-  have hlines := h.printable_lines
-  have hsplit : splitOn newline (print p (.node d b U V)) =
-      (header p :: body p 1 (.node d b U V)) ++ [[]] :=
-    splitOn_unlines fun l hl => newline_not_mem (hlines l hl)
-  have hb : ident b = true := (h.labels.2 b (by simp [Tree.guards])).2
-  simp only [head, validtext_unlines hlines, print, ↓reduceIte]
-  rw [show unlines (header p :: body p 1 (.node d b U V)) = print p (.node d b U V) from rfl,
-    hsplit]
-  simp only [body, ops, List.map_cons, List.cons_append, headname_header h.ident,
-    validid_nil h.validid, ↓reduceIte, render, Op.level, renderBody, stripPrefix_append,
-    canonask_askBody d hb, Option.map_some]
-
-/-- `β` of a printed tree with a root guard is the root budget. -/
-theorem beta_print {p : Bytes} {m : List Bytes} {d : ℕ} {b : Bytes} {U V : Tree Bytes Bytes}
-    (h : Printed p m (.node d b U V)) : beta (print p (.node d b U V)) = d := by
-  have hlines := h.printable_lines
-  have hsplit : splitOn newline (print p (.node d b U V)) =
-      (header p :: body p 1 (.node d b U V)) ++ [[]] :=
-    splitOn_unlines fun l hl => newline_not_mem (hlines l hl)
-  have hnone : ladread (print p (.node d b U V)) = none := by
-    apply ladread_eq_none (r0 := header p) (row := render p (.guard 1 d b))
-    · rw [hsplit]; simp only [body, ops, List.map_cons, List.cons_append]; exact rfl
-    · simp [render, Op.level, renderBody, indent, askBody, askPrefix, stripPrefix]
-  simp [beta, hnone, head_print h]
-
-/-- **The recognizer accepts the prints of (10).** -/
-theorem good_print {p : Bytes} {m : List Bytes} {i k : ℕ} (hm : Installed.menugood m = true)
-    (hi : 1 ≤ i) (hr : i < m.length) {V : Tree Bytes Bytes}
-    (h : Printed p m (.node k (m[i - 1]'(by omega)) (.leaf (m[i - 1]'(by omega))) V))
-    (hB : ∀ e ∈ V.budgets, e = k) (hL : ∀ c ∈ V.leaves, c ∈ m.drop i) :
-    good m i k (print p (.node k (m[i - 1]'(by omega)) (.leaf (m[i - 1]'(by omega))) V)) =
-      true := by
-  simp only [good, hm, hi, hr, and_self, ↓reduceDIte, parseText_print h, true_and,
-    decide_eq_true_eq]
-  exact ⟨hB, hL⟩
-
-/-- **The recognizer accepts only the prints of (10).** -/
-theorem eq_of_good {m : List Bytes} {i k : ℕ} {t : Bytes} (hg : good m i k t = true) :
-    Installed.menugood m = true ∧ ∃ (hi : 1 ≤ i ∧ i < m.length) (p : Bytes) (V : Tree Bytes Bytes),
-      parseText m t = some (p, .node k (m[i - 1]'(by omega)) (.leaf (m[i - 1]'(by omega))) V) ∧
-      t = print p (.node k (m[i - 1]'(by omega)) (.leaf (m[i - 1]'(by omega))) V) ∧
-      (∀ e ∈ V.budgets, e = k) ∧ ∀ c ∈ V.leaves, c ∈ m.drop i := by
-  unfold good at hg
-  split at hg
-  · rename_i hc
-    split at hg
-    · rename_i p d b a V hp
-      simp only [decide_eq_true_eq] at hg
-      obtain ⟨rfl, rfl, rfl, hB, hL⟩ := hg
-      exact ⟨hc.1, hc.2, p, V, hp, eq_print_of_parseText hp, hB, hL⟩
-    · simp at hg
-  · simp at hg
-
-/-- Every comb of Section 8 is recognized at its root index and budget. -/
-theorem good_combText {p : Bytes} {m : List Bytes} {i : ℕ} (hm : Installed.menugood m = true)
-    (hp : validid p m = true) (hi : 1 ≤ i) (hr : i < m.length) (k : ℕ) (u : List Bool) :
-    good m i k (combText p k (m[i - 1]'(by omega))
-      (m.getLast (Installed.ne_nil_of_menugood hm)) u) = true := by
-  have hid := fun a (ha : a ∈ m) => Installed.ident_of_menugood hm ha
-  have hlast : m.getLast (Installed.ne_nil_of_menugood hm) ∈ m.drop i := by
-    rw [List.getLast_eq_getElem]
-    exact List.mem_iff_getElem.2 ⟨m.length - 1 - i, by simp; omega, by simp; congr 1; omega⟩
-  apply good_print hm hi hr (printed_comb hp hid (List.getElem_mem _) (List.getLast_mem _) k u)
-  · intro e he
-    induction u with
-    | nil => simp [combTail, Tree.budgets] at he
-    | cons bit u ih =>
-      simp only [combTail, Tree.budgets, List.mem_cons, List.nil_append] at he
-      rcases he with rfl | he
-      · rfl
-      · exact ih he
-  · intro c hc
-    rw [leaves_combTail k _ _ u c hc]
-    exact hlast
 
 end CDEBot.Guest

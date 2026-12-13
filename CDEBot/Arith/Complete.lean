@@ -602,12 +602,12 @@ theorem hprov_of_paThm {F : Formula} (h : paThm F) : HProv F.lower := by
 
 /-- **Payload completeness**: the lowering of a surface sentence that PA proves is the end of an
 accepted payload. -/
-theorem payload_of_paThm {F : Formula} (h : paThm F) : ∃ w, payload w F.lower = true :=
+@[headline] theorem payload_of_paThm {F : Formula} (h : paThm F) : ∃ w, payload w F.lower = true :=
   payload_of_hprov (hprov_of_paThm h)
 
 /-- **Payloads and PA agree** on the ordinary sentences: an ordinary surface sentence is the end
-of an accepted payload exactly when PA proves it (Proposition 32 and its converse, for the payload
-calculus). -/
+of an accepted payload exactly when PA proves it (the erasure of Lemma A.1 and its converse, for
+the payload calculus). -/
 @[headline] theorem payload_iff_paThm {F : Formula} (ho : F.ordinary = true) (hs : F.scope = 0) :
     (∃ w, payload w F = true) ↔ paThm F := by
   refine ⟨fun ⟨w, h⟩ => paThm_of_payload h hs, fun h => ?_⟩

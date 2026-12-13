@@ -182,7 +182,7 @@ private theorem replay_pa_of_printer (m : List Bytes) {D Z : Formula}
     (sharedTrace_equation m hU hW a) printer hPrinter
 
 /-- Both orientations of an ordered ladder pair use the uniform shared trace printer. -/
-theorem ladder_replay (m l r : List Bytes) : LadderReplay m l r := by
+@[headline] theorem ladder_replay (m l r : List Bytes) : LadderReplay m l r := by
   intro a _
   exact return_trace_replay_pa m (ladderName_shape l) (ladderName_shape r) (Installed.aid a)
 

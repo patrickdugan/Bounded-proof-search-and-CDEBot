@@ -183,9 +183,9 @@ def zerosG : Fn 2 := .prec .one (.mul (.var 0) (ifEq (byteAt (.var 2) (.var 1)) 
 /-- `1` if the word coded by the input holds only the byte `48`. -/
 def zerosP : Fn 1 := .call₂ zerosG (.len (.var 0)) (.var 0)
 
-/-- **The zero padding** of the padded checker (inputs `a`, `p`, `⟪F, |raw|⟫`): plus one, the
-position after `2^|raw|` zeros if the end `F` is a conjunction, else `p`; `0` if the zeros are
-missing. -/
+/-- **The zero padding** of the checker with the padding flag set (inputs `a`, `p`, `⟪F, |raw|⟫`):
+plus one, the position after `2^|raw|` zeros if the end `F` is a conjunction, else `p`; `0` if the
+zeros are missing. -/
 def padP : Fn 3 :=
   let e : Fn 3 := .add (.var 1) (.pow2 (.snd (.var 2)))
   .ite (ifEq (byteAt (.fst (.var 2)) .zero) 52 .one .zero)
@@ -438,9 +438,6 @@ noncomputable def optC : Option (ℕ × Formula) → ℕ
 
 theorem fcode_inj {a b : Formula} : wordnum a.encode = wordnum b.encode ↔ a = b :=
   ⟨fun h => Syn.fencode_injective (wordnum_injective h), fun h => h ▸ rfl⟩
-
-theorem tcode_inj {a b : Term} : wordnum a.encode = wordnum b.encode ↔ a = b :=
-  ⟨fun h => Syn.tencode_injective (wordnum_injective h), fun h => h ▸ rfl⟩
 
 /-- The search for a numeral finds one. -/
 theorem numerG_word (a : ℕ) : ∀ m, WireProg.numerG.eval ![m, a] = 0 ∨
@@ -1368,7 +1365,7 @@ theorem decodeCP_nat (pad : Bool) (w : Bytes) (vf : Formula) (gs : List Formula)
   · by_cases hq : q = w.length <;> simp [optC, optW, hq]
 
 /-- **The checker as a program**, for the registry `gs`. -/
-theorem checkCP_nat (pad : Bool) (gs : List Formula) (u wc f : ℕ) :
+@[headline] theorem checkCP_nat (pad : Bool) (gs : List Formula) (u wc f : ℕ) :
     (checkCP pad (gsCode gs)).eval ![u, wc, f] = b2n (checkC pad gs u wc f) := by
   unfold checkC
   have hdu := WireProg.decodeP_nat u

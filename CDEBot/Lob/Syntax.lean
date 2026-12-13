@@ -1,4 +1,4 @@
-import CDEBot.Abstract.Combs
+import CDEBot.Abstract.Sizes
 
 /-!
 # Substitution and closed syntax
@@ -129,9 +129,6 @@ theorem Formula.bind_closed {f : Formula} (h : f.scope = 0) {σ : ℕ → ℕ �
     f.instantiate t = f :=
   Formula.bind_closed h 0 fun m i _ hi => by
     simp [Formula.substVar, show i < m by omega]
-
-theorem Formula.shift_closed {f : Formula} (h : f.scope = 0) (b d : ℕ) : f.shift b d = f :=
-  Formula.bind_closed h d fun m i hm hi => by simp [show ¬ m ≤ i by omega]
 
 /-! ## Template arguments -/
 

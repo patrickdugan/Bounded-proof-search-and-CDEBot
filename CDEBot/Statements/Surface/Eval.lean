@@ -2,7 +2,7 @@ import CDEBot.Statements.Surface.Reader
 import CDEBot.Statements.Guest.Recognizer
 
 /-!
-# Values of surface terms and truth of surface formulas (Appendix B)
+# Values of surface terms and truth of surface formulas (Appendix A)
 
 The eight ground symbols denote total functions on sentinel codes: concatenation, decimal printing
 and length (zero on invalid word codes), integer quotient (zero at divisor zero), the

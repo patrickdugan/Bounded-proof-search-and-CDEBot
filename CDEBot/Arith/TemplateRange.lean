@@ -168,30 +168,4 @@ theorem earlier_action {m : List Bytes} (hm : Installed.menugood m = true) {i : 
   · rw [show i = i - 1 + 1 by omega, ← List.drop_drop] at hb
     exact List.mem_of_mem_drop hb
 
-/-- PA proves equation (4) for the printed opponent with the budget free. -/
-@[headline] theorem opponentRange_pa {m : List Bytes} {p a : Bytes} {T : Tree Bytes Bytes}
-    (h : Printed p m (.node 0 a (.leaf a) T)) : paThm (opponentRangeFormula m p a T) := by
-  let prog := opponentRangeP m p a T
-  let args : List Term := [.var 0, Term.num (wordsCode (opponentRange m a T))]
-  have hG := graphOf_props prog.graph
-  have ht (t : Term) (ht : t ∈ args) : t.ordinary = true ∧ t.scope ≤ 1 := by
-    simp only [args, List.mem_cons, List.not_mem_nil, or_false] at ht
-    rcases ht with rfl | rfl
-    · exact ⟨rfl, le_rfl⟩
-    · exact ⟨Term.ordinary_num _, (Term.scope_num _).le.trans (by decide)⟩
-  refine paThm_of_sat
-    (Formula.ordTerms_many hG.1 fun t h => (ht t h).1)
-    (Nat.sub_eq_zero_of_le (Formula.scope_many_le hG.2.2 fun t h => (ht t h).2))
-    fun M _ _ => ?_
-  intro k
-  let ρ : ℕ → M := cons k (fun _ => 0)
-  change sat (Ops.zero M) ρ ((graphOf prog.graph).many
-    (List.ofFn ![Term.var 0] ++ [Term.num (wordsCode (opponentRange m a T))]))
-  apply (sat_programGraph _ _ _ _ _).2
-  have he : (fun i : Fin 1 => tval (Ops.zero M) ρ (![Term.var 0] i)) = ![k] := by
-    funext i
-    rw [Fin.fin_one_eq_zero i]; rfl
-  rw [he, tval_num]
-  exact (opponentRangeP_model h k).symm
-
 end CDEBot.Arith

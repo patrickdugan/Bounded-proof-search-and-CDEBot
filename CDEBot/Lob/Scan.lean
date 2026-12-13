@@ -84,6 +84,7 @@ theorem searchWords_pairwise {k : ℕ} (hk : 0 < k) :
     (fun j j' hjj' w hw w' hw' => length_le_of_rankword hk hjj' hw hw') List.pairwise_lt_range
 
 /-- **The scan returns a shortest accepted word.** -/
+@[headline]
 theorem search_length_le {I : Installation} {x : Frame} {k : ℕ} {H : Formula} {w₁ w : Bytes}
     (hk : 0 < k) (h : search I x k H = some w₁) (hw : w ∈ searchWords k)
     (hd : I.decode x w = some H) : w₁.length ≤ w.length := by
@@ -143,12 +144,6 @@ theorem budgetFields_name_le (bs : List Block) (h : ∀ b ∈ bs, b.Ok) (k : ℕ
     budgetFields bs * ell k ≤ (name (bs.flatMap (Block.inst k))).encode.length := by
   rw [name_flatMap _ h]
   exact le_trans (Nat.le_add_left ..) (template_encode_ge k bs (Term.num 1) [])
-
-theorem budgetFields_append (xs ys : List Block) :
-    budgetFields (xs ++ ys) = budgetFields xs + budgetFields ys := by
-  induction xs with
-  | nil => simp [budgetFields]
-  | cons a xs ih => cases a <;> simp [budgetFields, ih, Nat.add_assoc]
 
 /-- **`ℓ(k) < |⌜Q(s_k)⌝|`**: the name of the ladder print holds `dec(k̄)`. -/
 theorem ell_lt_name_ladder (k : ℕ) (m : List Bytes) :

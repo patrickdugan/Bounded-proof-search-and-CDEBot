@@ -7,7 +7,7 @@ import CDEBot.Arith.Uniform
 # Uniform closed scan correctness in PA
 
 The free slots of the search formulas are the end code (slot zero) and the budget
-(slot one). Quantifying both gives the object-language form of Appendix A.2.
+(slot one). Quantifying both gives the object-language form of Lemma A.2.
 -/
 
 namespace CDEBot.Arith.BoundedSearch

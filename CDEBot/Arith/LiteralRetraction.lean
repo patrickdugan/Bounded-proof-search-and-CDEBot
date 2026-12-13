@@ -48,9 +48,6 @@ private theorem sat_unaryGraph {M : Type*} [ORingStructure M] [M↓[ℒₒᵣ] �
 noncomputable def sourceCode (a : Term) : Formula :=
   .neg (unaryGraph InstProg.wordTestP a .zero)
 
-/-- The graph of the naming program. -/
-noncomputable def nameCode (a b : Term) : Formula := unaryGraph NameProg.nameP a b
-
 private noncomputable def retractionOf (printer reader : Fn 1) : Formula :=
   .all (.all (.imp (.and (sourceCode (.var 0)) (unaryGraph printer (.var 0) (.var 1)))
     (unaryGraph reader (.var 1) (.var 0))))
@@ -95,19 +92,8 @@ private theorem retractionOf_pa (printer reader : Fn 1)
 /-- For every source and its emitted name, ground evaluation recovers the source. -/
 noncomputable def literalRetractionFormula : Formula := retractionOf NameProg.nameP ValueProg.tevalP
 
-/-- Proposition 8(a), over all source codes in PA. -/
+/-- Literal retraction over all source codes in PA (Appendix A, naming and syntax). -/
 @[headline] theorem literalRetraction_pa : paThm literalRetractionFormula :=
   retractionOf_pa NameProg.nameP ValueProg.tevalP fun _ _ _ _ hs => NameProg.tevalM_nameM hs
-
-/-- PA proves the numerical computation of the name of each literal byte string. -/
-theorem name_paThm (s : Bytes) :
-    paThm (nameCode (Term.num (wordnum s)) (Term.num (wordnum (name s).encode))) := by
-  have h := unaryGraph_props NameProg.nameP
-    (Term.ordinary_num (wordnum s)) (Term.ordinary_num (wordnum (name s).encode))
-  have hscope : (nameCode (Term.num (wordnum s)) (Term.num (wordnum (name s).encode))).scope = 0 :=
-    Nat.eq_zero_of_le_zero (by simpa only [Term.scope_num, max_self, nameCode] using h.2)
-  refine paThm_of_sat h.1 hscope fun M _ _ => ?_
-  rw [nameCode, sat_unaryGraph, tval_num, tval_num,
-    ← InstProg.eval_cast₁ (V := M) NameProg.nameP (wordnum s), NameProg.nameP_nat]
 
 end CDEBot.Arith

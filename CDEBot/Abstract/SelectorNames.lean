@@ -25,16 +25,6 @@ open Canonical
 /-- The selector name with a single budget hole. -/
 def nameTemplate : Term := tmpl (Term.num 1) [] [.hole b!"SELECT(" b!")"]
 
-theorem source_name (k : ℕ) :
-    name (source k) = nameTemplate.plug [.inl (Term.num k)] := by
-  have h : ∀ b ∈ ([.hole b!"SELECT(" b!")"] : List Block), b.Ok := by
-    intro b hb
-    simp only [List.mem_singleton] at hb
-    subst b
-    exact ⟨⟨b!"SELECT", 40, rfl, by decide⟩, ⟨41, [], rfl, by decide⟩⟩
-  simpa only [source, nameTemplate, List.flatMap_cons, List.flatMap_nil, List.append_nil,
-    Block.inst] using name_flatMap _ h k
-
 /-- The selector source is opaque to the ordinary tree readers. -/
 theorem ret_source (m : List Bytes) (k : ℕ) : ret m (source k) = m := by
   have hPrintable : Printable (source k) :=
@@ -101,7 +91,7 @@ theorem treeview_source (m : List Bytes) (program : List RMInstr) (k : ℕ) :
     · rfl
   simp [treeview, hCanon, Literal.parseRaw, hRaw]
 
-theorem ret_source (m : List Bytes) (program : List RMInstr) (k : ℕ) :
+@[headline] theorem ret_source (m : List Bytes) (program : List RMInstr) (k : ℕ) :
     ret m (source program k) = m :=
   ret_of_treeview_none (treeview_source m program k)
 
