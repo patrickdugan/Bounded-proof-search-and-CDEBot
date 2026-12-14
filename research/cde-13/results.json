@@ -1,0 +1,1773 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "refl",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 5647,
+      "lines": 45,
+      "nodes": 1,
+      "decls": 13,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "add-zero-right",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 13229,
+      "lines": 89,
+      "nodes": 1,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "add-succ-right",
+      "status": "PASS",
+      "arity": 2,
+      "bytes": 32335,
+      "lines": 177,
+      "nodes": 1,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mul-zero-right",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 13007,
+      "lines": 89,
+      "nodes": 1,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mul-succ-right",
+      "status": "PASS",
+      "arity": 2,
+      "bytes": 37427,
+      "lines": 198,
+      "nodes": 1,
+      "decls": 86,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "add-zero-left",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 21597,
+      "lines": 138,
+      "nodes": 1,
+      "decls": 57,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mul-zero-left",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 22885,
+      "lines": 150,
+      "nodes": 1,
+      "decls": 59,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "add-succ-left",
+      "status": "PASS",
+      "arity": 2,
+      "bytes": 49549,
+      "lines": 274,
+      "nodes": 1,
+      "decls": 114,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "add-assoc",
+      "status": "PASS",
+      "arity": 3,
+      "bytes": 68141,
+      "lines": 342,
+      "nodes": 1,
+      "decls": 170,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "add-comm",
+      "status": "PASS",
+      "arity": 2,
+      "bytes": 62855,
+      "lines": 355,
+      "nodes": 1,
+      "decls": 145,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mul-one-right",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 28423,
+      "lines": 172,
+      "nodes": 1,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "lt-succ",
+      "status": "PASS",
+      "arity": 1,
+      "bytes": 12113,
+      "lines": 81,
+      "nodes": 1,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "lt-add-succ",
+      "status": "PASS",
+      "arity": 2,
+      "bytes": 19709,
+      "lines": 118,
+      "nodes": 1,
+      "decls": 43,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "lt-comm-succ",
+      "status": "PASS",
+      "arity": 2,
+      "bytes": 72615,
+      "lines": 399,
+      "nodes": 1,
+      "decls": 165,
+      "tags": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "name": "refl",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 5700,
+      "lines": 45,
+      "nodes": 2,
+      "decls": 13,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 53
+    },
+    {
+      "name": "refl",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 5952,
+      "lines": 45,
+      "nodes": 2,
+      "decls": 13,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 305
+    },
+    {
+      "name": "refl",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 6816,
+      "lines": 45,
+      "nodes": 2,
+      "decls": 13,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 1169
+    },
+    {
+      "name": "refl",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 10272,
+      "lines": 45,
+      "nodes": 2,
+      "decls": 13,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 4625
+    },
+    {
+      "name": "refl",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 14880,
+      "lines": 45,
+      "nodes": 2,
+      "decls": 13,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 9233
+    },
+    {
+      "name": "add-zero-right",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 13286,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 57
+    },
+    {
+      "name": "add-zero-right",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 13538,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 309
+    },
+    {
+      "name": "add-zero-right",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 14402,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 1173
+    },
+    {
+      "name": "add-zero-right",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 17858,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 4629
+    },
+    {
+      "name": "add-zero-right",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 22466,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 9237
+    },
+    {
+      "name": "add-succ-right",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 32563,
+      "lines": 177,
+      "nodes": 3,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 228
+    },
+    {
+      "name": "add-succ-right",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 33185,
+      "lines": 177,
+      "nodes": 3,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 850
+    },
+    {
+      "name": "add-succ-right",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 35489,
+      "lines": 177,
+      "nodes": 3,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 3154
+    },
+    {
+      "name": "add-succ-right",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 44705,
+      "lines": 177,
+      "nodes": 3,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 12370
+    },
+    {
+      "name": "add-succ-right",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 56993,
+      "lines": 177,
+      "nodes": 3,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 24658
+    },
+    {
+      "name": "mul-zero-right",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 13050,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 43
+    },
+    {
+      "name": "mul-zero-right",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 13218,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 211
+    },
+    {
+      "name": "mul-zero-right",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 13794,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 787
+    },
+    {
+      "name": "mul-zero-right",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 16098,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 3091
+    },
+    {
+      "name": "mul-zero-right",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 19170,
+      "lines": 89,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 6163
+    },
+    {
+      "name": "mul-succ-right",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 37677,
+      "lines": 198,
+      "nodes": 3,
+      "decls": 86,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 250
+    },
+    {
+      "name": "mul-succ-right",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 38383,
+      "lines": 198,
+      "nodes": 3,
+      "decls": 86,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 956
+    },
+    {
+      "name": "mul-succ-right",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 40975,
+      "lines": 198,
+      "nodes": 3,
+      "decls": 86,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 3548
+    },
+    {
+      "name": "mul-succ-right",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 51343,
+      "lines": 198,
+      "nodes": 3,
+      "decls": 86,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 13916
+    },
+    {
+      "name": "mul-succ-right",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 65167,
+      "lines": 198,
+      "nodes": 3,
+      "decls": 86,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 27740
+    },
+    {
+      "name": "add-zero-left",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 21654,
+      "lines": 138,
+      "nodes": 2,
+      "decls": 57,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 57
+    },
+    {
+      "name": "add-zero-left",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 21906,
+      "lines": 138,
+      "nodes": 2,
+      "decls": 57,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 309
+    },
+    {
+      "name": "add-zero-left",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 22770,
+      "lines": 138,
+      "nodes": 2,
+      "decls": 57,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 1173
+    },
+    {
+      "name": "add-zero-left",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 26226,
+      "lines": 138,
+      "nodes": 2,
+      "decls": 57,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 4629
+    },
+    {
+      "name": "add-zero-left",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 30834,
+      "lines": 138,
+      "nodes": 2,
+      "decls": 57,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 9237
+    },
+    {
+      "name": "mul-zero-left",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 22928,
+      "lines": 150,
+      "nodes": 2,
+      "decls": 59,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 43
+    },
+    {
+      "name": "mul-zero-left",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 23096,
+      "lines": 150,
+      "nodes": 2,
+      "decls": 59,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 211
+    },
+    {
+      "name": "mul-zero-left",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 23672,
+      "lines": 150,
+      "nodes": 2,
+      "decls": 59,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 787
+    },
+    {
+      "name": "mul-zero-left",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 25976,
+      "lines": 150,
+      "nodes": 2,
+      "decls": 59,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 3091
+    },
+    {
+      "name": "mul-zero-left",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 29048,
+      "lines": 150,
+      "nodes": 2,
+      "decls": 59,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 6163
+    },
+    {
+      "name": "add-succ-left",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 49777,
+      "lines": 274,
+      "nodes": 3,
+      "decls": 114,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 228
+    },
+    {
+      "name": "add-succ-left",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 50399,
+      "lines": 274,
+      "nodes": 3,
+      "decls": 114,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 850
+    },
+    {
+      "name": "add-succ-left",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 52703,
+      "lines": 274,
+      "nodes": 3,
+      "decls": 114,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 3154
+    },
+    {
+      "name": "add-succ-left",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 61919,
+      "lines": 274,
+      "nodes": 3,
+      "decls": 114,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 12370
+    },
+    {
+      "name": "add-succ-left",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 74207,
+      "lines": 274,
+      "nodes": 3,
+      "decls": 114,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 24658
+    },
+    {
+      "name": "add-assoc",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 68620,
+      "lines": 342,
+      "nodes": 4,
+      "decls": 170,
+      "tags": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "increment": 479
+    },
+    {
+      "name": "add-assoc",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 69746,
+      "lines": 342,
+      "nodes": 4,
+      "decls": 170,
+      "tags": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "increment": 1605
+    },
+    {
+      "name": "add-assoc",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 74066,
+      "lines": 342,
+      "nodes": 4,
+      "decls": 170,
+      "tags": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "increment": 5925
+    },
+    {
+      "name": "add-assoc",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 91346,
+      "lines": 342,
+      "nodes": 4,
+      "decls": 170,
+      "tags": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "increment": 23205
+    },
+    {
+      "name": "add-assoc",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 114386,
+      "lines": 342,
+      "nodes": 4,
+      "decls": 170,
+      "tags": [
+        1,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "increment": 46245
+    },
+    {
+      "name": "add-comm",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 63075,
+      "lines": 355,
+      "nodes": 3,
+      "decls": 145,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 220
+    },
+    {
+      "name": "add-comm",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 63697,
+      "lines": 355,
+      "nodes": 3,
+      "decls": 145,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 842
+    },
+    {
+      "name": "add-comm",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 66001,
+      "lines": 355,
+      "nodes": 3,
+      "decls": 145,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 3146
+    },
+    {
+      "name": "add-comm",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 75217,
+      "lines": 355,
+      "nodes": 3,
+      "decls": 145,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 12362
+    },
+    {
+      "name": "add-comm",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 87505,
+      "lines": 355,
+      "nodes": 3,
+      "decls": 145,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 24650
+    },
+    {
+      "name": "mul-one-right",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 28482,
+      "lines": 172,
+      "nodes": 2,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 59
+    },
+    {
+      "name": "mul-one-right",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 28734,
+      "lines": 172,
+      "nodes": 2,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 311
+    },
+    {
+      "name": "mul-one-right",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 29598,
+      "lines": 172,
+      "nodes": 2,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 1175
+    },
+    {
+      "name": "mul-one-right",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 33054,
+      "lines": 172,
+      "nodes": 2,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 4631
+    },
+    {
+      "name": "mul-one-right",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 37662,
+      "lines": 172,
+      "nodes": 2,
+      "decls": 73,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 9239
+    },
+    {
+      "name": "lt-succ",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 12168,
+      "lines": 81,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 55
+    },
+    {
+      "name": "lt-succ",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 12420,
+      "lines": 81,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 307
+    },
+    {
+      "name": "lt-succ",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 13284,
+      "lines": 81,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 1171
+    },
+    {
+      "name": "lt-succ",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 16740,
+      "lines": 81,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 4627
+    },
+    {
+      "name": "lt-succ",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 21348,
+      "lines": 81,
+      "nodes": 2,
+      "decls": 32,
+      "tags": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "increment": 9235
+    },
+    {
+      "name": "lt-add-succ",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 19873,
+      "lines": 118,
+      "nodes": 3,
+      "decls": 43,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 164
+    },
+    {
+      "name": "lt-add-succ",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 20347,
+      "lines": 118,
+      "nodes": 3,
+      "decls": 43,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 638
+    },
+    {
+      "name": "lt-add-succ",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 22075,
+      "lines": 118,
+      "nodes": 3,
+      "decls": 43,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 2366
+    },
+    {
+      "name": "lt-add-succ",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 28987,
+      "lines": 118,
+      "nodes": 3,
+      "decls": 43,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 9278
+    },
+    {
+      "name": "lt-add-succ",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 38203,
+      "lines": 118,
+      "nodes": 3,
+      "decls": 43,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 18494
+    },
+    {
+      "name": "lt-comm-succ",
+      "bits": 1,
+      "status": "PASS",
+      "bytes": 72839,
+      "lines": 399,
+      "nodes": 3,
+      "decls": 165,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 224
+    },
+    {
+      "name": "lt-comm-succ",
+      "bits": 8,
+      "status": "PASS",
+      "bytes": 73461,
+      "lines": 399,
+      "nodes": 3,
+      "decls": 165,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 846
+    },
+    {
+      "name": "lt-comm-succ",
+      "bits": 32,
+      "status": "PASS",
+      "bytes": 75765,
+      "lines": 399,
+      "nodes": 3,
+      "decls": 165,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 3150
+    },
+    {
+      "name": "lt-comm-succ",
+      "bits": 128,
+      "status": "PASS",
+      "bytes": 84981,
+      "lines": 399,
+      "nodes": 3,
+      "decls": 165,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 12366
+    },
+    {
+      "name": "lt-comm-succ",
+      "bits": 256,
+      "status": "PASS",
+      "bytes": 97269,
+      "lines": 399,
+      "nodes": 3,
+      "decls": 165,
+      "tags": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "increment": 24654
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "add-zero-right",
+      "reuse": {
+        "bytes": 13256,
+        "lines": 89,
+        "nodes": 2,
+        "decls": 32,
+        "tags": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "bytes": 32389,
+        "lines": 249,
+        "nodes": 1,
+        "decls": 70,
+        "tags": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "add-succ-right",
+      "reuse": {
+        "bytes": 32433,
+        "lines": 177,
+        "nodes": 3,
+        "decls": 73,
+        "tags": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "bytes": 91345,
+        "lines": 604,
+        "nodes": 1,
+        "decls": 184,
+        "tags": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "mul-zero-right",
+      "reuse": {
+        "bytes": 13030,
+        "lines": 89,
+        "nodes": 2,
+        "decls": 32,
+        "tags": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "bytes": 25643,
+        "lines": 193,
+        "nodes": 1,
+        "decls": 50,
+        "tags": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "lt-succ",
+      "reuse": {
+        "bytes": 12138,
+        "lines": 81,
+        "nodes": 2,
+        "decls": 32,
+        "tags": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "bytes": 31611,
+        "lines": 236,
+        "nodes": 1,
+        "decls": 70,
+        "tags": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "lt-add-succ",
+      "reuse": {
+        "bytes": 19783,
+        "lines": 118,
+        "nodes": 3,
+        "decls": 43,
+        "tags": [
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "bytes": 60413,
+        "lines": 402,
+        "nodes": 1,
+        "decls": 132,
+        "tags": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "negatives": {
+    "budget": 95,
+    "target": 95,
+    "trailing": 95,
+    "wrongSpecialization": 1
+  },
+  "manifest": [
+    {
+      "label": "refl",
+      "formula": "6000.00.",
+      "bytes": 5647,
+      "sha256": "3fb352df565cf6c3d6806e0c65e187a0e9037eb92d779547e40d3e06fa501de3"
+    },
+    {
+      "label": "add-zero-right",
+      "formula": "60300.100.",
+      "bytes": 13229,
+      "sha256": "3ae851379c64713249c990a8ee9987597a60cad898908b102b2fb92af530623c"
+    },
+    {
+      "label": "add-succ-right",
+      "formula": "660300.201.2300.01.",
+      "bytes": 32335,
+      "sha256": "69e7ef249ad68b769fc3ebb37cb98d1922890330163c2d7fa061f67b518e1078"
+    },
+    {
+      "label": "mul-zero-right",
+      "formula": "60400.11",
+      "bytes": 13007,
+      "sha256": "cf736cdb6d7be7bf4dc1b67cc73aadaee5eaef30f99f815945a55fd0fffd090a"
+    },
+    {
+      "label": "mul-succ-right",
+      "formula": "660400.201.3400.01.00.",
+      "bytes": 37427,
+      "sha256": "e8b0909fcc30716d983c04ce6a849fa258a01288a878fdc28d0d78aa49a2e28c"
+    },
+    {
+      "label": "add-zero-left",
+      "formula": "603100.00.",
+      "bytes": 21597,
+      "sha256": "adc3b4ce18c69a3e3803f74da46c830597afd77ab92717737850ed71a66a340c"
+    },
+    {
+      "label": "mul-zero-left",
+      "formula": "604100.1",
+      "bytes": 22885,
+      "sha256": "02938c7409429a3597e9f85dcd3a284f1cf4190b5d6872707b170534f2d1713c"
+    },
+    {
+      "label": "add-succ-left",
+      "formula": "6603200.01.2300.01.",
+      "bytes": 49549,
+      "sha256": "87b69e0ab1a6de3ed6ff4956c970c532a0048bf713ab5213ee75dbee34e35301"
+    },
+    {
+      "label": "add-assoc",
+      "formula": "66603300.01.010.300.301.010.",
+      "bytes": 68141,
+      "sha256": "dec923b32f582674a7da491b9d9ae71a09ac2a3714c25d9c8c85e1f672a52d0c"
+    },
+    {
+      "label": "add-comm",
+      "formula": "660300.01.301.00.",
+      "bytes": 62855,
+      "sha256": "6d7a4b81b417311c941493065dcdb797c2e4b7655d66dcb46ce9c690b97ef5fe"
+    },
+    {
+      "label": "mul-one-right",
+      "formula": "60400.2100.",
+      "bytes": 28423,
+      "sha256": "227a1aea770a63a2713c3189ad69b269bc129763e4b0edb40bce967f325aa3eb"
+    },
+    {
+      "label": "lt-succ",
+      "formula": "6100.200.",
+      "bytes": 12113,
+      "sha256": "a5da06950b161d9055f193ab03a338bcad6f5b01ee7563c0d12d34017ae042c9"
+    },
+    {
+      "label": "lt-add-succ",
+      "formula": "66100.300.201.",
+      "bytes": 19709,
+      "sha256": "b51de89f0c9e80d813f66f3421a021c774c4480d2eacc0602276dc7ced28031b"
+    },
+    {
+      "label": "lt-comm-succ",
+      "formula": "661300.01.2301.00.",
+      "bytes": 72615,
+      "sha256": "4f89eef7e951a43807ea5c20b1245e03235a7cc0a8fa5da546b3dedcfe4c0671"
+    },
+    {
+      "label": "nested-expression",
+      "formula": "03334221342211212143422134221121134221342213422112112113342213422112121434221342211211342213422134221121121",
+      "bytes": 13550,
+      "sha256": "3768a47b011a85114bf47d66848ed58bb8fbbc15974fafbdd58af98fca3d546f"
+    }
+  ],
+  "limits": {
+    "maxWord": 1500000,
+    "maxBatch": 3000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  },
+  "operandBits": [
+    1,
+    8,
+    32,
+    128,
+    256
+  ]
+}
