@@ -159,13 +159,21 @@ function run(data){
  // Repeated subtrees are selected bottom-up; exact upstream prefix/hex fields.
  function serialize(P,limit){
   need(P.lines.every(x=>x.k!=="H"),"undischarged hypothesis");
-  const freq=new Map();let visits=0;
+  const freq=new Map(),seen=new Set(),topo=[],weights=new Map();let visits=0;
+  function bump(t,n){weights.set(t,Math.min(1000000,(weights.get(t)||0)+n))}
   function visit(t){
-   if(++visits>1000000)throw new Cap("expanded AST traversal cap");
-   if(scope(t)===0){const key=(isTerm(t)?"T":"F")+enc(t),old=freq.get(key);if(old)old.count++;else freq.set(key,{key,t,count:1})}
+   if(seen.has(t))return;seen.add(t);
+   if(++visits>1000000)throw new Cap("unique AST traversal cap");
    if(t[0]!=="v")t.slice(1).forEach(visit);
+   topo.push(t);
   }
-  for(const a of P.lines){visit(a.f);if(a.k==="A")a.args.forEach((t,i)=>{if(SIG[a.j][i]!=="V")visit(t)})}
+  function root(t){visit(t);bump(t,1)}
+  for(const a of P.lines){root(a.f);if(a.k==="A")a.args.forEach((t,i)=>{if(SIG[a.j][i]!=="V")root(t)})}
+  for(let i=topo.length-1;i>=0;i--){
+   const t=topo[i],n=weights.get(t)||0;
+   if(scope(t)===0){const key=(isTerm(t)?"T":"F")+enc(t),old=freq.get(key);if(old)old.count=Math.min(1000000,old.count+n);else freq.set(key,{key,t,count:n})}
+   if(t[0]!=="v")t.slice(1).forEach(u=>bump(u,n));
+  }
   const eligible=[...freq.values()].filter(a=>a.count>=3&&a.key.length>=13).sort((a,b)=>a.key.length-b.key.length||(a.key<b.key?-1:1));
   const ids=new Map();let out="";
   function encode(t,skip=false){
@@ -402,11 +410,11 @@ function run(data){
  const sampleCases=[...data.fixtures,...data.samples];
  for(const d of sampleCases){
   const fs=facts(d,"literal");stats.literalCases++;stats.leaves+=fs.length;
-  const leafStats=fs.map(x=>({name:x.name,a:x.a,b:x.b,...check(x.p,false,d.id+":"+x.name)}));
+  const leafStats=fs.map(x=>({name:x.name,a:x.a,b:x.b,...check(x.p,true,d.id+":"+x.name+":literal")}));
   let batch;
   if(d.origin)batch={status:"NOT_RUN",reason:"full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"};
   else try{
-   const c=bundle(fs.map(x=>x.p));batch={status:"PASS",...check(c,d.id==="fractional",d.id+":literal-bundle")};stats.bundles++;
+   const c=bundle(fs.map(x=>x.p));batch={status:"PASS",...check(c,true,d.id+":literal-bundle")};stats.bundles++;
   }catch(e){if(!(e instanceof Cap)&&!(e instanceof RangeError))throw e;batch={status:"UNKNOWN",reason:e.message};stats.bundleUnknown++;stats.bundleErrors[e.message]=(stats.bundleErrors[e.message]||0)+1}
   rows.push({id:d.id,mode:"literal",leaves:leafStats,batch});
  }
@@ -419,7 +427,7 @@ function run(data){
     const p=ground(L(c.lhs,c.strict?c.rhs:S(c.rhs))),v=check(p,false,d.id+":"+c.name);
     fs.push({name:c.name,status:"PASS",...v});
     if(d.id==="signed-objective"&&c.name==="positive-denominator")smoke.push({label:"ground-small",formula:enc(p.f),word:p.w});
-    if(d.id==="signed-objective"&&c.name==="column-1")words.push({label:"ground-signed-column",formula:enc(p.f),word:p.w,bytes:p.w.length,stats:v});
+    words.push({label:d.id+":"+c.name+":ground",formula:enc(p.f),word:p.w,bytes:p.w.length,stats:v});
    }catch(e){if(!(e instanceof Cap)&&!(e instanceof RangeError))throw e;unknown++;stats.groundErrors[e.message]=(stats.groundErrors[e.message]||0)+1;fs.push({name:c.name,status:"UNKNOWN",reason:e.message})}
   }
   if(unknown)stats.groundUnknown++;else stats.groundCases++;
@@ -434,14 +442,70 @@ function run(data){
  const tiny=cmp(0n,1n),joined=join(tiny,cmp(1n,2n));
  smoke.push({label:"comparison",formula:enc(tiny.f),word:tiny.w},{label:"tag0-1-composition",formula:enc(joined.f),word:joined.w});
  check(joined,true,"small-conjunction");
+ const internal=[];
+ function reject(name,w,f){assert(!verify(w,f,MAXBATCH).ok,"internal mutant admitted "+name);internal.push(name)}
+ // Parse the real base envelope, then modify a record in its payload.
+ const rw=new Reader(p.w);assert(rw.char()==="0","projection base");const fend=rw.hex(),pl=rw.hex();
+ const pr=new Reader(pl);let first=-1,lastGen=-1;
+ while(!pr.eof()){
+  const offset=pr.p,k=pr.char();
+  if(k==="D"){pr.char();pr.hex();pr.hex();continue}
+  const i=pr.int(),j=pr.int();
+  if(k==="A"){if(first<0)first=offset;for(let x=0;x<j;x++)pr.hex()}
+  else if(k==="G")lastGen=offset;
+  pr.hex();
+ }
+ const rewrap=z=>"0"+hex(fend)+hex(z);
+ assert(first>=0&&lastGen>=0,"expected axiom/generalization");
+ reject("unsupported-assumption-record",rewrap(pl.slice(0,first)+"H"+pl.slice(first+1)),p.f);
+ reject("missing-generalization",rewrap(pl.slice(0,lastGen)),p.f);
+ const gp=new Reader(pl.slice(lastGen));gp.char();gp.int();const vstart=gp.p;gp.int();
+ reject("wrong-generalized-index",rewrap(pl.slice(0,lastGen+vstart)+bin(7)+pl.slice(lastGen+gp.p)),p.f);
+ const ar=new Reader(pl.slice(first));ar.char();const istart=ar.p;ar.int();
+ reject("wrong-axiom-scheme",rewrap(pl.slice(0,first+istart)+bin(13)+pl.slice(first+ar.p)),p.f);
+ const wrong=L(num(1n),num(1n));reject("false-literal-order","3"+hex(enc(wrong))+hex(enc(num(1n)))+hex(enc(num(1n))),wrong);
+ reject("wrong-specialization-term","2"+hex(enc(sp.f))+hex(enc(num(2n)))+p.w,sp.f);
+ stats.negative+=internal.length;
  // Negative coverage, cap, denominator checks are refused before any certificate
  // is treated as a complete arithmetic-witness bundle.
  for(const d of data.fixtures)for(const bad of [{...d,cap:-1},{...d,c:d.c.map(x=>x+100)},{...d,D:"0"}]){
   let rejected=false;try{facts(bad,"literal")}catch(e){if(e instanceof Refuse)rejected=true;else throw e}
   assert(rejected,"invalid sparse fixture compiled");stats.negative++;
  }
- return {status:"PASS_RESTRICTED",limits:{maxUnary:MAXVAL.toString(),baseBytes:MAXWORD,batchBytes:MAXBATCH,hilbertLines:80000,astVisits:1000000},
-  stats,rows,projection,specialization,words,smoke};
+  const K256=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+ const asciiBytes=s=>Uint8Array.from(s,c=>{const k=c.charCodeAt(0);if(k>127)throw new Refuse("non-ASCII word");return k});
+ const hexDigest=a=>Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");
+ const concat=(a,b)=>{const c=new Uint8Array(a.length+b.length);c.set(a);c.set(b,a.length);return c};
+ function sha256(bytes){
+  const size=Math.ceil((bytes.length+9)/64)*64,a=new Uint8Array(size);a.set(bytes);a[bytes.length]=128;
+  const d=new DataView(a.buffer);d.setBigUint64(size-8,BigInt(bytes.length)*8n);
+  const H=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]),W=new Uint32Array(64);
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let i=0;i<size;i+=64){
+   for(let j=0;j<16;j++)W[j]=d.getUint32(i+4*j);
+   for(let j=16;j<64;j++){let x=W[j-15],y=W[j-2];W[j]=(W[j-16]+(rr(x,7)^rr(x,18)^(x>>>3))+W[j-7]+(rr(y,17)^rr(y,19)^(y>>>10)))>>>0}
+   let [aa,b,c,dd,e,f,g,h]=H;
+   for(let j=0;j<64;j++){
+    const t1=(h+(rr(e,6)^rr(e,11)^rr(e,25))+((e&f)^(~e&g))+K256[j]+W[j])>>>0;
+    const t2=((rr(aa,2)^rr(aa,13)^rr(aa,22))+((aa&b)^(aa&c)^(b&c)))>>>0;
+    h=g;g=f;f=e;e=(dd+t1)>>>0;dd=c;c=b;b=aa;aa=(t1+t2)>>>0;
+   }
+   [aa,b,c,dd,e,f,g,h].forEach((v,j)=>H[j]=(H[j]+v)>>>0);
+  }
+  const out=new Uint8Array(32),v=new DataView(out.buffer);H.forEach((x,i)=>v.setUint32(i*4,x));return out;
+ }
+
+ assert(hexDigest(sha256(asciiBytes("abc")))==="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","manifest hash self-test");
+ const manifest=words.map(x=>({label:x.label,formula:x.formula,bytes:x.bytes,sha256:hexDigest(sha256(asciiBytes(x.word)))}));
+ return {status:"PASS_RESTRICTED",limits:{maxUnary:MAXVAL.toString(),baseBytes:MAXWORD,batchBytes:MAXBATCH,hilbertLines:80000,uniqueAstVisits:1000000},
+  stats,rows,projection,specialization,internal,manifest,words,smoke};
 }
 // Node entry point is appended by the reproducibility runner.
 
