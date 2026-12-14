@@ -10,7 +10,7 @@ function run(options={}){
   O=(p,q)=>["o",p,q],U=p=>["u",p],X=p=>["x",p],N=p=>I(p,B),LC=(p,q)=>N(I(p,N(q)));
  const termTags={v:"0",z:"1",s:"2",a:"3",m:"4"},formTags={e:"0",l:"1",b:"2",i:"3",c:"4",o:"5",u:"6",x:"7"};
  const isTerm=t=>Object.hasOwn(termTags,t[0]);
- const eq=(a,b)=>a===b||enc(a)===enc(b);
+ const eq=(a,b)=>a===b||(isTerm(a)===isTerm(b)&&enc(a)===enc(b));
  const bin=n=>n.toString(2)+".";
  const hex=s=>Array.from(s,c=>c.charCodeAt(0).toString(16).padStart(2,"0")).join("")+".";
  const rawCache=new WeakMap(),scopeCache=new WeakMap();
@@ -199,7 +199,7 @@ function run(options={}){
   }
   return {payload:out,lines:P.lines.length,decls:ids.size};
  }
- const MAXVAL=32n,MAXWORD=2000000,MAXBATCH=4000000;
+ const MAXVAL=32n,MAXWORD=options.baseBytes??2000000,MAXBATCH=options.batchBytes??4000000;
  const unary=v=>{need(v>=0n&&v<=MAXVAL,"unary bound");let t=Z;while(v--)t=S(t);return t};
  function value(t){
   let v;
@@ -359,7 +359,7 @@ function run(options={}){
  function mp(p,q){need(p.f[0]==="i"&&eq(p.f[1],q.f),"MP compiler");const f=p.f[2],w="1"+hex(enc(f))+p.w+q.w;
   if(w.length>MAXBATCH)throw new Cap("bundle byte cap");return {f,w}}
  function specialize(p,t){need(p.f[0]==="u"&&scope(t)===0,"specialization compiler");const f=inst(p.f[1],t);
-  return {f,w:"2"+hex(enc(f))+hex(enc(t))+p.w}}
+  const w="2"+hex(enc(f))+hex(enc(t))+p.w;if(w.length>MAXBATCH)throw new Cap("specialization byte cap");return {f,w}}
  function join(p,q){const f=I(p.f,I(q.f,C(p.f,q.f))),rule=base(f,conjunctionRule(translated(p.f),translated(q.f)));
   return mp(mp(rule,p),q)}
  function bundle(xs){need(xs.length,"empty bundle");if(xs.length===1)return xs[0];const k=Math.floor(xs.length/2);return join(bundle(xs.slice(0,k)),bundle(xs.slice(k)))}
@@ -915,12 +915,14 @@ function run(options={}){
   }
   return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl,dist,cancel,capFour,twice};
  }
- const ruleNames=["eq-composite-sym","le-add","le-trans","le-add-right","lt-add","lt-trans","lt-add-right","le-scale","lt-scale-positive","le-cancel-right","lt-cancel-right","fractional"];
+ const ruleNames=["eq-sym","eq-add-cong","eq-composite-sym","le-add","le-trans","le-add-right","lt-add","lt-trans","lt-add-right","le-scale","lt-scale-positive","le-cancel-right","lt-cancel-right"];
  function construct(name){
-  const P=new Proof(),n=name==="le-add"||name==="lt-add"?4:name==="fractional"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
+  const P=new Proof(),n=name==="le-add"||name==="lt-add"?4:name==="fractional"||name==="eq-sym"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
   const le=(a,b)=>L(a,S(b));
   let pre,goal,body;
-  if(name==="eq-composite-sym"){pre=[E(A(x,z),y)];goal=E(y,A(x,z));body=(is)=>E0.G.lift(goal,K.sym(is[0]))}
+  if(name==="eq-sym"){pre=[E(x,y)];goal=E(y,x);body=is=>E0.G.lift(goal,K.sym(is[0]))}
+  else if(name==="eq-add-cong"){pre=[E(x,y)];goal=E(A(x,z),A(y,z));body=is=>E0.G.lift(goal,K.cong(is[0],j=>A(j,z)))}
+  else if(name==="eq-composite-sym"){pre=[E(A(x,z),y)];goal=E(y,A(x,z));body=(is)=>E0.G.lift(goal,K.sym(is[0]))}
   else if(name==="le-add"||name==="lt-add"){
    const weak=name==="le-add";pre=weak?[le(x,y),le(z,w)]:[L(x,y),L(z,w)];goal=weak?le(A(x,z),A(y,w)):L(A(x,z),A(y,w));
    const use=weak?E0.withLe:E0.withLt;
@@ -989,7 +991,7 @@ function run(options={}){
   need(eq(Q.f(Q.lines.length-1),translated(f)),"closed rule end");
   return {...base(f,Q),arity:n,discoveryLines:P.lines.length,liveLines:Q.lines.length};
  }
- const rules=[],words=[],tests=[],negative={budget:0,target:0,trailing:0};
+ const rules=[],words=[],tests=[],compositions=[],negative={budget:0,target:0,trailing:0,wrongMP:0},stored=new Map();
  function audit(label,c,keep){
   const r=verify(c.w,c.f,c.w.length);assert(r.ok,"serialized replay: "+label+" "+r.reason);
   for(const [k,w,f,b] of [["budget",c.w,c.f,c.w.length-1],["target",c.w,B,c.w.length],["trailing",c.w+".",c.f,c.w.length+1]]){
@@ -1001,15 +1003,46 @@ function run(options={}){
  for(const name of options.names||ruleNames){
   try{
    const c=construct(name),a=audit(name,c,true);
-   rules.push({name,status:"PASS",arity:c.arity,discoveryLines:c.discoveryLines,liveLines:c.liveLines,...a});
-   // Include true antecedents as well as false ones.
-   const vals=name==="eq-composite-sym"?[3n,8n,5n]:name==="fractional"?[1n,2n]:name.includes("add")&&c.arity===4?[2n,5n,4n,7n]:[2n,5n,8n];
-   for(const bits of options.bits||[8,128]){
-    const factor=1n<<BigInt(bits-4),args=vals.map(v=>num(name==="fractional"?v:v*factor));
-    const k=instantiate(c,args);assert(trueClosed(k.f),"false specialized theorem");
-    tests.push({name,bits,status:"PASS",...audit(name+":"+bits,k,false)});
+   rules.push({name,status:"PASS",arity:c.arity,discoveryLines:c.discoveryLines,liveLines:c.liveLines,...a});stored.set(name,c);
+   // Exercise nonvacuous true hypotheses. First operand has the named bit
+   // width for the large tests; other operands can be slightly wider.
+   const vals=name==="eq-sym"?[2n,2n]:name==="eq-add-cong"?[2n,2n,8n]:
+    name==="eq-composite-sym"?[2n,7n,5n]:c.arity===4?[2n,5n,4n,7n]:[2n,5n,8n];
+   if(name!=="fractional")for(const bits of options.bits||[8,128]){
+    const factor=1n<<BigInt(bits-2),args=vals.map(v=>num(v*factor)),k=instantiate(c,args);
+    assert(trueClosed(k.f),"false specialized theorem");
+    let g=k.f,antecedents=0;while(g[0]==="i"){assert(trueClosed(g[1]),"expected true premise");antecedents++;g=g[2]}
+    assert(trueClosed(g),"false consequent");
+    tests.push({name,bits,antecedents,status:"PASS",...audit(name+":"+bits,k,false)});
+   }
+   if(name==="fractional"&&options.fixtureInstances){
+    for(const [label,vals,allTrue] of [["feasible",[1n,2n],true],["infeasible",[3n,3n],false]]){
+     const k=instantiate(c,vals.map(unary)),p=trueClosed(k.f[1])&&trueClosed(k.f[2][1]);
+     assert(p===allTrue&&trueClosed(k.f),"fractional semantic control");
+     tests.push({name,label,antecedentsTrue:p,status:"PASS",...audit(name+":"+label,k,false)});
+    }
    }
   }catch(e){if(!(e instanceof Refuse)&&!(e instanceof RangeError))throw e;rules.push({name,status:"UNKNOWN",reason:e.message})}
+ }
+
+ function applyChecked(label,premiseProofs,c){
+  let k=c;for(const p of premiseProofs)k=mp(k,p);
+  assert(trueClosed(k.f),"false applied goal");
+  const wrong=cmp(0n,1n);
+  const w="1"+hex(enc(k.f))+c.w+wrong.w;
+  assert(!verify(w,k.f,MAXBATCH).ok,"wrong MP accepted");negative.wrongMP++;
+  compositions.push({label,ruleInstanceBytes:c.w.length,premiseBytes:premiseProofs.reduce((a,p)=>a+p.w.length,0),...audit(label,k,true)});
+ }
+ if(options.compose==="orders"){
+  const premise=universalRule("lt-succ"),a=num((1n<<127n)+3n),b=num((1n<<127n)+5n),
+   p=instantiate(premise,[a]);
+  if(stored.has("lt-add-right"))applyChecked("mp-lt-add-right-128",[p],instantiate(stored.get("lt-add-right"),[a,S(a),b]));
+  if(stored.has("le-add-right"))applyChecked("mp-le-add-right-128",[p],instantiate(stored.get("le-add-right"),[a,a,b]));
+ }
+ if(options.compose==="fractional"){
+  const rule=stored.get("fractional");need(rule,"fractional rule not qualified");
+  const c=instantiate(rule,[unary(1n),unary(2n)]),p=ground(c.f[1]),q=ground(c.f[2][1]);
+  applyChecked("mp-fractional-1-2",[p,q],c);
  }
   const K256=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
   0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -1045,7 +1078,7 @@ function run(options={}){
 
 
  const manifest=words.map(x=>({label:x.label,formula:x.formula,bytes:x.bytes,sha256:hexDigest(sha256(asciiBytes(x.word)))}));
- return {status:rules.every(x=>x.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",rules,tests,negative,manifest,words,
+ return {status:rules.every(x=>x.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",rules,tests,compositions,negative,manifest,words,
  limits:{baseBytes:MAXWORD,batchBytes:MAXBATCH,lines:80000,astVisits:1000000}};
 }
 export {run};
