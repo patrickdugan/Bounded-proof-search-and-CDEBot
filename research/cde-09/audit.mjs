@@ -366,6 +366,9 @@ function run(){
   {name:"descriptor-8k",kind:"full",memory:8192,witness:2048},
   {name:"active-4k",kind:"active",memory:4096,witness:2048},
   {name:"active-8k",kind:"active",memory:8192,witness:2048},
+  {name:"adaptive-full-4k",kind:"full",memory:4096,witness:2048,adaptive:true},
+  {name:"adaptive-active-3k",kind:"active",memory:3072,witness:2048,adaptive:true},
+  {name:"adaptive-active-4k",kind:"active",memory:4096,witness:2048,adaptive:true},
   {name:"dictionary-unlimited",kind:"dictionary",memory:null,witness:2048}
  ];
  const ARMS=CONFIGS.map(c=>c.name),config=Object.fromEntries(CONFIGS.map(c=>[c.name,c]));
@@ -416,12 +419,22 @@ function run(){
    }
    const selected=new Set(range(V.G.n));
    if(S)for(const i of S.rows)selected.add(i);
+   const useWarm=warm&&(!cfg.adaptive||!!S);
    for(;;){
     M.tick("setup",selected.size);const subset=[...selected].sort((a,b)=>{M.tick("setup");return a-b});
     let t;
-    if(warm){if(S)warmStarts++;t=warmSimplex(V,q,subset,M,S);S=t.state;
+    if(useWarm){if(S)warmStarts++;t=warmSimplex(V,q,subset,M,S);S=t.state;
      dualPivots+=t.dualPivots;primalPivots+=t.primalPivots;added+=t.added;revisionUpdates+=t.revisionUpdates}
-    else{t=simplex(V,q,subset,M);primalPivots+=t.pivots}
+    else{
+     t=simplex(V,q,subset,M);primalPivots+=t.pivots;
+     if(cfg.adaptive){
+      // Only structural basis IDs are needed for retention after cold discovery.
+      const n=V.G.n,act=new Set(t.active),cols=new Set(t.cols);
+      M.tick("setup",2*(n+subset.length));
+      S={B:[...t.cols,...subset.filter(i=>!act.has(i)).map(i=>n+i)],
+       N:[...range(n).filter(i=>!cols.has(i)),...t.active.map(i=>n+i)],rows:subset};
+     }
+    }
     solves++;pivots+=t.pivots;
     const p=extract(V,q,t,"dual",M),cert=accept(p);if(cert)return done("YES",p,cert);
     const viol=violations(V,t.x,selected,M);
@@ -643,13 +656,80 @@ function run(){
   const add=proof.steps.findIndex(st=>st[0]==="add");if(add>=0)bad("futureAddRef",p=>p.steps[add][1]=add);
   const w=proof.steps.findIndex(st=>st[0]==="weaken");if(w>=0)bad("invalidWeakening",p=>p.steps[w][2]=(-(10n**6n)).toString());
  }
+ // Independent basis-reconstruction audit. For both descriptor modes, use
+ // a reference exact optimum basis and check original slack/coordinate
+ // equations for arbitrary nonbasic coordinates, including infeasible ones.
+ const reconstructionAudit={cases:0,dictionaries:0,coordinateChecks:0,slackChecks:0,objectiveChecks:0,
+  exactPairs:0,nonzeroAssignments:0,revisionDictionaries:0,revisionExactPairs:0,
+  malformed:{},samples:[]};
+ function auditAlgebra(V,q,S){
+  const n=V.G.n,m=S.B.length;
+  for(let trial=0;trial<3;trial++){
+   const z=range(n).map(j=>trial===0?0:trial===1?((j%5)-2):((j*3+1)%7-3)/3);
+   if(trial)reconstructionAudit.nonzeroAssignments++;
+   const vals=new Map();
+   for(let j=0;j<n;j++)vals.set(S.N[j],z[j]);
+   for(let i=0;i<m;i++)vals.set(S.B[i],S.D[i][n]-z.reduce((s,v,j)=>s+v*S.D[i][j],0));
+   const eq=(a,b)=>Math.abs(a-b)<=1e-7*Math.max(1,Math.abs(a),Math.abs(b));
+   for(let j=0;j<n;j++){assert(vals.has(j)&&Number.isFinite(vals.get(j)),"missing coordinate");reconstructionAudit.coordinateChecks++}
+   for(const i of S.rows){
+    const rhs=V.b[i]-V.G.rows[i].terms.reduce((s,[j,a])=>s+a*vals.get(j),0);
+    assert(eq(vals.get(n+i),rhs),"dictionary slack equation");reconstructionAudit.slackChecks++;
+   }
+   const val=q.c.reduce((s,c,j)=>s+c*vals.get(j),0),obj=S.D[m][n]-z.reduce((s,v,j)=>s+v*S.D[m][j],0);
+   assert(eq(val,obj),"dictionary objective equation");reconstructionAudit.objectiveChecks++;
+  }
+ }
+ function auditRebuild(V,q,o,prior){
+  const n=V.G.n,rows=range(V.G.rows.length),cols=o.s.cols,active=o.s.active,
+   cset=new Set(cols),aset=new Set(active),S={B:[...cols,...rows.filter(i=>!aset.has(i)).map(i=>n+i)],
+    N:[...range(n).filter(i=>!cset.has(i)),...active.map(i=>n+i)],rows};
+  const descriptors={};
+  reconstructionAudit.cases++;
+  for(const mode of ["full","active"]){
+   const M=meter(),p=packBasis(V,q,S,mode),T=rebuildBasis(V,q,p,mode,M);
+   descriptors[mode]=p;reconstructionAudit.dictionaries++;auditAlgebra(V,q,T);
+   const opt=warmSimplex(V,q,T.rows,M,T),du=extract(V,q,opt,"dual",M),pr=extract(V,q,opt,"primal",M);
+   const d=verify(V,q,encode(V,q,du,M),M),x=primalCheck(V,q,pr,M);
+   assert(d.valid&&x.valid&&equal(d,x)&&equal(d,o.d),"reconstructed exact pair mismatch");
+   reconstructionAudit.exactPairs++;
+   if(prior){
+    const U=rebuildBasis(V,q,prior[mode],mode,M);auditAlgebra(V,q,U);reconstructionAudit.revisionDictionaries++;
+    // Old basis may be infeasible after a RHS revision; reoptimize the full
+    // selected row set for a full descriptor, or the retained subset for active.
+    const rr=warmSimplex(V,q,U.rows,M,U),dp=extract(V,q,rr,"dual",M),
+     dd=verify(V,q,encode(V,q,dp,M),M);
+    assert(dd.valid&&dd.num*o.d.den>=o.d.num*dd.den,"repaired upper bound below exact optimum");
+    // The full retained constraint set has exact optimum; active-only may
+    // be a relaxation, so check its equality only when the primal satisfies all rows.
+    const xx=primalCheck(V,q,extract(V,q,rr,"primal",M),M);
+    if(xx.valid){assert(equal(dd,xx)&&equal(dd,o.d),"revision exact pair mismatch");reconstructionAudit.revisionExactPairs++}
+    else assert(mode==="active","full revision primal infeasible");
+   }
+   function bad(name,bytes){
+    let refused=false;try{unpackBasis(V,q,bytes,mode,meter())}catch(e){if(e instanceof Invalid)refused=true;else throw e}
+    assert(refused,"malformed descriptor accepted: "+name);
+    reconstructionAudit.malformed[name]=(reconstructionAudit.malformed[name]||0)+1;
+   }
+   function change(off,value,size=2){const b=p.slice(),v=new DataView(b.buffer);if(size===4)v.setUint32(off,value);else v.setUint16(off,value);return b}
+   bad("wrongWorld",change(0,V.G.id+1,4));bad("wrongQuery",change(4,q.id+1,4));
+   bad("wrongDimension",change(8,n+1));bad("oversizeRank",change(10,n+1));
+   bad("wrongMode",change(14,mode==="active"?0:1));bad("truncated",p.slice(0,-1));
+   bad("trailing",new Uint8Array([...p,0]));
+   if(cols.length){bad("outOfRangeColumn",change(BH,n));bad("outOfRangeRow",change(BH+2*cols.length,V.G.rows.length))}
+   if(cols.length>1)bad("duplicateColumn",change(BH+2,cols[0]));
+   if(reconstructionAudit.samples.length<6)reconstructionAudit.samples.push({world:V.G.id,epoch:V.epoch,query:q.id,
+    mode,rank:cols.length,selected:T.rows.length,bytes:p.length,hex:Array.from(p).map(x=>x.toString(16).padStart(2,"0")).join("")});
+  }
+  return descriptors;
+ }
  const refs={attempts:0,qualified:0,unknown:0,safe:0,unsafe:0,fracOptima:0,fracDual:0,maxDen:"0",
   qualifiedSignedRows:0,safeDiscoveryWork:0,safeVerifierWork:0,safeCertBytes:0,safeSupport:[],certSizes:[],
   revisionChanges:0,decisionChanges:0,safeToUnsafe:0,unsafeToSafe:0,oracleReasons:{}};
  const keys=BUDGETS.flatMap(b=>ARMS.map(a=>b+":"+a)),aggregate=Object.fromEntries(keys.map(k=>[k,fresh()]));
  const perWorld=[],samples=[];
  for(const spec of TEST){
-  const {G,versions}=world(spec),R=rng(spec[3]^0xcde07102),qs=[],prev=new Map(),oldProof=new Map();
+  const {G,versions}=world(spec),R=rng(spec[3]^0xcde07102),qs=[],prev=new Map(),oldProof=new Map(),previousDescriptors=new Map();
   const wm=Object.fromEntries(keys.map(k=>[k,fresh()])),caches=Object.fromEntries(keys.map(k=>{
    const cfg=config[k.split(":")[1]],basisLimit=cfg.memory===null?Infinity:cfg.memory-cfg.witness;
    return [k,{w:lru(cfg.witness,witnessBytes),b:lru(basisLimit,x=>4+retainedBasisBytes(x))}];
@@ -671,6 +751,7 @@ function run(){
     const safe=o.d.num<=o.d.den*BigInt(q.cap),M=meter(),cert=encode(V,q,o.p,M),dv=verify(V,q,cert,M);
     assert(dv.valid&&dv.permit===safe&&equal(dv,o.a),"oracle certification disagreement");
     auditBridge(V,q,cert,safe,true);
+    previousDescriptors.set(q.id,auditRebuild(V,q,o,previousDescriptors.get(q.id)));
     refs.qualified++;if(safe)refs.safe++;else refs.unsafe++;
     if(o.d.num%o.d.den!==0n)refs.fracOptima++;
     if(o.p.den>1n)refs.fracDual++;
@@ -719,6 +800,6 @@ function run(){
  const {safeSupport,certSizes,...reference}=refs;
  return {status:refs.unknown?"PARTIAL_ORACLE":"PASS",sourceCampaign:"CDE-07 held-out replay",configs:CONFIGS,testSpecs:TEST,budgets:BUDGETS,chunk:CHUNK,
   reference:{...reference,medianSupport:quantile(safeSupport,.5),p90Support:quantile(safeSupport,.9),medianBytes:quantile(certSizes,.5),p90Bytes:quantile(certSizes,.9)},
-  arms,perWorld,fixtures:fixtureResults,negativeControls:neg,interpretation:bridgeStats,samples};
+  arms,perWorld,fixtures:fixtureResults,negativeControls:neg,interpretation:bridgeStats,reconstructionAudit,samples};
 }
 console.log(JSON.stringify(run(),null,2));
