@@ -20,7 +20,8 @@ function run(){
   [31,16,0,0xa201,"structural"],[32,24,1,0xa202,"structural"],
   [33,28,2,0xa203,"structural"],[34,32,3,0xa204,"structural"]];
  const BUDGETS=[32000,96000],CHUNK=6,EPS=1e-9;
- function world([id,n,kind,seed]){
+ function world(spec){
+  const [id,n,kind,seed]=spec;
   const R=rng(seed),rows=[],ub=range(n).map(()=>5+R.int(8));
   function add(terms,b){
    terms.sort((a,b)=>a[0]-b[0]);const a=Array(n).fill(0);for(const [j,v] of terms)a[j]=v;
