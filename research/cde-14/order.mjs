@@ -885,7 +885,7 @@ function run(options={}){
    return fixed("cap-four",[t,u,v],()=>{
     const pre=E(lhs(x,y,z),ten),goal=lower(L(x,five));
     const out=suppose(P,pre,h=>{
-     function peel(q,k,identity){
+     function peel(q,k,identity,ng){
       need(eq(P.f(identity),E(x,suc(q,k))),"predecessor chain");
       if(k===5){
        const a=suc(q,k),sum=lhs(a,y,z),rest=lhs(q,y,z);
@@ -896,22 +896,19 @@ function run(options={}){
         j=P.mp(P.ax(7,e[1][1],e[2][1]),j);
        }
        const e=P.f(j);need(e[1][0]==="s"&&eq(e[2],Z),"nonzero contradiction shape");
-       return P.mp(explode(P,goal),P.mp(P.ax(8,e[1][1]),j));
+       return P.mp(P.ax(8,e[1][1]),j);
       }
       const e0=E(q,Z),ex=X(E(shift(q,1),S(V(0))));
-      return raa(goal,ng=>{
-       const noZero=suppose(P,e0,eq0=>{
+      const noZero=suppose(P,e0,eq0=>{
         const a=K.trans(identity,K.cong(eq0,r=>suc(r,k))),sl=unary(BigInt(4-k));
         const lhsEq=K.chain(K.cong(a,r=>A(r,S(sl))),constantAdd(A(suc(Z,k),S(sl)),five));
         const raw=X(E(A(shift(x,1),S(V(0))),shift(five,1)));
         return P.mp(ng,introEx(P,raw,sl,lhsEq));
        });
        const nz=P.mp(predecessor(q),noZero);
-       const got=useEx(ex,nz,(next,body,j)=>peel(next,k+1,K.trans(identity,K.cong(j,r=>suc(r,k)))));
-       return P.mp(ng,got);
-      });
+       return useEx(ex,nz,(next,body,j)=>peel(next,k+1,K.trans(identity,K.cong(j,r=>suc(r,k))),ng));
      }
-     return peel(x,0,P.ax(5,x));
+     return raa(goal,ng=>peel(x,0,P.ax(5,x),ng));
     });
     return {i:out,n:3};
    });
