@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "guard": {
+    "states": 50,
+    "issued": 82,
+    "cases": 15326,
+    "oracleAccept": 534,
+    "staleCases": 15026,
+    "sameSnapshotCases": 5909,
+    "mixedSnapshotCases": 9393,
+    "negativeControls": 24,
+    "stats": {
+      "snapshotOnly": {
+        "accepted": 15308,
+        "unsafe": 14774,
+        "falseRefusals": 0
+      },
+      "currentSingles": {
+        "accepted": 1711,
+        "unsafe": 1177,
+        "falseRefusals": 0
+      },
+      "strictAtomic": {
+        "accepted": 135,
+        "unsafe": 0,
+        "falseRefusals": 399
+      },
+      "revalidateAtomic": {
+        "accepted": 534,
+        "unsafe": 0,
+        "falseRefusals": 0
+      }
+    }
+  },
+  "comparison": {
+    "cmpCases": 4096,
+    "cmpValid": 2016,
+    "cmpInvalid": 2080,
+    "mutants": 14112,
+    "maxWordLength": 350,
+    "lengths": [
+      {
+        "bits": 1,
+        "wordLength": 94,
+        "log10FullScanLower": 188
+      },
+      {
+        "bits": 2,
+        "wordLength": 146,
+        "log10FullScanLower": 292
+      },
+      {
+        "bits": 4,
+        "wordLength": 250,
+        "log10FullScanLower": 500
+      },
+      {
+        "bits": 8,
+        "wordLength": 458,
+        "log10FullScanLower": 916
+      },
+      {
+        "bits": 16,
+        "wordLength": 874,
+        "log10FullScanLower": 1748
+      },
+      {
+        "bits": 32,
+        "wordLength": 1706,
+        "log10FullScanLower": 3412
+      },
+      {
+        "bits": 64,
+        "wordLength": 3370,
+        "log10FullScanLower": 6740
+      },
+      {
+        "bits": 128,
+        "wordLength": 6698,
+        "log10FullScanLower": 13396
+      }
+    ]
+  }
+}
