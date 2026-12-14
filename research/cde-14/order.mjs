@@ -830,11 +830,74 @@ function run(options={}){
     return {i:K.spec(p,z),n:3};
    });
   }
-  return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl,dist,cancel};
+
+  function raa(goal,fn){
+   const nn=suppose(P,N(goal),fn);need(eq(P.f(nn),N(N(goal))),"contradiction shape");
+   const d=suppose(P,N(goal),h=>suppose(P,N(N(goal)),k=>P.mp(k,h)));
+   return P.mp(P.mp(P.ax(2,N(N(goal)),goal),d),nn);
+  }
+  function predecessor(t){
+   const shape=a=>X(E(shift(a,1),S(V(0))));
+   return fixed("predecessor",[t],()=>{
+    const h=I(N(E(x,Z)),lower(shape(x)));
+    const base=suppose(P,N(E(Z,Z)),bad=>P.mp(explode(P,lower(shape(Z))),P.mp(bad,P.ax(5,Z))));
+    const p=induct(0,h,base,_=>under(P,N(E(S(x),Z)),introEx(P,shape(S(x)),x,P.ax(5,S(x)))));
+    return {i:K.spec(p,x),n:1};
+   });
+  }
+  function twice(t){
+   const two=S(S(Z));
+   return fixed("twice",[t],()=>{
+    const h=E(M(two,x),A(x,x)),b=K.trans(P.ax(11,two),K.sym(zr(Z)));
+    const j=induct(0,h,b,ih=>K.chain(P.ax(12,two,x),K.cong(ih,u=>A(u,two)),additiveEq(A(A(x,x),two),A(S(x),S(x)))));
+    return {i:K.spec(j,x),n:1};
+   });
+  }
+  const suc=(t,n)=>{while(n--)t=S(t);return t};
+  // Fixed-cap arithmetic lemma: 3*t + (u+v) = 10 -> t < 5.
+  // The predecessor lemma, iterated five times, gives the exhaustive
+  // cases t=0..4 or t=S^5(q); no numerical evaluation of symbolic terms.
+  function capFour(t,u,v){
+   const ten=unary(10n),four=unary(4n),five=S(four);
+   const triple=a=>A(A(a,a),a),lhs=(a,b,c)=>A(triple(a),A(b,c));
+   return fixed("cap-four",[t,u,v],()=>{
+    const pre=E(lhs(x,y,z),ten),goal=lower(L(x,five));
+    const out=suppose(P,pre,h=>{
+     function peel(q,k,identity){
+      need(eq(P.f(identity),E(x,suc(q,k))),"predecessor chain");
+      if(k===5){
+       const a=suc(q,k),sum=lhs(a,y,z),rest=lhs(q,y,z);
+       let j=K.chain(K.sym(additiveEq(sum,suc(rest,15))),K.sym(K.cong(identity,r=>lhs(r,y,z))),h);
+       for(let l=0;l<10;l++){
+        const e=P.f(j);need(e[1][0]==="s"&&e[2][0]==="s","successor cancellation shape");
+        j=P.mp(P.ax(7,e[1][1],e[2][1]),j);
+       }
+       const e=P.f(j);need(e[1][0]==="s"&&eq(e[2],Z),"nonzero contradiction shape");
+       return P.mp(explode(P,goal),P.mp(P.ax(8,e[1][1]),j));
+      }
+      const e0=E(q,Z),ex=X(E(shift(q,1),S(V(0))));
+      return raa(goal,ng=>{
+       const noZero=suppose(P,e0,eq0=>{
+        const a=K.trans(identity,K.cong(eq0,r=>suc(r,k))),sl=unary(BigInt(4-k));
+        const lhsEq=K.chain(K.cong(a,r=>A(r,S(sl))),additiveEq(A(suc(Z,k),S(sl)),five));
+        const raw=X(E(A(shift(x,1),S(V(0))),shift(five,1)));
+        return P.mp(ng,introEx(P,raw,sl,lhsEq));
+       });
+       const nz=P.mp(predecessor(q),noZero);
+       const got=useEx(ex,nz,(next,body,j)=>peel(next,k+1,K.trans(identity,K.cong(j,r=>suc(r,k)))));
+       return P.mp(ng,got);
+      });
+     }
+     return peel(x,0,P.ax(5,x));
+    });
+    return {i:out,n:3};
+   });
+  }
+  return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl,dist,cancel,capFour,twice};
  }
- const ruleNames=["eq-composite-sym","le-add","le-trans","le-add-right","lt-add","lt-trans","lt-add-right","le-scale","lt-scale-positive","le-cancel-right","lt-cancel-right"];
+ const ruleNames=["eq-composite-sym","le-add","le-trans","le-add-right","lt-add","lt-trans","lt-add-right","le-scale","lt-scale-positive","le-cancel-right","lt-cancel-right","fractional"];
  function construct(name){
-  const P=new Proof(),n=name==="le-add"||name==="lt-add"?4:name==="eq-composite-sym"?3:3,E0=engine(P,n),K=E0.K,w=V(3);
+  const P=new Proof(),n=name==="le-add"||name==="lt-add"?4:name==="fractional"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
   const le=(a,b)=>L(a,S(b));
   let pre,goal,body;
   if(name==="eq-composite-sym"){pre=[E(A(x,z),y)];goal=E(y,A(x,z));body=(is)=>E0.G.lift(goal,K.sym(is[0]))}
@@ -880,6 +943,17 @@ function run(options={}){
     const j=P.mp(E0.cancel(A(x,sl),y,z),i);
     return weak?E0.proveLe(x,y,u,j):E0.G.order(x,y,u,j);
    });
+  }else if(name==="fractional"){
+   const two=unary(2n),five=unary(5n),four=unary(4n),a=A(M(two,x),y),b=A(x,M(two,y)),t=A(x,y);
+   pre=[le(a,five),le(b,five)];goal=le(t,four);
+   body=is=>E0.withLe(pre[0],is[0],(u,e)=>E0.withLe(pre[1],is[1],(v,f)=>{
+    const a0=A(A(x,x),y),b0=A(x,A(y,y)),triple=A(A(t,t),t),start=A(triple,A(u,v));
+    const ae=K.cong(E0.twice(x),j=>A(j,y)),be=K.cong(E0.twice(y),j=>A(x,j));
+    let j=K.chain(E0.additiveEq(start,A(A(a0,u),A(b0,v))),
+     K.cong(K.sym(ae),j=>A(A(j,u),A(b0,v))),K.cong(K.sym(be),j=>A(A(a,u),A(j,v))),
+     K.cong(e,j=>A(j,A(b,v))),K.cong(f,j=>A(five,j)),E0.additiveEq(A(five,five),unary(10n)));
+    return E0.G.lift(goal,P.mp(E0.capFour(t,u,v),j));
+   }));
   }else throw new Refuse("unknown rule");
   const chain=pre.reduceRight((f,a)=>I(a,f),goal);
   // Prove graph-to-raw implications before introducing rule premises.
@@ -909,9 +983,9 @@ function run(options={}){
    const c=construct(name),a=audit(name,c,true);
    rules.push({name,status:"PASS",arity:c.arity,discoveryLines:c.discoveryLines,liveLines:c.liveLines,...a});
    // Include true antecedents as well as false ones.
-   const vals=name==="eq-composite-sym"?[3n,8n,5n]:name.includes("add")&&c.arity===4?[2n,5n,4n,7n]:[2n,5n,8n];
+   const vals=name==="eq-composite-sym"?[3n,8n,5n]:name==="fractional"?[1n,2n]:name.includes("add")&&c.arity===4?[2n,5n,4n,7n]:[2n,5n,8n];
    for(const bits of options.bits||[8,128]){
-    const factor=1n<<BigInt(bits-4),args=vals.map(v=>num(v*factor));
+    const factor=1n<<BigInt(bits-4),args=vals.map(v=>num(name==="fractional"?v:v*factor));
     const k=instantiate(c,args);assert(trueClosed(k.f),"false specialized theorem");
     tests.push({name,bits,status:"PASS",...audit(name+":"+bits,k,false)});
    }
