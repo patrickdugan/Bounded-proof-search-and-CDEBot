@@ -197,6 +197,7 @@
       ]
     }
   ],
+  "rationalChecks": [],
   "invalid": [],
   "negative": {
     "budget": 12,
