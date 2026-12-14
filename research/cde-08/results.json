@@ -1,43 +1,6 @@
 {
   "status": "PASS",
-  "trainSpecs": [
-    [
-      1,
-      8,
-      0,
-      28929
-    ],
-    [
-      2,
-      10,
-      0,
-      28930
-    ],
-    [
-      3,
-      10,
-      1,
-      28931
-    ],
-    [
-      4,
-      12,
-      1,
-      28932
-    ],
-    [
-      5,
-      10,
-      2,
-      28933
-    ],
-    [
-      6,
-      12,
-      2,
-      28934
-    ]
-  ],
+  "sourceCampaign": "CDE-07 held-out replay",
   "testSpecs": [
     [
       11,
@@ -151,7 +114,7 @@
       "warmStarts": 0,
       "basisReuse": 0,
       "peakBasisPayloadBytes": 0,
-      "peakCachePayloadBytes": 1608,
+      "peakCachePayloadBytes": 0,
       "certBytes": 23220,
       "reasons": {
         "cap": 21
@@ -195,7 +158,7 @@
       "warmStarts": 0,
       "basisReuse": 0,
       "peakBasisPayloadBytes": 0,
-      "peakCachePayloadBytes": 1620,
+      "peakCachePayloadBytes": 948,
       "certBytes": 23184,
       "reasons": {
         "cap": 21
@@ -283,7 +246,7 @@
       "warmStarts": 835,
       "basisReuse": 0,
       "peakBasisPayloadBytes": 0,
-      "peakCachePayloadBytes": 1776,
+      "peakCachePayloadBytes": 0,
       "certBytes": 22704,
       "reasons": {
         "cap": 24
@@ -327,7 +290,7 @@
       "warmStarts": 636,
       "basisReuse": 304,
       "peakBasisPayloadBytes": 14956,
-      "peakCachePayloadBytes": 205988,
+      "peakCachePayloadBytes": 204760,
       "certBytes": 22812,
       "reasons": {
         "cap": 18
@@ -415,7 +378,7 @@
       "warmStarts": 0,
       "basisReuse": 0,
       "peakBasisPayloadBytes": 0,
-      "peakCachePayloadBytes": 1608,
+      "peakCachePayloadBytes": 0,
       "certBytes": 23460,
       "reasons": {
         "cap": 3
@@ -459,7 +422,7 @@
       "warmStarts": 0,
       "basisReuse": 0,
       "peakBasisPayloadBytes": 0,
-      "peakCachePayloadBytes": 1620,
+      "peakCachePayloadBytes": 948,
       "certBytes": 23424,
       "reasons": {
         "cap": 3
@@ -547,7 +510,7 @@
       "warmStarts": 855,
       "basisReuse": 0,
       "peakBasisPayloadBytes": 0,
-      "peakCachePayloadBytes": 2016,
+      "peakCachePayloadBytes": 0,
       "certBytes": 23532,
       "reasons": {
         "cap": 1
@@ -591,7 +554,7 @@
       "warmStarts": 619,
       "basisReuse": 317,
       "peakBasisPayloadBytes": 17196,
-      "peakCachePayloadBytes": 253684,
+      "peakCachePayloadBytes": 251880,
       "certBytes": 23508,
       "reasons": {},
       "medianBytes": 72,
@@ -688,7 +651,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 888,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2568,
           "reasons": {},
           "medianBytes": 60,
@@ -730,7 +693,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 876,
+          "peakCachePayloadBytes": 612,
           "certBytes": 2556,
           "reasons": {},
           "medianBytes": 60,
@@ -814,7 +777,7 @@
           "warmStarts": 78,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 948,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2568,
           "reasons": {},
           "medianBytes": 60,
@@ -856,7 +819,7 @@
           "warmStarts": 67,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 4124,
-          "peakCachePayloadBytes": 60952,
+          "peakCachePayloadBytes": 60120,
           "certBytes": 2556,
           "reasons": {},
           "medianBytes": 60,
@@ -940,7 +903,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 888,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2568,
           "reasons": {},
           "medianBytes": 60,
@@ -982,7 +945,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 876,
+          "peakCachePayloadBytes": 612,
           "certBytes": 2556,
           "reasons": {},
           "medianBytes": 60,
@@ -1066,7 +1029,7 @@
           "warmStarts": 78,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 948,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2568,
           "reasons": {},
           "medianBytes": 60,
@@ -1108,7 +1071,7 @@
           "warmStarts": 67,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 4124,
-          "peakCachePayloadBytes": 60952,
+          "peakCachePayloadBytes": 60120,
           "certBytes": 2556,
           "reasons": {},
           "medianBytes": 60,
@@ -1205,7 +1168,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1020,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1247,7 +1210,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1020,
+          "peakCachePayloadBytes": 636,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1331,7 +1294,7 @@
           "warmStarts": 97,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1188,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1373,7 +1336,7 @@
           "warmStarts": 75,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 8292,
-          "peakCachePayloadBytes": 148884,
+          "peakCachePayloadBytes": 147776,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1457,7 +1420,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1020,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1499,7 +1462,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1020,
+          "peakCachePayloadBytes": 636,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1583,7 +1546,7 @@
           "warmStarts": 97,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1188,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1625,7 +1588,7 @@
           "warmStarts": 75,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 8292,
-          "peakCachePayloadBytes": 148884,
+          "peakCachePayloadBytes": 147776,
           "certBytes": 2772,
           "reasons": {},
           "medianBytes": 72,
@@ -1722,7 +1685,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 996,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2664,
           "reasons": {},
           "medianBytes": 72,
@@ -1764,7 +1727,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 984,
+          "peakCachePayloadBytes": 600,
           "certBytes": 2664,
           "reasons": {},
           "medianBytes": 72,
@@ -1848,7 +1811,7 @@
           "warmStarts": 92,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1128,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2652,
           "reasons": {},
           "medianBytes": 72,
@@ -1890,7 +1853,7 @@
           "warmStarts": 70,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 4612,
-          "peakCachePayloadBytes": 76612,
+          "peakCachePayloadBytes": 75600,
           "certBytes": 2652,
           "reasons": {},
           "medianBytes": 72,
@@ -1974,7 +1937,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 996,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2664,
           "reasons": {},
           "medianBytes": 72,
@@ -2016,7 +1979,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 984,
+          "peakCachePayloadBytes": 600,
           "certBytes": 2664,
           "reasons": {},
           "medianBytes": 72,
@@ -2100,7 +2063,7 @@
           "warmStarts": 92,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1128,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2652,
           "reasons": {},
           "medianBytes": 72,
@@ -2142,7 +2105,7 @@
           "warmStarts": 70,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 4612,
-          "peakCachePayloadBytes": 76612,
+          "peakCachePayloadBytes": 75600,
           "certBytes": 2652,
           "reasons": {},
           "medianBytes": 72,
@@ -2239,7 +2202,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 972,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3000,
           "reasons": {},
           "medianBytes": 72,
@@ -2281,7 +2244,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 972,
+          "peakCachePayloadBytes": 720,
           "certBytes": 3000,
           "reasons": {},
           "medianBytes": 72,
@@ -2365,7 +2328,7 @@
           "warmStarts": 81,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1056,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3000,
           "reasons": {
             "cap": 1
@@ -2409,7 +2372,7 @@
           "warmStarts": 70,
           "basisReuse": 39,
           "peakBasisPayloadBytes": 10268,
-          "peakCachePayloadBytes": 180872,
+          "peakCachePayloadBytes": 179896,
           "certBytes": 3000,
           "reasons": {
             "cap": 1
@@ -2497,7 +2460,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 972,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3000,
           "reasons": {},
           "medianBytes": 72,
@@ -2539,7 +2502,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 972,
+          "peakCachePayloadBytes": 720,
           "certBytes": 3000,
           "reasons": {},
           "medianBytes": 72,
@@ -2623,7 +2586,7 @@
           "warmStarts": 81,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1116,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3000,
           "reasons": {},
           "medianBytes": 72,
@@ -2665,7 +2628,7 @@
           "warmStarts": 69,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 12252,
-          "peakCachePayloadBytes": 182856,
+          "peakCachePayloadBytes": 181880,
           "certBytes": 3000,
           "reasons": {},
           "medianBytes": 72,
@@ -2762,7 +2725,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1608,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3480,
           "reasons": {},
           "medianBytes": 96,
@@ -2804,7 +2767,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1620,
+          "peakCachePayloadBytes": 888,
           "certBytes": 3528,
           "reasons": {},
           "medianBytes": 96,
@@ -2888,7 +2851,7 @@
           "warmStarts": 135,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1776,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3504,
           "reasons": {
             "cap": 3
@@ -2932,7 +2895,7 @@
           "warmStarts": 87,
           "basisReuse": 39,
           "peakBasisPayloadBytes": 5524,
-          "peakCachePayloadBytes": 89912,
+          "peakCachePayloadBytes": 88216,
           "certBytes": 3504,
           "reasons": {
             "cap": 1
@@ -3020,7 +2983,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1608,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3480,
           "reasons": {},
           "medianBytes": 96,
@@ -3062,7 +3025,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1620,
+          "peakCachePayloadBytes": 888,
           "certBytes": 3528,
           "reasons": {},
           "medianBytes": 96,
@@ -3146,7 +3109,7 @@
           "warmStarts": 137,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1836,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3504,
           "reasons": {},
           "medianBytes": 96,
@@ -3188,7 +3151,7 @@
           "warmStarts": 87,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 7500,
-          "peakCachePayloadBytes": 92556,
+          "peakCachePayloadBytes": 90800,
           "certBytes": 3504,
           "reasons": {},
           "medianBytes": 96,
@@ -3285,7 +3248,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1272,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2856,
           "reasons": {
             "cap": 3
@@ -3329,7 +3292,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1260,
+          "peakCachePayloadBytes": 684,
           "certBytes": 2832,
           "reasons": {
             "cap": 3
@@ -3417,7 +3380,7 @@
           "warmStarts": 108,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1536,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2820,
           "reasons": {
             "cap": 1
@@ -3461,7 +3424,7 @@
           "warmStarts": 78,
           "basisReuse": 37,
           "peakBasisPayloadBytes": 11012,
-          "peakCachePayloadBytes": 185704,
+          "peakCachePayloadBytes": 184256,
           "certBytes": 2844,
           "reasons": {
             "cap": 1
@@ -3549,7 +3512,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1368,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2856,
           "reasons": {},
           "medianBytes": 84,
@@ -3591,7 +3554,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1356,
+          "peakCachePayloadBytes": 684,
           "certBytes": 2832,
           "reasons": {},
           "medianBytes": 84,
@@ -3675,7 +3638,7 @@
           "warmStarts": 108,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1536,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2820,
           "reasons": {},
           "medianBytes": 84,
@@ -3717,7 +3680,7 @@
           "warmStarts": 77,
           "basisReuse": 38,
           "peakBasisPayloadBytes": 12004,
-          "peakCachePayloadBytes": 187500,
+          "peakCachePayloadBytes": 185992,
           "certBytes": 2844,
           "reasons": {},
           "medianBytes": 84,
@@ -3814,7 +3777,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1380,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3636,
           "reasons": {
             "cap": 4
@@ -3858,7 +3821,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1356,
+          "peakCachePayloadBytes": 948,
           "certBytes": 3600,
           "reasons": {
             "cap": 4
@@ -3946,7 +3909,7 @@
           "warmStarts": 132,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1296,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3024,
           "reasons": {
             "cap": 7
@@ -3990,7 +3953,7 @@
           "warmStarts": 96,
           "basisReuse": 36,
           "peakBasisPayloadBytes": 6876,
-          "peakCachePayloadBytes": 107252,
+          "peakCachePayloadBytes": 105992,
           "certBytes": 3024,
           "reasons": {
             "cap": 6
@@ -4078,7 +4041,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1476,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3636,
           "reasons": {},
           "medianBytes": 84,
@@ -4120,7 +4083,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1452,
+          "peakCachePayloadBytes": 948,
           "certBytes": 3600,
           "reasons": {},
           "medianBytes": 84,
@@ -4204,7 +4167,7 @@
           "warmStarts": 135,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1656,
+          "peakCachePayloadBytes": 0,
           "certBytes": 3720,
           "reasons": {},
           "medianBytes": 84,
@@ -4246,7 +4209,7 @@
           "warmStarts": 87,
           "basisReuse": 40,
           "peakBasisPayloadBytes": 8900,
-          "peakCachePayloadBytes": 123624,
+          "peakCachePayloadBytes": 122144,
           "certBytes": 3720,
           "reasons": {},
           "medianBytes": 84,
@@ -4343,7 +4306,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 984,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2244,
           "reasons": {
             "cap": 14
@@ -4387,7 +4350,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 984,
+          "peakCachePayloadBytes": 636,
           "certBytes": 2232,
           "reasons": {
             "cap": 14
@@ -4475,7 +4438,7 @@
           "warmStarts": 112,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1200,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2364,
           "reasons": {
             "cap": 12
@@ -4519,7 +4482,7 @@
           "warmStarts": 93,
           "basisReuse": 33,
           "peakBasisPayloadBytes": 14956,
-          "peakCachePayloadBytes": 205988,
+          "peakCachePayloadBytes": 204760,
           "certBytes": 2460,
           "reasons": {
             "cap": 9
@@ -4607,7 +4570,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1476,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2484,
           "reasons": {
             "cap": 3
@@ -4651,7 +4614,7 @@
           "warmStarts": 0,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 1476,
+          "peakCachePayloadBytes": 636,
           "certBytes": 2472,
           "reasons": {
             "cap": 3
@@ -4739,7 +4702,7 @@
           "warmStarts": 127,
           "basisReuse": 0,
           "peakBasisPayloadBytes": 0,
-          "peakCachePayloadBytes": 2016,
+          "peakCachePayloadBytes": 0,
           "certBytes": 2496,
           "reasons": {
             "cap": 1
@@ -4783,7 +4746,7 @@
           "warmStarts": 87,
           "basisReuse": 39,
           "peakBasisPayloadBytes": 17196,
-          "peakCachePayloadBytes": 253684,
+          "peakCachePayloadBytes": 251880,
           "certBytes": 2460,
           "reasons": {},
           "medianBytes": 72,
@@ -4903,6 +4866,837 @@
     "duplicateRow": 283,
     "unsafeCap": 296,
     "oldEnvelope": 193
+  },
+  "interpretation": {
+    "attempts": 4010,
+    "accepted": 3826,
+    "unsafeRejected": 184,
+    "expandedNodes": 85144,
+    "expandedBytes": 1785495,
+    "sparseBytes": 302808,
+    "maxNodes": 49,
+    "surplusCorrections": 15501,
+    "negativeControls": {
+      "staleVersion": 296,
+      "wrongWorld": 296,
+      "wrongQuery": 296,
+      "changedObjective": 296,
+      "changedCap": 296,
+      "zeroDenominator": 296,
+      "noncanonicalDenominator": 296,
+      "wrongRoot": 296,
+      "unknownOpcode": 296,
+      "deletedTerminalStep": 296,
+      "badRow": 296,
+      "badVariable": 294,
+      "negativeScale": 296,
+      "futureRef": 296,
+      "futureAddRef": 296,
+      "invalidWeakening": 273
+    },
+    "samples": [
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 2,
+        "den": "3",
+        "objective": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          5,
+          -3,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "cap": 26,
+        "steps": [
+          [
+            "row",
+            15
+          ],
+          [
+            "row",
+            75
+          ],
+          [
+            "scale",
+            1,
+            "3"
+          ],
+          [
+            "add",
+            0,
+            2
+          ],
+          [
+            "row",
+            91
+          ],
+          [
+            "scale",
+            4,
+            "6"
+          ],
+          [
+            "add",
+            3,
+            5
+          ],
+          [
+            "nonneg",
+            7
+          ],
+          [
+            "scale",
+            7,
+            "9"
+          ],
+          [
+            "add",
+            6,
+            8
+          ],
+          [
+            "nonneg",
+            8
+          ],
+          [
+            "scale",
+            10,
+            "9"
+          ],
+          [
+            "add",
+            9,
+            11
+          ],
+          [
+            "nonneg",
+            9
+          ],
+          [
+            "add",
+            12,
+            13
+          ],
+          [
+            "nonneg",
+            10
+          ],
+          [
+            "scale",
+            15,
+            "3"
+          ],
+          [
+            "add",
+            14,
+            16
+          ],
+          [
+            "weaken",
+            17,
+            "78"
+          ]
+        ],
+        "root": 18,
+        "corrections": 4
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 3,
+        "den": "3",
+        "objective": [
+          3,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "cap": 51,
+        "steps": [
+          [
+            "row",
+            65
+          ],
+          [
+            "scale",
+            0,
+            "3"
+          ],
+          [
+            "row",
+            72
+          ],
+          [
+            "scale",
+            2,
+            "5"
+          ],
+          [
+            "add",
+            1,
+            3
+          ],
+          [
+            "row",
+            96
+          ],
+          [
+            "scale",
+            5,
+            "2"
+          ],
+          [
+            "add",
+            4,
+            6
+          ],
+          [
+            "nonneg",
+            1
+          ],
+          [
+            "scale",
+            8,
+            "2"
+          ],
+          [
+            "add",
+            7,
+            9
+          ],
+          [
+            "nonneg",
+            9
+          ],
+          [
+            "scale",
+            11,
+            "4"
+          ],
+          [
+            "add",
+            10,
+            12
+          ],
+          [
+            "nonneg",
+            11
+          ],
+          [
+            "scale",
+            14,
+            "4"
+          ],
+          [
+            "add",
+            13,
+            15
+          ],
+          [
+            "nonneg",
+            12
+          ],
+          [
+            "scale",
+            17,
+            "3"
+          ],
+          [
+            "add",
+            16,
+            18
+          ],
+          [
+            "weaken",
+            19,
+            "153"
+          ]
+        ],
+        "root": 20,
+        "corrections": 4
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 4,
+        "den": "3",
+        "objective": [
+          0,
+          0,
+          2,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          -3,
+          4,
+          3,
+          0,
+          3
+        ],
+        "cap": 73,
+        "steps": [
+          [
+            "row",
+            15
+          ],
+          [
+            "scale",
+            0,
+            "3"
+          ],
+          [
+            "row",
+            26
+          ],
+          [
+            "scale",
+            2,
+            "5"
+          ],
+          [
+            "add",
+            1,
+            3
+          ],
+          [
+            "row",
+            29
+          ],
+          [
+            "scale",
+            5,
+            "3"
+          ],
+          [
+            "add",
+            4,
+            6
+          ],
+          [
+            "row",
+            50
+          ],
+          [
+            "scale",
+            8,
+            "2"
+          ],
+          [
+            "add",
+            7,
+            9
+          ],
+          [
+            "nonneg",
+            1
+          ],
+          [
+            "scale",
+            11,
+            "4"
+          ],
+          [
+            "add",
+            10,
+            12
+          ],
+          [
+            "nonneg",
+            4
+          ],
+          [
+            "scale",
+            14,
+            "9"
+          ],
+          [
+            "add",
+            13,
+            15
+          ],
+          [
+            "nonneg",
+            9
+          ],
+          [
+            "scale",
+            17,
+            "20"
+          ],
+          [
+            "add",
+            16,
+            18
+          ],
+          [
+            "nonneg",
+            11
+          ],
+          [
+            "scale",
+            20,
+            "3"
+          ],
+          [
+            "add",
+            19,
+            21
+          ],
+          [
+            "weaken",
+            22,
+            "219"
+          ]
+        ],
+        "root": 23,
+        "corrections": 4
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 5,
+        "den": "1",
+        "objective": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cap": 31,
+        "steps": [
+          [
+            "row",
+            14
+          ],
+          [
+            "row",
+            75
+          ],
+          [
+            "scale",
+            1,
+            "2"
+          ],
+          [
+            "add",
+            0,
+            2
+          ],
+          [
+            "nonneg",
+            1
+          ],
+          [
+            "add",
+            3,
+            4
+          ],
+          [
+            "nonneg",
+            3
+          ],
+          [
+            "scale",
+            6,
+            "2"
+          ],
+          [
+            "add",
+            5,
+            7
+          ],
+          [
+            "nonneg",
+            7
+          ],
+          [
+            "scale",
+            9,
+            "4"
+          ],
+          [
+            "add",
+            8,
+            10
+          ],
+          [
+            "weaken",
+            11,
+            "31"
+          ]
+        ],
+        "root": 12,
+        "corrections": 3
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 8,
+        "den": "6",
+        "objective": [
+          0,
+          0,
+          0,
+          5,
+          -2,
+          3,
+          0,
+          2,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        "cap": 56,
+        "steps": [
+          [
+            "row",
+            15
+          ],
+          [
+            "scale",
+            0,
+            "10"
+          ],
+          [
+            "row",
+            26
+          ],
+          [
+            "scale",
+            2,
+            "10"
+          ],
+          [
+            "add",
+            1,
+            3
+          ],
+          [
+            "row",
+            91
+          ],
+          [
+            "scale",
+            5,
+            "9"
+          ],
+          [
+            "add",
+            4,
+            6
+          ],
+          [
+            "nonneg",
+            4
+          ],
+          [
+            "scale",
+            8,
+            "12"
+          ],
+          [
+            "add",
+            7,
+            9
+          ],
+          [
+            "nonneg",
+            6
+          ],
+          [
+            "scale",
+            11,
+            "9"
+          ],
+          [
+            "add",
+            10,
+            12
+          ],
+          [
+            "nonneg",
+            7
+          ],
+          [
+            "scale",
+            14,
+            "15"
+          ],
+          [
+            "add",
+            13,
+            15
+          ],
+          [
+            "nonneg",
+            9
+          ],
+          [
+            "scale",
+            17,
+            "20"
+          ],
+          [
+            "add",
+            16,
+            18
+          ],
+          [
+            "nonneg",
+            10
+          ],
+          [
+            "scale",
+            20,
+            "30"
+          ],
+          [
+            "add",
+            19,
+            21
+          ],
+          [
+            "weaken",
+            22,
+            "336"
+          ]
+        ],
+        "root": 23,
+        "corrections": 5
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 9,
+        "den": "1",
+        "objective": [
+          0,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        "cap": 23,
+        "steps": [
+          [
+            "row",
+            83
+          ],
+          [
+            "scale",
+            0,
+            "2"
+          ],
+          [
+            "nonneg",
+            1
+          ],
+          [
+            "scale",
+            2,
+            "8"
+          ],
+          [
+            "add",
+            1,
+            3
+          ],
+          [
+            "weaken",
+            4,
+            "23"
+          ]
+        ],
+        "root": 5,
+        "corrections": 1
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 10,
+        "den": "2",
+        "objective": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cap": 32,
+        "steps": [
+          [
+            "row",
+            4
+          ],
+          [
+            "scale",
+            0,
+            "7"
+          ],
+          [
+            "row",
+            33
+          ],
+          [
+            "add",
+            1,
+            2
+          ],
+          [
+            "weaken",
+            3,
+            "64"
+          ]
+        ],
+        "root": 4,
+        "corrections": 0
+      },
+      {
+        "world": 11,
+        "epoch": 0,
+        "query": 11,
+        "den": "1",
+        "objective": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          -1,
+          2,
+          0,
+          0,
+          0
+        ],
+        "cap": 50,
+        "steps": [
+          [
+            "row",
+            8
+          ],
+          [
+            "scale",
+            0,
+            "2"
+          ],
+          [
+            "row",
+            28
+          ],
+          [
+            "add",
+            1,
+            2
+          ],
+          [
+            "nonneg",
+            0
+          ],
+          [
+            "scale",
+            4,
+            "2"
+          ],
+          [
+            "add",
+            3,
+            5
+          ],
+          [
+            "nonneg",
+            3
+          ],
+          [
+            "add",
+            6,
+            7
+          ],
+          [
+            "nonneg",
+            7
+          ],
+          [
+            "add",
+            8,
+            9
+          ],
+          [
+            "nonneg",
+            9
+          ],
+          [
+            "add",
+            10,
+            11
+          ],
+          [
+            "weaken",
+            12,
+            "50"
+          ]
+        ],
+        "root": 13,
+        "corrections": 4
+      }
+    ]
   },
   "samples": [
     {

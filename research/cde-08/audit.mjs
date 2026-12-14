@@ -12,7 +12,6 @@ function run(){
    tick(k,n=1){if(this.total+n>this.cap)throw new Stop("work cap");this.total+=n;this.counts[k]+=n}};
  }
  const MAGIC=0x43444538,HEADER=36,MAX64=(1n<<64n)-1n;
- const TRAIN=[[1,8,0,0x7101],[2,10,0,0x7102],[3,10,1,0x7103],[4,12,1,0x7104],[5,10,2,0x7105],[6,12,2,0x7106]];
  const TEST=[[11,14,0,0x7201],[12,24,0,0x7202],[13,16,1,0x7203],[14,28,1,0x7204],[15,16,2,0x7205],[16,28,2,0x7206],[17,20,3,0x7207],[18,32,3,0x7208]];
  const BUDGETS=[32000,96000],CHUNK=6,EPS=1e-9;
  function world([id,n,kind,seed]){
@@ -260,50 +259,6 @@ function run(){
   return {p,x,d,a,s,discovery,verifyWork,certBytes:cert.byteLength,work:M.counts};
  }
  function boxProof(V,q,M){M.tick("setup",V.G.n);return {den:1n,terms:q.c.map((v,i)=>[i,BigInt(Math.max(0,v))]).filter(([,v])=>v>0n)}}
- const F=7;
- function feat(V,q,row,M){
-  M.tick("rank",6+12*row.terms.length);let hit=0,peak=0,neg=0,pos=0,overlap=0;
-  for(const [j,a] of row.terms){
-   const c=q.c[j];peak+=a*(c>0?V.b[j]:0);if(a<0)neg+=-a;else pos+=a;
-   if(a>0&&c>0){hit++;overlap+=a*c}
-  }
-  const b=V.b[row.id],v=Math.max(0,peak-b);
-  return [1,Math.min(3,v/(b+1))/3,overlap/60,hit/5,pos/(b+pos+1),neg/12,row.terms.length/5];
- }
- const dot=(p,x)=>p.reduce((s,v,i)=>s+v*x[i],0);
- function trainModel(){
-  const examples=[],R=rng(0xcde07101);let skipped=0,queries=0;
-  for(const spec of TRAIN){
-   const {G,versions:[V]}=world(spec);
-   for(let k=0;k<20;k++){
-    const q=query(G,k,R);queries++;
-    let o;try{o=fullOracle(V,q)}catch(e){if(e instanceof Invalid){skipped++;continue}throw e}
-    const active=new Set(o.p.terms.map(([i])=>i));
-    const M=meter();for(const row of G.rows.slice(G.n))examples.push({x:feat(V,q,row,M),y:active.has(row.id)?1:0});
-   }
-  }
-  const pos=examples.reduce((s,e)=>s+e.y,0),w=Math.min(24,(examples.length-pos)/Math.max(1,pos)),p=Array(F).fill(0),losses=[];
-  for(let epoch=0;epoch<18;epoch++){
-   const order=range(examples.length);for(let i=order.length-1;i>0;i--){const j=R.int(i+1);[order[i],order[j]]=[order[j],order[i]]}
-   let loss=0;
-   for(const k of order){
-    const {x,y}=examples[k],z=Math.max(-30,Math.min(30,dot(p,x))),a=1/(1+Math.exp(-z)),wt=y?w:1;
-    loss-=wt*(y?Math.log(a):Math.log(1-a));for(let j=0;j<F;j++)p[j]-=.025*wt*(a-y)*x[j];
-   }losses.push(rnd(loss/examples.length));
-  }
-  return {p,losses,queries,skipped,examples:examples.length,positives:pos,positiveWeight:w,allocatedBytes:F*8};
- }
- // No learned ranking in this incremental symbolic comparison.
- const model={p:[]};
- function ranked(V,q,learned,M){
-  const scored=[];for(const row of V.G.rows.slice(V.G.n)){
-   const x=feat(V,q,row,M);M.tick("rank",learned?2*F:3);
-   // Fixed heuristic: box-optimizer violation plus positive objective overlap.
-   scored.push([row.id,learned?dot(model.p,x):x[1]+x[2]]);
-  }
-  scored.sort((a,b)=>{M.tick("rank");return b[1]-a[1]||a[0]-b[0]});
-  return scored.map(x=>x[0]);
- }
  function violations(V,x,selected,M){
   const out=[];
   for(const row of V.G.rows)if(!selected.has(row.id)){
@@ -441,6 +396,136 @@ function run(){
    wideArithmeticPassed:true,negativeMultiplierRejected:true,zeroObjectiveAccepted:true};
  }
  const fixtureResults=fixtures();
+ // CDE-08 proof interpretation: compile the sparse wire witness into a
+ // separate finite derivation of D*c*x <= D*cap, then check every derivation step.
+ const bridgeStats={attempts:0,accepted:0,unsafeRejected:0,expandedNodes:0,expandedBytes:0,
+  sparseBytes:0,maxNodes:0,surplusCorrections:0,negativeControls:{},samples:[]};
+ const canon=(v,positive=false)=>{
+  if(typeof v!=="string"||v.length>100||! /^(0|-?[1-9][0-9]*)$/.test(v))throw new Invalid("noncanonical integer");
+  const z=BigInt(v);if(positive&&z<=0n)throw new Invalid("nonpositive multiplier");return z;
+ };
+ function decodeWire(V,q,a){
+  if(!(a instanceof Uint8Array)||a.length<HEADER)throw new Invalid("wire type");
+  const d=new DataView(a.buffer,a.byteOffset,a.byteLength),n=V.G.n,k=d.getUint32(24),D=d.getBigUint64(28);
+  if(d.getUint32(0)!==MAGIC||d.getUint32(4)!==V.G.id||d.getUint32(8)!==V.epoch||
+   d.getUint32(12)!==q.id||d.getInt32(16)!==q.cap||d.getUint32(20)!==n||D<=0n||
+   k>V.G.rows.length||a.length!==HEADER+12*k)throw new Invalid("wire binding");
+  const terms=[];let prev=-1;
+  for(let j=0;j<k;j++){
+   const i=d.getUint32(HEADER+12*j),p=d.getBigUint64(HEADER+12*j+4);
+   if(i<=prev||i>=V.G.rows.length||p<=0n)throw new Invalid("wire support");
+   terms.push([i,p]);prev=i;
+  }
+  return {D,terms};
+ }
+ function compileProof(V,q,bytes){
+  const {D,terms}=decodeWire(V,q,bytes),steps=[],sum=Array(V.G.n).fill(0n);
+  let rhs=0n,last=-1,corrections=0;
+  const push=x=>(steps.push(x),steps.length-1);
+  function accumulate(ref,p){
+   const t=p===1n?ref:push(["scale",ref,p.toString()]);
+   last=last<0?t:push(["add",last,t]);
+  }
+  for(const [i,p] of terms){
+   const row=V.G.rows[i];rhs+=p*BigInt(V.b[i]);
+   for(const [j,a] of row.terms)sum[j]+=p*BigInt(a);
+   accumulate(push(["row",i]),p);
+  }
+  for(let j=0;j<V.G.n;j++){
+   const excess=sum[j]-D*BigInt(q.c[j]);
+   if(excess<0n)throw new Invalid("incomplete objective coverage");
+   if(excess>0n){accumulate(push(["nonneg",j]),excess);corrections++}
+  }
+  const goalRhs=D*BigInt(q.cap);if(rhs>goalRhs)throw new Invalid("unsafe bound");
+  if(last<0)last=push(["zero"]);
+  if(rhs<goalRhs)last=push(["weaken",last,goalRhs.toString()]);
+  return {world:V.G.id,epoch:V.epoch,query:q.id,den:D.toString(),objective:q.c.slice(),cap:q.cap,steps,root:last,corrections};
+ }
+ // Verifier does not call compileProof, decodeWire, verify, simplex, or a reference optimum.
+ // Dense vectors reconstructed from the trusted matrix; no candidate coefficients are trusted.
+ function checkProof(V,q,proof){
+  try{
+   if(!proof||proof.world!==V.G.id||proof.epoch!==V.epoch||proof.query!==q.id||proof.cap!==q.cap||
+    !Array.isArray(proof.objective)||proof.objective.length!==V.G.n||
+    proof.objective.some((x,i)=>x!==q.c[i])||!Array.isArray(proof.steps)||
+    proof.steps.length<1||proof.steps.length>4*(V.G.rows.length+V.G.n)+2||
+    proof.root!==proof.steps.length-1)return false;
+   const D=canon(proof.den,true);if(D>MAX64)return false;
+   const n=V.G.n,values=[],zero=()=>Array(n).fill(0n);
+   function index(i,k){return Number.isSafeInteger(i)&&i>=0&&i<k}
+   for(let k=0;k<proof.steps.length;k++){
+    const st=proof.steps[k];if(!Array.isArray(st))return false;
+    let a,b;
+    switch(st[0]){
+     case "zero":
+      if(st.length!==1)return false;a=zero();b=0n;break;
+     case "row":
+      if(st.length!==2||!index(st[1],V.G.rows.length))return false;
+      a=V.G.rows[st[1]].a.map(BigInt);b=BigInt(V.b[st[1]]);break;
+     case "nonneg":
+      if(st.length!==2||!index(st[1],n))return false;
+      a=zero();a[st[1]]=-1n;b=0n;break;
+     case "scale":{
+      if(st.length!==3||!index(st[1],k))return false;
+      const p=canon(st[2],true),u=values[st[1]];
+      a=u.a.map(x=>x*p);b=u.b*p;break;
+     }
+     case "add":{
+      if(st.length!==3||!index(st[1],k)||!index(st[2],k))return false;
+      const u=values[st[1]],v=values[st[2]];a=u.a.map((x,i)=>x+v.a[i]);b=u.b+v.b;break;
+     }
+     case "weaken":{
+      if(st.length!==3||!index(st[1],k))return false;
+      const u=values[st[1]],v=canon(st[2]);if(v<u.b)return false;
+      a=u.a.slice();b=v;break;
+     }
+     default:return false;
+    }
+    // Bound proof-language integers independently of JS BigInt overflow.
+    if(a.some(x=>x.toString().length>100)||b.toString().length>100)return false;
+    values.push({a,b});
+   }
+   const g=values[proof.root];
+   return g.b===D*BigInt(q.cap)&&g.a.every((v,j)=>v===D*BigInt(q.c[j]));
+  }catch(e){if(e instanceof Invalid||e instanceof TypeError||e instanceof RangeError)return false;throw e}
+ }
+ function auditBridge(V,q,bytes,safe,record=false){
+  bridgeStats.attempts++;
+  let proof;try{proof=compileProof(V,q,bytes)}catch(e){
+   if(e instanceof Invalid&&!safe){bridgeStats.unsafeRejected++;return}
+   throw e;
+  }
+  assert(safe&&checkProof(V,q,proof),"interpretation proof mismatch");
+  bridgeStats.accepted++;bridgeStats.expandedNodes+=proof.steps.length;
+  // Transcript uses ASCII only, so string length is UTF-8 byte length.
+  bridgeStats.expandedBytes+=JSON.stringify(proof).length;bridgeStats.sparseBytes+=bytes.length;
+  bridgeStats.maxNodes=Math.max(bridgeStats.maxNodes,proof.steps.length);
+  bridgeStats.surplusCorrections+=proof.corrections;
+  if(!record)return;
+  if(bridgeStats.samples.length<8)bridgeStats.samples.push(proof);
+  function bad(name,mut){
+   const p=JSON.parse(JSON.stringify(proof));mut(p);
+   assert(!checkProof(V,q,p),"bad transcript accepted: "+name);
+   bridgeStats.negativeControls[name]=(bridgeStats.negativeControls[name]||0)+1;
+  }
+  bad("staleVersion",p=>p.epoch++);
+  bad("wrongWorld",p=>p.world++);
+  bad("wrongQuery",p=>p.query++);
+  bad("changedObjective",p=>p.objective[0]++);
+  bad("changedCap",p=>p.cap++);
+  bad("zeroDenominator",p=>p.den="0");
+  bad("noncanonicalDenominator",p=>p.den="0"+p.den);
+  bad("wrongRoot",p=>p.root=-1);
+  bad("unknownOpcode",p=>p.steps[0][0]="unknown");
+  bad("deletedTerminalStep",p=>p.steps.pop());
+  const row=proof.steps.findIndex(st=>st[0]==="row");if(row>=0)bad("badRow",p=>p.steps[row][1]=V.G.rows.length);
+  const nn=proof.steps.findIndex(st=>st[0]==="nonneg");if(nn>=0)bad("badVariable",p=>p.steps[nn][1]=V.G.n);
+  const mul=proof.steps.findIndex(st=>st[0]==="scale");if(mul>=0){
+   bad("negativeScale",p=>p.steps[mul][2]="-1");bad("futureRef",p=>p.steps[mul][1]=mul);
+  }
+  const add=proof.steps.findIndex(st=>st[0]==="add");if(add>=0)bad("futureAddRef",p=>p.steps[add][1]=add);
+  const w=proof.steps.findIndex(st=>st[0]==="weaken");if(w>=0)bad("invalidWeakening",p=>p.steps[w][2]=(-(10n**6n)).toString());
+ }
  const refs={attempts:0,qualified:0,unknown:0,safe:0,unsafe:0,fracOptima:0,fracDual:0,maxDen:"0",
   qualifiedSignedRows:0,safeDiscoveryWork:0,safeVerifierWork:0,safeCertBytes:0,safeSupport:[],certSizes:[],
   revisionChanges:0,decisionChanges:0,safeToUnsafe:0,unsafeToSafe:0,oracleReasons:{}};
@@ -465,6 +550,7 @@ function run(){
     try{o=V.epoch===0?item.o:fullOracle(V,q)}catch(e){if(!(e instanceof Invalid))throw e;refs.unknown++;refs.oracleReasons[e.message]=(refs.oracleReasons[e.message]||0)+1;continue}
     const safe=o.d.num<=o.d.den*BigInt(q.cap),M=meter(),cert=encode(V,q,o.p,M),dv=verify(V,q,cert,M);
     assert(dv.valid&&dv.permit===safe&&equal(dv,o.a),"oracle certification disagreement");
+    auditBridge(V,q,cert,safe,true);
     refs.qualified++;if(safe)refs.safe++;else refs.unsafe++;
     if(o.d.num%o.d.den!==0n)refs.fracOptima++;
     if(o.p.den>1n)refs.fracDual++;
@@ -488,7 +574,9 @@ function run(){
      const key=budget+":"+arm,cache=caches[key],res=solve(V,q,arm,budget,cache.get(q.id));
      assert(res.total<=budget&&(res.status!=="YES"||safe),"unsafe or overbudget permit");
      assert(res.status!=="NO"||!safe,"false certified NO");
-     const entry={dual:res.status==="YES"?res.p:null,primal:res.status==="NO"?res.x:null,basis:res.basis};
+     if(res.status==="YES")auditBridge(V,q,res.cert,true);
+     const entry={dual:arm.startsWith("cached")&&res.status==="YES"?res.p:null,
+      primal:(arm==="cached-both-cg"||arm==="cached-warm")&&res.status==="NO"?res.x:null,basis:res.basis};
      if(entry.dual||entry.primal||entry.basis)cache.set(q.id,entry);else cache.delete(q.id);
      add(aggregate[key],res,safe);add(wm[key],res,safe);
      let mem=0;for(const v of cache.values())mem+=basisBytes(v.basis)+(v.dual?8+12*v.dual.terms.length:0)+(v.primal?8+12*v.primal.terms.length:0)+4;
@@ -504,8 +592,8 @@ function run(){
  for(const w of perWorld)w.metrics=Object.fromEntries(keys.map(k=>[k,compact(w.metrics[k])]));
  assert(Object.values(arms).every(a=>a.unsafePermits===0&&a.falseNO===0),"unsafe outcome");
  const {safeSupport,certSizes,...reference}=refs;
- return {status:refs.unknown?"PARTIAL_ORACLE":"PASS",trainSpecs:TRAIN,testSpecs:TEST,budgets:BUDGETS,chunk:CHUNK,
+ return {status:refs.unknown?"PARTIAL_ORACLE":"PASS",sourceCampaign:"CDE-07 held-out replay",testSpecs:TEST,budgets:BUDGETS,chunk:CHUNK,
   reference:{...reference,medianSupport:quantile(safeSupport,.5),p90Support:quantile(safeSupport,.9),medianBytes:quantile(certSizes,.5),p90Bytes:quantile(certSizes,.9)},
-  arms,perWorld,fixtures:fixtureResults,negativeControls:neg,samples};
+  arms,perWorld,fixtures:fixtureResults,negativeControls:neg,interpretation:bridgeStats,samples};
 }
 console.log(JSON.stringify(run(),null,2));
