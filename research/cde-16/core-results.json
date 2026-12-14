@@ -1,0 +1,325 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "eq-sym",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 596,
+      "liveLines": 505,
+      "bytes": 43103,
+      "lines": 260,
+      "decls": 123,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 81561,
+          "lines": 505,
+          "decls": 183,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663000.01.001.00."
+        },
+        {
+          "mode": "pruned",
+          "bytes": 81561,
+          "lines": 505,
+          "decls": 183,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663000.01.001.00."
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 43631,
+          "lines": 260,
+          "decls": 119,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663000.01.001.00."
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 80281,
+          "lines": 505,
+          "decls": 187,
+          "templates": 4,
+          "templateApplications": 105,
+          "withinCap": true,
+          "formula": "663000.01.001.00."
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 43103,
+          "lines": 260,
+          "decls": 123,
+          "templates": 4,
+          "templateApplications": 63,
+          "withinCap": true,
+          "formula": "663000.01.001.00."
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "eq-add-cong",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 684,
+      "liveLines": 593,
+      "bytes": 62491,
+      "lines": 348,
+      "decls": 159,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 103135,
+          "lines": 593,
+          "decls": 234,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663000.01.0300.010.301.010."
+        },
+        {
+          "mode": "pruned",
+          "bytes": 103135,
+          "lines": 593,
+          "decls": 234,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663000.01.0300.010.301.010."
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 64643,
+          "lines": 348,
+          "decls": 154,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663000.01.0300.010.301.010."
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 101327,
+          "lines": 593,
+          "decls": 240,
+          "templates": 6,
+          "templateApplications": 114,
+          "withinCap": true,
+          "formula": "6663000.01.0300.010.301.010."
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 62491,
+          "lines": 348,
+          "decls": 159,
+          "templates": 5,
+          "templateApplications": 104,
+          "withinCap": true,
+          "formula": "6663000.01.0300.010.301.010."
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "positive-factor-cancel",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 5097,
+      "liveLines": 4383,
+      "bytes": 556387,
+      "lines": 2516,
+      "decls": 1304,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 941565,
+          "lines": 4383,
+          "decls": 1857,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663142010.00.242010.01.100.201."
+        },
+        {
+          "mode": "pruned",
+          "bytes": 941565,
+          "lines": 4383,
+          "decls": 1857,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663142010.00.242010.01.100.201."
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 577243,
+          "lines": 2516,
+          "decls": 1291,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663142010.00.242010.01.100.201."
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 914041,
+          "lines": 4383,
+          "decls": 1872,
+          "templates": 15,
+          "templateApplications": 1193,
+          "withinCap": true,
+          "formula": "6663142010.00.242010.01.100.201."
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 556387,
+          "lines": 2516,
+          "decls": 1304,
+          "templates": 13,
+          "templateApplications": 746,
+          "withinCap": true,
+          "formula": "6663142010.00.242010.01.100.201."
+        }
+      ],
+      "selected": "shared-templates"
+    }
+  ],
+  "tests": [
+    {
+      "name": "eq-sym",
+      "bits": 8,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 43935,
+      "lines": 260,
+      "decls": 123,
+      "nodes": 3
+    },
+    {
+      "name": "eq-sym",
+      "bits": 128,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 55455,
+      "lines": 260,
+      "decls": 123,
+      "nodes": 3
+    },
+    {
+      "name": "eq-add-cong",
+      "bits": 8,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 64240,
+      "lines": 348,
+      "decls": 159,
+      "nodes": 4
+    },
+    {
+      "name": "eq-add-cong",
+      "bits": 128,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 85840,
+      "lines": 348,
+      "decls": 159,
+      "nodes": 4
+    },
+    {
+      "name": "positive-factor-cancel",
+      "bits": 8,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 558230,
+      "lines": 2516,
+      "decls": 1304,
+      "nodes": 4
+    },
+    {
+      "name": "positive-factor-cancel",
+      "bits": 128,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 579830,
+      "lines": 2516,
+      "decls": 1304,
+      "nodes": 4
+    }
+  ],
+  "compositions": [],
+  "finite": [],
+  "rationalChecks": [],
+  "invalid": [
+    {
+      "label": "zero-denominator",
+      "reason": "fixture resource bounds"
+    },
+    {
+      "label": "negative-multiplier",
+      "reason": "row dimensions"
+    },
+    {
+      "label": "missing-row",
+      "reason": "invalid sparse witness coverage/cap"
+    },
+    {
+      "label": "unsafe-cap",
+      "reason": "invalid sparse witness coverage/cap"
+    },
+    {
+      "label": "stronger-objective",
+      "reason": "invalid sparse witness coverage/cap"
+    },
+    {
+      "label": "unsupported-denominator",
+      "reason": "fixture resource bounds"
+    }
+  ],
+  "negative": {
+    "budget": 9,
+    "target": 9,
+    "trailing": 9,
+    "wrongMP": 0,
+    "invalidWitness": 6
+  },
+  "templateControls": {
+    "positive": 4,
+    "negative": 8
+  },
+  "manifest": [
+    {
+      "label": "eq-sym",
+      "formula": "663000.01.001.00.",
+      "bytes": 43103,
+      "sha256": "425d6a9dea18f6a06f7c2b2fb688e3df230ebf6792ee4d6de775e2c519e0c980"
+    },
+    {
+      "label": "eq-add-cong",
+      "formula": "6663000.01.0300.010.301.010.",
+      "bytes": 62491,
+      "sha256": "a85b1b4a2f33d5f4b75278ed89f6bb73f1ac9604c612a785a4b2bf0f4b750331"
+    },
+    {
+      "label": "positive-factor-cancel",
+      "formula": "6663142010.00.242010.01.100.201.",
+      "bytes": 556387,
+      "sha256": "d39b0d0565b33d44af0d8f3c06002a70fa8ff57102e74b02a299e10f0d1938bf"
+    }
+  ],
+  "limits": {
+    "baseBytes": 2000000,
+    "batchBytes": 4000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}

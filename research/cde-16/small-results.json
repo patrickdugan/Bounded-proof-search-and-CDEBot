@@ -1,0 +1,575 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "signed-objective",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 2589,
+      "liveLines": 2296,
+      "bytes": 2457,
+      "lines": 7,
+      "decls": 6,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 434811,
+          "lines": 2296,
+          "decls": 834,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2301.21100.2301.21"
+        },
+        {
+          "mode": "pruned",
+          "bytes": 434811,
+          "lines": 2296,
+          "decls": 834,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2301.21100.2301.21"
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 3157,
+          "lines": 7,
+          "decls": 3,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2301.21100.2301.21"
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 423771,
+          "lines": 2296,
+          "decls": 843,
+          "templates": 9,
+          "templateApplications": 512,
+          "withinCap": true,
+          "formula": "663100.2301.21100.2301.21"
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 2457,
+          "lines": 7,
+          "decls": 6,
+          "templates": 3,
+          "templateApplications": 5,
+          "withinCap": true,
+          "formula": "663100.2301.21100.2301.21"
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "negative-rhs",
+      "status": "PASS",
+      "arity": 1,
+      "discoveryLines": 2430,
+      "liveLines": 2176,
+      "bytes": 225973,
+      "lines": 1132,
+      "decls": 563,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 409397,
+          "lines": 2176,
+          "decls": 799,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "631221200.121200."
+        },
+        {
+          "mode": "pruned",
+          "bytes": 409397,
+          "lines": 2176,
+          "decls": 799,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "631221200.121200."
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 233073,
+          "lines": 1132,
+          "decls": 553,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "631221200.121200."
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 397309,
+          "lines": 2176,
+          "decls": 809,
+          "templates": 10,
+          "templateApplications": 575,
+          "withinCap": true,
+          "formula": "631221200.121200."
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 225973,
+          "lines": 1132,
+          "decls": 563,
+          "templates": 10,
+          "templateApplications": 317,
+          "withinCap": true,
+          "formula": "631221200.121200."
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "surplus-generic",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 4222,
+      "liveLines": 3959,
+      "bytes": 477993,
+      "lines": 2276,
+      "decls": 1069,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 779251,
+          "lines": 3959,
+          "decls": 1452,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2221100.222221"
+        },
+        {
+          "mode": "pruned",
+          "bytes": 779251,
+          "lines": 3959,
+          "decls": 1452,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2221100.222221"
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 499741,
+          "lines": 2276,
+          "decls": 1058,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2221100.222221"
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 755027,
+          "lines": 3959,
+          "decls": 1464,
+          "templates": 13,
+          "templateApplications": 1011,
+          "withinCap": true,
+          "formula": "663100.2221100.222221"
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 477993,
+          "lines": 2276,
+          "decls": 1069,
+          "templates": 12,
+          "templateApplications": 809,
+          "withinCap": true,
+          "formula": "663100.2221100.222221"
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "padding",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 3013,
+      "liveLines": 2759,
+      "bytes": 290691,
+      "lines": 1411,
+      "decls": 683,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 524839,
+          "lines": 2759,
+          "decls": 1021,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2221100.2301.221"
+        },
+        {
+          "mode": "pruned",
+          "bytes": 524839,
+          "lines": 2759,
+          "decls": 1021,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2221100.2301.221"
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 301435,
+          "lines": 1411,
+          "decls": 673,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "663100.2221100.2301.221"
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 511367,
+          "lines": 2759,
+          "decls": 1032,
+          "templates": 11,
+          "templateApplications": 590,
+          "withinCap": true,
+          "formula": "663100.2221100.2301.221"
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 290691,
+          "lines": 1411,
+          "decls": 683,
+          "templates": 10,
+          "templateApplications": 427,
+          "withinCap": true,
+          "formula": "663100.2221100.2301.221"
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "empty-zero",
+      "status": "PASS",
+      "arity": 1,
+      "discoveryLines": 526,
+      "liveLines": 512,
+      "bytes": 12311,
+      "lines": 88,
+      "decls": 30,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 64581,
+          "lines": 512,
+          "decls": 118,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "61121"
+        },
+        {
+          "mode": "pruned",
+          "bytes": 64581,
+          "lines": 512,
+          "decls": 118,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "61121"
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 12311,
+          "lines": 88,
+          "decls": 30,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "61121"
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 63637,
+          "lines": 512,
+          "decls": 125,
+          "templates": 7,
+          "templateApplications": 76,
+          "withinCap": true,
+          "formula": "61121"
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 12531,
+          "lines": 88,
+          "decls": 36,
+          "templates": 6,
+          "templateApplications": 24,
+          "withinCap": true,
+          "formula": "61121"
+        }
+      ],
+      "selected": "shared-pruned"
+    },
+    {
+      "name": "three-var",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 6603,
+      "liveLines": 5878,
+      "bytes": 703261,
+      "lines": 3038,
+      "decls": 1618,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 1262247,
+          "lines": 5878,
+          "decls": 2347,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "66631300.01.2222131010.2301.2211300.010.2222221"
+        },
+        {
+          "mode": "pruned",
+          "bytes": 1262247,
+          "lines": 5878,
+          "decls": 2347,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "66631300.01.2222131010.2301.2211300.010.2222221"
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 731585,
+          "lines": 3038,
+          "decls": 1608,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "66631300.01.2222131010.2301.2211300.010.2222221"
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 1226951,
+          "lines": 5878,
+          "decls": 2358,
+          "templates": 11,
+          "templateApplications": 1377,
+          "withinCap": true,
+          "formula": "66631300.01.2222131010.2301.2211300.010.2222221"
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 703261,
+          "lines": 3038,
+          "decls": 1618,
+          "templates": 10,
+          "templateApplications": 901,
+          "withinCap": true,
+          "formula": "66631300.01.2222131010.2301.2211300.010.2222221"
+        }
+      ],
+      "selected": "shared-templates"
+    }
+  ],
+  "tests": [
+    {
+      "name": "signed-objective",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 2537,
+      "lines": 7,
+      "decls": 6,
+      "nodes": 3
+    },
+    {
+      "name": "negative-rhs",
+      "point": [
+        2
+      ],
+      "status": "PASS",
+      "bytes": 226014,
+      "lines": 1132,
+      "decls": 563,
+      "nodes": 2
+    },
+    {
+      "name": "surplus-generic",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 478073,
+      "lines": 2276,
+      "decls": 1069,
+      "nodes": 3
+    },
+    {
+      "name": "padding",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 290771,
+      "lines": 1411,
+      "decls": 683,
+      "nodes": 3
+    },
+    {
+      "name": "empty-zero",
+      "point": [
+        0
+      ],
+      "status": "PASS",
+      "bytes": 12324,
+      "lines": 88,
+      "decls": 30,
+      "nodes": 2
+    },
+    {
+      "name": "three-var",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 703486,
+      "lines": 3038,
+      "decls": 1618,
+      "nodes": 4
+    }
+  ],
+  "compositions": [],
+  "finite": [
+    {
+      "name": "signed-objective",
+      "total": 36,
+      "feasible": 26,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "negative-rhs",
+      "total": 6,
+      "feasible": 4,
+      "point": [
+        2
+      ]
+    },
+    {
+      "name": "surplus-generic",
+      "total": 36,
+      "feasible": 18,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "padding",
+      "total": 36,
+      "feasible": 18,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "empty-zero",
+      "total": 6,
+      "feasible": 6,
+      "point": [
+        0
+      ]
+    },
+    {
+      "name": "three-var",
+      "total": 216,
+      "feasible": 40,
+      "point": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "rationalChecks": [],
+  "invalid": [],
+  "negative": {
+    "budget": 12,
+    "target": 12,
+    "trailing": 12,
+    "wrongMP": 0,
+    "invalidWitness": 0
+  },
+  "templateControls": {
+    "positive": 0,
+    "negative": 0
+  },
+  "manifest": [
+    {
+      "label": "signed-objective",
+      "formula": "663100.2301.21100.2301.21",
+      "bytes": 2457,
+      "sha256": "f72614587cbcf25a60b6b9590e0e79996e7570dda2d8f994591ce66aa7550d57"
+    },
+    {
+      "label": "negative-rhs",
+      "formula": "631221200.121200.",
+      "bytes": 225973,
+      "sha256": "9e6bec7ebae0e3eb363f03353cdac9f8c241c342a5e20fbc83193de50a36dd0a"
+    },
+    {
+      "label": "surplus-generic",
+      "formula": "663100.2221100.222221",
+      "bytes": 477993,
+      "sha256": "30764791e1466249a1a81716be6d178a17bb0be42f89ac56003acac5e2e91a23"
+    },
+    {
+      "label": "padding",
+      "formula": "663100.2221100.2301.221",
+      "bytes": 290691,
+      "sha256": "b2516d4daceb0de1c78289e8bd890ac6518a8a438c91cf36611e00d2bc207d5c"
+    },
+    {
+      "label": "empty-zero",
+      "formula": "61121",
+      "bytes": 12311,
+      "sha256": "a7e50baa122c642233099642f94d28505c1f3c70cb2a1cd3b4f4f2bd159f57b7"
+    },
+    {
+      "label": "three-var",
+      "formula": "66631300.01.2222131010.2301.2211300.010.2222221",
+      "bytes": 703261,
+      "sha256": "d857a0701562f4c12ce714cf4dfd1e2dbce27b31cc2e4ab95535f7a0f9f9993c"
+    }
+  ],
+  "limits": {
+    "baseBytes": 2000000,
+    "batchBytes": 4000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}
