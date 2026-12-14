@@ -1,0 +1,12 @@
+# CDE-10 frozen protocol (before execution)
+
+Base d703eda61cd3a64f1e1c673d3faa16edeb74f15a. Reuse CDE-09 algorithms and work caps. Source and this registration are committed before outcome replay.
+
+- RHS confirmatory suite: 8 fresh seeds, 20 queries, 3 versions (480 attempts), dimension distribution held fixed from CDE-09; no previous world IDs or seeds.
+- Structural stress suite: 4 additional fresh seeds, 20 queries, 5 versions (400 attempts); matrix coefficients change at versions 2 and 4; selected objectives change at versions 3 and 4; b changes each revision. Caps fixed from initial exact optimum. Mandatory singleton bounds and positive RHS retained.
+- Frozen primary profiles: adaptive active-3k at 32k work, always-warm active-4k at 96k work. Witness-2k, cold CG and unlimited dictionary controls. Report both profiles at both budgets and strict structural-invalidation comparators. No post-result tuning in this campaign.
+- Primary endpoints: qualified exact-reference cases, safe permits, definitive NO, UNKNOWN, total metered work, retained payload cap. Report RHS and structural suites separately. No claim that fresh results must reproduce the 480/480 development result; failures retained.
+- Cache record structural generation metadata charged 8 additional bytes. On a matrix/objective identity change, discard the old basis; selective policy may recheck an old exact witness against current inputs; strict policy discards both. Invalid cached dual coverage is a miss, never a proof of NO. 
+- Signed snapshot control: deterministic reference HMAC-SHA256 using only public test fixture key; known digest/MAC vectors, exact snapshot parsing, monotonic per-world version, check matrix and objective generations against actual changes, mandatory domain/bounds, one-use in-process receipt and atomic current-snapshot identity comparison. No real secret, distributed consensus, durable state, timing-resistant crypto or external authorization. Authentication and independent replay audits are outside the online search budget and reported separately.
+- Independently exact primal/dual qualification, old binary/expanded proof controls, reconstructed dictionary algebra and current-basis exact witnesses. Prior descriptor replay only under unchanged structure. Failed/unknown cases must be reported.
+- This environment runs the experiment through the connector JS runtime. Native CPU latency/RSS and fresh Lean/actual PA erasure remain separate unresolved work.
