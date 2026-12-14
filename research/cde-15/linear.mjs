@@ -1035,6 +1035,12 @@ function run(options={}){
   {name:"empty-zero",n:1,rows:[],c:[0],cap:0,D:1}
  ];
  const fixtureMap=new Map([...FIXTURES,...(options.fixtures||[])].map(f=>[f.name,f]));
+ const homogeneous=new Map();
+ if(options.homogeneous)for(const name of ["signed-objective","fractional-generic"]){
+  const f=fixtureMap.get(name),label=name==="signed-objective"?"homogeneous-signed":"homogeneous-fractional";
+  const g={name:label,n:f.n+1,rows:f.rows.map(r=>({a:[...r.a,-r.b],b:0,p:r.p})),c:[...f.c,-f.cap],cap:0,D:f.D};
+  homogeneous.set(label,f);fixtureMap.set(label,g);
+ }
  const ruleNames=["positive-factor-cancel"];
  function construct(name){
   const P=new Proof(),n=fixtureMap.has(name)?fixtureMap.get(name).n:name==="le-add"||name==="lt-add"?4:name==="fractional"||name==="eq-sym"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
@@ -1160,7 +1166,7 @@ function run(options={}){
   need(eq(Q.f(Q.lines.length-1),translated(f)),"closed rule end");
   return {...base(f,Q),arity:n,discoveryLines:P.lines.length,liveLines:Q.lines.length};
  }
- const rules=[],words=[],tests=[],compositions=[],finite=[],invalid=[],negative={budget:0,target:0,trailing:0,wrongMP:0,invalidWitness:0},stored=new Map();
+ const rules=[],words=[],tests=[],compositions=[],finite=[],rationalChecks=[],invalid=[],negative={budget:0,target:0,trailing:0,wrongMP:0,invalidWitness:0},stored=new Map();
  function audit(label,c,keep){
   const r=verify(c.w,c.f,c.w.length);assert(r.ok,"serialized replay: "+label+" "+r.reason);
   for(const [k,w,f,b] of [["budget",c.w,c.f,c.w.length-1],["target",c.w,B,c.w.length],["trailing",c.w+".",c.f,c.w.length+1]]){
@@ -1188,18 +1194,40 @@ function run(options={}){
     const f=fixtureMap.get(name),dot=(a,b)=>a.reduce((s,v,j)=>s+v*b[j],0);
     let total=0,feasible=0,point=null;
     function enumerate(v){
-     if(v.length<nothing()) {for(let k=0;k<=5;k++)enumerate([...v,k]);return}
+     if(v.length<f.n) {for(let k=0;k<=5;k++)enumerate([...v,k]);return}
      total++;if(f.rows.every(r=>dot(r.a,v)<=r.b)){
       feasible++;assert(dot(f.c,v)<=f.cap,"finite oracle violates bound");if(!point)point=v;
      }
     }
-    function nothing(){return f.n}enumerate([]);
+    enumerate([]);
     finite.push({name,total,feasible,point});
     if(point){const k=instantiate(c,point.map(v=>unary(BigInt(v))));let g=k.f;
      while(g[0]==="i"){assert(trueClosed(g[1]),"false feasible premise");g=g[2]}
      assert(trueClosed(g),"false feasible conclusion");
      tests.push({name,point,status:"PASS",...audit(name+":feasible",k,false)});
     }
+   }
+   if(homogeneous.has(name)){
+    const original=homogeneous.get(name),f=fixtureMap.get(name),dot=(a,v)=>a.reduce((s,x,i)=>s+x*v[i],0);
+    let grid=0,feasible=0,rowMatches=0;
+    function testGrid(v){
+     if(v.length<original.n){for(let k=0;k<=5;k++)testGrid([...v,k]);return}
+     for(let q=1;q<=5;q++){
+      const z=[...v,q];grid++;
+      original.rows.forEach((r,i)=>{
+       assert((dot(r.a,v)<=r.b*q)===(dot(f.rows[i].a,z)<=0),"homogenization row mismatch");rowMatches++;
+      });
+      const lhs=dot(original.c,v)<=original.cap*q;
+      assert(lhs===(dot(f.c,z)<=0),"homogenization goal mismatch");
+      if(original.rows.every(r=>dot(r.a,v)<=r.b*q)){feasible++;assert(lhs,"rational fixture violation")}
+     }
+    }
+    testGrid([]);
+    const point=name==="homogeneous-fractional"?[5,5,3]:[3,1,2];
+    const k=instantiate(c,point.map(v=>unary(BigInt(v))));let g=k.f,antecedents=0;
+    while(g[0]==="i"){assert(trueClosed(g[1]),"nonzero-denominator premise false");antecedents++;g=g[2]}
+    assert(trueClosed(g),"nonzero-denominator conclusion false");
+    rationalChecks.push({name,grid,feasible,rowMatches,point,antecedents,...audit(name+":rational-instance",k,false)});
    }
    if(name==="fractional"&&options.fixtureInstances){
     for(const [label,vals,allTrue] of [["feasible",[1n,2n],true],["infeasible",[3n,3n],false]]){
@@ -1285,7 +1313,7 @@ function run(options={}){
 
 
  const manifest=words.map(x=>({label:x.label,formula:x.formula,bytes:x.bytes,sha256:hexDigest(sha256(asciiBytes(x.word)))}));
- return {status:rules.every(x=>x.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",rules,tests,compositions,finite,invalid,negative,manifest,words,
+ return {status:rules.every(x=>x.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",rules,tests,compositions,finite,rationalChecks,invalid,negative,manifest,words,
  limits:{baseBytes:MAXWORD,batchBytes:MAXBATCH,lines:80000,astVisits:1000000}};
 }
 export {run};
