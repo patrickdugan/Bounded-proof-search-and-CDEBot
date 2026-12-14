@@ -1,0 +1,513 @@
+{
+  "status": "PASS",
+  "policies": [
+    {
+      "n": 1,
+      "families": 2,
+      "checks": 8,
+      "rankChecks": 4,
+      "unsafeAdmissions": 1
+    },
+    {
+      "n": 2,
+      "families": 5,
+      "checks": 60,
+      "rankChecks": 15,
+      "unsafeAdmissions": 9
+    },
+    {
+      "n": 3,
+      "families": 19,
+      "checks": 608,
+      "rankChecks": 76,
+      "unsafeAdmissions": 96
+    },
+    {
+      "n": 4,
+      "families": 167,
+      "checks": 13360,
+      "rankChecks": 835,
+      "unsafeAdmissions": 2246
+    }
+  ],
+  "capWitnesses": [
+    {
+      "r": 1,
+      "agents": 2,
+      "capacity": 1,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 2,
+      "agents": 3,
+      "capacity": 2,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 3,
+      "agents": 4,
+      "capacity": 3,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 4,
+      "agents": 5,
+      "capacity": 4,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 5,
+      "agents": 6,
+      "capacity": 5,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 6,
+      "agents": 7,
+      "capacity": 6,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 7,
+      "agents": 8,
+      "capacity": 7,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 8,
+      "agents": 9,
+      "capacity": 8,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 9,
+      "agents": 10,
+      "capacity": 9,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 10,
+      "agents": 11,
+      "capacity": 10,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 11,
+      "agents": 12,
+      "capacity": 11,
+      "localAccept": true,
+      "globalAccept": false
+    },
+    {
+      "r": 12,
+      "agents": 13,
+      "capacity": 12,
+      "localAccept": true,
+      "globalAccept": false
+    }
+  ],
+  "proofSearch": {
+    "worlds": 48,
+    "positive": 32,
+    "negative": 16,
+    "shortlexChecks": 773542,
+    "proposerChecks": 32,
+    "invalidControls": 128,
+    "detail": [
+      {
+        "world": 0,
+        "goal": 5,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 1,
+        "goal": 4,
+        "reachable": true,
+        "shortlexChecks": 101,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 2,
+        "goal": 7,
+        "reachable": true,
+        "shortlexChecks": 3888,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 3,
+        "goal": 2,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 4,
+        "goal": 6,
+        "reachable": true,
+        "shortlexChecks": 31,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 5,
+        "goal": 4,
+        "reachable": true,
+        "shortlexChecks": 517,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 6,
+        "goal": 4,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 7,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 8067,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 8,
+        "goal": 5,
+        "reachable": true,
+        "shortlexChecks": 22,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 9,
+        "goal": 4,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 10,
+        "goal": 7,
+        "reachable": true,
+        "shortlexChecks": 1296,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 11,
+        "goal": 1,
+        "reachable": true,
+        "shortlexChecks": 7922,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 12,
+        "goal": 2,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 13,
+        "goal": 6,
+        "reachable": true,
+        "shortlexChecks": 231,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 14,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 1443,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 15,
+        "goal": 6,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 16,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 51,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 17,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 123,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 18,
+        "goal": 7,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 19,
+        "goal": 0,
+        "reachable": true,
+        "shortlexChecks": 29937,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 20,
+        "goal": 4,
+        "reachable": true,
+        "shortlexChecks": 29,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 21,
+        "goal": 2,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 22,
+        "goal": 5,
+        "reachable": true,
+        "shortlexChecks": 2662,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 23,
+        "goal": 0,
+        "reachable": true,
+        "shortlexChecks": 15873,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 24,
+        "goal": 3,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 25,
+        "goal": 6,
+        "reachable": true,
+        "shortlexChecks": 359,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 26,
+        "goal": 7,
+        "reachable": true,
+        "shortlexChecks": 2456,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 27,
+        "goal": 4,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 28,
+        "goal": 4,
+        "reachable": true,
+        "shortlexChecks": 21,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 29,
+        "goal": 4,
+        "reachable": true,
+        "shortlexChecks": 101,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 30,
+        "goal": 2,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 31,
+        "goal": 0,
+        "reachable": true,
+        "shortlexChecks": 24321,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 32,
+        "goal": 6,
+        "reachable": true,
+        "shortlexChecks": 23,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 33,
+        "goal": 2,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 34,
+        "goal": 7,
+        "reachable": true,
+        "shortlexChecks": 2872,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 35,
+        "goal": 4,
+        "reachable": true,
+        "shortlexChecks": 6117,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 36,
+        "goal": 6,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 37,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 131,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 38,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 1451,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 39,
+        "goal": 2,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 40,
+        "goal": 7,
+        "reachable": true,
+        "shortlexChecks": 24,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 41,
+        "goal": 6,
+        "reachable": true,
+        "shortlexChecks": 111,
+        "proposerChecks": 1,
+        "shortest": 3
+      },
+      {
+        "world": 42,
+        "goal": 6,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 43,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 31395,
+        "proposerChecks": 1,
+        "shortest": 5
+      },
+      {
+        "world": 44,
+        "goal": 3,
+        "reachable": true,
+        "shortlexChecks": 52,
+        "proposerChecks": 1,
+        "shortest": 2
+      },
+      {
+        "world": 45,
+        "goal": 4,
+        "reachable": false,
+        "shortlexChecks": 37448,
+        "proposerChecks": 0,
+        "shortest": null
+      },
+      {
+        "world": 46,
+        "goal": 7,
+        "reachable": true,
+        "shortlexChecks": 1336,
+        "proposerChecks": 1,
+        "shortest": 4
+      },
+      {
+        "world": 47,
+        "goal": 2,
+        "reachable": true,
+        "shortlexChecks": 31411,
+        "proposerChecks": 1,
+        "shortest": 5
+      }
+    ]
+  }
+}
