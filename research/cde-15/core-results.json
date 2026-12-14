@@ -1,0 +1,87 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "positive-factor-cancel",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 5097,
+      "liveLines": 4383,
+      "bytes": 941565,
+      "lines": 4383,
+      "decls": 1857,
+      "nodes": 1
+    }
+  ],
+  "tests": [
+    {
+      "name": "positive-factor-cancel",
+      "bits": 8,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 943408,
+      "lines": 4383,
+      "decls": 1857,
+      "nodes": 4
+    },
+    {
+      "name": "positive-factor-cancel",
+      "bits": 128,
+      "antecedents": 1,
+      "status": "PASS",
+      "bytes": 965008,
+      "lines": 4383,
+      "decls": 1857,
+      "nodes": 4
+    }
+  ],
+  "compositions": [],
+  "finite": [],
+  "invalid": [
+    {
+      "label": "zero-denominator",
+      "reason": "fixture resource bounds"
+    },
+    {
+      "label": "negative-multiplier",
+      "reason": "row dimensions"
+    },
+    {
+      "label": "missing-row",
+      "reason": "invalid sparse witness coverage/cap"
+    },
+    {
+      "label": "unsafe-cap",
+      "reason": "invalid sparse witness coverage/cap"
+    },
+    {
+      "label": "stronger-objective",
+      "reason": "invalid sparse witness coverage/cap"
+    },
+    {
+      "label": "unsupported-denominator",
+      "reason": "fixture resource bounds"
+    }
+  ],
+  "negative": {
+    "budget": 3,
+    "target": 3,
+    "trailing": 3,
+    "wrongMP": 0,
+    "invalidWitness": 6
+  },
+  "manifest": [
+    {
+      "label": "positive-factor-cancel",
+      "formula": "6663142010.00.242010.01.100.201.",
+      "bytes": 941565,
+      "sha256": "64fee16f861115701f9bbe98b7aa0b3dcfc2a7ec39660fe23455a6ce60788bdb"
+    }
+  ],
+  "limits": {
+    "baseBytes": 2000000,
+    "batchBytes": 4000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}
