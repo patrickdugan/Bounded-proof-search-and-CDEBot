@@ -794,9 +794,45 @@ function run(options={}){
    const a=f[1],b=f[2],ex=X(E(A(shift(a,1),S(V(0))),shift(b,1)));
    return useEx(ex,i,(w,body,h)=>fn(w,h));
   }
-  return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl};
+
+  function fixed(name,args,build){
+   if(!lemmas.has(name)){
+    const {i,n:r}=build();let j=i;for(let k=0;k<r;k++)j=checkedGen(P,j,k);
+    lemmas.set(name,{i:j,n:r});
+   }
+   const r=lemmas.get(name);need(args.length===r.n,"fixed lemma arity");
+   let j=r.i;for(const t of args.slice().reverse())j=K.spec(j,t);return j;
+  }
+  function induct(v,h,b,step){
+   need(eq(P.f(b),subst(h,v,Z,0)),"scoped induction base");
+   const i=suppose(P,h,step);need(eq(P.f(i),I(h,subst(h,v,S(V(v)),0))),"scoped induction step");
+   return P.mp(P.ax(13,v,h),combine(P,b,checkedGen(P,i,v)));
+  }
+  function dist(k,a,b){
+   return fixed("mul-dist",[k,a,b],()=>{
+    const h=E(M(x,A(y,z)),A(M(x,y),M(x,z)));
+    const base=K.chain(K.cong(zr(y),u=>M(x,u)),K.sym(zr(M(x,y))),
+     K.sym(K.cong(P.ax(11,x),u=>A(M(x,y),u))));
+    const p=induct(2,h,base,ih=>K.chain(
+     K.cong(ar(y,z),u=>M(x,u)),P.ax(12,x,A(y,z)),K.cong(ih,u=>A(u,x)),
+     as(M(x,y),M(x,z),x),K.sym(K.cong(P.ax(12,x,z),u=>A(M(x,y),u)))));
+    return {i:K.spec(p,z),n:3};
+   });
+  }
+  function cancel(a,b,c){
+   return fixed("add-cancel",[a,b,c],()=>{
+    const h=I(E(A(x,z),A(y,z)),E(x,y));
+    const base=suppose(P,E(A(x,Z),A(y,Z)),i=>K.chain(K.sym(zr(x)),i,zr(y)));
+    const p=induct(2,h,base,ih=>suppose(P,E(A(x,S(z)),A(y,S(z))),i=>{
+     const e=K.chain(K.sym(ar(x,z)),i,ar(y,z));
+     return P.mp(ih,P.mp(P.ax(7,A(x,z),A(y,z)),e));
+    }));
+    return {i:K.spec(p,z),n:3};
+   });
+  }
+  return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl,dist,cancel};
  }
- const ruleNames=["eq-composite-sym","le-add","le-trans","le-add-right","lt-add","lt-trans","lt-add-right"];
+ const ruleNames=["eq-composite-sym","le-add","le-trans","le-add-right","lt-add","lt-trans","lt-add-right","le-scale","lt-scale-positive","le-cancel-right","lt-cancel-right"];
  function construct(name){
   const P=new Proof(),n=name==="le-add"||name==="lt-add"?4:name==="eq-composite-sym"?3:3,E0=engine(P,n),K=E0.K,w=V(3);
   const le=(a,b)=>L(a,S(b));
@@ -823,6 +859,26 @@ function run(options={}){
    body=is=>use(pre[0],is[0],(u,e)=>{
     const sl=weak?u:S(u),i=K.chain(E0.additiveEq(A(A(x,z),sl),A(A(x,sl),z)),K.cong(e,j=>A(j,z)));
     return weak?E0.proveLe(A(x,z),A(y,z),u,i):E0.G.order(A(x,z),A(y,z),u,i);
+   });
+  }else if(name==="le-scale"||name==="lt-scale-positive"){
+   const weak=name==="le-scale",k=weak?z:S(z);
+   pre=[weak?le(x,y):L(x,y)];goal=weak?le(M(k,x),M(k,y)):L(M(k,x),M(k,y));const use=weak?E0.withLe:E0.withLt;
+   body=is=>use(pre[0],is[0],(u,e)=>{
+    const sl=weak?u:S(u);
+    let i=K.chain(K.sym(E0.dist(k,x,sl)),K.cong(e,j=>M(k,j)));
+    if(weak)return E0.proveLe(M(k,x),M(k,y),M(k,u),i);
+    const t=A(M(k,u),z);
+    const sk=K.chain(P.ax(12,k,u),E0.ar(M(k,u),z));
+    i=K.trans(K.cong(K.sym(sk),j=>A(M(k,x),j)),i);
+    return E0.G.order(M(k,x),M(k,y),t,i);
+   });
+  }else if(name==="le-cancel-right"||name==="lt-cancel-right"){
+   const weak=name==="le-cancel-right",a=A(x,z),b=A(y,z);
+   pre=[weak?le(a,b):L(a,b)];goal=weak?le(x,y):L(x,y);const use=weak?E0.withLe:E0.withLt;
+   body=is=>use(pre[0],is[0],(u,e)=>{
+    const sl=weak?u:S(u),i=K.chain(E0.additiveEq(A(A(x,sl),z),A(a,sl)),e);
+    const j=P.mp(E0.cancel(A(x,sl),y,z),i);
+    return weak?E0.proveLe(x,y,u,j):E0.G.order(x,y,u,j);
    });
   }else throw new Refuse("unknown rule");
   const chain=pre.reduceRight((f,a)=>I(a,f),goal);
