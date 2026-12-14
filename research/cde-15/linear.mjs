@@ -1028,9 +1028,13 @@ function run(options={}){
   {name:"signed-generic",n:2,rows:[{a:[2,-1],b:2,p:1},{a:[0,1],b:3,p:1}],c:[1,0],cap:3,D:2},
   {name:"signed-objective",n:2,rows:[{a:[1,-1],b:1,p:1}],c:[1,-1],cap:1,D:1},
   {name:"surplus-generic",n:2,rows:[{a:[1,0],b:2,p:2}],c:[1,0],cap:4,D:1},
-  {name:"negative-rhs",n:1,rows:[{a:[-1],b:-2,p:1}],c:[-1],cap:-1,D:1}
+  {name:"negative-rhs",n:1,rows:[{a:[-1],b:-2,p:1}],c:[-1],cap:-1,D:1},
+  {name:"three-var",n:3,rows:[{a:[1,1,0],b:3,p:1},{a:[0,-1,1],b:2,p:1}],c:[1,0,1],cap:5,D:1},
+  {name:"padding",n:2,rows:[{a:[1,0],b:2,p:1}],c:[1,-1],cap:2,D:1},
+  {name:"weighted",n:2,rows:[{a:[1,1],b:2,p:2}],c:[1,0],cap:2,D:2},
+  {name:"empty-zero",n:1,rows:[],c:[0],cap:0,D:1}
  ];
- const fixtureMap=new Map(FIXTURES.map(f=>[f.name,f]));
+ const fixtureMap=new Map([...FIXTURES,...(options.fixtures||[])].map(f=>[f.name,f]));
  const ruleNames=["positive-factor-cancel"];
  function construct(name){
   const P=new Proof(),n=fixtureMap.has(name)?fixtureMap.get(name).n:name==="le-add"||name==="lt-add"?4:name==="fractional"||name==="eq-sym"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
@@ -1065,17 +1069,19 @@ function run(options={}){
     if(i<pre.length)return E0.withLe(pre[i],is[i],(w,e)=>solve(is,[...ws,w],[...es,e],i+1));
     // Lift each row slack equality by its positive integer multiplier;
     // combine them, then add the same padding to both sides.
-    const pows=f.rows.map(r=>unary(BigInt(r.p))),weighted=es.map((e,i)=>K.cong(e,t=>M(pows[i],t)));
+    const scale=(k,t)=>k===1?t:M(unary(BigInt(k)),t);
+    const weighted=es.map((e,i)=>f.rows[i].p===1?e:K.cong(e,t=>scale(f.rows[i].p,t)));
     let left=weighted.map(e=>P.f(e)[1]),right=weighted.map(e=>P.f(e)[2]),j=P.ax(5,sum(left)),cur=left.slice();
     for(let i=0;i<weighted.length;i++){j=K.trans(j,K.cong(weighted[i],t=>sum(cur.map((q,k)=>k===i?t:q))));cur[i]=right[i]}
     const pad=make(padding,false),commonTerm=make(common,false);
     j=K.cong(j,t=>A(t,pad));
-    const slackTerms=ws.map((w,i)=>M(pows[i],w)),slack=A(sum(slackTerms),make(surplus,false));
-    const d=unary(BigInt(D)),lhs=A(A(M(d,cl),slack),commonTerm),rhs=A(M(d,cr),commonTerm);
+    const slackTerms=ws.map((w,i)=>scale(f.rows[i].p,w)),slack=A(sum(slackTerms),make(surplus,false));
+    const dl=scale(D,cl),dr=scale(D,cr),lhs=A(A(dl,slack),commonTerm),rhs=A(dr,commonTerm);
     function proveEq(a,b){const aa=E0.expand(a),bb=E0.expand(b);return K.chain(aa.i,E0.compactEq(aa.term,bb.term),K.sym(bb.i))}
     const q=K.chain(proveEq(lhs,P.f(j)[1]),j,proveEq(P.f(j)[2],rhs));
-    const cancelled=P.mp(E0.cancel(A(M(d,cl),slack),M(d,cr),commonTerm),q);
-    const raw=E0.rawLe(M(d,cl),M(d,cr),slack,cancelled);
+    const cancelled=P.mp(E0.cancel(A(dl,slack),dr,commonTerm),q);
+    if(D===1)return E0.proveLe(cl,cr,slack,cancelled);
+    const raw=E0.rawLe(dl,dr,slack,cancelled);
     return E0.G.lift(goal,P.mp(E0.positiveCancel(cl,cr,unary(BigInt(D-1))),raw));
    }
    body=is=>solve(is,[],[],0);
@@ -1154,7 +1160,7 @@ function run(options={}){
   need(eq(Q.f(Q.lines.length-1),translated(f)),"closed rule end");
   return {...base(f,Q),arity:n,discoveryLines:P.lines.length,liveLines:Q.lines.length};
  }
- const rules=[],words=[],tests=[],compositions=[],negative={budget:0,target:0,trailing:0,wrongMP:0},stored=new Map();
+ const rules=[],words=[],tests=[],compositions=[],finite=[],invalid=[],negative={budget:0,target:0,trailing:0,wrongMP:0,invalidWitness:0},stored=new Map();
  function audit(label,c,keep){
   const r=verify(c.w,c.f,c.w.length);assert(r.ok,"serialized replay: "+label+" "+r.reason);
   for(const [k,w,f,b] of [["budget",c.w,c.f,c.w.length-1],["target",c.w,B,c.w.length],["trailing",c.w+".",c.f,c.w.length+1]]){
@@ -1177,6 +1183,23 @@ function run(options={}){
     let g=k.f,antecedents=0;while(g[0]==="i"){assert(trueClosed(g[1]),"expected true premise");antecedents++;g=g[2]}
     assert(trueClosed(g),"false consequent");
     tests.push({name,bits,antecedents,status:"PASS",...audit(name+":"+bits,k,false)});
+   }
+   if(fixtureMap.has(name)&&options.fixtureInstances){
+    const f=fixtureMap.get(name),dot=(a,b)=>a.reduce((s,v,j)=>s+v*b[j],0);
+    let total=0,feasible=0,point=null;
+    function enumerate(v){
+     if(v.length<nothing()) {for(let k=0;k<=5;k++)enumerate([...v,k]);return}
+     total++;if(f.rows.every(r=>dot(r.a,v)<=r.b)){
+      feasible++;assert(dot(f.c,v)<=f.cap,"finite oracle violates bound");if(!point)point=v;
+     }
+    }
+    function nothing(){return f.n}enumerate([]);
+    finite.push({name,total,feasible,point});
+    if(point){const k=instantiate(c,point.map(v=>unary(BigInt(v))));let g=k.f;
+     while(g[0]==="i"){assert(trueClosed(g[1]),"false feasible premise");g=g[2]}
+     assert(trueClosed(g),"false feasible conclusion");
+     tests.push({name,point,status:"PASS",...audit(name+":feasible",k,false)});
+    }
    }
    if(name==="fractional"&&options.fixtureInstances){
     for(const [label,vals,allTrue] of [["feasible",[1n,2n],true],["infeasible",[3n,3n],false]]){
@@ -1201,6 +1224,27 @@ function run(options={}){
    p=instantiate(premise,[a]);
   if(stored.has("lt-add-right"))applyChecked("mp-lt-add-right-128",[p],instantiate(stored.get("lt-add-right"),[a,S(a),b]));
   if(stored.has("le-add-right"))applyChecked("mp-le-add-right-128",[p],instantiate(stored.get("le-add-right"),[a,a,b]));
+ }
+ if(options.compose==="generic"){
+  const name="fractional-generic",rule=stored.get(name);need(rule,"generic fixture not qualified");
+  const c=instantiate(rule,[unary(1n),unary(2n)]),p=ground(c.f[1]),q=ground(c.f[2][1]);
+  applyChecked("mp-fractional-generic-1-2",[p,q],c);
+ }
+ if(options.invalidControls){
+  const b=fixtureMap.get("fractional-generic");
+  for(const [label,patch,reason] of [
+   ["zero-denominator",{D:0},"fixture resource bounds"],
+   ["negative-multiplier",{rows:[{...b.rows[0],p:-1},b.rows[1]]},"row dimensions"],
+   ["missing-row",{rows:[b.rows[0]]},"invalid sparse witness coverage/cap"],
+   ["unsafe-cap",{cap:3},"invalid sparse witness coverage/cap"],
+   ["stronger-objective",{c:[2,1]},"invalid sparse witness coverage/cap"],
+   ["unsupported-denominator",{D:5},"fixture resource bounds"]
+  ]){
+   const name="invalid-"+label;fixtureMap.set(name,{...b,...patch,name});
+   let why=null;try{construct(name)}catch(e){if(e instanceof Refuse)why=e.message;else throw e}
+   assert(why===reason,"wrong invalid witness outcome "+label+":"+why);
+   invalid.push({label,reason:why});negative.invalidWitness++;
+  }
  }
  if(options.compose==="fractional"){
   const rule=stored.get("fractional");need(rule,"fractional rule not qualified");
@@ -1241,7 +1285,7 @@ function run(options={}){
 
 
  const manifest=words.map(x=>({label:x.label,formula:x.formula,bytes:x.bytes,sha256:hexDigest(sha256(asciiBytes(x.word)))}));
- return {status:rules.every(x=>x.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",rules,tests,compositions,negative,manifest,words,
+ return {status:rules.every(x=>x.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",rules,tests,compositions,finite,invalid,negative,manifest,words,
  limits:{baseBytes:MAXWORD,batchBytes:MAXBATCH,lines:80000,astVisits:1000000}};
 }
 export {run};
