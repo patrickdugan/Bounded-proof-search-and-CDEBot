@@ -1,0 +1,4470 @@
+{
+  "status": "PARTIAL_PAIR_CAP",
+  "pairCap": 12000,
+  "trainSpecs": [
+    [
+      "T0",
+      1,
+      2,
+      0
+    ],
+    [
+      "T1",
+      2,
+      1,
+      1
+    ],
+    [
+      "T2",
+      2,
+      2,
+      2
+    ],
+    [
+      "T3",
+      2,
+      3,
+      0
+    ],
+    [
+      "T4",
+      3,
+      1,
+      1
+    ],
+    [
+      "T5",
+      1,
+      3,
+      2
+    ]
+  ],
+  "testSpecs": [
+    [
+      "H0",
+      1,
+      2,
+      3
+    ],
+    [
+      "H1",
+      2,
+      1,
+      0
+    ],
+    [
+      "H2",
+      2,
+      2,
+      3
+    ],
+    [
+      "H3",
+      2,
+      3,
+      1
+    ],
+    [
+      "H4",
+      3,
+      1,
+      2
+    ],
+    [
+      "H5",
+      1,
+      3,
+      0
+    ],
+    [
+      "H6",
+      3,
+      2,
+      2
+    ],
+    [
+      "H7",
+      3,
+      3,
+      3
+    ]
+  ],
+  "trainingSamples": [
+    {
+      "visits": 1536,
+      "uniqueBeliefs": 8
+    },
+    {
+      "visits": 1536,
+      "uniqueBeliefs": 8
+    },
+    {
+      "visits": 1536,
+      "uniqueBeliefs": 22
+    },
+    {
+      "visits": 1536,
+      "uniqueBeliefs": 32
+    },
+    {
+      "visits": 1536,
+      "uniqueBeliefs": 11
+    },
+    {
+      "visits": 1536,
+      "uniqueBeliefs": 26
+    }
+  ],
+  "candidateCount": 256,
+  "featureNames": [
+    "maxX",
+    "negMinX",
+    "maxY",
+    "negMinY",
+    "maxSum",
+    "negMinSum",
+    "maxDiff",
+    "negMinDiff"
+  ],
+  "featureWidths": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3
+  ],
+  "selected": [
+    {
+      "budget": 4,
+      "mask": 5,
+      "bits": 4,
+      "features": [
+        "maxX",
+        "maxY"
+      ],
+      "opportunities": 15135,
+      "preserved": 15135,
+      "afterOpportunities": 146896,
+      "afterPreserved": 130705,
+      "objective": 4201491135
+    },
+    {
+      "budget": 8,
+      "mask": 152,
+      "bits": 8,
+      "features": [
+        "negMinY",
+        "maxSum",
+        "negMinDiff"
+      ],
+      "opportunities": 15135,
+      "preserved": 15110,
+      "afterOpportunities": 146896,
+      "afterPreserved": 141559,
+      "objective": 4362094025
+    },
+    {
+      "budget": 12,
+      "mask": 87,
+      "bits": 12,
+      "features": [
+        "maxX",
+        "negMinX",
+        "maxY",
+        "maxSum",
+        "maxDiff"
+      ],
+      "opportunities": 15135,
+      "preserved": 15135,
+      "afterOpportunities": 146896,
+      "afterPreserved": 146024,
+      "objective": 4433344200
+    }
+  ],
+  "aggregate": [
+    {
+      "arm": "none",
+      "mask": 0,
+      "features": [],
+      "bits": 0,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 4051,
+      "edges": 75891,
+      "requests": 20255,
+      "safeOffers": 1877,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 1877,
+      "intrinsicAmbiguous": 17255,
+      "invalidObservations": 14725,
+      "abstractOnlyObservations": 14725,
+      "common_opportunities": 2254,
+      "common_preserved": 0,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 0,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "maxima",
+      "mask": 5,
+      "features": [
+        "maxX",
+        "maxY"
+      ],
+      "bits": 4,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 6184,
+      "edges": 111620,
+      "requests": 30920,
+      "safeOffers": 6049,
+      "accepted": 2979,
+      "unsafe": 0,
+      "falseRefusals": 3070,
+      "intrinsicAmbiguous": 22919,
+      "invalidObservations": 26580,
+      "abstractOnlyObservations": 22413,
+      "common_opportunities": 2254,
+      "common_preserved": 2254,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 88138,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "box",
+      "mask": 15,
+      "features": [
+        "maxX",
+        "negMinX",
+        "maxY",
+        "negMinY"
+      ],
+      "bits": 8,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 8752,
+      "edges": 151677,
+      "requests": 43760,
+      "safeOffers": 9284,
+      "accepted": 4630,
+      "unsafe": 0,
+      "falseRefusals": 4654,
+      "intrinsicAmbiguous": 28970,
+      "invalidObservations": 43315,
+      "abstractOnlyObservations": 28684,
+      "common_opportunities": 2254,
+      "common_preserved": 2254,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 91274,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "learned-4",
+      "mask": 5,
+      "features": [
+        "maxX",
+        "maxY"
+      ],
+      "bits": 4,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 6184,
+      "edges": 111620,
+      "requests": 30920,
+      "safeOffers": 6049,
+      "accepted": 2979,
+      "unsafe": 0,
+      "falseRefusals": 3070,
+      "intrinsicAmbiguous": 22919,
+      "invalidObservations": 26580,
+      "abstractOnlyObservations": 22413,
+      "common_opportunities": 2254,
+      "common_preserved": 2254,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 88138,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "learned-8",
+      "mask": 152,
+      "features": [
+        "negMinY",
+        "maxSum",
+        "negMinDiff"
+      ],
+      "bits": 8,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 9028,
+      "edges": 157579,
+      "requests": 45140,
+      "safeOffers": 8152,
+      "accepted": 1681,
+      "unsafe": 0,
+      "falseRefusals": 6471,
+      "intrinsicAmbiguous": 31781,
+      "invalidObservations": 43435,
+      "abstractOnlyObservations": 30438,
+      "common_opportunities": 2254,
+      "common_preserved": 1186,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 77694,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "learned-12",
+      "mask": 87,
+      "features": [
+        "maxX",
+        "negMinX",
+        "maxY",
+        "maxSum",
+        "maxDiff"
+      ],
+      "bits": 12,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 13094,
+      "edges": 225066,
+      "requests": 65470,
+      "safeOffers": 14729,
+      "accepted": 6120,
+      "unsafe": 0,
+      "falseRefusals": 8609,
+      "intrinsicAmbiguous": 43571,
+      "invalidObservations": 67369,
+      "abstractOnlyObservations": 42262,
+      "common_opportunities": 2254,
+      "common_preserved": 2254,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 99838,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "all-eight",
+      "mask": 255,
+      "features": [
+        "maxX",
+        "negMinX",
+        "maxY",
+        "negMinY",
+        "maxSum",
+        "negMinSum",
+        "maxDiff",
+        "negMinDiff"
+      ],
+      "bits": 20,
+      "complete": 7,
+      "unknown": 1,
+      "pairs": 6072,
+      "edges": 97431,
+      "requests": 30360,
+      "safeOffers": 6681,
+      "accepted": 2311,
+      "unsafe": 0,
+      "falseRefusals": 4370,
+      "intrinsicAmbiguous": 16865,
+      "invalidObservations": 30600,
+      "abstractOnlyObservations": 14932,
+      "common_opportunities": 2254,
+      "common_preserved": 2254,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 106106,
+      "commonWorlds": 8
+    },
+    {
+      "arm": "exact-belief",
+      "mask": -1,
+      "features": [
+        "exact bitset"
+      ],
+      "bits": null,
+      "complete": 8,
+      "unknown": 0,
+      "pairs": 4914,
+      "edges": 92143,
+      "requests": 24570,
+      "safeOffers": 2254,
+      "accepted": 2254,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 21052,
+      "invalidObservations": 18096,
+      "abstractOnlyObservations": 0,
+      "common_opportunities": 2254,
+      "common_preserved": 2254,
+      "common_afterOpportunities": 116660,
+      "common_afterPreserved": 116660,
+      "commonWorlds": 8
+    }
+  ],
+  "rows": [
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 905,
+      "requests": 285,
+      "safeOffers": 27,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 27,
+      "intrinsicAmbiguous": 161,
+      "invalidObservations": 121,
+      "abstractOnlyObservations": 121,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "pairs": 57,
+      "beliefs": 57,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 0,
+        "afterOpportunities": 793,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 1276,
+      "requests": 415,
+      "safeOffers": 82,
+      "accepted": 38,
+      "unsafe": 0,
+      "falseRefusals": 44,
+      "intrinsicAmbiguous": 193,
+      "invalidObservations": 218,
+      "abstractOnlyObservations": 169,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 83,
+      "beliefs": 57,
+      "abstractValues": 6,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 27,
+        "afterOpportunities": 793,
+        "afterPreserved": 624
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 1839,
+      "requests": 615,
+      "safeOffers": 115,
+      "accepted": 53,
+      "unsafe": 0,
+      "falseRefusals": 62,
+      "intrinsicAmbiguous": 226,
+      "invalidObservations": 375,
+      "abstractOnlyObservations": 229,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 123,
+      "beliefs": 57,
+      "abstractValues": 18,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 27,
+        "afterOpportunities": 793,
+        "afterPreserved": 656
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 1276,
+      "requests": 415,
+      "safeOffers": 82,
+      "accepted": 38,
+      "unsafe": 0,
+      "falseRefusals": 44,
+      "intrinsicAmbiguous": 193,
+      "invalidObservations": 218,
+      "abstractOnlyObservations": 169,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 83,
+      "beliefs": 57,
+      "abstractValues": 6,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 27,
+        "afterOpportunities": 793,
+        "afterPreserved": 624
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 2042,
+      "requests": 680,
+      "safeOffers": 123,
+      "accepted": 33,
+      "unsafe": 0,
+      "falseRefusals": 90,
+      "intrinsicAmbiguous": 271,
+      "invalidObservations": 406,
+      "abstractOnlyObservations": 280,
+      "witness": {
+        "history": [
+          "load",
+          "x=0"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "pairs": 136,
+      "beliefs": 57,
+      "abstractValues": 18,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 22,
+        "afterOpportunities": 793,
+        "afterPreserved": 635
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 2752,
+      "requests": 915,
+      "safeOffers": 180,
+      "accepted": 58,
+      "unsafe": 0,
+      "falseRefusals": 122,
+      "intrinsicAmbiguous": 364,
+      "invalidObservations": 542,
+      "abstractOnlyObservations": 366,
+      "witness": {
+        "history": [
+          "burst",
+          "burst"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "pairs": 183,
+      "beliefs": 57,
+      "abstractValues": 21,
+      "reachableIndexBits": 5,
+      "featureBits": 12,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 27,
+        "afterOpportunities": 793,
+        "afterPreserved": 716
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 3627,
+      "requests": 1220,
+      "safeOffers": 226,
+      "accepted": 62,
+      "unsafe": 0,
+      "falseRefusals": 164,
+      "intrinsicAmbiguous": 447,
+      "invalidObservations": 765,
+      "abstractOnlyObservations": 467,
+      "witness": {
+        "history": [
+          "burst",
+          "burst",
+          "load",
+          "x=0"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "pairs": 244,
+      "beliefs": 57,
+      "abstractValues": 32,
+      "reachableIndexBits": 5,
+      "featureBits": 20,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 27,
+        "afterOpportunities": 793,
+        "afterPreserved": 749
+      }
+    },
+    {
+      "world": "H0",
+      "caps": [
+        1,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 6,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 905,
+      "requests": 285,
+      "safeOffers": 27,
+      "accepted": 27,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 161,
+      "invalidObservations": 121,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 57,
+      "beliefs": 57,
+      "abstractValues": 57,
+      "reachableIndexBits": 6,
+      "featureBits": 6,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 27,
+        "preserved": 27,
+        "afterOpportunities": 793,
+        "afterPreserved": 793
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 685,
+      "requests": 215,
+      "safeOffers": 26,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 26,
+      "intrinsicAmbiguous": 106,
+      "invalidObservations": 132,
+      "abstractOnlyObservations": 132,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "pairs": 43,
+      "beliefs": 43,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 0,
+        "afterOpportunities": 638,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 1058,
+      "requests": 345,
+      "safeOffers": 81,
+      "accepted": 38,
+      "unsafe": 0,
+      "falseRefusals": 43,
+      "intrinsicAmbiguous": 138,
+      "invalidObservations": 253,
+      "abstractOnlyObservations": 185,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 69,
+      "beliefs": 43,
+      "abstractValues": 6,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 26,
+        "afterOpportunities": 638,
+        "afterPreserved": 519
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 1640,
+      "requests": 550,
+      "safeOffers": 114,
+      "accepted": 53,
+      "unsafe": 0,
+      "falseRefusals": 61,
+      "intrinsicAmbiguous": 174,
+      "invalidObservations": 450,
+      "abstractOnlyObservations": 250,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 110,
+      "beliefs": 43,
+      "abstractValues": 18,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 26,
+        "afterOpportunities": 638,
+        "afterPreserved": 543
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 1058,
+      "requests": 345,
+      "safeOffers": 81,
+      "accepted": 38,
+      "unsafe": 0,
+      "falseRefusals": 43,
+      "intrinsicAmbiguous": 138,
+      "invalidObservations": 253,
+      "abstractOnlyObservations": 185,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 69,
+      "beliefs": 43,
+      "abstractValues": 6,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 26,
+        "afterOpportunities": 638,
+        "afterPreserved": 519
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 1877,
+      "requests": 625,
+      "safeOffers": 117,
+      "accepted": 33,
+      "unsafe": 0,
+      "falseRefusals": 84,
+      "intrinsicAmbiguous": 214,
+      "invalidObservations": 498,
+      "abstractOnlyObservations": 325,
+      "witness": {
+        "history": [
+          "load",
+          "x=0"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "pairs": 125,
+      "beliefs": 43,
+      "abstractValues": 17,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 19,
+        "afterOpportunities": 638,
+        "afterPreserved": 505
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 2071,
+      "requests": 695,
+      "safeOffers": 144,
+      "accepted": 56,
+      "unsafe": 0,
+      "falseRefusals": 88,
+      "intrinsicAmbiguous": 228,
+      "invalidObservations": 570,
+      "abstractOnlyObservations": 331,
+      "witness": {
+        "history": [
+          "load",
+          "burst",
+          "x=1"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 139,
+      "beliefs": 43,
+      "abstractValues": 21,
+      "reachableIndexBits": 5,
+      "featureBits": 12,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 26,
+        "afterOpportunities": 638,
+        "afterPreserved": 600
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 2733,
+      "requests": 925,
+      "safeOffers": 184,
+      "accepted": 62,
+      "unsafe": 0,
+      "falseRefusals": 122,
+      "intrinsicAmbiguous": 283,
+      "invalidObservations": 782,
+      "abstractOnlyObservations": 367,
+      "witness": {
+        "history": [
+          "load",
+          "burst",
+          "release",
+          "load",
+          "x=1"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 185,
+      "beliefs": 43,
+      "abstractValues": 31,
+      "reachableIndexBits": 5,
+      "featureBits": 20,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 26,
+        "afterOpportunities": 638,
+        "afterPreserved": 615
+      }
+    },
+    {
+      "world": "H1",
+      "caps": [
+        2,
+        1
+      ],
+      "variant": 0,
+      "hiddenCells": 6,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 685,
+      "requests": 215,
+      "safeOffers": 26,
+      "accepted": 26,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 106,
+      "invalidObservations": 132,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 43,
+      "beliefs": 43,
+      "abstractValues": 43,
+      "reachableIndexBits": 6,
+      "featureBits": 6,
+      "exactBitmapBits": 6,
+      "commonSnapshot": {
+        "opportunities": 26,
+        "preserved": 26,
+        "afterOpportunities": 638,
+        "afterPreserved": 638
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 4053,
+      "requests": 1185,
+      "safeOffers": 104,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 104,
+      "intrinsicAmbiguous": 958,
+      "invalidObservations": 687,
+      "abstractOnlyObservations": 687,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "pairs": 237,
+      "beliefs": 237,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 0,
+        "afterOpportunities": 4800,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 5547,
+      "requests": 1680,
+      "safeOffers": 336,
+      "accepted": 157,
+      "unsafe": 0,
+      "falseRefusals": 179,
+      "intrinsicAmbiguous": 1145,
+      "invalidObservations": 1173,
+      "abstractOnlyObservations": 954,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 336,
+      "beliefs": 247,
+      "abstractValues": 9,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 111,
+        "afterOpportunities": 4800,
+        "afterPreserved": 3697
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 7475,
+      "requests": 2345,
+      "safeOffers": 489,
+      "accepted": 236,
+      "unsafe": 0,
+      "falseRefusals": 253,
+      "intrinsicAmbiguous": 1334,
+      "invalidObservations": 1905,
+      "abstractOnlyObservations": 1203,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 469,
+      "beliefs": 247,
+      "abstractValues": 36,
+      "reachableIndexBits": 6,
+      "featureBits": 8,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 111,
+        "afterOpportunities": 4800,
+        "afterPreserved": 3822
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 5547,
+      "requests": 1680,
+      "safeOffers": 336,
+      "accepted": 157,
+      "unsafe": 0,
+      "falseRefusals": 179,
+      "intrinsicAmbiguous": 1145,
+      "invalidObservations": 1173,
+      "abstractOnlyObservations": 954,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 336,
+      "beliefs": 247,
+      "abstractValues": 9,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 111,
+        "afterOpportunities": 4800,
+        "afterPreserved": 3697
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 8488,
+      "requests": 2640,
+      "safeOffers": 469,
+      "accepted": 99,
+      "unsafe": 0,
+      "falseRefusals": 370,
+      "intrinsicAmbiguous": 1661,
+      "invalidObservations": 2072,
+      "abstractOnlyObservations": 1490,
+      "witness": {
+        "history": [
+          "load",
+          "x=0"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "pairs": 528,
+      "beliefs": 237,
+      "abstractValues": 33,
+      "reachableIndexBits": 6,
+      "featureBits": 8,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 65,
+        "afterOpportunities": 4800,
+        "afterPreserved": 3432
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 11104,
+      "requests": 3505,
+      "safeOffers": 787,
+      "accepted": 282,
+      "unsafe": 0,
+      "falseRefusals": 505,
+      "intrinsicAmbiguous": 2009,
+      "invalidObservations": 2916,
+      "abstractOnlyObservations": 1864,
+      "witness": {
+        "history": [
+          "load",
+          "burst",
+          "burst"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "pairs": 701,
+      "beliefs": 247,
+      "abstractValues": 46,
+      "reachableIndexBits": 6,
+      "featureBits": 12,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 111,
+        "afterOpportunities": 4800,
+        "afterPreserved": 4181
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 17260,
+      "requests": 5520,
+      "safeOffers": 1148,
+      "accepted": 365,
+      "unsafe": 0,
+      "falseRefusals": 783,
+      "intrinsicAmbiguous": 3049,
+      "invalidObservations": 4820,
+      "abstractOnlyObservations": 2627,
+      "witness": {
+        "history": [
+          "burst",
+          "yParity=0",
+          "shift"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            1,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "pairs": 1104,
+      "beliefs": 247,
+      "abstractValues": 94,
+      "reachableIndexBits": 7,
+      "featureBits": 20,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 111,
+        "afterOpportunities": 4800,
+        "afterPreserved": 4416
+      }
+    },
+    {
+      "world": "H2",
+      "caps": [
+        2,
+        2
+      ],
+      "variant": 3,
+      "hiddenCells": 9,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 4366,
+      "requests": 1275,
+      "safeOffers": 111,
+      "accepted": 111,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 1026,
+      "invalidObservations": 734,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 255,
+      "beliefs": 255,
+      "abstractValues": 255,
+      "reachableIndexBits": 8,
+      "featureBits": 9,
+      "exactBitmapBits": 9,
+      "commonSnapshot": {
+        "opportunities": 111,
+        "preserved": 111,
+        "afterOpportunities": 4800,
+        "afterPreserved": 4800
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 306,
+      "requests": 110,
+      "safeOffers": 46,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 46,
+      "intrinsicAmbiguous": 30,
+      "invalidObservations": 156,
+      "abstractOnlyObservations": 156,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "pairs": 22,
+      "beliefs": 22,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 0,
+        "afterOpportunities": 461,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 1140,
+      "requests": 420,
+      "safeOffers": 271,
+      "accepted": 135,
+      "unsafe": 0,
+      "falseRefusals": 136,
+      "intrinsicAmbiguous": 59,
+      "invalidObservations": 624,
+      "abstractOnlyObservations": 452,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 84,
+      "beliefs": 22,
+      "abstractValues": 12,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 403
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 3099,
+      "requests": 1155,
+      "safeOffers": 605,
+      "accepted": 302,
+      "unsafe": 0,
+      "falseRefusals": 303,
+      "intrinsicAmbiguous": 122,
+      "invalidObservations": 1752,
+      "abstractOnlyObservations": 957,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 231,
+      "beliefs": 22,
+      "abstractValues": 60,
+      "reachableIndexBits": 6,
+      "featureBits": 8,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 409
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 1140,
+      "requests": 420,
+      "safeOffers": 271,
+      "accepted": 135,
+      "unsafe": 0,
+      "falseRefusals": 136,
+      "intrinsicAmbiguous": 59,
+      "invalidObservations": 624,
+      "abstractOnlyObservations": 452,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 84,
+      "beliefs": 22,
+      "abstractValues": 12,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 403
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 2406,
+      "requests": 880,
+      "safeOffers": 330,
+      "accepted": 157,
+      "unsafe": 0,
+      "falseRefusals": 173,
+      "intrinsicAmbiguous": 165,
+      "invalidObservations": 1290,
+      "abstractOnlyObservations": 758,
+      "witness": {
+        "history": [
+          "load",
+          "x=0"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "pairs": 176,
+      "beliefs": 22,
+      "abstractValues": 54,
+      "reachableIndexBits": 6,
+      "featureBits": 8,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 431
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 3459,
+      "requests": 1275,
+      "safeOffers": 556,
+      "accepted": 310,
+      "unsafe": 0,
+      "falseRefusals": 246,
+      "intrinsicAmbiguous": 197,
+      "invalidObservations": 1896,
+      "abstractOnlyObservations": 1063,
+      "witness": {
+        "history": [
+          "load",
+          "burst",
+          "yParity=0"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            1,
+            2
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "pairs": 255,
+      "beliefs": 22,
+      "abstractValues": 81,
+      "reachableIndexBits": 7,
+      "featureBits": 12,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 455
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 600,
+      "requests": 220,
+      "safeOffers": 105,
+      "accepted": 73,
+      "unsafe": 0,
+      "falseRefusals": 32,
+      "intrinsicAmbiguous": 40,
+      "invalidObservations": 324,
+      "abstractOnlyObservations": 50,
+      "witness": {
+        "history": [
+          "burst",
+          "yParity=0",
+          "shift"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            1,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "pairs": 44,
+      "beliefs": 22,
+      "abstractValues": 20,
+      "reachableIndexBits": 5,
+      "featureBits": 20,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 455
+      }
+    },
+    {
+      "world": "H3",
+      "caps": [
+        2,
+        3
+      ],
+      "variant": 1,
+      "hiddenCells": 12,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 306,
+      "requests": 110,
+      "safeOffers": 46,
+      "accepted": 46,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 30,
+      "invalidObservations": 156,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 22,
+      "beliefs": 22,
+      "abstractValues": 22,
+      "reachableIndexBits": 5,
+      "featureBits": 12,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 46,
+        "preserved": 46,
+        "afterOpportunities": 461,
+        "afterPreserved": 461
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 2550,
+      "requests": 735,
+      "safeOffers": 82,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 82,
+      "intrinsicAmbiguous": 442,
+      "invalidObservations": 537,
+      "abstractOnlyObservations": 537,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      "pairs": 147,
+      "beliefs": 147,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 0,
+        "afterOpportunities": 2767,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 3819,
+      "requests": 1150,
+      "safeOffers": 257,
+      "accepted": 122,
+      "unsafe": 0,
+      "falseRefusals": 135,
+      "intrinsicAmbiguous": 568,
+      "invalidObservations": 1011,
+      "abstractOnlyObservations": 781,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 230,
+      "beliefs": 149,
+      "abstractValues": 8,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 83,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2164
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 5809,
+      "requests": 1815,
+      "safeOffers": 390,
+      "accepted": 183,
+      "unsafe": 0,
+      "falseRefusals": 207,
+      "intrinsicAmbiguous": 764,
+      "invalidObservations": 1814,
+      "abstractOnlyObservations": 1088,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 363,
+      "beliefs": 149,
+      "abstractValues": 30,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 83,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2248
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 3819,
+      "requests": 1150,
+      "safeOffers": 257,
+      "accepted": 122,
+      "unsafe": 0,
+      "falseRefusals": 135,
+      "intrinsicAmbiguous": 568,
+      "invalidObservations": 1011,
+      "abstractOnlyObservations": 781,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 230,
+      "beliefs": 149,
+      "abstractValues": 8,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 83,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2164
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 6502,
+      "requests": 2005,
+      "safeOffers": 395,
+      "accepted": 113,
+      "unsafe": 0,
+      "falseRefusals": 282,
+      "intrinsicAmbiguous": 922,
+      "invalidObservations": 1919,
+      "abstractOnlyObservations": 1245,
+      "witness": {
+        "history": [
+          "request(0,1)",
+          "burst"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      "pairs": 401,
+      "beliefs": 149,
+      "abstractValues": 27,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 54,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2077
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 7511,
+      "requests": 2345,
+      "safeOffers": 512,
+      "accepted": 204,
+      "unsafe": 0,
+      "falseRefusals": 308,
+      "intrinsicAmbiguous": 1031,
+      "invalidObservations": 2338,
+      "abstractOnlyObservations": 1418,
+      "witness": {
+        "history": [
+          "load",
+          "burst",
+          "x=1"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 469,
+      "beliefs": 151,
+      "abstractValues": 36,
+      "reachableIndexBits": 6,
+      "featureBits": 12,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 83,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2489
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 10253,
+      "requests": 3240,
+      "safeOffers": 709,
+      "accepted": 250,
+      "unsafe": 0,
+      "falseRefusals": 459,
+      "intrinsicAmbiguous": 1341,
+      "invalidObservations": 3355,
+      "abstractOnlyObservations": 1670,
+      "witness": {
+        "history": [
+          "load",
+          "burst",
+          "x=1"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 648,
+      "beliefs": 151,
+      "abstractValues": 58,
+      "reachableIndexBits": 6,
+      "featureBits": 20,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 83,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2569
+      }
+    },
+    {
+      "world": "H4",
+      "caps": [
+        3,
+        1
+      ],
+      "variant": 2,
+      "hiddenCells": 8,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 2621,
+      "requests": 755,
+      "safeOffers": 83,
+      "accepted": 83,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 457,
+      "invalidObservations": 550,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 151,
+      "beliefs": 151,
+      "abstractValues": 151,
+      "reachableIndexBits": 8,
+      "featureBits": 8,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 83,
+        "preserved": 83,
+        "afterOpportunities": 2767,
+        "afterPreserved": 2767
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 1274,
+      "requests": 405,
+      "safeOffers": 74,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 74,
+      "intrinsicAmbiguous": 200,
+      "invalidObservations": 265,
+      "abstractOnlyObservations": 265,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "pairs": 81,
+      "beliefs": 81,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 0,
+        "afterOpportunities": 1575,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 2433,
+      "requests": 795,
+      "safeOffers": 244,
+      "accepted": 115,
+      "unsafe": 0,
+      "falseRefusals": 129,
+      "intrinsicAmbiguous": 310,
+      "invalidObservations": 588,
+      "abstractOnlyObservations": 454,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 159,
+      "beliefs": 85,
+      "abstractValues": 8,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 79,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1254
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 4231,
+      "requests": 1415,
+      "safeOffers": 379,
+      "accepted": 178,
+      "unsafe": 0,
+      "falseRefusals": 201,
+      "intrinsicAmbiguous": 473,
+      "invalidObservations": 1146,
+      "abstractOnlyObservations": 703,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 283,
+      "beliefs": 85,
+      "abstractValues": 30,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 79,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1309
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 2433,
+      "requests": 795,
+      "safeOffers": 244,
+      "accepted": 115,
+      "unsafe": 0,
+      "falseRefusals": 129,
+      "intrinsicAmbiguous": 310,
+      "invalidObservations": 588,
+      "abstractOnlyObservations": 454,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 159,
+      "beliefs": 85,
+      "abstractValues": 8,
+      "reachableIndexBits": 3,
+      "featureBits": 4,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 79,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1254
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 4149,
+      "requests": 1380,
+      "safeOffers": 293,
+      "accepted": 118,
+      "unsafe": 0,
+      "falseRefusals": 175,
+      "intrinsicAmbiguous": 517,
+      "invalidObservations": 1095,
+      "abstractOnlyObservations": 647,
+      "witness": {
+        "history": [
+          "load",
+          "x=0"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "pairs": 276,
+      "beliefs": 93,
+      "abstractValues": 30,
+      "reachableIndexBits": 5,
+      "featureBits": 8,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 68,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1267
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 5048,
+      "requests": 1690,
+      "safeOffers": 434,
+      "accepted": 209,
+      "unsafe": 0,
+      "falseRefusals": 225,
+      "intrinsicAmbiguous": 587,
+      "invalidObservations": 1374,
+      "abstractOnlyObservations": 824,
+      "witness": {
+        "history": [
+          "load",
+          "load",
+          "yParity=0"
+        ],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            2
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 338,
+      "beliefs": 93,
+      "abstractValues": 36,
+      "reachableIndexBits": 6,
+      "featureBits": 12,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 79,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1441
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 5558,
+      "requests": 1870,
+      "safeOffers": 483,
+      "accepted": 227,
+      "unsafe": 0,
+      "falseRefusals": 256,
+      "intrinsicAmbiguous": 631,
+      "invalidObservations": 1548,
+      "abstractOnlyObservations": 595,
+      "witness": {
+        "history": [
+          "load",
+          "load",
+          "burst",
+          "release",
+          "load",
+          "x=0"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            2
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "pairs": 374,
+      "beliefs": 93,
+      "abstractValues": 48,
+      "reachableIndexBits": 6,
+      "featureBits": 20,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 79,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1462
+      }
+    },
+    {
+      "world": "H5",
+      "caps": [
+        1,
+        3
+      ],
+      "variant": 0,
+      "hiddenCells": 8,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 1476,
+      "requests": 465,
+      "safeOffers": 79,
+      "accepted": 79,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 241,
+      "invalidObservations": 291,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 93,
+      "beliefs": 93,
+      "abstractValues": 93,
+      "reachableIndexBits": 7,
+      "featureBits": 8,
+      "exactBitmapBits": 8,
+      "commonSnapshot": {
+        "opportunities": 79,
+        "preserved": 79,
+        "afterOpportunities": 1575,
+        "afterPreserved": 1575
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 13198,
+      "requests": 3635,
+      "safeOffers": 356,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 356,
+      "intrinsicAmbiguous": 3091,
+      "invalidObservations": 2796,
+      "abstractOnlyObservations": 2796,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "pairs": 727,
+      "beliefs": 727,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 0,
+        "afterOpportunities": 18924,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 18701,
+      "requests": 5345,
+      "safeOffers": 1107,
+      "accepted": 509,
+      "unsafe": 0,
+      "falseRefusals": 598,
+      "intrinsicAmbiguous": 3895,
+      "invalidObservations": 4817,
+      "abstractOnlyObservations": 4030,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,2)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 1069,
+      "beliefs": 782,
+      "abstractValues": 12,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 406,
+        "afterOpportunities": 18924,
+        "afterPreserved": 14042
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 25638,
+      "requests": 7610,
+      "safeOffers": 1681,
+      "accepted": 795,
+      "unsafe": 0,
+      "falseRefusals": 886,
+      "intrinsicAmbiguous": 4873,
+      "invalidObservations": 7846,
+      "abstractOnlyObservations": 5170,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,2)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 1522,
+      "beliefs": 782,
+      "abstractValues": 60,
+      "reachableIndexBits": 6,
+      "featureBits": 8,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 406,
+        "afterOpportunities": 18924,
+        "afterPreserved": 14609
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 18701,
+      "requests": 5345,
+      "safeOffers": 1107,
+      "accepted": 509,
+      "unsafe": 0,
+      "falseRefusals": 598,
+      "intrinsicAmbiguous": 3895,
+      "invalidObservations": 4817,
+      "abstractOnlyObservations": 4030,
+      "witness": {
+        "history": [
+          "load",
+          "release"
+        ],
+        "request": "request(0,2)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      "pairs": 1069,
+      "beliefs": 782,
+      "abstractValues": 12,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 406,
+        "afterOpportunities": 18924,
+        "afterPreserved": 14042
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 27483,
+      "requests": 8040,
+      "safeOffers": 1485,
+      "accepted": 300,
+      "unsafe": 0,
+      "falseRefusals": 1185,
+      "intrinsicAmbiguous": 5625,
+      "invalidObservations": 7893,
+      "abstractOnlyObservations": 5585,
+      "witness": {
+        "history": [
+          "burst",
+          "shift"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "pairs": 1608,
+      "beliefs": 749,
+      "abstractValues": 51,
+      "reachableIndexBits": 6,
+      "featureBits": 8,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 197,
+        "afterOpportunities": 18924,
+        "afterPreserved": 12689
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 39400,
+      "requests": 11765,
+      "safeOffers": 2718,
+      "accepted": 991,
+      "unsafe": 0,
+      "falseRefusals": 1727,
+      "intrinsicAmbiguous": 7647,
+      "invalidObservations": 12366,
+      "abstractOnlyObservations": 7652,
+      "witness": {
+        "history": [
+          "burst",
+          "shift"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "pairs": 2353,
+      "beliefs": 792,
+      "abstractValues": 80,
+      "reachableIndexBits": 7,
+      "featureBits": 12,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 406,
+        "afterOpportunities": 18924,
+        "afterPreserved": 16126
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "PASS",
+      "edges": 57400,
+      "requests": 17365,
+      "safeOffers": 3826,
+      "accepted": 1272,
+      "unsafe": 0,
+      "falseRefusals": 2554,
+      "intrinsicAmbiguous": 11074,
+      "invalidObservations": 19006,
+      "abstractOnlyObservations": 9156,
+      "witness": {
+        "history": [
+          "burst",
+          "shift"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            1,
+            1
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "pairs": 3473,
+      "beliefs": 792,
+      "abstractValues": 172,
+      "reachableIndexBits": 8,
+      "featureBits": 20,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 406,
+        "afterOpportunities": 18924,
+        "afterPreserved": 17012
+      }
+    },
+    {
+      "world": "H6",
+      "caps": [
+        3,
+        2
+      ],
+      "variant": 2,
+      "hiddenCells": 12,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 15306,
+      "requests": 4215,
+      "safeOffers": 406,
+      "accepted": 406,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 3576,
+      "invalidObservations": 3240,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 843,
+      "beliefs": 843,
+      "abstractValues": 843,
+      "reachableIndexBits": 10,
+      "featureBits": 12,
+      "exactBitmapBits": 12,
+      "commonSnapshot": {
+        "opportunities": 406,
+        "preserved": 406,
+        "afterOpportunities": 18924,
+        "afterPreserved": 18924
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "none",
+      "mask": 0,
+      "status": "PASS",
+      "edges": 52920,
+      "requests": 13685,
+      "safeOffers": 1162,
+      "accepted": 0,
+      "unsafe": 0,
+      "falseRefusals": 1162,
+      "intrinsicAmbiguous": 12267,
+      "invalidObservations": 10031,
+      "abstractOnlyObservations": 10031,
+      "witness": {
+        "history": [],
+        "request": "request(1,0)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "pairs": 2737,
+      "beliefs": 2737,
+      "abstractValues": 1,
+      "reachableIndexBits": 0,
+      "featureBits": 0,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 0,
+        "afterOpportunities": 86702,
+        "afterPreserved": 0
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "maxima",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 77646,
+      "requests": 20770,
+      "safeOffers": 3671,
+      "accepted": 1865,
+      "unsafe": 0,
+      "falseRefusals": 1806,
+      "intrinsicAmbiguous": 16611,
+      "invalidObservations": 17896,
+      "abstractOnlyObservations": 15388,
+      "witness": {
+        "history": [
+          "load",
+          "shift"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "pairs": 4154,
+      "beliefs": 3293,
+      "abstractValues": 16,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 1476,
+        "afterOpportunities": 86702,
+        "afterPreserved": 65435
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "box",
+      "mask": 15,
+      "status": "PASS",
+      "edges": 101946,
+      "requests": 28255,
+      "safeOffers": 5511,
+      "accepted": 2830,
+      "unsafe": 0,
+      "falseRefusals": 2681,
+      "intrinsicAmbiguous": 21004,
+      "invalidObservations": 28027,
+      "abstractOnlyObservations": 19084,
+      "witness": {
+        "history": [
+          "load",
+          "shift"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "pairs": 5651,
+      "beliefs": 3293,
+      "abstractValues": 100,
+      "reachableIndexBits": 7,
+      "featureBits": 8,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 1476,
+        "afterOpportunities": 86702,
+        "afterPreserved": 67678
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "learned-4",
+      "mask": 5,
+      "status": "PASS",
+      "edges": 77646,
+      "requests": 20770,
+      "safeOffers": 3671,
+      "accepted": 1865,
+      "unsafe": 0,
+      "falseRefusals": 1806,
+      "intrinsicAmbiguous": 16611,
+      "invalidObservations": 17896,
+      "abstractOnlyObservations": 15388,
+      "witness": {
+        "history": [
+          "load",
+          "shift"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "pairs": 4154,
+      "beliefs": 3293,
+      "abstractValues": 16,
+      "reachableIndexBits": 4,
+      "featureBits": 4,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 1476,
+        "afterOpportunities": 86702,
+        "afterPreserved": 65435
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "learned-8",
+      "mask": 152,
+      "status": "PASS",
+      "edges": 104632,
+      "requests": 28890,
+      "safeOffers": 4940,
+      "accepted": 828,
+      "unsafe": 0,
+      "falseRefusals": 4112,
+      "intrinsicAmbiguous": 22406,
+      "invalidObservations": 28262,
+      "abstractOnlyObservations": 20108,
+      "witness": {
+        "history": [
+          "burst",
+          "x=0"
+        ],
+        "request": "request(2,0)",
+        "belief": [
+          [
+            0,
+            2
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      },
+      "pairs": 5778,
+      "beliefs": 2867,
+      "abstractValues": 82,
+      "reachableIndexBits": 7,
+      "featureBits": 8,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 715,
+        "afterOpportunities": 86702,
+        "afterPreserved": 56658
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "learned-12",
+      "mask": 87,
+      "status": "PASS",
+      "edges": 153721,
+      "requests": 43280,
+      "safeOffers": 9398,
+      "accepted": 4010,
+      "unsafe": 0,
+      "falseRefusals": 5388,
+      "intrinsicAmbiguous": 31508,
+      "invalidObservations": 45367,
+      "abstractOnlyObservations": 28744,
+      "witness": {
+        "history": [
+          "burst",
+          "burst",
+          "x=0"
+        ],
+        "request": "request(0,1)",
+        "belief": [
+          [
+            0,
+            0
+          ]
+        ],
+        "abstraction": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "pairs": 8656,
+      "beliefs": 3334,
+      "abstractValues": 145,
+      "reachableIndexBits": 8,
+      "featureBits": 12,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 1476,
+        "afterOpportunities": 86702,
+        "afterPreserved": 73830
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "all-eight",
+      "mask": 255,
+      "status": "UNKNOWN_PAIR_CAP",
+      "discovered": 12000,
+      "expanded": 10225,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 1476,
+        "afterOpportunities": 86702,
+        "afterPreserved": 78828
+      }
+    },
+    {
+      "world": "H7",
+      "caps": [
+        3,
+        3
+      ],
+      "variant": 3,
+      "hiddenCells": 16,
+      "arm": "exact-belief",
+      "mask": -1,
+      "status": "PASS",
+      "edges": 66478,
+      "requests": 17250,
+      "safeOffers": 1476,
+      "accepted": 1476,
+      "unsafe": 0,
+      "falseRefusals": 0,
+      "intrinsicAmbiguous": 15455,
+      "invalidObservations": 12872,
+      "abstractOnlyObservations": 0,
+      "witness": null,
+      "pairs": 3450,
+      "beliefs": 3450,
+      "abstractValues": 3450,
+      "reachableIndexBits": 12,
+      "featureBits": 16,
+      "exactBitmapBits": 16,
+      "commonSnapshot": {
+        "opportunities": 1476,
+        "preserved": 1476,
+        "afterOpportunities": 86702,
+        "afterPreserved": 86702
+      }
+    }
+  ],
+  "verifiedUniqueProducts": 55,
+  "unknownUniqueProducts": 1,
+  "checkedPairs": 52095,
+  "checkedEdges": 911407,
+  "corruptions": 110
+}
