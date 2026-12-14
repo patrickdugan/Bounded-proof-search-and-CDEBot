@@ -1,0 +1,202 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "homogeneous-signed",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 2329,
+      "liveLines": 2075,
+      "bytes": 2809,
+      "lines": 8,
+      "decls": 6,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 389377,
+          "lines": 2075,
+          "decls": 750,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663100.2301.010.100.2301.010."
+        },
+        {
+          "mode": "pruned",
+          "bytes": 389377,
+          "lines": 2075,
+          "decls": 750,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663100.2301.010.100.2301.010."
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 3849,
+          "lines": 8,
+          "decls": 3,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": true,
+          "formula": "6663100.2301.010.100.2301.010."
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 379269,
+          "lines": 2075,
+          "decls": 759,
+          "templates": 9,
+          "templateApplications": 470,
+          "withinCap": true,
+          "formula": "6663100.2301.010.100.2301.010."
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 2809,
+          "lines": 8,
+          "decls": 6,
+          "templates": 3,
+          "templateApplications": 6,
+          "withinCap": true,
+          "formula": "6663100.2301.010.100.2301.010."
+        }
+      ],
+      "selected": "shared-templates"
+    },
+    {
+      "name": "homogeneous-fractional",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 17110,
+      "liveLines": 15376,
+      "bytes": 1961859,
+      "lines": 7694,
+      "decls": 4260,
+      "nodes": 1,
+      "variants": [
+        {
+          "mode": "legacy",
+          "bytes": 3561891,
+          "lines": 15376,
+          "decls": 6065,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": false,
+          "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010."
+        },
+        {
+          "mode": "pruned",
+          "bytes": 3561891,
+          "lines": 15376,
+          "decls": 6065,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": false,
+          "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010."
+        },
+        {
+          "mode": "shared-pruned",
+          "bytes": 2058827,
+          "lines": 7694,
+          "decls": 4250,
+          "templates": 0,
+          "templateApplications": 0,
+          "withinCap": false,
+          "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010."
+        },
+        {
+          "mode": "templates-pruned",
+          "bytes": 3446795,
+          "lines": 15376,
+          "decls": 6071,
+          "templates": 16,
+          "templateApplications": 3449,
+          "withinCap": false,
+          "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010."
+        },
+        {
+          "mode": "shared-templates",
+          "bytes": 1961859,
+          "lines": 7694,
+          "decls": 4260,
+          "templates": 15,
+          "templateApplications": 2493,
+          "withinCap": true,
+          "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010."
+        }
+      ],
+      "selected": "shared-templates"
+    }
+  ],
+  "tests": [],
+  "compositions": [],
+  "finite": [],
+  "rationalChecks": [
+    {
+      "name": "homogeneous-signed",
+      "grid": 180,
+      "feasible": 160,
+      "rowMatches": 180,
+      "point": [
+        3,
+        1,
+        2
+      ],
+      "antecedents": 1,
+      "bytes": 2988,
+      "lines": 8,
+      "decls": 6,
+      "nodes": 4
+    },
+    {
+      "name": "homogeneous-fractional",
+      "grid": 180,
+      "feasible": 140,
+      "rowMatches": 360,
+      "point": [
+        5,
+        5,
+        3
+      ],
+      "antecedents": 2,
+      "bytes": 1962374,
+      "lines": 7694,
+      "decls": 4260,
+      "nodes": 4
+    }
+  ],
+  "invalid": [],
+  "negative": {
+    "budget": 4,
+    "target": 4,
+    "trailing": 4,
+    "wrongMP": 0,
+    "invalidWitness": 0
+  },
+  "templateControls": {
+    "positive": 0,
+    "negative": 0
+  },
+  "manifest": [
+    {
+      "label": "homogeneous-signed",
+      "formula": "6663100.2301.010.100.2301.010.",
+      "bytes": 2809,
+      "sha256": "60f0c2ee1c2f9bb4b032dcedae1e079e9d612540763774624c6e7c86f72bb5f8"
+    },
+    {
+      "label": "homogeneous-fractional",
+      "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+      "bytes": 1961859,
+      "sha256": "f2ceca98156b96ac69d3eaa26e500698181abe234c9f79c7593099d401e92933"
+    }
+  ],
+  "limits": {
+    "baseBytes": 2000000,
+    "batchBytes": 4000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}
