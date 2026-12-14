@@ -526,7 +526,67 @@ function run(options={}){
   }
   return {f,i,n};
  }
+
+ // Elimination of an equality between variables through the actual
+ // value-graph translation. The logical rules reduce to A/M/G records.
+ function explode(P,f){
+  const i=P.mp(P.ax(0,N(B),N(f)),ident(P,B));
+  return P.mp(P.ax(2,B,f),i);
+ }
+ function projectionRule(p,q,side){
+  const c=LC(p,q),g=side===0?p:q,ng=N(g),Q0=new Proof(),h=Q0.hyp(ng);
+  let Q,k;
+  if(side===0){
+   const a=Q0.hyp(p),f=Q0.mp(h,a);
+   Q0.mp(explode(Q0,N(q)),f);
+   Q=deduct(Q0,p);k=Q.lines.length-1;
+  }else{Q=Q0;k=Q.mp(Q.ax(0,ng,p),h)}
+  Q.mp(Q.hyp(c),k);
+  const T=deduct(deduct(Q,c),ng),i=T.lines.length-1;
+  T.mp(T.ax(2,c,g),i);return T;
+ }
+ function project(P,i,p,q,side){
+  need(eq(P.f(i),LC(p,q)),"projection premise");
+  return P.mp(P.append(projectionRule(p,q,side)),i);
+ }
+ function eliminateEx(P,ex,v,i){
+  need(ex[0]==="x"&&!free(ex,v),"existential elimination variable");
+  const a=lower(inst(ex[1],V(v))),h=P.f(i),t=h[2],nt=N(t);
+  need(h[0]==="i"&&eq(h[1],a)&&!free(t,v),"existential elimination premise");
+  const j=P.ax(0,nt,a),ax=P.ax(1,a,t,B),k=underMP(P,nt,under(P,nt,ax),j);
+  const contra=underMP(P,nt,k,under(P,nt,i));
+  need(eq(P.f(contra),I(nt,N(a))),"contrapositive");
+  const quantified=P.gen(contra,v),u=P.mp(P.ax(4,v,nt,N(a)),quantified),all=P.f(u)[2];
+  need(eq(N(all),lower(ex)),"existential elimination abstraction");
+  const Q=new Proof(),p=Q.hyp(all),q=Q.hyp(N(all));Q.mp(q,p);
+  const dd=P.append(deduct(deduct(Q,N(all)),all)),result=underMP(P,nt,under(P,nt,dd),u);
+  return P.mp(P.ax(2,lower(ex),t),result);
+ }
+ function conditionalRule(name){
+  const n=name==="eq-sym"?2:3,ante=E(x,y),goal=name==="eq-sym"?E(y,x):E(A(x,z),A(y,z));
+  const f=I(ante,goal),trA=tr(ante),a=V(n),b=V(n+1),inner=inst(trA[1],a),body=inst(inner[1],b);
+  need(body[0]==="c"&&body[2][0]==="c","variable graph form");
+  const p=lower(body[1]),q=lower(body[2][1]),r=lower(body[2][2]),Q=new Proof(),K=calculus(Q);
+  const i=Q.hyp(lower(body)),pa=project(Q,i,p,LC(q,r),0),qr=project(Q,i,p,LC(q,r),1);
+  const qb=project(Q,qr,q,r,0),ab=project(Q,qr,q,r,1),e=K.chain(K.sym(pa),ab,qb);
+  need(eq(Q.f(e),ante),"graph equality elimination");
+  const raw=name==="eq-sym"?K.sym(e):K.cong(e,t=>A(t,z));
+  symbolicGraph(Q).lift(goal,raw);
+  const P=deduct(Q,lower(body)),ii=P.lines.length-1;
+  let j=eliminateEx(P,inner,n+1,ii);j=eliminateEx(P,trA,n,j);
+  need(eq(P.f(j),translated(f)),"conditional graph end");
+  for(let k=0;k<n;k++)j=P.gen(j,k);
+  return {...base(nest(n,f,U),P),arity:n};
+ }
+ function trueClosed(f){
+  if(f[0]==="e")return bigValue(f[1])===bigValue(f[2]);
+  if(f[0]==="l")return bigValue(f[1])<bigValue(f[2]);
+  if(f[0]==="b")return false;
+  if(f[0]==="i")return !trueClosed(f[1])||trueClosed(f[2]);
+  throw new Refuse("unsupported semantic instance");
+ }
  function universalRule(name){
+  if(name==="eq-sym"||name==="eq-add-cong")return conditionalRule(name);
   const P=new Proof(),r=rawRule(name,P),G=symbolicGraph(P);
   let i=r.f[0]==="l"?G.order(r.f[1],r.f[2],name==="lt-add-succ"?y:Z,r.i):G.lift(r.f,r.i);
   for(let j=0;j<r.n;j++)i=P.gen(i,j);
@@ -555,8 +615,8 @@ function run(options={}){
   for(const bits of operandBits){
    const args=range(rule.arity).map(j=>num((1n<<BigInt(bits-1))+BigInt(j)));
    try{
-    const c=instantiate(rule,args),r=audit(name+":"+bits,c,false),a=bigValue(c.f[1]),b=bigValue(c.f[2]);
-    assert(c.f[0]==="e"?a===b:a<b,"false arithmetic instance");
+    const c=instantiate(rule,args),r=audit(name+":"+bits,c,false);
+    assert(trueClosed(c.f),"false arithmetic instance");
     instances.push({name,bits,status:"PASS",...r,increment:r.bytes-rule.w.length});
    }catch(e){if(!(e instanceof Refuse)&&!(e instanceof RangeError))throw e;instances.push({name,bits,status:"UNKNOWN",reason:e.message})}
   }
@@ -573,6 +633,34 @@ function run(options={}){
   const c=instantiate(rr,[A(num(3n),M(num(2n),num(5n)))]);audit("nested-expression",c);
   const wrong="2"+hex(enc(c.f))+hex(enc(num(4n)))+rr.w;
   assert(!verify(wrong,c.f,c.w.length+100).ok,"wrong specialization accepted");negatives.wrongSpecialization++;
+ }
+
+ const compositions=[];
+ if(options.compose){
+  const eqAdd=stored.get("eq-add-cong"),eqSym=stored.get("eq-sym"),zeroRule=universalRule("add-zero-right");
+  assert(eqAdd&&eqSym,"conditional library missing");
+  for(const bits of [8,128]){
+   const a=num((1n<<BigInt(bits-1))+3n),b=num((1n<<BigInt(bits-1))+5n),left=A(a,Z);
+   const premise=instantiate(zeroRule,[a]),addInst=instantiate(eqAdd,[left,a,b]),
+    symInst=instantiate(eqSym,[left,a]),addResult=mp(addInst,premise),symResult=mp(symInst,premise);
+   assert(eq(addResult.f,E(A(left,b),A(a,b)))&&trueClosed(addResult.f),"MP addition goal");
+   assert(eq(symResult.f,E(a,left))&&trueClosed(symResult.f),"MP symmetry goal");
+   const wrong=instantiate(zeroRule,[num(7n)]);
+   assert(!verify("1"+hex(enc(addResult.f))+addInst.w+wrong.w,addResult.f,MAXBATCH).ok,"wrong MP premise accepted");
+   negatives.wrongMP=(negatives.wrongMP||0)+1;
+   compositions.push({bits,kind:"add-congruence",premiseBytes:premise.w.length,ruleInstanceBytes:addInst.w.length,...audit("mp-add-"+bits,addResult)});
+   compositions.push({bits,kind:"symmetry",premiseBytes:premise.w.length,ruleInstanceBytes:symInst.w.length,...audit("mp-sym-"+bits,symResult)});
+  }
+  // Upstream nullary declarations shift free variables by binder depth, not
+  // raw syntax-tree recursion depth. Three precise reader controls.
+  const fd=[{sort:"F",body:E(V(0),V(0))}],td=[{sort:"T",body:A(V(0),Z)}];
+  const bindTests=[
+   eq(readAll("6~0.","F",fd),U(E(V(1),V(1)))),
+   eq(readAll("3~0.~0.","F",fd),I(E(V(0),V(0)),E(V(0),V(0)))),
+   eq(readAll("60~0.1","F",td),U(E(A(V(1),Z),Z)))
+  ];
+  assert(bindTests.every(Boolean),"binder-aware abbreviation controls");
+  negatives.binderControls=bindTests.length;
  }
   const K256=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
   0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -608,6 +696,6 @@ function run(options={}){
 
  const manifest=words.map(x=>({label:x.label,formula:x.formula,bytes:x.bytes,sha256:hexDigest(sha256(asciiBytes(x.word)))}));
  return {status:rules.every(r=>r.status==="PASS")&&instances.every(r=>r.status==="PASS")?"PASS_RESTRICTED":"PARTIAL_RESTRICTED",
- rules,instances,comparisons,negatives,manifest,words,limits:{maxWord:MAXWORD,maxBatch:MAXBATCH,lines:80000,astVisits:1000000},operandBits};
+ rules,instances,comparisons,negatives,manifest,words,...(options.compose?{compositions}:{}),limits:{maxWord:MAXWORD,maxBatch:MAXBATCH,lines:80000,astVisits:1000000},operandBits};
 }
 export {run};
