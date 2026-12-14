@@ -854,6 +854,28 @@ function run(options={}){
    });
   }
   const suc=(t,n)=>{while(n--)t=S(t);return t};
+
+  // Pull successor symbols outside additions without expanding and sorting
+  // a multiset of unary ones. Each move uses recursion axiom 10 or the
+  // already constructed left-successor identity.
+  function pullSucc(t){
+   if(t[0]==="s"){
+    const r=pullSucc(t[1]);return {base:r.base,count:r.count+1,i:K.cong(r.i,S)};
+   }
+   if(t[0]!=="a")return {base:t,count:0,i:P.ax(5,t)};
+   const a=pullSucc(t[1]),b=pullSucc(t[2]),a1=suc(a.base,a.count),b1=suc(b.base,b.count);
+   function move(i,j){
+    if(j)return K.trans(ar(suc(a.base,i),suc(b.base,j-1)),K.cong(move(i,j-1),S));
+    if(i)return K.trans(al(suc(a.base,i-1),b.base),K.cong(move(i-1,0),S));
+    return P.ax(5,A(a.base,b.base));
+   }
+   return {base:A(a.base,b.base),count:a.count+b.count,
+    i:K.chain(K.cong(a.i,u=>A(u,t[2])),K.cong(b.i,u=>A(a1,u)),move(a.count,b.count))};
+  }
+  function constantAdd(t,want){
+   const r=pullSucc(t);need(eq(r.base,A(Z,Z))&&eq(suc(Z,r.count),want),"constant addition form");
+   return K.trans(r.i,K.cong(zr(Z),u=>suc(u,r.count)));
+  }
   // Fixed-cap arithmetic lemma: 3*t + (u+v) = 10 -> t < 5.
   // The predecessor lemma, iterated five times, gives the exhaustive
   // cases t=0..4 or t=S^5(q); no numerical evaluation of symbolic terms.
@@ -867,7 +889,8 @@ function run(options={}){
       need(eq(P.f(identity),E(x,suc(q,k))),"predecessor chain");
       if(k===5){
        const a=suc(q,k),sum=lhs(a,y,z),rest=lhs(q,y,z);
-       let j=K.chain(K.sym(additiveEq(sum,suc(rest,15))),K.sym(K.cong(identity,r=>lhs(r,y,z))),h);
+       const pulled=pullSucc(sum);need(eq(pulled.base,rest)&&pulled.count===15,"triple successor pull");
+       let j=K.chain(K.sym(pulled.i),K.sym(K.cong(identity,r=>lhs(r,y,z))),h);
        for(let l=0;l<10;l++){
         const e=P.f(j);need(e[1][0]==="s"&&e[2][0]==="s","successor cancellation shape");
         j=P.mp(P.ax(7,e[1][1],e[2][1]),j);
@@ -879,7 +902,7 @@ function run(options={}){
       return raa(goal,ng=>{
        const noZero=suppose(P,e0,eq0=>{
         const a=K.trans(identity,K.cong(eq0,r=>suc(r,k))),sl=unary(BigInt(4-k));
-        const lhsEq=K.chain(K.cong(a,r=>A(r,S(sl))),additiveEq(A(suc(Z,k),S(sl)),five));
+        const lhsEq=K.chain(K.cong(a,r=>A(r,S(sl))),constantAdd(A(suc(Z,k),S(sl)),five));
         const raw=X(E(A(shift(x,1),S(V(0))),shift(five,1)));
         return P.mp(ng,introEx(P,raw,sl,lhsEq));
        });
