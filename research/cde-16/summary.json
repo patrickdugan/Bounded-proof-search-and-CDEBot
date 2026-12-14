@@ -1,0 +1,39 @@
+{
+  "rules": 14,
+  "variants": 70,
+  "selectedChecks": 32,
+  "negative": 103,
+  "templateNegative": 8,
+  "templatePositive": 4,
+  "specializations": 17,
+  "compositions": 1,
+  "naturalGrid": 444,
+  "rationalGrid": 360,
+  "rationalRows": 540,
+  "applications": 11031,
+  "templates": 128,
+  "totals": {
+    "legacy": {
+      "bytes": 14912528,
+      "lines": 68618
+    },
+    "pruned": {
+      "bytes": 14912528,
+      "lines": 68618
+    },
+    "shared-pruned": {
+      "bytes": 8467794,
+      "lines": 34583
+    },
+    "templates-pruned": {
+      "bytes": 14446640,
+      "lines": 68618
+    },
+    "shared-templates": {
+      "bytes": 8106918,
+      "lines": 34583
+    }
+  },
+  "selected": 8106698,
+  "selectedLines": 34583
+}
