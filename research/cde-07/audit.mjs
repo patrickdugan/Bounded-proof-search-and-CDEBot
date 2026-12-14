@@ -296,6 +296,47 @@ function run(){
   const u={...q,cap:Number(ceil-1n)};
   assert(!verify(V,u,encode(V,u,p,M),M).permit,"certificate admitted unsafe tightened cap");neg.unsafeCap++;
  }
+ // Independent hand-derived rational fixtures, including signed cancellation and
+ // BigInt accumulation beyond 64 bits. These do not depend on random-world labels.
+ function fixtures(){
+  const checks=[];
+  function fixture(id,raw,b,c,cap,opt,dual){
+   const n=c.length,G={id,n,kind:0,rows:raw.map((a,id)=>({id,a,terms:a.map((v,j)=>[j,v]).filter(([,v])=>v!==0),b:b[id]}))};
+   const V={G,epoch:0,b,changed:0},q={id:0,c,cap},M=meter();
+   const oracle=fullOracle(V,q);assert(oracle.d.num*opt[1]===opt[0]*oracle.d.den,"hand oracle mismatch");
+   const proof=encode(V,q,dual,M),d=verify(V,q,proof,M);
+   assert(d.permit&&d.num*opt[1]===opt[0]*d.den,"hand dual mismatch");
+   const reduced={...dual,terms:dual.terms.slice(0,-1)};
+   assert(!verify(V,q,encode(V,q,reduced,M),M).valid,"incomplete covering proof accepted");
+   const empty={den:1n,terms:[]};
+   assert(!verify(V,q,encode(V,q,empty,M),M).valid,"empty nontrivial proof accepted");
+   const Q={...q,cap:Number((opt[0]+opt[1]-1n)/opt[1]-1n)};
+   assert(!verify(V,Q,encode(V,Q,dual,M),M).permit,"unsafe bound in hand fixture");
+   const larger={...q,c:c.map(v=>v>0?v+10:v)};
+   assert(!verify(V,larger,proof,M).valid,"different stronger objective accepted");
+   assert(solve(V,q,"full",10,null).status==="UNKNOWN","tiny-budget refusal failed");
+   checks.push({id,exactOptimum:opt.map(String),support:dual.terms.length,
+    exactAgreement:true,incompleteCoverageRejected:true,emptyRejected:true,unsafeCapRejected:true,
+    strongerObjectiveRejected:true,budgetExhaustionUnknown:true});
+   return {V,q,dual};
+  }
+  const a=fixture(101,[[1,0],[0,1],[2,1],[1,2]],[10,10,5,5],[1,1],4,[10n,3n],
+   {den:3n,terms:[[2,1n],[3,1n]]});
+  fixture(102,[[1,0],[0,1],[2,-1],[0,1]],[10,10,2,3],[1,0],3,[5n,2n],
+   {den:2n,terms:[[2,1n],[3,1n]]});
+  fixture(103,[[1,0],[0,1],[1,-1],[0,1]],[10,10,1,5],[1,-1],1,[1n,1n],
+   {den:1n,terms:[[2,1n]]});
+  const scale=MAX64/3n,large={den:3n*scale,terms:[[2,scale],[3,scale]]},M=meter();
+  const wide=verify(a.V,a.q,encode(a.V,a.q,large,M),M);
+  assert(wide.permit&&wide.num>MAX64&&wide.num*3n===10n*wide.den,"BigInt wide accumulation failure");
+  let negativeRejected=false;try{encode(a.V,a.q,{den:1n,terms:[[2,-1n]]},M)}catch(e){if(e instanceof Invalid)negativeRejected=true;else throw e}
+  assert(negativeRejected,"negative multiplier encoded");
+  const zero={...a.q,c:[0,0],cap:0};
+  assert(verify(a.V,zero,encode(a.V,zero,{den:1n,terms:[]},M),M).permit,"zero objective proof");
+  return {checks,wideAccumulatorNumerator:wide.num.toString(),wideDenominator:wide.den.toString(),
+   wideArithmeticPassed:true,negativeMultiplierRejected:true,zeroObjectiveAccepted:true};
+ }
+ const fixtureResults=fixtures();
  const refs={attempts:0,qualified:0,unknown:0,safe:0,unsafe:0,fracOptima:0,fracDual:0,maxDen:"0",
   qualifiedSignedRows:0,safeDiscoveryWork:0,safeVerifierWork:0,safeCertBytes:0,safeSupport:[],certSizes:[],
   revisionChanges:0,decisionChanges:0,safeToUnsafe:0,unsafeToSafe:0,oracleReasons:{}};
@@ -341,7 +382,7 @@ function run(){
     }else oldProof.delete(q.id);
     for(const budget of BUDGETS)for(const arm of ARMS){
      const key=budget+":"+arm,cache=caches[key],res=solve(V,q,arm,budget,cache.get(q.id));
-     assert(res.total<=budget&&res.status!=="YES"||res.total<=budget&&safe,"unsafe or overbudget permit");
+     assert(res.total<=budget&&(res.status!=="YES"||safe),"unsafe or overbudget permit");
      assert(res.status!=="NO"||!safe,"false certified NO");
      if(res.status==="YES")cache.set(q.id,res.p);else cache.delete(q.id);
      add(aggregate[key],res,safe);add(wm[key],res,safe);
@@ -358,6 +399,6 @@ function run(){
  const {safeSupport,certSizes,...reference}=refs;
  return {status:refs.unknown?"PARTIAL_ORACLE":"PASS",trainSpecs:TRAIN,testSpecs:TEST,budgets:BUDGETS,chunk:CHUNK,
   model,reference:{...reference,medianSupport:quantile(safeSupport,.5),p90Support:quantile(safeSupport,.9),medianBytes:quantile(certSizes,.5),p90Bytes:quantile(certSizes,.9)},
-  arms,perWorld,negativeControls:neg,samples};
+  arms,perWorld,fixtures:fixtureResults,negativeControls:neg,samples};
 }
 console.log(JSON.stringify(run(),null,2));
