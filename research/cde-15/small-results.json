@@ -1,0 +1,252 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "signed-objective",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 2589,
+      "liveLines": 2296,
+      "bytes": 434811,
+      "lines": 2296,
+      "decls": 834,
+      "nodes": 1
+    },
+    {
+      "name": "negative-rhs",
+      "status": "PASS",
+      "arity": 1,
+      "discoveryLines": 2430,
+      "liveLines": 2176,
+      "bytes": 409397,
+      "lines": 2176,
+      "decls": 799,
+      "nodes": 1
+    },
+    {
+      "name": "surplus-generic",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 4222,
+      "liveLines": 3959,
+      "bytes": 779251,
+      "lines": 3959,
+      "decls": 1452,
+      "nodes": 1
+    },
+    {
+      "name": "padding",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 3013,
+      "liveLines": 2759,
+      "bytes": 524839,
+      "lines": 2759,
+      "decls": 1021,
+      "nodes": 1
+    },
+    {
+      "name": "empty-zero",
+      "status": "PASS",
+      "arity": 1,
+      "discoveryLines": 526,
+      "liveLines": 512,
+      "bytes": 64581,
+      "lines": 512,
+      "decls": 118,
+      "nodes": 1
+    },
+    {
+      "name": "three-var",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 6603,
+      "liveLines": 5878,
+      "bytes": 1262247,
+      "lines": 5878,
+      "decls": 2347,
+      "nodes": 1
+    }
+  ],
+  "tests": [
+    {
+      "name": "signed-objective",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 434891,
+      "lines": 2296,
+      "decls": 834,
+      "nodes": 3
+    },
+    {
+      "name": "negative-rhs",
+      "point": [
+        2
+      ],
+      "status": "PASS",
+      "bytes": 409438,
+      "lines": 2176,
+      "decls": 799,
+      "nodes": 2
+    },
+    {
+      "name": "surplus-generic",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 779331,
+      "lines": 3959,
+      "decls": 1452,
+      "nodes": 3
+    },
+    {
+      "name": "padding",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 524919,
+      "lines": 2759,
+      "decls": 1021,
+      "nodes": 3
+    },
+    {
+      "name": "empty-zero",
+      "point": [
+        0
+      ],
+      "status": "PASS",
+      "bytes": 64594,
+      "lines": 512,
+      "decls": 118,
+      "nodes": 2
+    },
+    {
+      "name": "three-var",
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 1262472,
+      "lines": 5878,
+      "decls": 2347,
+      "nodes": 4
+    }
+  ],
+  "compositions": [],
+  "finite": [
+    {
+      "name": "signed-objective",
+      "total": 36,
+      "feasible": 26,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "negative-rhs",
+      "total": 6,
+      "feasible": 4,
+      "point": [
+        2
+      ]
+    },
+    {
+      "name": "surplus-generic",
+      "total": 36,
+      "feasible": 18,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "padding",
+      "total": 36,
+      "feasible": 18,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "empty-zero",
+      "total": 6,
+      "feasible": 6,
+      "point": [
+        0
+      ]
+    },
+    {
+      "name": "three-var",
+      "total": 216,
+      "feasible": 40,
+      "point": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "invalid": [],
+  "negative": {
+    "budget": 12,
+    "target": 12,
+    "trailing": 12,
+    "wrongMP": 0,
+    "invalidWitness": 0
+  },
+  "manifest": [
+    {
+      "label": "signed-objective",
+      "formula": "663100.2301.21100.2301.21",
+      "bytes": 434811,
+      "sha256": "83b38bd7ff4a6d5c1cf43dbf8a1a7e993116d77293ea3f473cee9061d217e4e3"
+    },
+    {
+      "label": "negative-rhs",
+      "formula": "631221200.121200.",
+      "bytes": 409397,
+      "sha256": "a701c335ce3bea8a68ba33065f0e3bfcaa223b18cab8d31387b5c87bed28b44c"
+    },
+    {
+      "label": "surplus-generic",
+      "formula": "663100.2221100.222221",
+      "bytes": 779251,
+      "sha256": "fd19ce61bfb6478226fcb079af654e2e6f45805f326bb0411ebeda301ba8fbe7"
+    },
+    {
+      "label": "padding",
+      "formula": "663100.2221100.2301.221",
+      "bytes": 524839,
+      "sha256": "6eb05500fab9b56625d19ceac4ffe6cdb75a4f6e195b8233c2755ea18718fb9a"
+    },
+    {
+      "label": "empty-zero",
+      "formula": "61121",
+      "bytes": 64581,
+      "sha256": "2c69fc622fddaa44341c183dc1b872d88d6020f9ee565c605872ac56919f609e"
+    },
+    {
+      "label": "three-var",
+      "formula": "66631300.01.2222131010.2301.2211300.010.2222221",
+      "bytes": 1262247,
+      "sha256": "44f7a68a2fe63cc653f1a2f4ea08b9a09da58cc6b35070e15c9f88aafa327dbe"
+    }
+  ],
+  "limits": {
+    "baseBytes": 4000000,
+    "batchBytes": 8000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}
