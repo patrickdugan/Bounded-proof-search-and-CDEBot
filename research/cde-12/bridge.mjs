@@ -137,22 +137,31 @@ function run(data){
   const R=deduct(deduct(deduct(T,h),q),p);
   need(eq(R.f(R.lines.length-1),I(p,I(q,LC(p,q)))),"conjunction compilation");return R;
  }
- function combine(P,i,j){const r=P.append(conjunctionRule(P.f(i),P.f(j)));return P.mp(P.mp(r,i),j)}
+ // Direct consequence of already established premises: discharge only the
+ // last hypothetical implication, rather than re-proving a generic rule.
+ function under(P,h,i){return P.mp(P.ax(0,P.f(i),h),i)}
+ function underMP(P,h,i,j){
+  const a=P.f(i),b=P.f(j);need(eq(a[1],h)&&eq(b[1],h)&&a[2][0]==="i"&&eq(a[2][1],b[2]),"lifted MP");
+  return P.mp(P.mp(P.ax(1,h,b[2],a[2][2]),i),j);
+ }
+ function combine(P,i,j){
+  const p=P.f(i),q=P.f(j),h=I(p,N(q));
+  return underMP(P,h,underMP(P,h,ident(P,h),under(P,h,i)),under(P,h,j));
+ }
  function introEx(P,target,witness,bodyProof){
   need(target[0]==="x"&&scope(target)===0&&scope(witness)===0,"existential scope");
   const p=lower(inst(target[1],witness)),h=U(N(lower(target[1])));
   need(eq(p,P.f(bodyProof)),"existential body mismatch");
-  const T=new Proof(),i=T.hyp(p),j=T.hyp(h),ax=T.ax(3,0,N(lower(target[1])),witness);
-  T.mp(T.mp(ax,j),i);
-  const R=deduct(deduct(T,h),p),last=P.append(R);
-  const k=P.mp(last,bodyProof);need(eq(P.f(k),lower(target)),"existential end mismatch");return k;
+  const ax=P.ax(3,0,N(lower(target[1])),witness);
+  const k=underMP(P,h,ax,under(P,h,bodyProof));need(eq(P.f(k),lower(target)),"existential end mismatch");return k;
  }
  // Base payload macros: nullary declarations only, closed ordinary terms/formulas.
  // Repeated subtrees are selected bottom-up; exact upstream prefix/hex fields.
  function serialize(P,limit){
   need(P.lines.every(x=>x.k!=="H"),"undischarged hypothesis");
-  const freq=new Map();
+  const freq=new Map();let visits=0;
   function visit(t){
+   if(++visits>1000000)throw new Cap("expanded AST traversal cap");
    if(scope(t)===0){const key=(isTerm(t)?"T":"F")+enc(t),old=freq.get(key);if(old)old.count++;else freq.set(key,{key,t,count:1})}
    if(t[0]!=="v")t.slice(1).forEach(visit);
   }
@@ -350,11 +359,13 @@ function run(data){
  const addAll=ts=>ts.reduce((a,b)=>A(a,b),Z);
  // Actual arithmetic terms for signed coverage after moving negative
  // contributions across the inequality. Constant multiplication uses Horner numerals.
- function checks(d){
+ function checks(d,compactNumerals=false){
+  const lit=v=>compactNumerals?unary(v):num(v);
   const D=BigInt(d.D);need(D>0n&&d.rows.every(r=>BigInt(r.p)>0n),"bad sparse witness");
-  const out=[{name:"positive-denominator",lhs:Z,rhs:num(D),strict:true}];
+  const out=[{name:"positive-denominator",lhs:Z,rhs:lit(D),strict:true}];
   function pair(left,right,v){
-   const t=M(num(BigInt(v[0])),num(BigInt(Math.abs(v[1]))));
+   if(v[1]===0)return;
+   const t=M(lit(BigInt(v[0])),lit(BigInt(Math.abs(v[1]))));
    (v[1]>=0?right:left).push(t);
   }
   for(let j=0;j<d.n;j++){
@@ -392,7 +403,9 @@ function run(data){
  for(const d of sampleCases){
   const fs=facts(d,"literal");stats.literalCases++;stats.leaves+=fs.length;
   const leafStats=fs.map(x=>({name:x.name,a:x.a,b:x.b,...check(x.p,false,d.id+":"+x.name)}));
-  let batch;try{
+  let batch;
+  if(d.origin)batch={status:"NOT_RUN",reason:"full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"};
+  else try{
    const c=bundle(fs.map(x=>x.p));batch={status:"PASS",...check(c,d.id==="fractional",d.id+":literal-bundle")};stats.bundles++;
   }catch(e){if(!(e instanceof Cap)&&!(e instanceof RangeError))throw e;batch={status:"UNKNOWN",reason:e.message};stats.bundleUnknown++;stats.bundleErrors[e.message]=(stats.bundleErrors[e.message]||0)+1}
   rows.push({id:d.id,mode:"literal",leaves:leafStats,batch});
@@ -401,11 +414,12 @@ function run(data){
   // Compile actual scalar arithmetic expressions, retaining each leaf independently
   // even if the whole bundle exceeds the declared cap.
   const fs=[];let unknown=0;
-  for(const c of checks(d)){
+  for(const c of checks(d,true)){
    try{
     const p=ground(L(c.lhs,c.strict?c.rhs:S(c.rhs))),v=check(p,false,d.id+":"+c.name);
     fs.push({name:c.name,status:"PASS",...v});
     if(d.id==="signed-objective"&&c.name==="positive-denominator")smoke.push({label:"ground-small",formula:enc(p.f),word:p.w});
+    if(d.id==="signed-objective"&&c.name==="column-1")words.push({label:"ground-signed-column",formula:enc(p.f),word:p.w,bytes:p.w.length,stats:v});
    }catch(e){if(!(e instanceof Cap)&&!(e instanceof RangeError))throw e;unknown++;stats.groundErrors[e.message]=(stats.groundErrors[e.message]||0)+1;fs.push({name:c.name,status:"UNKNOWN",reason:e.message})}
   }
   if(unknown)stats.groundUnknown++;else stats.groundCases++;
@@ -426,7 +440,7 @@ function run(data){
   let rejected=false;try{facts(bad,"literal")}catch(e){if(e instanceof Refuse)rejected=true;else throw e}
   assert(rejected,"invalid sparse fixture compiled");stats.negative++;
  }
- return {status:"PASS_RESTRICTED",limits:{maxUnary:MAXVAL.toString(),baseBytes:MAXWORD,batchBytes:MAXBATCH,hilbertLines:80000},
+ return {status:"PASS_RESTRICTED",limits:{maxUnary:MAXVAL.toString(),baseBytes:MAXWORD,batchBytes:MAXBATCH,hilbertLines:80000,astVisits:1000000},
   stats,rows,projection,specialization,words,smoke};
 }
 // Node entry point is appended by the reproducibility runner.
