@@ -987,14 +987,100 @@ function run(options={}){
     return {i,n:3};
    });
   }
-  return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl,dist,cancel,capFour,twice,rawLe,rawLt,complement,positiveCancel};
+
+  function mulSuccLeft(a,b){
+   return fixed("mul-succ-left",[a,b],()=>{
+    const h=E(M(S(x),y),A(M(x,y),y)),
+      b0=K.chain(P.ax(11,S(x)),K.sym(zr(Z)),K.sym(K.cong(P.ax(11,x),t=>A(t,Z))));
+    const j=induct(1,h,b0,ih=>K.chain(P.ax(12,S(x),y),K.cong(ih,t=>A(t,S(x))),
+      additiveEq(A(A(M(x,y),y),S(x)),A(A(M(x,y),x),S(y))),
+      K.cong(K.sym(P.ax(12,x,y)),t=>A(t,S(y)))));
+    return {i:K.spec(j,y),n:2};
+   });
+  }
+  function repeated(k,t){
+   if(k===0)return {term:Z,i:rule("mul-zero-left",[t])};
+   const r=repeated(k-1,t),a=unary(BigInt(k-1));
+   return {term:A(r.term,t),i:K.chain(mulSuccLeft(a,t),K.cong(r.i,u=>A(u,t)))};
+  }
+  function numeralValue(t){
+   let k=0;while(t[0]==="s"){k++;t=t[1]}
+   need(t[0]==="z"&&k<=16,"unsupported coefficient numeral");return k;
+  }
+  function expand(t){
+   if(t[0]==="a"){const a=expand(t[1]),b=expand(t[2]);return {term:A(a.term,b.term),i:K.chain(K.cong(a.i,u=>A(u,t[2])),K.cong(b.i,u=>A(a.term,u)))}}
+   if(t[0]==="m"){
+    const k=numeralValue(t[1]),r=expand(t[2]),q=repeated(k,r.term);
+    return {term:q.term,i:K.chain(K.cong(r.i,u=>M(t[1],u)),q.i)};
+   }
+   return {term:t,i:P.ax(5,t)};
+  }
+  function compactEq(a,b){
+   if(eq(a,b))return P.ax(5,a);
+   const u=pullSucc(a),v=pullSucc(b);need(u.count===v.count,"constant count mismatch");
+   const r=additiveEq(u.base,v.base);
+   return K.chain(u.i,K.cong(r,t=>suc(t,u.count)),K.sym(v.i));
+  }
+  return {K,G,rule,fresh,replaceRel,useEx,splitConj,graphImp,atomImp,additiveEq,withLe,proveLe,withLt,as,co,ar,al,zr,zl,dist,cancel,capFour,twice,rawLe,rawLt,complement,positiveCancel,expand,compactEq};
  }
+ const FIXTURES=[
+  {name:"fractional-generic",n:2,rows:[{a:[2,1],b:5,p:1},{a:[1,2],b:5,p:1}],c:[1,1],cap:4,D:3},
+  {name:"signed-generic",n:2,rows:[{a:[2,-1],b:2,p:1},{a:[0,1],b:3,p:1}],c:[1,0],cap:3,D:2},
+  {name:"signed-objective",n:2,rows:[{a:[1,-1],b:1,p:1}],c:[1,-1],cap:1,D:1},
+  {name:"surplus-generic",n:2,rows:[{a:[1,0],b:2,p:2}],c:[1,0],cap:4,D:1},
+  {name:"negative-rhs",n:1,rows:[{a:[-1],b:-2,p:1}],c:[-1],cap:-1,D:1}
+ ];
+ const fixtureMap=new Map(FIXTURES.map(f=>[f.name,f]));
  const ruleNames=["positive-factor-cancel"];
  function construct(name){
-  const P=new Proof(),n=name==="le-add"||name==="lt-add"?4:name==="fractional"||name==="eq-sym"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
+  const P=new Proof(),n=fixtureMap.has(name)?fixtureMap.get(name).n:name==="le-add"||name==="lt-add"?4:name==="fractional"||name==="eq-sym"?2:3,E0=engine(P,n),K=E0.K,w=V(3);
   const le=(a,b)=>L(a,S(b));
   let pre,goal,body;
-  if(name==="eq-sym"){pre=[E(x,y)];goal=E(y,x);body=is=>E0.G.lift(goal,K.sym(is[0]))}
+  if(fixtureMap.has(name)){
+   const f=fixtureMap.get(name),D=f.D;
+   need(Number.isSafeInteger(D)&&D>=1&&D<=4&&f.n>=1&&f.n<=4&&f.rows.length<=4,"fixture resource bounds");
+   const integer=v=>Number.isSafeInteger(v)&&Math.abs(v)<=16;
+   need(f.c.length===n&&f.c.every(integer)&&integer(f.cap),"goal dimensions");
+   for(const r of f.rows)need(r.a.length===n&&r.a.every(integer)&&integer(r.b)&&Number.isSafeInteger(r.p)&&r.p>0&&r.p<=4,"row dimensions");
+   const parts=(a,b)=>[a.map(x=>Math.max(x,0)).concat(Math.max(-b,0)),a.map(x=>Math.max(-x,0)).concat(Math.max(b,0))];
+   const [CL,CR]=parts(f.c,f.cap),rs=f.rows.map(r=>parts(r.a,r.b));
+   const sum=ts=>ts.length?ts.reduce((a,b)=>A(a,b)):Z;
+   const make=(coeff,products=true)=>{
+    const terms=[];for(let j=0;j<n;j++){
+     if(!coeff[j])continue;
+     if(products)terms.push(coeff[j]===1?V(j):M(unary(BigInt(coeff[j])),V(j)));
+     else for(let k=0;k<coeff[j];k++)terms.push(V(j));
+    }
+    if(coeff[n])terms.push(unary(BigInt(coeff[n])));return sum(terms);
+   };
+   const Ls=rs.map(r=>make(r[0])),Rs=rs.map(r=>make(r[1])),cl=make(CL),cr=make(CR);
+   const L0=Array(n+1).fill(0),R0=L0.slice();
+   for(let i=0;i<rs.length;i++)for(let j=0;j<=n;j++){L0[j]+=f.rows[i].p*rs[i][0][j];R0[j]+=f.rows[i].p*rs[i][1][j]}
+   const surplus=L0.map((a,j)=>a-R0[j]-D*(CL[j]-CR[j]));
+   need(surplus.every(v=>v>=0),"invalid sparse witness coverage/cap");
+   const common=R0.map((a,j)=>Math.max(0,a-D*CR[j])),padding=R0.map((a,j)=>common[j]-(a-D*CR[j]));
+   need([...L0,...R0,...surplus,...common,...padding].every(v=>v<=32),"linear expansion bound");
+   pre=Ls.map((l,i)=>le(l,Rs[i]));goal=le(cl,cr);
+   function solve(is,ws,es,i){
+    if(i<pre.length)return E0.withLe(pre[i],is[i],(w,e)=>solve(is,[...ws,w],[...es,e],i+1));
+    // Lift each row slack equality by its positive integer multiplier;
+    // combine them, then add the same padding to both sides.
+    const pows=f.rows.map(r=>unary(BigInt(r.p))),weighted=es.map((e,i)=>K.cong(e,t=>M(pows[i],t)));
+    let left=weighted.map(e=>P.f(e)[1]),right=weighted.map(e=>P.f(e)[2]),j=P.ax(5,sum(left)),cur=left.slice();
+    for(let i=0;i<weighted.length;i++){j=K.trans(j,K.cong(weighted[i],t=>sum(cur.map((q,k)=>k===i?t:q))));cur[i]=right[i]}
+    const pad=make(padding,false),commonTerm=make(common,false);
+    j=K.cong(j,t=>A(t,pad));
+    const slackTerms=ws.map((w,i)=>M(pows[i],w)),slack=A(sum(slackTerms),make(surplus,false));
+    const d=unary(BigInt(D)),lhs=A(A(M(d,cl),slack),commonTerm),rhs=A(M(d,cr),commonTerm);
+    function proveEq(a,b){const aa=E0.expand(a),bb=E0.expand(b);return K.chain(aa.i,E0.compactEq(aa.term,bb.term),K.sym(bb.i))}
+    const q=K.chain(proveEq(lhs,P.f(j)[1]),j,proveEq(P.f(j)[2],rhs));
+    const cancelled=P.mp(E0.cancel(A(M(d,cl),slack),M(d,cr),commonTerm),q);
+    const raw=E0.rawLe(M(d,cl),M(d,cr),slack,cancelled);
+    return E0.G.lift(goal,P.mp(E0.positiveCancel(cl,cr,unary(BigInt(D-1))),raw));
+   }
+   body=is=>solve(is,[],[],0);
+  }
+  else if(name==="eq-sym"){pre=[E(x,y)];goal=E(y,x);body=is=>E0.G.lift(goal,K.sym(is[0]))}
   else if(name==="eq-add-cong"){pre=[E(x,y)];goal=E(A(x,z),A(y,z));body=is=>E0.G.lift(goal,K.cong(is[0],j=>A(j,z)))}
   else if(name==="eq-composite-sym"){pre=[E(A(x,z),y)];goal=E(y,A(x,z));body=(is)=>E0.G.lift(goal,K.sym(is[0]))}
   else if(name==="le-add"||name==="lt-add"){
@@ -1085,7 +1171,7 @@ function run(options={}){
    // width for the large tests; other operands can be slightly wider.
    const vals=name==="eq-sym"?[2n,2n]:name==="eq-add-cong"?[2n,2n,8n]:
     name==="eq-composite-sym"?[2n,7n,5n]:c.arity===4?[2n,5n,4n,7n]:[2n,5n,8n];
-   if(name!=="fractional")for(const bits of options.bits||[8,128]){
+   if(name!=="fractional"&&!fixtureMap.has(name))for(const bits of options.bits||[8,128]){
     const factor=1n<<BigInt(bits-2),args=vals.map(v=>num(v*factor)),k=instantiate(c,args);
     assert(trueClosed(k.f),"false specialized theorem");
     let g=k.f,antecedents=0;while(g[0]==="i"){assert(trueClosed(g[1]),"expected true premise");antecedents++;g=g[2]}
