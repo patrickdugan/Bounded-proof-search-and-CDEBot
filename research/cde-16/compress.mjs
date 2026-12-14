@@ -206,8 +206,11 @@ function run(options={}){
  function assemble(plan){
   let chunks=plan.defs.map(d=>"D"+d.sort+hex(d.sig)+hex(d.body));
   for(const a of plan.records)chunks.push(a.prefix+a.fields.map(hex).join(""));
-  return {payload:chunks.join(""),lines:plan.lines,decls:plan.defs.length,
-   templates:plan.defs.filter(d=>d.sig.length).length};
+  const ids=new Set(plan.defs.map((d,i)=>d.sig.length?i:-1).filter(i=>i>=0));
+  let applications=0;
+  for(const d of plan.defs)for(const i of refsIn(d.body))if(ids.has(i))applications++;
+  for(const a of plan.records)for(const t of a.fields)for(const i of refsIn(t))if(ids.has(i))applications++;
+  return {payload:chunks.join(""),lines:plan.lines,decls:plan.defs.length,templates:ids.size,applications};
  }
  function prune(plan){
   const keep=new Set(),remap=new Map();
@@ -1331,7 +1334,7 @@ function run(options={}){
    for(const [mode,v] of choices){
     const w="0"+hex(enc(f))+hex(v.payload),ver=verify(w,f,Math.max(MAXBATCH,w.length));
     assert(ver.ok,"variant serialized rejection "+mode+":"+ver.reason);
-    variants.push({mode,bytes:w.length,lines:v.lines,decls:v.decls,templates:v.templates,formula:enc(f)});
+    variants.push({mode,bytes:w.length,lines:v.lines,decls:v.decls,templates:v.templates,templateApplications:v.applications,withinCap:w.length<=MAXWORD,formula:enc(f)});
     if(!chosen||w.length<chosen.w.length)chosen={f,w,mode};
    }
    if(chosen.w.length>MAXWORD)throw new Cap("base byte cap");
