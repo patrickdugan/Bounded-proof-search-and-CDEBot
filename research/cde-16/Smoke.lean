@@ -1,6 +1,6 @@
-import CDEBot.Install.GroundCertificate
+import CDEBot.Statements.Surface.Checker
 
-/-! Candidate actual upstream decoder replay. Ordinary tags 0–2, unpadded.
+/-! Direct upstream decoder replay. Ordinary tags 0–2, unpadded.
     These branches do not consult the verifier or ground-symbol registry. -/
 open CDEBot CDEBot.Surface
 set_option maxRecDepth 100000

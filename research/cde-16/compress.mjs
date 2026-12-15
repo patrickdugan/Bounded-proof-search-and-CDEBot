@@ -185,7 +185,7 @@ function run(options={}){
    if(!skip&&ids.has(key)&&(depth===0||scope(t)===0))return "~"+bin(ids.get(key));
    return t[0]==="v"?tag+bin(t[1]):tag+t.slice(1).map(x=>encode(x,false,depth+(t[0]==="u"||t[0]==="x"?1:0))).join("");
   }
-  
+
   for(const a of eligible){
    const body=encode(a.t,true),ref="~"+bin(ids.size);
    if((body.length-ref.length)*a.count<=body.length+8)continue;
@@ -413,7 +413,7 @@ function run(options={}){
   return {atom};
  }
  // Source-derived reader/checker independent of the proof producer's line objects.
- // Only ordinary terms and nullary closed declarations are supported. Other
+ // Ordinary terms, open/closed nullaries and the typed template subset below.
  // upstream syntax, padded mode and quotation nodes are explicitly unsupported.
  class Reader{
   constructor(s){this.s=s;this.p=0}
@@ -1334,6 +1334,7 @@ function run(options={}){
    for(const [mode,v] of choices){
     const w="0"+hex(enc(f))+hex(v.payload),ver=verify(w,f,Math.max(MAXBATCH,w.length));
     assert(ver.ok,"variant serialized rejection "+mode+":"+ver.reason);
+    options.onVariant?.(name,mode,w,enc(f));
     variants.push({mode,bytes:w.length,lines:v.lines,decls:v.decls,templates:v.templates,templateApplications:v.applications,withinCap:w.length<=MAXWORD,formula:enc(f)});
     if(!chosen||w.length<chosen.w.length)chosen={f,w,mode};
    }

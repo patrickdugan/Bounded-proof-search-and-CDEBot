@@ -1,0 +1,156 @@
+{
+  "shortBatch": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "research/cde-16/Replay.lean"
+    ],
+    "seconds": 240.02,
+    "exit": 124,
+    "timeout": 240,
+    "cores": 2,
+    "jobMiB": 5120,
+    "peakJobCommitBytes": 4882968576
+  },
+  "stack": [
+    {
+      "job": {
+        "command": [
+          "lean",
+          "-j",
+          "1",
+          "-s",
+          "524288",
+          "--run",
+          "research/cde-final/Measure.lean",
+          "fractional-generic"
+        ],
+        "seconds": 16.417,
+        "exit": 1,
+        "timeout": 1200,
+        "cores": 2,
+        "offset": 8,
+        "jobMiB": 6144,
+        "peakJobCommitBytes": 3670458368
+      },
+      "first": [
+        "deep recursion was detected at 'interpreter' (potential solution: increase elaboration stack size using the `lean --tstack` flag). This flag can be set in the `weakLeanArgs` field of the Lake configuration. Further details are available in the Lean reference manual at https://lean-lang.org/doc/reference/4.36.0/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml",
+        "interpreter stacktrace:",
+        "#1 CDEBot.Surface.Wire.hexDigit",
+        "#2 CDEBot.Surface.Wire.hexbytes",
+        "#3 CDEBot.Surface.Wire.hexbytes"
+      ],
+      "last": [
+        "#671085 CDEBot.Surface.Wire.hexbytes",
+        "#671086 CDEBot.Surface.Wire.hexField",
+        "#671087 CDEBot.Surface.cert",
+        "#671088 CDEBot.Surface.decode",
+        "#671089 main",
+        "#671090 main._boxed",
+        ""
+      ],
+      "lines": 671095
+    },
+    {
+      "job": {
+        "command": [
+          "lean",
+          "-j",
+          "1",
+          "-s",
+          "524288",
+          "--run",
+          "research/cde-final/Measure.lean",
+          "homogeneous-fractional"
+        ],
+        "seconds": 15.388,
+        "exit": 1,
+        "timeout": 1200,
+        "cores": 2,
+        "offset": 10,
+        "jobMiB": 6144,
+        "peakJobCommitBytes": 3692908544
+      },
+      "first": [
+        "deep recursion was detected at 'interpreter' (potential solution: increase elaboration stack size using the `lean --tstack` flag). This flag can be set in the `weakLeanArgs` field of the Lake configuration. Further details are available in the Lean reference manual at https://lean-lang.org/doc/reference/4.36.0/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml",
+        "interpreter stacktrace:",
+        "#1 CDEBot.Surface.Wire.hexDigit",
+        "#2 CDEBot.Surface.Wire.hexbytes",
+        "#3 CDEBot.Surface.Wire.hexbytes"
+      ],
+      "last": [
+        "#671085 CDEBot.Surface.Wire.hexbytes",
+        "#671086 CDEBot.Surface.Wire.hexField",
+        "#671087 CDEBot.Surface.cert",
+        "#671088 CDEBot.Surface.decode",
+        "#671089 main",
+        "#671090 main._boxed",
+        ""
+      ],
+      "lines": 671095
+    },
+    {
+      "job": {
+        "command": [
+          "lean",
+          "-j",
+          "1",
+          "-s",
+          "524288",
+          "--run",
+          "research/cde-final/Measure.lean",
+          "mp-fractional-generic-1-2"
+        ],
+        "seconds": 14.046,
+        "exit": 1,
+        "timeout": 1200,
+        "cores": 2,
+        "offset": 12,
+        "jobMiB": 6144,
+        "peakJobCommitBytes": 3679166464
+      },
+      "first": [
+        "deep recursion was detected at 'interpreter' (potential solution: increase elaboration stack size using the `lean --tstack` flag). This flag can be set in the `weakLeanArgs` field of the Lake configuration. Further details are available in the Lean reference manual at https://lean-lang.org/doc/reference/4.36.0/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml",
+        "interpreter stacktrace:",
+        "#1 CDEBot.Surface.Wire.hexDigit",
+        "#2 CDEBot.Surface.Wire.hexbytes",
+        "#3 CDEBot.Surface.Wire.hexbytes"
+      ],
+      "last": [
+        "#671085 CDEBot.Surface.cert",
+        "#671086 CDEBot.Surface.cert",
+        "#671087 CDEBot.Surface.cert",
+        "#671088 CDEBot.Surface.decode",
+        "#671089 main",
+        "#671090 main._boxed",
+        ""
+      ],
+      "lines": 671095
+    }
+  ],
+  "buildFirstPass": {
+    "job": {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "seconds": 1160.36,
+      "exit": 1,
+      "timeout": 3600,
+      "cores": 5,
+      "jobMiB": 12600,
+      "peakJobCommitBytes": 13214052352
+    },
+    "errors": [
+      "✖ [2767/3051] Building CDEBot.Lob.Scan (1.5s)",
+      "error: CDEBot/Lob/Scan.lean:1:0: failed to read",
+      "✖ [2777/3051] Building CDEBot.Lob.Schemes (1.5s)",
+      "error: CDEBot/Lob/Schemes.lean:1:0: failed to read",
+      "✖ [2933/3051] Building CDEBot.Arith.Template (9.9s)",
+      "Stack overflow detected. Aborting.",
+      "error: Lean exited with code 3221226505",
+      "error: build failed"
+    ]
+  }
+}

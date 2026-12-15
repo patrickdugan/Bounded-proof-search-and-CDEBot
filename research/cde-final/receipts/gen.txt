@@ -1,0 +1,15 @@
+{"label":"eq-sym","generationMs":285,"peakRSSKiB":69908}
+peakProcessRSSBytes=71585792
+{"command": ["node", "research/cde-final/generate.mjs", "eq-sym"], "seconds": 0.577, "exit": 0, "timeout": 180, "cores": 2, "offset": 14, "jobMiB": 4096, "peakJobCommitBytes": 57896960}
+{"label":"positive-factor-cancel","generationMs":3068,"peakRSSKiB":266348}
+peakProcessRSSBytes=272740352
+{"command": ["node", "research/cde-final/generate.mjs", "positive-factor-cancel"], "seconds": 3.457, "exit": 0, "timeout": 180, "cores": 2, "offset": 14, "jobMiB": 4096, "peakJobCommitBytes": 264327168}
+{"label":"fractional-generic","generationMs":8072,"peakRSSKiB":518892}
+peakProcessRSSBytes=531345408
+{"command": ["node", "research/cde-final/generate.mjs", "fractional-generic"], "seconds": 8.521, "exit": 0, "timeout": 180, "cores": 2, "offset": 14, "jobMiB": 4096, "peakJobCommitBytes": 528052224}
+{"label":"homogeneous-fractional","generationMs":11671,"peakRSSKiB":626640}
+peakProcessRSSBytes=641679360
+{"command": ["node", "research/cde-final/generate.mjs", "homogeneous-fractional"], "seconds": 12.13, "exit": 0, "timeout": 180, "cores": 2, "offset": 14, "jobMiB": 4096, "peakJobCommitBytes": 639356928}
+{"label":"mp-fractional-generic-1-2","generationMs":14934,"peakRSSKiB":507080}
+peakProcessRSSBytes=519249920
+{"command": ["node", "research/cde-final/generate.mjs", "mp-fractional-generic-1-2"], "seconds": 15.322, "exit": 0, "timeout": 180, "cores": 2, "offset": 14, "jobMiB": 4096, "peakJobCommitBytes": 514961408}

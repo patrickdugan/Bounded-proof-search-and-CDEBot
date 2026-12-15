@@ -1,0 +1,36 @@
+PASS signed-objective bytes=2457 decodeNs=22868000
+peakProcessRSSBytes=1068793856
+{"command": ["lean", "-j", "1", "-s", "524288", "--run", "research/cde-final/Measure.lean", "signed-objective"], "seconds": 4.858, "exit": 0, "timeout": 400, "cores": 2, "offset": 6, "jobMiB": 6144, "peakJobCommitBytes": 2732679168}
+PASS eq-sym bytes=43103 decodeNs=177008700
+peakProcessRSSBytes=1096691712
+{"command": ["lean", "-j", "1", "-s", "524288", "--run", "research/cde-final/Measure.lean", "eq-sym"], "seconds": 4.91, "exit": 0, "timeout": 400, "cores": 2, "offset": 6, "jobMiB": 6144, "peakJobCommitBytes": 2768515072}
+PASS positive-factor-cancel bytes=556387 decodeNs=18623005000
+peakProcessRSSBytes=1418846208
+{"command": ["lean", "-j", "1", "-s", "524288", "--run", "research/cde-final/Measure.lean", "positive-factor-cancel"], "seconds": 23.744, "exit": 0, "timeout": 400, "cores": 2, "offset": 6, "jobMiB": 6144, "peakJobCommitBytes": 3119067136}
+PASS fractional-generic bytes=1705213 decodeNs=460948990100
+peakProcessRSSBytes=2167418880
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "fractional-generic"], "seconds": 470.639, "exit": 0, "timeout": 1200, "cores": 2, "offset": 8, "jobMiB": 6144, "peakJobCommitBytes": 4038438912}
+PASS homogeneous-fractional bytes=1961859 decodeNs=465420397200
+peakProcessRSSBytes=2286125056
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "homogeneous-fractional"], "seconds": 473.936, "exit": 0, "timeout": 1200, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 4077547520}
+PASS mp-fractional-generic-1-2 bytes=1835669 decodeNs=378972726100
+peakProcessRSSBytes=2174713856
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "mp-fractional-generic-1-2"], "seconds": 387.836, "exit": 0, "timeout": 1200, "cores": 2, "offset": 12, "jobMiB": 6144, "peakJobCommitBytes": 4046888960}
+PASS eq-sym--legacy bytes=81561 decodeNs=820958800
+peakProcessRSSBytes=1119252480
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "eq-sym--legacy"], "seconds": 10.055, "exit": 0, "timeout": 400, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 2792599552}
+PASS eq-sym--shared-pruned bytes=43631 decodeNs=287765400
+peakProcessRSSBytes=1096949760
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "eq-sym--shared-pruned"], "seconds": 9.184, "exit": 0, "timeout": 400, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 2767544320}
+PASS eq-sym--shared-templates bytes=43103 decodeNs=325886600
+peakProcessRSSBytes=1095475200
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "eq-sym--shared-templates"], "seconds": 8.823, "exit": 0, "timeout": 400, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 2767269888}
+PASS positive-factor-cancel--legacy bytes=941565 decodeNs=74717398300
+peakProcessRSSBytes=1660653568
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "positive-factor-cancel--legacy"], "seconds": 83.903, "exit": 0, "timeout": 400, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 3411476480}
+PASS positive-factor-cancel--shared-pruned bytes=577243 decodeNs=27486942500
+peakProcessRSSBytes=1428410368
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "positive-factor-cancel--shared-pruned"], "seconds": 35.225, "exit": 0, "timeout": 400, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 3128635392}
+PASS positive-factor-cancel--shared-templates bytes=556387 decodeNs=26160622300
+peakProcessRSSBytes=1415294976
+{"command": ["lean", "-j", "1", "-s", "1048576", "--run", "research/cde-final/Measure.lean", "positive-factor-cancel--shared-templates"], "seconds": 35.236, "exit": 0, "timeout": 400, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 3118698496}

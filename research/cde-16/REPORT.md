@@ -1,5 +1,7 @@
 # CDE-16: exact-formula sharing and typed PA declarations
 
+> Historical report at CDE-16. See [CDE-FINAL](../cde-final/REPORT.md) for successful Lean replay, resource limits and the revised reproduction procedure.
+
 Base CDE-15 88cda1e86a2572120c83258d4c25b2d01e6c845e. Frozen final comparison source 9c35f42158bdcfbb969474d78d60df3c14ca04a5; results commit 11a70ea19566e3ce35853c8772c8eeadb054c0b7. Upstream Sheridan pin 10d28d81e67c5d8907b804326211042880934c62. Status: **PASS_RESTRICTED for all selected proofs at the original 2,000,000-byte base cap.** The two legacy capped controls remain UNKNOWN. Native Lean parity remains unqualified. No upstream files changed. Root/research/CDE-15/CDE-16/CDEBot AGENTS.md checked and absent. This is matched development replay on existing formulas, not independent generalization.
 
 ## 1. Proof sharing without changing inference rules

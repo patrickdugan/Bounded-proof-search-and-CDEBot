@@ -1,0 +1,15 @@
+'CDEFinal.dual' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.clearWeights' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.integerWitness' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.signed' depends on axioms: [Quot.sound, propext]
+'CDEFinal.splitRow' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.slack' depends on axioms: [Quot.sound, propext]
+'CDEFinal.weighted' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.cancel' does not depend on any axioms
+'CDEFinal.combine' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.slackFromCover' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.commonDen' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.homogenize' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.transfer' depends on axioms: [Classical.choice, Quot.sound, propext]
+peakProcessRSSBytes=471703552
+{"command": ["lake", "env", "lean", "-j", "1", "research/cde-final/Arithmetic.lean"], "seconds": 12.258, "exit": 0, "timeout": 180, "cores": 2, "offset": 12, "jobMiB": 6144, "peakJobCommitBytes": 4102037504}
