@@ -1,0 +1,2158 @@
+{
+  "status": "PASS",
+  "trainSpecs": [
+    [
+      1,
+      8,
+      0,
+      24577
+    ],
+    [
+      2,
+      10,
+      0,
+      24578
+    ],
+    [
+      3,
+      9,
+      1,
+      24579
+    ],
+    [
+      4,
+      11,
+      1,
+      24580
+    ],
+    [
+      5,
+      8,
+      2,
+      24581
+    ],
+    [
+      6,
+      10,
+      2,
+      24582
+    ]
+  ],
+  "testSpecs": [
+    [
+      11,
+      18,
+      0,
+      24833
+    ],
+    [
+      12,
+      28,
+      0,
+      24834
+    ],
+    [
+      13,
+      18,
+      1,
+      24835
+    ],
+    [
+      14,
+      32,
+      1,
+      24836
+    ],
+    [
+      15,
+      20,
+      2,
+      24837
+    ],
+    [
+      16,
+      32,
+      2,
+      24838
+    ],
+    [
+      17,
+      20,
+      3,
+      24839
+    ],
+    [
+      18,
+      36,
+      3,
+      24840
+    ]
+  ],
+  "budget": {
+    "searchEdgeReads": 256,
+    "greedyEdgeReads": 64
+  },
+  "model": {
+    "features": 8,
+    "weights": [
+      0.9327215157622719,
+      2.1198038931860212,
+      2.950240559718586,
+      2.1586672896760914,
+      -3.6926410224226345,
+      -1.5004425653330968e-15,
+      -5.856599927245306e-16,
+      5.219316732280072e-16
+    ],
+    "trainingExamples": 8540,
+    "losses": [
+      0.894437,
+      0.883461,
+      0.882725,
+      0.881058,
+      0.881782,
+      0.880377,
+      0.880862,
+      0.88118,
+      0.881153,
+      0.881317,
+      0.880629,
+      0.879721,
+      0.880354,
+      0.880479,
+      0.879882,
+      0.879615
+    ],
+    "storageFloat64Bytes": 64
+  },
+  "reference": {
+    "queries": 720,
+    "safe": 427,
+    "unsafe": 293,
+    "potentialChecks": 2238840,
+    "fullEdgeReads": 2238840,
+    "baselineSuccessfulEdges": 275954,
+    "baselineSuccessfulCertEdges": 5769
+  },
+  "revision": {
+    "weightChanges": 3324,
+    "changedSafetyLabels": 45,
+    "safeToUnsafe": 39,
+    "unsafeToSafe": 6
+  },
+  "arms": {
+    "exact-astar": {
+      "queries": 720,
+      "safe": 427,
+      "accepted": 427,
+      "unsafe": 0,
+      "no": 293,
+      "unknown": 0,
+      "falseDenials": 0,
+      "cacheTried": 0,
+      "cacheHits": 0,
+      "proposalTried": 0,
+      "proposalHits": 0,
+      "work": {
+        "edges": 445696,
+        "heapPush": 143751,
+        "heapPop": 126782,
+        "expanded": 107294,
+        "scores": 0,
+        "certEdges": 5769,
+        "certs": 427
+      },
+      "successfulSearchEdges": 275954,
+      "successfulCertEdges": 5769,
+      "certificateBytes": 38448,
+      "pathMedian": 11,
+      "pathP90": 26,
+      "certMedianBytes": 80,
+      "certP90Bytes": 140
+    },
+    "bounded-astar": {
+      "queries": 720,
+      "safe": 427,
+      "accepted": 142,
+      "unsafe": 0,
+      "no": 127,
+      "unknown": 451,
+      "falseDenials": 285,
+      "cacheTried": 0,
+      "cacheHits": 0,
+      "proposalTried": 0,
+      "proposalHits": 0,
+      "work": {
+        "edges": 146709,
+        "heapPush": 60374,
+        "heapPop": 38867,
+        "expanded": 35142,
+        "scores": 0,
+        "certEdges": 899,
+        "certs": 142
+      },
+      "successfulSearchEdges": 17823,
+      "successfulCertEdges": 899,
+      "certificateBytes": 8708,
+      "pathMedian": 6,
+      "pathP90": 10,
+      "certMedianBytes": 60,
+      "certP90Bytes": 76
+    },
+    "geometric-hybrid": {
+      "queries": 720,
+      "safe": 427,
+      "accepted": 127,
+      "unsafe": 0,
+      "no": 112,
+      "unknown": 481,
+      "falseDenials": 300,
+      "cacheTried": 0,
+      "cacheHits": 0,
+      "proposalTried": 720,
+      "proposalHits": 33,
+      "work": {
+        "edges": 151349,
+        "heapPush": 50566,
+        "heapPop": 31497,
+        "expanded": 36439,
+        "scores": 19673,
+        "certEdges": 751,
+        "certs": 127
+      },
+      "successfulSearchEdges": 15813,
+      "successfulCertEdges": 751,
+      "certificateBytes": 7576,
+      "pathMedian": 5,
+      "pathP90": 10,
+      "certMedianBytes": 56,
+      "certP90Bytes": 76
+    },
+    "learned-hybrid": {
+      "queries": 720,
+      "safe": 427,
+      "accepted": 163,
+      "unsafe": 0,
+      "no": 114,
+      "unknown": 443,
+      "falseDenials": 264,
+      "cacheTried": 0,
+      "cacheHits": 0,
+      "proposalTried": 720,
+      "proposalHits": 96,
+      "work": {
+        "edges": 139060,
+        "heapPush": 45679,
+        "heapPop": 28283,
+        "expanded": 33335,
+        "scores": 19528,
+        "certEdges": 1153,
+        "certs": 163
+      },
+      "successfulSearchEdges": 13054,
+      "successfulCertEdges": 1153,
+      "certificateBytes": 10480,
+      "pathMedian": 6,
+      "pathP90": 12,
+      "certMedianBytes": 60,
+      "certP90Bytes": 84
+    },
+    "cached-astar": {
+      "queries": 720,
+      "safe": 427,
+      "accepted": 146,
+      "unsafe": 0,
+      "no": 127,
+      "unknown": 447,
+      "falseDenials": 281,
+      "cacheTried": 99,
+      "cacheHits": 87,
+      "proposalTried": 0,
+      "proposalHits": 0,
+      "work": {
+        "edges": 135854,
+        "heapPush": 55948,
+        "heapPop": 35893,
+        "expanded": 32452,
+        "scores": 0,
+        "certEdges": 1034,
+        "certs": 158
+      },
+      "successfulSearchEdges": 7992,
+      "successfulCertEdges": 947,
+      "certificateBytes": 9016,
+      "pathMedian": 6,
+      "pathP90": 11,
+      "certMedianBytes": 60,
+      "certP90Bytes": 80
+    },
+    "cached-learned": {
+      "queries": 720,
+      "safe": 427,
+      "accepted": 168,
+      "unsafe": 0,
+      "no": 114,
+      "unknown": 438,
+      "falseDenials": 259,
+      "cacheTried": 117,
+      "cacheHits": 103,
+      "proposalTried": 617,
+      "proposalHits": 36,
+      "work": {
+        "edges": 130381,
+        "heapPush": 43460,
+        "heapPop": 26770,
+        "expanded": 31202,
+        "scores": 17420,
+        "certEdges": 1312,
+        "certs": 182
+      },
+      "successfulSearchEdges": 5655,
+      "successfulCertEdges": 1210,
+      "certificateBytes": 10860,
+      "pathMedian": 6,
+      "pathP90": 12,
+      "certMedianBytes": 60,
+      "certP90Bytes": 84
+    }
+  },
+  "byWorld": [
+    {
+      "spec": [
+        11,
+        18,
+        0,
+        24833
+      ],
+      "n": 324,
+      "edges": 1224,
+      "payloadBytes": 17280,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 74
+        },
+        {
+          "epoch": 2,
+          "changed": 85
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 56,
+          "unsafe": 0,
+          "no": 34,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 28062,
+            "heapPush": 9621,
+            "heapPop": 8492,
+            "expanded": 7287,
+            "scores": 0,
+            "certEdges": 683,
+            "certs": 56
+          },
+          "successfulSearchEdges": 19248,
+          "successfulCertEdges": 683,
+          "certificateBytes": 4748,
+          "pathMedian": 11,
+          "pathP90": 20,
+          "certMedianBytes": 80,
+          "certP90Bytes": 116
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 23,
+          "unsafe": 0,
+          "no": 19,
+          "unknown": 48,
+          "falseDenials": 33,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 18009,
+            "heapPush": 7019,
+            "heapPop": 5317,
+            "expanded": 4693,
+            "scores": 0,
+            "certEdges": 180,
+            "certs": 23
+          },
+          "successfulSearchEdges": 3450,
+          "successfulCertEdges": 180,
+          "certificateBytes": 1548,
+          "pathMedian": 9,
+          "pathP90": 10,
+          "certMedianBytes": 72,
+          "certP90Bytes": 76
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 18,
+          "unsafe": 0,
+          "no": 14,
+          "unknown": 58,
+          "falseDenials": 38,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 3,
+          "work": {
+            "edges": 18731,
+            "heapPush": 6056,
+            "heapPop": 4424,
+            "expanded": 4884,
+            "scores": 2310,
+            "certEdges": 130,
+            "certs": 18
+          },
+          "successfulSearchEdges": 2557,
+          "successfulCertEdges": 130,
+          "certificateBytes": 1168,
+          "pathMedian": 8,
+          "pathP90": 10,
+          "certMedianBytes": 68,
+          "certP90Bytes": 76
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 33,
+          "unsafe": 0,
+          "no": 15,
+          "unknown": 42,
+          "falseDenials": 23,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 29,
+          "work": {
+            "edges": 14003,
+            "heapPush": 4143,
+            "heapPop": 3127,
+            "expanded": 3637,
+            "scores": 2241,
+            "certEdges": 294,
+            "certs": 33
+          },
+          "successfulSearchEdges": 1714,
+          "successfulCertEdges": 294,
+          "certificateBytes": 2364,
+          "pathMedian": 9,
+          "pathP90": 13,
+          "certMedianBytes": 72,
+          "certP90Bytes": 88
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 24,
+          "unsafe": 0,
+          "no": 19,
+          "unknown": 47,
+          "falseDenials": 32,
+          "cacheTried": 14,
+          "cacheHits": 13,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 16159,
+            "heapPush": 6244,
+            "heapPop": 4772,
+            "expanded": 4204,
+            "scores": 0,
+            "certEdges": 199,
+            "certs": 25
+          },
+          "successfulSearchEdges": 1856,
+          "successfulCertEdges": 193,
+          "certificateBytes": 1636,
+          "pathMedian": 9,
+          "pathP90": 11,
+          "certMedianBytes": 72,
+          "certP90Bytes": 80
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 33,
+          "unsafe": 0,
+          "no": 15,
+          "unknown": 42,
+          "falseDenials": 23,
+          "cacheTried": 22,
+          "cacheHits": 20,
+          "proposalTried": 70,
+          "proposalHits": 11,
+          "work": {
+            "edges": 13001,
+            "heapPush": 4026,
+            "heapPop": 3042,
+            "expanded": 3383,
+            "scores": 1725,
+            "certEdges": 310,
+            "certs": 35
+          },
+          "successfulSearchEdges": 712,
+          "successfulCertEdges": 294,
+          "certificateBytes": 2364,
+          "pathMedian": 9,
+          "pathP90": 13,
+          "certMedianBytes": 72,
+          "certP90Bytes": 88
+        }
+      }
+    },
+    {
+      "spec": [
+        12,
+        28,
+        0,
+        24834
+      ],
+      "n": 784,
+      "edges": 3024,
+      "payloadBytes": 42560,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 236
+        },
+        {
+          "epoch": 2,
+          "changed": 199
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 54,
+          "accepted": 54,
+          "unsafe": 0,
+          "no": 36,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 71439,
+            "heapPush": 23737,
+            "heapPop": 22092,
+            "expanded": 18317,
+            "scores": 0,
+            "certEdges": 978,
+            "certs": 54
+          },
+          "successfulSearchEdges": 48846,
+          "successfulCertEdges": 978,
+          "certificateBytes": 5856,
+          "pathMedian": 16,
+          "pathP90": 29,
+          "certMedianBytes": 100,
+          "certP90Bytes": 152
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 54,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 11,
+          "unknown": 71,
+          "falseDenials": 46,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 20304,
+            "heapPush": 8165,
+            "heapPop": 5971,
+            "expanded": 5254,
+            "scores": 0,
+            "certEdges": 37,
+            "certs": 8
+          },
+          "successfulSearchEdges": 687,
+          "successfulCertEdges": 37,
+          "certificateBytes": 436,
+          "pathMedian": 5,
+          "pathP90": 6,
+          "certMedianBytes": 56,
+          "certP90Bytes": 60
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 54,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 8,
+          "unknown": 74,
+          "falseDenials": 46,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 0,
+          "work": {
+            "edges": 20768,
+            "heapPush": 6860,
+            "heapPop": 4807,
+            "expanded": 5407,
+            "scores": 2917,
+            "certEdges": 37,
+            "certs": 8
+          },
+          "successfulSearchEdges": 944,
+          "successfulCertEdges": 37,
+          "certificateBytes": 436,
+          "pathMedian": 5,
+          "pathP90": 6,
+          "certMedianBytes": 56,
+          "certP90Bytes": 60
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 54,
+          "accepted": 18,
+          "unsafe": 0,
+          "no": 9,
+          "unknown": 63,
+          "falseDenials": 36,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 13,
+          "work": {
+            "edges": 18084,
+            "heapPush": 5848,
+            "heapPop": 4127,
+            "expanded": 4689,
+            "scores": 2798,
+            "certEdges": 168,
+            "certs": 18
+          },
+          "successfulSearchEdges": 847,
+          "successfulCertEdges": 168,
+          "certificateBytes": 1320,
+          "pathMedian": 12,
+          "pathP90": 15,
+          "certMedianBytes": 84,
+          "certP90Bytes": 96
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 54,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 11,
+          "unknown": 71,
+          "falseDenials": 46,
+          "cacheTried": 6,
+          "cacheHits": 5,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 19850,
+            "heapPush": 7972,
+            "heapPop": 5837,
+            "expanded": 5132,
+            "scores": 0,
+            "certEdges": 39,
+            "certs": 9
+          },
+          "successfulSearchEdges": 233,
+          "successfulCertEdges": 37,
+          "certificateBytes": 436,
+          "pathMedian": 5,
+          "pathP90": 6,
+          "certMedianBytes": 56,
+          "certP90Bytes": 60
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 54,
+          "accepted": 18,
+          "unsafe": 0,
+          "no": 9,
+          "unknown": 63,
+          "falseDenials": 36,
+          "cacheTried": 13,
+          "cacheHits": 11,
+          "proposalTried": 79,
+          "proposalHits": 5,
+          "work": {
+            "edges": 17570,
+            "heapPush": 5796,
+            "heapPop": 4088,
+            "expanded": 4556,
+            "scores": 2519,
+            "certEdges": 184,
+            "certs": 20
+          },
+          "successfulSearchEdges": 333,
+          "successfulCertEdges": 168,
+          "certificateBytes": 1320,
+          "pathMedian": 12,
+          "pathP90": 15,
+          "certMedianBytes": 84,
+          "certP90Bytes": 96
+        }
+      }
+    },
+    {
+      "spec": [
+        13,
+        18,
+        1,
+        24835
+      ],
+      "n": 324,
+      "edges": 1224,
+      "payloadBytes": 17280,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 95
+        },
+        {
+          "epoch": 2,
+          "changed": 90
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 49,
+          "accepted": 49,
+          "unsafe": 0,
+          "no": 41,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 22231,
+            "heapPush": 7594,
+            "heapPop": 6188,
+            "expanded": 5781,
+            "scores": 0,
+            "certEdges": 566,
+            "certs": 49
+          },
+          "successfulSearchEdges": 15002,
+          "successfulCertEdges": 566,
+          "certificateBytes": 4028,
+          "pathMedian": 10,
+          "pathP90": 23,
+          "certMedianBytes": 76,
+          "certP90Bytes": 128
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 49,
+          "accepted": 29,
+          "unsafe": 0,
+          "no": 32,
+          "unknown": 29,
+          "falseDenials": 20,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 12617,
+            "heapPush": 5399,
+            "heapPop": 3459,
+            "expanded": 3294,
+            "scores": 0,
+            "certEdges": 196,
+            "certs": 29
+          },
+          "successfulSearchEdges": 2676,
+          "successfulCertEdges": 196,
+          "certificateBytes": 1828,
+          "pathMedian": 7,
+          "pathP90": 12,
+          "certMedianBytes": 64,
+          "certP90Bytes": 84
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 49,
+          "accepted": 28,
+          "unsafe": 0,
+          "no": 32,
+          "unknown": 30,
+          "falseDenials": 21,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 15,
+          "work": {
+            "edges": 13325,
+            "heapPush": 4572,
+            "heapPop": 2855,
+            "expanded": 3478,
+            "scores": 1708,
+            "certEdges": 188,
+            "certs": 28
+          },
+          "successfulSearchEdges": 2462,
+          "successfulCertEdges": 188,
+          "certificateBytes": 1760,
+          "pathMedian": 7,
+          "pathP90": 12,
+          "certMedianBytes": 64,
+          "certP90Bytes": 84
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 49,
+          "accepted": 31,
+          "unsafe": 0,
+          "no": 32,
+          "unknown": 27,
+          "falseDenials": 18,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 20,
+          "work": {
+            "edges": 11894,
+            "heapPush": 4146,
+            "heapPop": 2606,
+            "expanded": 3118,
+            "scores": 1416,
+            "certEdges": 206,
+            "certs": 31
+          },
+          "successfulSearchEdges": 1974,
+          "successfulCertEdges": 206,
+          "certificateBytes": 1940,
+          "pathMedian": 7,
+          "pathP90": 11,
+          "certMedianBytes": 64,
+          "certP90Bytes": 80
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 49,
+          "accepted": 30,
+          "unsafe": 0,
+          "no": 32,
+          "unknown": 28,
+          "falseDenials": 19,
+          "cacheTried": 21,
+          "cacheHits": 18,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 10981,
+            "heapPush": 4697,
+            "heapPop": 3000,
+            "expanded": 2854,
+            "scores": 0,
+            "certEdges": 233,
+            "certs": 33
+          },
+          "successfulSearchEdges": 1296,
+          "successfulCertEdges": 204,
+          "certificateBytes": 1896,
+          "pathMedian": 7,
+          "pathP90": 11,
+          "certMedianBytes": 64,
+          "certP90Bytes": 80
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 49,
+          "accepted": 31,
+          "unsafe": 0,
+          "no": 32,
+          "unknown": 27,
+          "falseDenials": 18,
+          "cacheTried": 22,
+          "cacheHits": 19,
+          "proposalTried": 71,
+          "proposalHits": 7,
+          "work": {
+            "edges": 10765,
+            "heapPush": 3836,
+            "heapPop": 2395,
+            "expanded": 2818,
+            "scores": 1166,
+            "certEdges": 235,
+            "certs": 34
+          },
+          "successfulSearchEdges": 845,
+          "successfulCertEdges": 206,
+          "certificateBytes": 1940,
+          "pathMedian": 7,
+          "pathP90": 11,
+          "certMedianBytes": 64,
+          "certP90Bytes": 80
+        }
+      }
+    },
+    {
+      "spec": [
+        14,
+        32,
+        1,
+        24836
+      ],
+      "n": 1024,
+      "edges": 3968,
+      "payloadBytes": 55808,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 277
+        },
+        {
+          "epoch": 2,
+          "changed": 260
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 47,
+          "accepted": 47,
+          "unsafe": 0,
+          "no": 43,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 69826,
+            "heapPush": 22340,
+            "heapPop": 19126,
+            "expanded": 17841,
+            "scores": 0,
+            "certEdges": 1112,
+            "certs": 47
+          },
+          "successfulSearchEdges": 36149,
+          "successfulCertEdges": 1112,
+          "certificateBytes": 6140,
+          "pathMedian": 22,
+          "pathP90": 36,
+          "certMedianBytes": 124,
+          "certP90Bytes": 180
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 47,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 7,
+          "unknown": 75,
+          "falseDenials": 39,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 21515,
+            "heapPush": 10131,
+            "heapPop": 5718,
+            "expanded": 5560,
+            "scores": 0,
+            "certEdges": 117,
+            "certs": 8
+          },
+          "successfulSearchEdges": 1057,
+          "successfulCertEdges": 117,
+          "certificateBytes": 756,
+          "pathMedian": 15,
+          "pathP90": 18,
+          "certMedianBytes": 96,
+          "certP90Bytes": 108
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 47,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 5,
+          "unknown": 77,
+          "falseDenials": 39,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 2,
+          "work": {
+            "edges": 21703,
+            "heapPush": 8283,
+            "heapPop": 4495,
+            "expanded": 5665,
+            "scores": 3063,
+            "certEdges": 109,
+            "certs": 8
+          },
+          "successfulSearchEdges": 1017,
+          "successfulCertEdges": 109,
+          "certificateBytes": 724,
+          "pathMedian": 14,
+          "pathP90": 18,
+          "certMedianBytes": 92,
+          "certP90Bytes": 108
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 47,
+          "accepted": 7,
+          "unsafe": 0,
+          "no": 5,
+          "unknown": 78,
+          "falseDenials": 40,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 2,
+          "work": {
+            "edges": 21793,
+            "heapPush": 8323,
+            "heapPop": 4508,
+            "expanded": 5689,
+            "scores": 3103,
+            "certEdges": 93,
+            "certs": 7
+          },
+          "successfulSearchEdges": 819,
+          "successfulCertEdges": 93,
+          "certificateBytes": 624,
+          "pathMedian": 12,
+          "pathP90": 18,
+          "certMedianBytes": 84,
+          "certP90Bytes": 108
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 47,
+          "accepted": 9,
+          "unsafe": 0,
+          "no": 7,
+          "unknown": 74,
+          "falseDenials": 38,
+          "cacheTried": 7,
+          "cacheHits": 5,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 20762,
+            "heapPush": 9805,
+            "heapPop": 5512,
+            "expanded": 5362,
+            "scores": 0,
+            "certEdges": 168,
+            "certs": 11
+          },
+          "successfulSearchEdges": 560,
+          "successfulCertEdges": 135,
+          "certificateBytes": 864,
+          "pathMedian": 18,
+          "pathP90": 18,
+          "certMedianBytes": 108,
+          "certP90Bytes": 108
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 47,
+          "accepted": 10,
+          "unsafe": 0,
+          "no": 5,
+          "unknown": 75,
+          "falseDenials": 37,
+          "cacheTried": 7,
+          "cacheHits": 6,
+          "proposalTried": 84,
+          "proposalHits": 2,
+          "work": {
+            "edges": 20620,
+            "heapPush": 7852,
+            "heapPop": 4246,
+            "expanded": 5380,
+            "scores": 2945,
+            "certEdges": 150,
+            "certs": 11
+          },
+          "successfulSearchEdges": 414,
+          "successfulCertEdges": 135,
+          "certificateBytes": 900,
+          "pathMedian": 12,
+          "pathP90": 18,
+          "certMedianBytes": 84,
+          "certP90Bytes": 108
+        }
+      }
+    },
+    {
+      "spec": [
+        15,
+        20,
+        2,
+        24837
+      ],
+      "n": 400,
+      "edges": 1520,
+      "payloadBytes": 21440,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 83
+        },
+        {
+          "epoch": 2,
+          "changed": 84
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 57,
+          "accepted": 57,
+          "unsafe": 0,
+          "no": 33,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 42550,
+            "heapPush": 14487,
+            "heapPop": 13497,
+            "expanded": 11062,
+            "scores": 0,
+            "certEdges": 676,
+            "certs": 57
+          },
+          "successfulSearchEdges": 23120,
+          "successfulCertEdges": 676,
+          "certificateBytes": 4756,
+          "pathMedian": 10,
+          "pathP90": 22,
+          "certMedianBytes": 76,
+          "certP90Bytes": 124
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 57,
+          "accepted": 31,
+          "unsafe": 0,
+          "no": 10,
+          "unknown": 49,
+          "falseDenials": 26,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 18607,
+            "heapPush": 7446,
+            "heapPop": 5645,
+            "expanded": 4890,
+            "scores": 0,
+            "certEdges": 214,
+            "certs": 31
+          },
+          "successfulSearchEdges": 4920,
+          "successfulCertEdges": 214,
+          "certificateBytes": 1972,
+          "pathMedian": 6,
+          "pathP90": 10,
+          "certMedianBytes": 60,
+          "certP90Bytes": 76
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 57,
+          "accepted": 24,
+          "unsafe": 0,
+          "no": 7,
+          "unknown": 59,
+          "falseDenials": 33,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 3,
+          "work": {
+            "edges": 19579,
+            "heapPush": 6283,
+            "heapPop": 4700,
+            "expanded": 5188,
+            "scores": 2603,
+            "certEdges": 148,
+            "certs": 24
+          },
+          "successfulSearchEdges": 3908,
+          "successfulCertEdges": 148,
+          "certificateBytes": 1456,
+          "pathMedian": 6,
+          "pathP90": 8,
+          "certMedianBytes": 60,
+          "certP90Bytes": 68
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 57,
+          "accepted": 30,
+          "unsafe": 0,
+          "no": 7,
+          "unknown": 53,
+          "falseDenials": 27,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 9,
+          "work": {
+            "edges": 18173,
+            "heapPush": 5742,
+            "heapPop": 4282,
+            "expanded": 4806,
+            "scores": 2623,
+            "certEdges": 212,
+            "certs": 30
+          },
+          "successfulSearchEdges": 4065,
+          "successfulCertEdges": 212,
+          "certificateBytes": 1928,
+          "pathMedian": 6,
+          "pathP90": 12,
+          "certMedianBytes": 60,
+          "certP90Bytes": 84
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 57,
+          "accepted": 31,
+          "unsafe": 0,
+          "no": 10,
+          "unknown": 49,
+          "falseDenials": 26,
+          "cacheTried": 21,
+          "cacheHits": 19,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 15601,
+            "heapPush": 6303,
+            "heapPop": 4727,
+            "expanded": 4090,
+            "scores": 0,
+            "certEdges": 226,
+            "certs": 33
+          },
+          "successfulSearchEdges": 1914,
+          "successfulCertEdges": 221,
+          "certificateBytes": 1972,
+          "pathMedian": 6,
+          "pathP90": 10,
+          "certMedianBytes": 60,
+          "certP90Bytes": 76
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 57,
+          "accepted": 32,
+          "unsafe": 0,
+          "no": 7,
+          "unknown": 51,
+          "falseDenials": 25,
+          "cacheTried": 22,
+          "cacheHits": 20,
+          "proposalTried": 70,
+          "proposalHits": 3,
+          "work": {
+            "edges": 15365,
+            "heapPush": 4945,
+            "heapPop": 3639,
+            "expanded": 4066,
+            "scores": 2204,
+            "certEdges": 232,
+            "certs": 34
+          },
+          "successfulSearchEdges": 1769,
+          "successfulCertEdges": 227,
+          "certificateBytes": 2032,
+          "pathMedian": 6,
+          "pathP90": 10,
+          "certMedianBytes": 60,
+          "certP90Bytes": 76
+        }
+      }
+    },
+    {
+      "spec": [
+        16,
+        32,
+        2,
+        24838
+      ],
+      "n": 1024,
+      "edges": 3968,
+      "payloadBytes": 55808,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 238
+        },
+        {
+          "epoch": 2,
+          "changed": 229
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 56,
+          "unsafe": 0,
+          "no": 34,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 128735,
+            "heapPush": 43679,
+            "heapPop": 41990,
+            "expanded": 32922,
+            "scores": 0,
+            "certEdges": 1209,
+            "certs": 56
+          },
+          "successfulSearchEdges": 74537,
+          "successfulCertEdges": 1209,
+          "certificateBytes": 6852,
+          "pathMedian": 23,
+          "pathP90": 30,
+          "certMedianBytes": 128,
+          "certP90Bytes": 156
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 4,
+          "unknown": 78,
+          "falseDenials": 48,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 21690,
+            "heapPush": 9334,
+            "heapPop": 6599,
+            "expanded": 5633,
+            "scores": 0,
+            "certEdges": 55,
+            "certs": 8
+          },
+          "successfulSearchEdges": 1475,
+          "successfulCertEdges": 55,
+          "certificateBytes": 508,
+          "pathMedian": 8,
+          "pathP90": 8,
+          "certMedianBytes": 68,
+          "certP90Bytes": 68
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 6,
+          "unsafe": 0,
+          "no": 3,
+          "unknown": 81,
+          "falseDenials": 50,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 0,
+          "work": {
+            "edges": 21997,
+            "heapPush": 7692,
+            "heapPop": 5179,
+            "expanded": 5766,
+            "scores": 3194,
+            "certEdges": 39,
+            "certs": 6
+          },
+          "successfulSearchEdges": 1223,
+          "successfulCertEdges": 39,
+          "certificateBytes": 372,
+          "pathMedian": 5,
+          "pathP90": 8,
+          "certMedianBytes": 56,
+          "certP90Bytes": 68
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 6,
+          "unsafe": 0,
+          "no": 3,
+          "unknown": 81,
+          "falseDenials": 50,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 3,
+          "work": {
+            "edges": 21435,
+            "heapPush": 7244,
+            "heapPop": 4848,
+            "expanded": 5627,
+            "scores": 3605,
+            "certEdges": 39,
+            "certs": 6
+          },
+          "successfulSearchEdges": 661,
+          "successfulCertEdges": 39,
+          "certificateBytes": 372,
+          "pathMedian": 5,
+          "pathP90": 8,
+          "certMedianBytes": 56,
+          "certP90Bytes": 68
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 8,
+          "unsafe": 0,
+          "no": 4,
+          "unknown": 78,
+          "falseDenials": 48,
+          "cacheTried": 5,
+          "cacheHits": 5,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 20796,
+            "heapPush": 8965,
+            "heapPop": 6310,
+            "expanded": 5397,
+            "scores": 0,
+            "certEdges": 55,
+            "certs": 8
+          },
+          "successfulSearchEdges": 581,
+          "successfulCertEdges": 55,
+          "certificateBytes": 508,
+          "pathMedian": 8,
+          "pathP90": 8,
+          "certMedianBytes": 68,
+          "certP90Bytes": 68
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 56,
+          "accepted": 6,
+          "unsafe": 0,
+          "no": 3,
+          "unknown": 81,
+          "falseDenials": 50,
+          "cacheTried": 4,
+          "cacheHits": 4,
+          "proposalTried": 86,
+          "proposalHits": 1,
+          "work": {
+            "edges": 21003,
+            "heapPush": 7115,
+            "heapPop": 4745,
+            "expanded": 5514,
+            "scores": 3533,
+            "certEdges": 39,
+            "certs": 6
+          },
+          "successfulSearchEdges": 229,
+          "successfulCertEdges": 39,
+          "certificateBytes": 372,
+          "pathMedian": 5,
+          "pathP90": 8,
+          "certMedianBytes": 56,
+          "certP90Bytes": 68
+        }
+      }
+    },
+    {
+      "spec": [
+        17,
+        20,
+        3,
+        24839
+      ],
+      "n": 400,
+      "edges": 2318,
+      "payloadBytes": 31016,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 165
+        },
+        {
+          "epoch": 2,
+          "changed": 151
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 53,
+          "accepted": 53,
+          "unsafe": 0,
+          "no": 37,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 35290,
+            "heapPush": 9591,
+            "heapPop": 6671,
+            "expanded": 6041,
+            "scores": 0,
+            "certEdges": 228,
+            "certs": 53
+          },
+          "successfulSearchEdges": 23163,
+          "successfulCertEdges": 228,
+          "certificateBytes": 2820,
+          "pathMedian": 4,
+          "pathP90": 7,
+          "certMedianBytes": 52,
+          "certP90Bytes": 64
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 53,
+          "accepted": 25,
+          "unsafe": 0,
+          "no": 21,
+          "unknown": 44,
+          "falseDenials": 28,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 15620,
+            "heapPush": 6207,
+            "heapPop": 2856,
+            "expanded": 2697,
+            "scores": 0,
+            "certEdges": 72,
+            "certs": 25
+          },
+          "successfulSearchEdges": 2289,
+          "successfulCertEdges": 72,
+          "certificateBytes": 1188,
+          "pathMedian": 2,
+          "pathP90": 5,
+          "certMedianBytes": 44,
+          "certP90Bytes": 56
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 53,
+          "accepted": 25,
+          "unsafe": 0,
+          "no": 20,
+          "unknown": 45,
+          "falseDenials": 28,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 6,
+          "work": {
+            "edges": 16449,
+            "heapPush": 5284,
+            "heapPop": 2364,
+            "expanded": 2845,
+            "scores": 1871,
+            "certEdges": 72,
+            "certs": 25
+          },
+          "successfulSearchEdges": 2571,
+          "successfulCertEdges": 72,
+          "certificateBytes": 1188,
+          "pathMedian": 2,
+          "pathP90": 5,
+          "certMedianBytes": 44,
+          "certP90Bytes": 56
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 53,
+          "accepted": 28,
+          "unsafe": 0,
+          "no": 20,
+          "unknown": 42,
+          "falseDenials": 25,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 17,
+          "work": {
+            "edges": 14827,
+            "heapPush": 4652,
+            "heapPop": 2108,
+            "expanded": 2557,
+            "scores": 1750,
+            "certEdges": 113,
+            "certs": 28
+          },
+          "successfulSearchEdges": 1783,
+          "successfulCertEdges": 113,
+          "certificateBytes": 1460,
+          "pathMedian": 3,
+          "pathP90": 9,
+          "certMedianBytes": 48,
+          "certP90Bytes": 72
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 53,
+          "accepted": 26,
+          "unsafe": 0,
+          "no": 21,
+          "unknown": 43,
+          "falseDenials": 27,
+          "cacheTried": 18,
+          "cacheHits": 16,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 14118,
+            "heapPush": 5543,
+            "heapPop": 2572,
+            "expanded": 2425,
+            "scores": 0,
+            "certEdges": 82,
+            "certs": 28
+          },
+          "successfulSearchEdges": 1043,
+          "successfulCertEdges": 74,
+          "certificateBytes": 1232,
+          "pathMedian": 2,
+          "pathP90": 5,
+          "certMedianBytes": 44,
+          "certP90Bytes": 56
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 53,
+          "accepted": 28,
+          "unsafe": 0,
+          "no": 20,
+          "unknown": 42,
+          "falseDenials": 25,
+          "cacheTried": 20,
+          "cacheHits": 17,
+          "proposalTried": 73,
+          "proposalHits": 6,
+          "work": {
+            "edges": 13894,
+            "heapPush": 4474,
+            "heapPop": 2030,
+            "expanded": 2392,
+            "scores": 1435,
+            "certEdges": 130,
+            "certs": 31
+          },
+          "successfulSearchEdges": 850,
+          "successfulCertEdges": 113,
+          "certificateBytes": 1460,
+          "pathMedian": 3,
+          "pathP90": 9,
+          "certMedianBytes": 48,
+          "certP90Bytes": 72
+        }
+      }
+    },
+    {
+      "spec": [
+        18,
+        36,
+        3,
+        24840
+      ],
+      "n": 1296,
+      "edges": 7630,
+      "payloadBytes": 101928,
+      "revisions": [
+        {
+          "epoch": 0,
+          "changed": 0
+        },
+        {
+          "epoch": 1,
+          "changed": 530
+        },
+        {
+          "epoch": 2,
+          "changed": 528
+        }
+      ],
+      "arms": {
+        "exact-astar": {
+          "queries": 90,
+          "safe": 55,
+          "accepted": 55,
+          "unsafe": 0,
+          "no": 35,
+          "unknown": 0,
+          "falseDenials": 0,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 47563,
+            "heapPush": 12702,
+            "heapPop": 8726,
+            "expanded": 8043,
+            "scores": 0,
+            "certEdges": 317,
+            "certs": 55
+          },
+          "successfulSearchEdges": 35889,
+          "successfulCertEdges": 317,
+          "certificateBytes": 3248,
+          "pathMedian": 6,
+          "pathP90": 8,
+          "certMedianBytes": 60,
+          "certP90Bytes": 68
+        },
+        "bounded-astar": {
+          "queries": 90,
+          "safe": 55,
+          "accepted": 10,
+          "unsafe": 0,
+          "no": 23,
+          "unknown": 57,
+          "falseDenials": 45,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 18347,
+            "heapPush": 6673,
+            "heapPop": 3302,
+            "expanded": 3121,
+            "scores": 0,
+            "certEdges": 28,
+            "certs": 10
+          },
+          "successfulSearchEdges": 1269,
+          "successfulCertEdges": 28,
+          "certificateBytes": 472,
+          "pathMedian": 3,
+          "pathP90": 4,
+          "certMedianBytes": 48,
+          "certP90Bytes": 52
+        },
+        "geometric-hybrid": {
+          "queries": 90,
+          "safe": 55,
+          "accepted": 10,
+          "unsafe": 0,
+          "no": 23,
+          "unknown": 57,
+          "falseDenials": 45,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 4,
+          "work": {
+            "edges": 18797,
+            "heapPush": 5536,
+            "heapPop": 2673,
+            "expanded": 3206,
+            "scores": 2007,
+            "certEdges": 28,
+            "certs": 10
+          },
+          "successfulSearchEdges": 1131,
+          "successfulCertEdges": 28,
+          "certificateBytes": 472,
+          "pathMedian": 3,
+          "pathP90": 4,
+          "certMedianBytes": 48,
+          "certP90Bytes": 52
+        },
+        "learned-hybrid": {
+          "queries": 90,
+          "safe": 55,
+          "accepted": 10,
+          "unsafe": 0,
+          "no": 23,
+          "unknown": 57,
+          "falseDenials": 45,
+          "cacheTried": 0,
+          "cacheHits": 0,
+          "proposalTried": 90,
+          "proposalHits": 3,
+          "work": {
+            "edges": 18851,
+            "heapPush": 5581,
+            "heapPop": 2677,
+            "expanded": 3212,
+            "scores": 1992,
+            "certEdges": 28,
+            "certs": 10
+          },
+          "successfulSearchEdges": 1191,
+          "successfulCertEdges": 28,
+          "certificateBytes": 472,
+          "pathMedian": 3,
+          "pathP90": 4,
+          "certMedianBytes": 48,
+          "certP90Bytes": 52
+        },
+        "cached-astar": {
+          "queries": 90,
+          "safe": 55,
+          "accepted": 10,
+          "unsafe": 0,
+          "no": 23,
+          "unknown": 57,
+          "falseDenials": 45,
+          "cacheTried": 7,
+          "cacheHits": 6,
+          "proposalTried": 0,
+          "proposalHits": 0,
+          "work": {
+            "edges": 17587,
+            "heapPush": 6419,
+            "heapPop": 3163,
+            "expanded": 2988,
+            "scores": 0,
+            "certEdges": 32,
+            "certs": 11
+          },
+          "successfulSearchEdges": 509,
+          "successfulCertEdges": 28,
+          "certificateBytes": 472,
+          "pathMedian": 3,
+          "pathP90": 4,
+          "certMedianBytes": 48,
+          "certP90Bytes": 52
+        },
+        "cached-learned": {
+          "queries": 90,
+          "safe": 55,
+          "accepted": 10,
+          "unsafe": 0,
+          "no": 23,
+          "unknown": 57,
+          "falseDenials": 45,
+          "cacheTried": 7,
+          "cacheHits": 6,
+          "proposalTried": 84,
+          "proposalHits": 1,
+          "work": {
+            "edges": 18163,
+            "heapPush": 5416,
+            "heapPop": 2585,
+            "expanded": 3093,
+            "scores": 1893,
+            "certEdges": 32,
+            "certs": 11
+          },
+          "successfulSearchEdges": 503,
+          "successfulCertEdges": 28,
+          "certificateBytes": 472,
+          "pathMedian": 3,
+          "pathP90": 4,
+          "certMedianBytes": 48,
+          "certP90Bytes": 52
+        }
+      }
+    }
+  ],
+  "negativeControls": {
+    "staleVersion": 427,
+    "wrongWorld": 427,
+    "wrongQuery": 427,
+    "wrongSource": 427,
+    "wrongTarget": 427,
+    "wrongCap": 427,
+    "wrongDelta": 427,
+    "wrongMagic": 427,
+    "truncated": 427,
+    "trailing": 427,
+    "oversizeCount": 427,
+    "invalidEdge": 427,
+    "discontinuous": 427,
+    "unsafeThreshold": 427,
+    "oldEnvelopeAfterRevision": 300
+  },
+  "examples": [
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 2,
+        "s": 117,
+        "t": 203,
+        "delta": 3,
+        "cap": 37
+      },
+      "exactWorst": 37,
+      "path": [
+        438,
+        434,
+        431,
+        500,
+        497,
+        567,
+        636,
+        633,
+        703
+      ],
+      "certificateHex": "434445360000000b000000000000000200000075000000cb000000250000000300000009000001b6000001b2000001af000001f4000001f1000002370000027c00000279000002bf"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 3,
+        "s": 259,
+        "t": 147,
+        "delta": 4,
+        "cap": 31
+      },
+      "exactWorst": 28,
+      "path": [
+        992,
+        920,
+        916,
+        912,
+        908,
+        906,
+        836,
+        766,
+        696,
+        626
+      ],
+      "certificateHex": "434445360000000b000000000000000300000103000000930000001f000000040000000a000003e00000039800000394000003900000038c0000038a00000344000002fe000002b800000272"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 4,
+        "s": 72,
+        "t": 48,
+        "delta": 2,
+        "cap": 57
+      },
+      "exactWorst": 49,
+      "path": [
+        262,
+        265,
+        269,
+        273,
+        277,
+        284,
+        214,
+        144,
+        71,
+        75,
+        79,
+        83,
+        90,
+        26,
+        29,
+        32,
+        37,
+        101
+      ],
+      "certificateHex": "434445360000000b0000000000000004000000480000003000000039000000020000001200000106000001090000010d00000111000001150000011c000000d600000090000000470000004b0000004f000000530000005a0000001a0000001d000000200000002500000065"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 5,
+        "s": 151,
+        "t": 311,
+        "delta": 2,
+        "cap": 56
+      },
+      "exactWorst": 38,
+      "path": [
+        570,
+        567,
+        636,
+        632,
+        629,
+        699,
+        769,
+        839,
+        909,
+        977,
+        983,
+        1053,
+        1123
+      ],
+      "certificateHex": "434445360000000b0000000000000005000000970000013700000038000000020000000d0000023a000002370000027c0000027800000275000002bb00000301000003470000038d000003d1000003d70000041d00000463"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 8,
+        "s": 26,
+        "t": 115,
+        "delta": 3,
+        "cap": 26
+      },
+      "exactWorst": 26,
+      "path": [
+        85,
+        155,
+        224,
+        221,
+        291,
+        361
+      ],
+      "certificateHex": "434445360000000b00000000000000080000001a000000730000001a0000000300000006000000550000009b000000e0000000dd0000012300000169"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 9,
+        "s": 160,
+        "t": 10,
+        "delta": 0,
+        "cap": 42
+      },
+      "exactWorst": 39,
+      "path": [
+        608,
+        538,
+        468,
+        395,
+        401,
+        331,
+        259,
+        256,
+        252,
+        248,
+        246,
+        176,
+        104,
+        102,
+        36,
+        33
+      ],
+      "certificateHex": "434445360000000b0000000000000009000000a00000000a0000002a0000000000000010000002600000021a000001d40000018b000001910000014b0000010300000100000000fc000000f8000000f6000000b000000068000000660000002400000021"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 10,
+        "s": 28,
+        "t": 118,
+        "delta": 1,
+        "cap": 32
+      },
+      "exactWorst": 24,
+      "path": [
+        93,
+        163,
+        233,
+        303,
+        373
+      ],
+      "certificateHex": "434445360000000b000000000000000a0000001c000000760000002000000001000000050000005d000000a3000000e90000012f00000175"
+    },
+    {
+      "world": 11,
+      "epoch": 0,
+      "query": {
+        "id": 11,
+        "s": 124,
+        "t": 301,
+        "delta": 0,
+        "cap": 65
+      },
+      "exactWorst": 47,
+      "path": [
+        467,
+        537,
+        606,
+        603,
+        673,
+        743,
+        812,
+        809,
+        878,
+        875,
+        945,
+        1015,
+        1085
+      ],
+      "certificateHex": "434445360000000b000000000000000b0000007c0000012d00000041000000000000000d000001d3000002190000025e0000025b000002a1000002e70000032c000003290000036e0000036b000003b1000003f70000043d"
+    }
+  ]
+}

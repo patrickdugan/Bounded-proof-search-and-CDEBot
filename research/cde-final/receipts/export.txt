@@ -1,0 +1,3 @@
+PASS: all five campaign results and 15 word manifests; legacy cap failures preserved
+peakProcessRSSBytes=777936896
+{"command": ["node", "research/cde-16/export-words.mjs"], "seconds": 51.447, "exit": 0, "timeout": 900, "cores": 2, "offset": 10, "jobMiB": 6144, "peakJobCommitBytes": 779026432}

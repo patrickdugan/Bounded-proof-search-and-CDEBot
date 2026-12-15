@@ -1,0 +1,12 @@
+'CDEFinal.retained' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.redirect' depends on axioms: [propext]
+'CDEFinal.shareChecked' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.endAtFirst' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.shiftT' depends on axioms: [Quot.sound, propext]
+'CDEFinal.shiftF' depends on axioms: [Quot.sound, propext]
+'CDEFinal.termExpansion' depends on axioms: [Quot.sound, propext]
+'CDEFinal.formulaExpansion' depends on axioms: [Quot.sound, propext]
+'CDEFinal.readerFormula' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.readerTerm' depends on axioms: [Classical.choice, Quot.sound, propext]
+peakProcessRSSBytes=471748608
+{"command": ["lake", "env", "lean", "-j", "1", "research/cde-final/Sharing.lean"], "seconds": 10.462, "exit": 0, "timeout": 180, "cores": 2, "offset": 12, "jobMiB": 6144, "peakJobCommitBytes": 3759194112}

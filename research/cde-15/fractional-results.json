@@ -1,0 +1,157 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "fractional-generic",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 14164,
+      "liveLines": 12586,
+      "bytes": 2922511,
+      "lines": 12586,
+      "decls": 5135,
+      "nodes": 1
+    },
+    {
+      "name": "signed-generic",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 10216,
+      "liveLines": 9067,
+      "bytes": 2026093,
+      "lines": 9067,
+      "decls": 3677,
+      "nodes": 1
+    },
+    {
+      "name": "weighted",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 7132,
+      "liveLines": 6453,
+      "bytes": 1411269,
+      "lines": 6453,
+      "decls": 2740,
+      "nodes": 1
+    }
+  ],
+  "tests": [
+    {
+      "name": "fractional-generic",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 2922703,
+      "lines": 12586,
+      "decls": 5135,
+      "nodes": 3
+    },
+    {
+      "name": "signed-generic",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 2026225,
+      "lines": 9067,
+      "decls": 3677,
+      "nodes": 3
+    },
+    {
+      "name": "weighted",
+      "point": [
+        0,
+        0
+      ],
+      "status": "PASS",
+      "bytes": 1411349,
+      "lines": 6453,
+      "decls": 2740,
+      "nodes": 3
+    }
+  ],
+  "compositions": [
+    {
+      "label": "mp-fractional-generic-1-2",
+      "ruleInstanceBytes": 2922739,
+      "premiseBytes": 192962,
+      "bytes": 3115795,
+      "lines": 13824,
+      "decls": 5509,
+      "nodes": 7
+    }
+  ],
+  "finite": [
+    {
+      "name": "fractional-generic",
+      "total": 36,
+      "feasible": 8,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "signed-generic",
+      "total": 36,
+      "feasible": 10,
+      "point": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "weighted",
+      "total": 36,
+      "feasible": 6,
+      "point": [
+        0,
+        0
+      ]
+    }
+  ],
+  "rationalChecks": [],
+  "invalid": [],
+  "negative": {
+    "budget": 7,
+    "target": 7,
+    "trailing": 7,
+    "wrongMP": 1,
+    "invalidWitness": 0
+  },
+  "manifest": [
+    {
+      "label": "fractional-generic",
+      "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+      "bytes": 2922511,
+      "sha256": "07a93a3d19188e8880b28633aaf7565b541f4669498bfe8d97a85f64efb669b5"
+    },
+    {
+      "label": "signed-generic",
+      "formula": "6631422100.2301.2213101.22221100.22221",
+      "bytes": 2026093,
+      "sha256": "2b7e9e8f1c1967aeba631c012151b69360c150167aadd3321aeb2a0de77e9a5e"
+    },
+    {
+      "label": "weighted",
+      "formula": "6631300.01.2221100.2221",
+      "bytes": 1411269,
+      "sha256": "9949bcd524afa89cb625ae8c1efd6eef4e23590572c544a86073cdf32ab87c2e"
+    },
+    {
+      "label": "mp-fractional-generic-1-2",
+      "formula": "1321221222221",
+      "bytes": 3115795,
+      "sha256": "a704b1d20ca969ae09a356c2324ee41f39f46fa98c3b7da225cb21641056b370"
+    }
+  ],
+  "limits": {
+    "baseBytes": 4000000,
+    "batchBytes": 8000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}

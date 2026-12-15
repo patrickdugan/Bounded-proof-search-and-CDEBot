@@ -1,0 +1,111 @@
+PASS research/cde-01/results.json
+PASS research/cde-02/results.json
+PASS research/cde-03/results.json
+PASS research/cde-04/results.json
+CDE-05 model 0 max |weight delta| 0.0000016299612650705342
+CDE-05 model 1 max |weight delta| 1.8748304575488817e-9
+CDE-05 model 2 max |weight delta| 1.383337888682945e-13
+PASS research/cde-05/results.json
+research/cde-06/ max |weight delta| 6.661338147750939e-15
+PASS research/cde-06/results.json
+research/cde-07/ max |weight delta| 7.105427357601002e-15
+research/cde-07/ differing fields arms,perWorld
+32000:constraint-gen {"old":[294,165,21,5488612],"local":[294,165,21,5487807]}
+32000:heuristic-rank {"old":[265,106,109,8528850],"local":[265,106,109,8529056]}
+32000:learned-rank {"old":[269,123,88,8907943],"local":[269,123,88,8908086]}
+32000:cached-cg {"old":[294,165,21,3885868],"local":[294,165,21,3885386]}
+32000:cached-learned {"old":[271,123,86,6503665],"local":[271,123,86,6503726]}
+96000:constraint-gen {"old":[296,181,3,5980004],"local":[296,181,3,5979217]}
+96000:heuristic-rank {"old":[287,126,67,13613429],"local":[287,126,67,13613675]}
+96000:learned-rank {"old":[294,167,19,11336371],"local":[294,167,19,11336620]}
+96000:cached-cg {"old":[296,181,3,4377660],"local":[296,181,3,4377196]}
+96000:cached-learned {"old":[294,167,19,8381881],"local":[294,167,19,8382051]}
+PASS reference, decision totals and safety checks research/cde-07/results.json
+research/cde-08/ differing fields arms,perWorld
+32000:cold-cg {"old":[294,165,21,5488612],"local":[294,165,21,5487807]}
+32000:cached-cg {"old":[294,165,21,3885868],"local":[294,165,21,3885386]}
+32000:cached-both-cg {"old":[294,167,19,2909385],"local":[294,167,19,2909080]}
+32000:warm-cg {"old":[290,166,24,5876019],"local":[290,166,24,5875260]}
+32000:warm-revision {"old":[291,171,18,3547571],"local":[291,171,18,3547346]}
+32000:cached-warm {"old":[291,171,18,2832002],"local":[291,171,18,2831777]}
+96000:cold-cg {"old":[296,181,3,5980004],"local":[296,181,3,5979217]}
+96000:cached-cg {"old":[296,181,3,4377660],"local":[296,181,3,4377196]}
+96000:cached-both-cg {"old":[296,181,3,3285826],"local":[296,181,3,3285536]}
+96000:warm-cg {"old":[296,183,1,6404495],"local":[296,183,1,6403765]}
+96000:warm-revision {"old":[296,184,0,3572495],"local":[296,184,0,3572270]}
+96000:cached-warm {"old":[296,184,0,2791429],"local":[296,184,0,2791204]}
+PASS reference, decision totals and safety checks research/cde-08/results.json
+research/cde-09/ differing fields arms,perWorld
+32000:cold-cg {"old":[294,165,21,5488612],"local":[294,165,21,5487807]}
+32000:witness-2k {"old":[294,167,19,2909385],"local":[294,167,19,2909080]}
+32000:dictionary-4k {"old":[290,168,22,3140552],"local":[290,168,22,3140274]}
+32000:dictionary-16k {"old":[290,168,22,3124199],"local":[290,168,22,3123921]}
+32000:dictionary-64k {"old":[290,169,21,2961855],"local":[290,169,21,2961634]}
+32000:descriptor-4k {"old":[291,170,19,2921619],"local":[291,170,19,2921394]}
+32000:descriptor-8k {"old":[291,170,19,2921619],"local":[291,170,19,2921394]}
+32000:active-4k {"old":[291,170,19,2905446],"local":[291,170,19,2905222]}
+32000:active-8k {"old":[291,170,19,2905446],"local":[291,170,19,2905222]}
+32000:adaptive-full-4k {"old":[295,168,17,2699283],"local":[295,168,17,2699041]}
+32000:adaptive-active-3k {"old":[295,168,17,2698072],"local":[295,168,17,2697831]}
+32000:adaptive-active-4k {"old":[295,168,17,2698072],"local":[295,168,17,2697831]}
+32000:dictionary-unlimited {"old":[291,171,18,2832002],"local":[291,171,18,2831777]}
+96000:cold-cg {"old":[296,181,3,5980004],"local":[296,181,3,5979217]}
+96000:witness-2k {"old":[296,181,3,3285826],"local":[296,181,3,3285536]}
+96000:dictionary-4k {"old":[296,183,1,3526158],"local":[296,183,1,3525903]}
+96000:dictionary-16k {"old":[296,183,1,3526158],"local":[296,183,1,3525903]}
+96000:dictionary-64k {"old":[296,183,1,3329623],"local":[296,183,1,3329426]}
+96000:descriptor-4k {"old":[296,184,0,2940490],"local":[296,184,0,2940265]}
+96000:descriptor-8k {"old":[296,184,0,2940490],"local":[296,184,0,2940265]}
+96000:active-4k {"old":[296,184,0,2943346],"local":[296,184,0,2943122]}
+96000:active-8k {"old":[296,184,0,2943346],"local":[296,184,0,2943122]}
+96000:adaptive-full-4k {"old":[296,181,3,2848497],"local":[296,181,3,2848252]}
+96000:adaptive-active-3k {"old":[296,181,3,2849481],"local":[296,181,3,2849237]}
+96000:adaptive-active-4k {"old":[296,181,3,2849481],"local":[296,181,3,2849237]}
+96000:dictionary-unlimited {"old":[296,184,0,2793723],"local":[296,184,0,2793498]}
+PASS reference, decision totals and safety checks research/cde-09/results.json
+research/cde-10/ differing fields arms,suites,perWorld
+32000:cold-cg {"old":[485,303,92,10690531],"local":[485,303,92,10689944]}
+32000:witness-2k {"old":[487,306,87,6501899],"local":[487,306,87,6501725]}
+32000:adaptive-active-3k {"old":[487,308,85,6372861],"local":[487,308,85,6372606]}
+32000:active-4k {"old":[484,292,104,7228776],"local":[484,292,104,7228671]}
+32000:dictionary-unlimited {"old":[484,292,104,7142429],"local":[484,292,104,7142327]}
+32000:strict-adaptive-3k {"old":[487,304,89,7477474],"local":[487,304,89,7477299]}
+32000:strict-active-4k {"old":[484,292,104,8209571],"local":[484,292,104,8209538]}
+96000:cold-cg {"old":[510,366,4,13079901],"local":[510,366,4,13079340]}
+96000:witness-2k {"old":[510,366,4,7391433],"local":[510,366,4,7391248]}
+96000:adaptive-active-3k {"old":[510,366,4,6749390],"local":[510,366,4,6749241]}
+96000:active-4k {"old":[513,356,11,8905348],"local":[513,356,11,8905131]}
+96000:dictionary-unlimited {"old":[513,356,11,8542679],"local":[513,356,11,8542458]}
+96000:strict-adaptive-3k {"old":[510,366,4,8084624],"local":[510,366,4,8084555]}
+96000:strict-active-4k {"old":[513,356,11,10105597],"local":[513,356,11,10105454]}
+PASS reference, decision totals and safety checks research/cde-10/results.json
+CDE-11 status changes across ledger 0
+research/cde-11/ differing fields arms,suites,perWorld,overlap
+32000:witness-2k {"old":[490,317,73,6310576],"local":[490,317,73,6310246]}
+32000:adaptive-active-3k {"old":[489,323,68,6047458],"local":[489,323,68,6047245]}
+32000:adaptive-active-4k {"old":[489,323,68,6047458],"local":[489,323,68,6047245]}
+32000:active-4k {"old":[493,317,70,6411150],"local":[493,317,70,6410975]}
+96000:cold-cg {"old":[506,366,8,11995909],"local":[506,366,8,11995365]}
+96000:witness-2k {"old":[506,368,6,7343573],"local":[506,368,6,7343328]}
+96000:adaptive-active-3k {"old":[506,368,6,6832296],"local":[506,368,6,6832163]}
+96000:adaptive-active-4k {"old":[506,368,6,6832296],"local":[506,368,6,6832163]}
+96000:active-4k {"old":[506,366,8,8030808],"local":[506,366,8,8030710]}
+96000:dictionary-unlimited {"old":[506,366,8,7739193],"local":[506,366,8,7739092]}
+96000:portfolio-aw {"old":[506,354,20,8282465],"local":[506,354,20,8282346]}
+96000:portfolio-ac {"old":[505,357,18,8361089],"local":[505,357,18,8360930]}
+96000:portfolio-aa {"old":[505,358,17,8168357],"local":[505,358,17,8168246]}
+96000:portfolio-wa {"old":[505,358,17,8392119],"local":[505,358,17,8391989]}
+PASS reference, decision totals and safety checks research/cde-11/results.json
+PASS research/cde-12/results.json
+PASS research/cde-13/conditional-results.json
+PASS research/cde-13/results.json
+PASS research/cde-14/capped-results.json
+PASS research/cde-14/core-results.json
+PASS research/cde-14/expanded-results.json
+PASS research/cde-15/capped-results.json
+PASS research/cde-15/core-results.json
+PASS research/cde-15/fractional-results.json
+PASS research/cde-15/rational-results.json
+PASS research/cde-15/small-results.json
+peakProcessRSSBytes=128761856
+{"command": ["node", "research/cde-final/history.mjs"], "seconds": 138.415, "exit": 0, "timeout": 900, "cores": 2, "offset": 16, "jobMiB": 4096, "peakJobCommitBytes": 811343872}

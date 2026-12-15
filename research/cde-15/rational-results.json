@@ -1,0 +1,92 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "homogeneous-signed",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 2329,
+      "liveLines": 2075,
+      "bytes": 389377,
+      "lines": 2075,
+      "decls": 750,
+      "nodes": 1
+    },
+    {
+      "name": "homogeneous-fractional",
+      "status": "PASS",
+      "arity": 3,
+      "discoveryLines": 17110,
+      "liveLines": 15376,
+      "bytes": 3561891,
+      "lines": 15376,
+      "decls": 6065,
+      "nodes": 1
+    }
+  ],
+  "tests": [],
+  "compositions": [],
+  "finite": [],
+  "rationalChecks": [
+    {
+      "name": "homogeneous-signed",
+      "grid": 180,
+      "feasible": 160,
+      "rowMatches": 180,
+      "point": [
+        3,
+        1,
+        2
+      ],
+      "antecedents": 1,
+      "bytes": 389556,
+      "lines": 2075,
+      "decls": 750,
+      "nodes": 4
+    },
+    {
+      "name": "homogeneous-fractional",
+      "grid": 180,
+      "feasible": 140,
+      "rowMatches": 360,
+      "point": [
+        5,
+        5,
+        3
+      ],
+      "antecedents": 2,
+      "bytes": 3562406,
+      "lines": 15376,
+      "decls": 6065,
+      "nodes": 4
+    }
+  ],
+  "invalid": [],
+  "negative": {
+    "budget": 4,
+    "target": 4,
+    "trailing": 4,
+    "wrongMP": 0,
+    "invalidWitness": 0
+  },
+  "manifest": [
+    {
+      "label": "homogeneous-signed",
+      "formula": "6663100.2301.010.100.2301.010.",
+      "bytes": 389377,
+      "sha256": "a992d791cf01024a2b2445a35011e816d5373ae8086608de60a71eb748b7a6b7"
+    },
+    {
+      "label": "homogeneous-fractional",
+      "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+      "bytes": 3561891,
+      "sha256": "7ec72c26d48935226aeef7546ae3e4a0568691676ca85553a14b967819f80105"
+    }
+  ],
+  "limits": {
+    "baseBytes": 4000000,
+    "batchBytes": 8000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}

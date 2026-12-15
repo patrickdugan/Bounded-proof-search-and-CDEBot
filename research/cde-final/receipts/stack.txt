@@ -1,0 +1,4 @@
+✔ [2825/2826] Built CDEBot.Arith.Template (17s)
+Build completed successfully (2826 jobs).
+peakProcessRSSBytes=496984064
+{"command": ["lake", "-f", "lakefile.stack.toml", "build", "CDEBot.Arith.Template"], "seconds": 24.299, "exit": 0, "timeout": 300, "cores": 2, "offset": 8, "jobMiB": 9216, "peakJobCommitBytes": 4568928256}

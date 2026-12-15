@@ -1,0 +1,17 @@
+PASS eq-sym bytes=43103
+PASS eq-add-cong bytes=62491
+PASS positive-factor-cancel bytes=556387
+PASS signed-objective bytes=2457
+PASS negative-rhs bytes=225973
+PASS surplus-generic bytes=477993
+PASS padding bytes=290691
+PASS empty-zero bytes=12311
+PASS three-var bytes=703261
+PASS fractional-generic bytes=1705213
+PASS signed-generic bytes=1191785
+PASS weighted bytes=870365
+PASS mp-fractional-generic-1-2 bytes=1835669
+PASS homogeneous-signed bytes=2809
+PASS homogeneous-fractional bytes=1961859
+peakProcessRSSBytes=472223744
+{"command": ["lake", "env", "lean", "-j", "1", "-s", "1048576", "research/cde-16/Replay.lean"], "seconds": 822.916, "exit": 0, "timeout": 2400, "cores": 2, "offset": 6, "jobMiB": 8192, "peakJobCommitBytes": 5012934656}

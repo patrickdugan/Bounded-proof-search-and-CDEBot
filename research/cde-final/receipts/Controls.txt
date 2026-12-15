@@ -1,0 +1,9 @@
+PASS reject wrong declaration sort
+PASS reject forward reference
+PASS reject missing argument
+PASS reject wrong scheme output
+PASS reject no earlier line
+PASS reject nonimplication
+PASS two payloads, two binder controls, graph mismatch, trailing, truncated, wrong goal
+peakProcessRSSBytes=472211456
+{"command": ["lake", "env", "lean", "-j", "1", "research/cde-final/Controls.lean"], "seconds": 9.262, "exit": 0, "timeout": 180, "cores": 2, "offset": 12, "jobMiB": 6144, "peakJobCommitBytes": 3751510016}

@@ -1,0 +1,38 @@
+{
+  "status": "PARTIAL_RESTRICTED",
+  "rules": [
+    {
+      "name": "fractional-generic",
+      "status": "UNKNOWN",
+      "reason": "payload byte cap"
+    },
+    {
+      "name": "homogeneous-fractional",
+      "status": "UNKNOWN",
+      "reason": "payload byte cap"
+    }
+  ],
+  "tests": [],
+  "compositions": [],
+  "finite": [],
+  "rationalChecks": [],
+  "invalid": [],
+  "negative": {
+    "budget": 0,
+    "target": 0,
+    "trailing": 0,
+    "wrongMP": 0,
+    "invalidWitness": 0
+  },
+  "templateControls": {
+    "positive": 0,
+    "negative": 0
+  },
+  "manifest": [],
+  "limits": {
+    "baseBytes": 2000000,
+    "batchBytes": 4000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}

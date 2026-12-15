@@ -1,0 +1,10 @@
+'CDEFinal.printed' depends on axioms: [Quot.sound, propext]
+'CDEFinal.cancelTrue' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.homogeneousMeaning' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.homogeneousTrue' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.naturalTrue' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.mpTrue' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.fractionalRat' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.registryIndependent' depends on axioms: [propext]
+peakProcessRSSBytes=471695360
+{"command": ["lake", "env", "lean", "-j", "1", "research/cde-final/Targets.lean"], "seconds": 10.783, "exit": 0, "timeout": 180, "cores": 2, "offset": 12, "jobMiB": 6144, "peakJobCommitBytes": 4027289600}

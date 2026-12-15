@@ -1,0 +1,5 @@
+✔ [2683/2686] Built CDEBot.Lob.Schemes (16s)
+✔ [2684/2686] Built CDEBot.Lob.Scan (17s)
+Build completed successfully (2686 jobs).
+peakProcessRSSBytes=495771648
+{"command": ["lake", "build", "CDEBot.Lob.Scan", "CDEBot.Lob.Schemes"], "seconds": 42.028, "exit": 0, "timeout": 300, "cores": 2, "offset": 8, "jobMiB": 8192, "peakJobCommitBytes": 4480307200}

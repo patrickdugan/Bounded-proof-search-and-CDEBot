@@ -1,0 +1,145 @@
+{
+  "verdict": "COMPLETE_NATIVE_QUALIFIED",
+  "scope": "Four principal words and the complete fixed CDE-16 selection",
+  "mode": "Surface.decode w .falsum [] false via pinned Lean evaluator",
+  "smoke": 3,
+  "fullBatch": 15,
+  "fullBatchSeconds": 822.916,
+  "principal": [
+    {
+      "label": "positive-factor-cancel",
+      "bytes": 556387,
+      "sha256": "d39b0d0565b33d44af0d8f3c06002a70fa8ff57102e74b02a299e10f0d1938bf",
+      "formula": "6663142010.00.242010.01.100.201.",
+      "tags": [
+        1,
+        0,
+        0
+      ],
+      "records": 2516,
+      "decls": 1304,
+      "parameterized": 13,
+      "uses": 9254,
+      "templateUses": 746,
+      "printedNodes": 20921,
+      "expandedNodes": 334510,
+      "declarationBytes": 61320,
+      "decodeNs": 18623005000,
+      "peakRSSBytes": 1418846208,
+      "generationMs": 3068,
+      "generationPeakRSSKiB": 266348
+    },
+    {
+      "label": "fractional-generic",
+      "bytes": 1705213,
+      "sha256": "7209f8288d6d29d530a0b2547c13c1fe9505abdbdb16d37e6ab4ae575aa61c65",
+      "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+      "tags": [
+        1,
+        0,
+        0
+      ],
+      "records": 6936,
+      "decls": 3646,
+      "parameterized": 15,
+      "uses": 24586,
+      "templateUses": 2257,
+      "printedNodes": 66894,
+      "expandedNodes": 1193501,
+      "declarationBytes": 188786,
+      "decodeNs": 460948990100,
+      "peakRSSBytes": 2167418880,
+      "generationMs": 8072,
+      "generationPeakRSSKiB": 518892
+    },
+    {
+      "label": "homogeneous-fractional",
+      "bytes": 1961859,
+      "sha256": "f2ceca98156b96ac69d3eaa26e500698181abe234c9f79c7593099d401e92933",
+      "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+      "tags": [
+        1,
+        0,
+        0
+      ],
+      "records": 7694,
+      "decls": 4260,
+      "parameterized": 15,
+      "uses": 28060,
+      "templateUses": 2493,
+      "printedNodes": 71337,
+      "expandedNodes": 1455514,
+      "declarationBytes": 225648,
+      "decodeNs": 465420397200,
+      "peakRSSBytes": 2286125056,
+      "generationMs": 11671,
+      "generationPeakRSSKiB": 626640
+    },
+    {
+      "label": "mp-fractional-generic-1-2",
+      "bytes": 1835669,
+      "sha256": "92e1f88c16214a8809f9c9e9ee288250c112c5beb2c25091d38f2095114ee81c",
+      "formula": "1321221222221",
+      "tags": [
+        3,
+        2,
+        2
+      ],
+      "records": 7644,
+      "decls": 3956,
+      "parameterized": 29,
+      "uses": 26570,
+      "templateUses": 2450,
+      "printedNodes": 77994,
+      "expandedNodes": 1379784,
+      "declarationBytes": 204354,
+      "decodeNs": 378972726100,
+      "peakRSSBytes": 2174713856,
+      "generationMs": 14934,
+      "generationPeakRSSKiB": 507080
+    }
+  ],
+  "gates": {
+    "baseBytes": 2000000,
+    "combinedBytes": 4000000,
+    "legacyCapped": "UNKNOWN"
+  },
+  "audits": {
+    "newTheorems": 34,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "upstreamHeadlines": 124,
+    "buildExit": 0,
+    "auditExit": 0
+  },
+  "claims": {
+    "kernel-verified": [
+      "arithmetic and exact printed principal ends",
+      "sharing, typed expansion and conditional erasure"
+    ],
+    "native-checker-verified": [
+      "15 exact decoded ends",
+      "3 smoke words",
+      "6 matched control variants"
+    ],
+    "computationally reproduced": [
+      "word digests and sizes",
+      "decision totals and CDE-11 ledger statuses",
+      "historical reference results with documented numeric drift"
+    ],
+    "paper-level argument": [
+      "oversight locality",
+      "link between executed leaves and formal bridge hypotheses"
+    ],
+    "unresolved": [
+      "kernel proofs of particular file decodes",
+      "whole compiler correctness",
+      "quotation or padded qualification",
+      "arbitrary LP compilation",
+      "practical shortlex cost"
+    ]
+  }
+}

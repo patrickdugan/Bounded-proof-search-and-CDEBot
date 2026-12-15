@@ -1,0 +1,5 @@
+'CDEFinal.transportBase' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.Plain.accept' depends on axioms: [Classical.choice, Quot.sound, propext]
+'CDEFinal.Plain.erase' depends on axioms: [Classical.choice, Quot.sound, propext]
+peakProcessRSSBytes=471691264
+{"command": ["lake", "env", "lean", "-j", "1", "research/cde-final/Transport.lean"], "seconds": 13.773, "exit": 0, "timeout": 180, "cores": 2, "offset": 12, "jobMiB": 6144, "peakJobCommitBytes": 4425342976}

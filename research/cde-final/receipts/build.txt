@@ -1,0 +1,3 @@
+Build completed successfully (3051 jobs).
+peakProcessRSSBytes=507731968
+{"command": ["lake", "build"], "seconds": 453.689, "exit": 0, "timeout": 3600, "cores": 5, "offset": 0, "jobMiB": 18432, "peakJobCommitBytes": 10741846016}

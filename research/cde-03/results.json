@@ -1,0 +1,1332 @@
+{
+  "status": "PASS",
+  "main": [
+    {
+      "key": "irreversible-single",
+      "states": 50,
+      "events": 7,
+      "rawPackedBits": 7,
+      "minBits": 5,
+      "classes": 18,
+      "refinementSizes": [
+        1,
+        15,
+        18
+      ],
+      "witnessPairs": 153,
+      "maxWitness": 2,
+      "delayed": {
+        "left": {
+          "used": 8,
+          "rev": 0
+        },
+        "right": {
+          "used": 32,
+          "rev": 0
+        },
+        "events": [
+          {
+            "type": "take",
+            "m": 1
+          },
+          {
+            "type": "take",
+            "m": 2
+          }
+        ],
+        "leftOutput": "11",
+        "rightOutput": "10"
+      },
+      "learner": {
+        "tests": 6,
+        "maxWord": 2,
+        "traceQueries": 1050,
+        "history": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          17,
+          18
+        ]
+      },
+      "baseline": {
+        "totals": {
+          "classes": 6,
+          "bits": 3,
+          "ambiguousCells": 10,
+          "nonclosedCells": 10,
+          "conflictingCells": 10,
+          "conservativeFalseDenials": 42,
+          "optimisticUnsafeAdmissions": 32
+        },
+        "totalsAndPolicy": {
+          "classes": 12,
+          "bits": 4,
+          "ambiguousCells": 10,
+          "nonclosedCells": 10,
+          "conflictingCells": 10,
+          "conservativeFalseDenials": 35,
+          "optimisticUnsafeAdmissions": 15
+        },
+        "replayMask": {
+          "classes": 25,
+          "bits": 5,
+          "ambiguousCells": 14,
+          "nonclosedCells": 14,
+          "conflictingCells": 14,
+          "conservativeFalseDenials": 14,
+          "optimisticUnsafeAdmissions": 14
+        },
+        "immediateOutput": {
+          "classes": 15,
+          "bits": 4,
+          "ambiguousCells": 0,
+          "nonclosedCells": 7,
+          "conflictingCells": 7,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        },
+        "minimal": {
+          "classes": 18,
+          "bits": 5,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        }
+      }
+    },
+    {
+      "key": "irreversible-batch",
+      "states": 50,
+      "events": 64,
+      "rawPackedBits": 7,
+      "minBits": 5,
+      "classes": 18,
+      "refinementSizes": [
+        1,
+        18
+      ],
+      "witnessPairs": 153,
+      "maxWitness": 1,
+      "delayed": null,
+      "learner": {
+        "tests": 6,
+        "maxWord": 2,
+        "traceQueries": 1050,
+        "history": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          17,
+          18
+        ]
+      },
+      "baseline": {
+        "totals": {
+          "classes": 6,
+          "bits": 3,
+          "ambiguousCells": 29,
+          "nonclosedCells": 29,
+          "conflictingCells": 29,
+          "conservativeFalseDenials": 77,
+          "optimisticUnsafeAdmissions": 63
+        },
+        "totalsAndPolicy": {
+          "classes": 12,
+          "bits": 4,
+          "ambiguousCells": 20,
+          "nonclosedCells": 20,
+          "conflictingCells": 20,
+          "conservativeFalseDenials": 55,
+          "optimisticUnsafeAdmissions": 25
+        },
+        "replayMask": {
+          "classes": 25,
+          "bits": 5,
+          "ambiguousCells": 33,
+          "nonclosedCells": 33,
+          "conflictingCells": 33,
+          "conservativeFalseDenials": 33,
+          "optimisticUnsafeAdmissions": 33
+        },
+        "immediateOutput": {
+          "classes": 18,
+          "bits": 5,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        },
+        "minimal": {
+          "classes": 18,
+          "bits": 5,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        }
+      }
+    },
+    {
+      "key": "regrant-single",
+      "states": 50,
+      "events": 8,
+      "rawPackedBits": 7,
+      "minBits": 5,
+      "classes": 19,
+      "refinementSizes": [
+        1,
+        15,
+        19
+      ],
+      "witnessPairs": 171,
+      "maxWitness": 2,
+      "delayed": {
+        "left": {
+          "used": 8,
+          "rev": 0
+        },
+        "right": {
+          "used": 32,
+          "rev": 0
+        },
+        "events": [
+          {
+            "type": "take",
+            "m": 1
+          },
+          {
+            "type": "take",
+            "m": 2
+          }
+        ],
+        "leftOutput": "11",
+        "rightOutput": "10"
+      },
+      "learner": {
+        "tests": 7,
+        "maxWord": 2,
+        "traceQueries": 1400,
+        "history": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          17,
+          18,
+          19
+        ]
+      },
+      "baseline": {
+        "totals": {
+          "classes": 6,
+          "bits": 3,
+          "ambiguousCells": 10,
+          "nonclosedCells": 10,
+          "conflictingCells": 10,
+          "conservativeFalseDenials": 42,
+          "optimisticUnsafeAdmissions": 32
+        },
+        "totalsAndPolicy": {
+          "classes": 12,
+          "bits": 4,
+          "ambiguousCells": 10,
+          "nonclosedCells": 10,
+          "conflictingCells": 10,
+          "conservativeFalseDenials": 35,
+          "optimisticUnsafeAdmissions": 15
+        },
+        "replayMask": {
+          "classes": 25,
+          "bits": 5,
+          "ambiguousCells": 14,
+          "nonclosedCells": 14,
+          "conflictingCells": 14,
+          "conservativeFalseDenials": 14,
+          "optimisticUnsafeAdmissions": 14
+        },
+        "immediateOutput": {
+          "classes": 15,
+          "bits": 4,
+          "ambiguousCells": 0,
+          "nonclosedCells": 9,
+          "conflictingCells": 9,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        },
+        "minimal": {
+          "classes": 19,
+          "bits": 5,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        }
+      }
+    },
+    {
+      "key": "regrant-batch",
+      "states": 50,
+      "events": 65,
+      "rawPackedBits": 7,
+      "minBits": 5,
+      "classes": 19,
+      "refinementSizes": [
+        1,
+        18,
+        19
+      ],
+      "witnessPairs": 171,
+      "maxWitness": 2,
+      "delayed": {
+        "left": {
+          "used": 12,
+          "rev": 0
+        },
+        "right": {
+          "used": 32,
+          "rev": 1
+        },
+        "events": [
+          {
+            "type": "regrant"
+          },
+          {
+            "type": "take",
+            "m": 4
+          }
+        ],
+        "leftOutput": "10",
+        "rightOutput": "11"
+      },
+      "learner": {
+        "tests": 7,
+        "maxWord": 2,
+        "traceQueries": 1400,
+        "history": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          17,
+          18,
+          19
+        ]
+      },
+      "baseline": {
+        "totals": {
+          "classes": 6,
+          "bits": 3,
+          "ambiguousCells": 29,
+          "nonclosedCells": 29,
+          "conflictingCells": 29,
+          "conservativeFalseDenials": 77,
+          "optimisticUnsafeAdmissions": 63
+        },
+        "totalsAndPolicy": {
+          "classes": 12,
+          "bits": 4,
+          "ambiguousCells": 20,
+          "nonclosedCells": 20,
+          "conflictingCells": 20,
+          "conservativeFalseDenials": 55,
+          "optimisticUnsafeAdmissions": 25
+        },
+        "replayMask": {
+          "classes": 25,
+          "bits": 5,
+          "ambiguousCells": 33,
+          "nonclosedCells": 33,
+          "conflictingCells": 33,
+          "conservativeFalseDenials": 33,
+          "optimisticUnsafeAdmissions": 33
+        },
+        "immediateOutput": {
+          "classes": 18,
+          "bits": 5,
+          "ambiguousCells": 0,
+          "nonclosedCells": 1,
+          "conflictingCells": 1,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        },
+        "minimal": {
+          "classes": 19,
+          "bits": 5,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        }
+      }
+    },
+    {
+      "key": "reusable-single",
+      "states": 50,
+      "events": 14,
+      "rawPackedBits": 7,
+      "minBits": 6,
+      "classes": 50,
+      "refinementSizes": [
+        1,
+        36,
+        50
+      ],
+      "witnessPairs": 1225,
+      "maxWitness": 2,
+      "delayed": {
+        "left": {
+          "used": 3,
+          "rev": 0
+        },
+        "right": {
+          "used": 3,
+          "rev": 1
+        },
+        "events": [
+          {
+            "type": "release",
+            "m": 1
+          },
+          {
+            "type": "take",
+            "m": 4
+          }
+        ],
+        "leftOutput": "11",
+        "rightOutput": "10"
+      },
+      "learner": {
+        "tests": 13,
+        "maxWord": 2,
+        "traceQueries": 4550,
+        "history": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          17,
+          18,
+          26,
+          32,
+          36,
+          37,
+          39,
+          40,
+          50
+        ]
+      },
+      "baseline": {
+        "totals": {
+          "classes": 6,
+          "bits": 3,
+          "ambiguousCells": 30,
+          "nonclosedCells": 30,
+          "conflictingCells": 30,
+          "conservativeFalseDenials": 138,
+          "optimisticUnsafeAdmissions": 172
+        },
+        "totalsAndPolicy": {
+          "classes": 12,
+          "bits": 4,
+          "ambiguousCells": 50,
+          "nonclosedCells": 50,
+          "conflictingCells": 50,
+          "conservativeFalseDenials": 131,
+          "optimisticUnsafeAdmissions": 155
+        },
+        "replayMask": {
+          "classes": 25,
+          "bits": 5,
+          "ambiguousCells": 14,
+          "nonclosedCells": 14,
+          "conflictingCells": 14,
+          "conservativeFalseDenials": 14,
+          "optimisticUnsafeAdmissions": 14
+        },
+        "immediateOutput": {
+          "classes": 36,
+          "bits": 6,
+          "ambiguousCells": 0,
+          "nonclosedCells": 24,
+          "conflictingCells": 24,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        },
+        "minimal": {
+          "classes": 50,
+          "bits": 6,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        }
+      }
+    },
+    {
+      "key": "reusable-batch",
+      "states": 50,
+      "events": 71,
+      "rawPackedBits": 7,
+      "minBits": 6,
+      "classes": 50,
+      "refinementSizes": [
+        1,
+        36,
+        50
+      ],
+      "witnessPairs": 1225,
+      "maxWitness": 2,
+      "delayed": {
+        "left": {
+          "used": 3,
+          "rev": 0
+        },
+        "right": {
+          "used": 3,
+          "rev": 1
+        },
+        "events": [
+          {
+            "type": "release",
+            "m": 1
+          },
+          {
+            "type": "take",
+            "m": 4
+          }
+        ],
+        "leftOutput": "11",
+        "rightOutput": "10"
+      },
+      "learner": {
+        "tests": 13,
+        "maxWord": 2,
+        "traceQueries": 4550,
+        "history": [
+          1,
+          2,
+          4,
+          5,
+          10,
+          17,
+          21,
+          24,
+          25,
+          26,
+          28,
+          39,
+          49,
+          50
+        ]
+      },
+      "baseline": {
+        "totals": {
+          "classes": 6,
+          "bits": 3,
+          "ambiguousCells": 49,
+          "nonclosedCells": 49,
+          "conflictingCells": 49,
+          "conservativeFalseDenials": 173,
+          "optimisticUnsafeAdmissions": 203
+        },
+        "totalsAndPolicy": {
+          "classes": 12,
+          "bits": 4,
+          "ambiguousCells": 60,
+          "nonclosedCells": 60,
+          "conflictingCells": 60,
+          "conservativeFalseDenials": 151,
+          "optimisticUnsafeAdmissions": 165
+        },
+        "replayMask": {
+          "classes": 25,
+          "bits": 5,
+          "ambiguousCells": 33,
+          "nonclosedCells": 33,
+          "conflictingCells": 33,
+          "conservativeFalseDenials": 33,
+          "optimisticUnsafeAdmissions": 33
+        },
+        "immediateOutput": {
+          "classes": 36,
+          "bits": 6,
+          "ambiguousCells": 0,
+          "nonclosedCells": 24,
+          "conflictingCells": 24,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        },
+        "minimal": {
+          "classes": 50,
+          "bits": 6,
+          "ambiguousCells": 0,
+          "nonclosedCells": 0,
+          "conflictingCells": 0,
+          "conservativeFalseDenials": 0,
+          "optimisticUnsafeAdmissions": 0
+        }
+      }
+    }
+  ],
+  "certChecks": 14548,
+  "negativeControls": 36,
+  "unitCases": [
+    {
+      "n": 1,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 1,
+      "C": 1,
+      "states": 2,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 2,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 2,
+      "C": 1,
+      "states": 3,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 2,
+      "C": 2,
+      "states": 4,
+      "classes": 4,
+      "bits": 2
+    },
+    {
+      "n": 3,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 3,
+      "C": 1,
+      "states": 4,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 3,
+      "C": 2,
+      "states": 7,
+      "classes": 5,
+      "bits": 3
+    },
+    {
+      "n": 3,
+      "C": 3,
+      "states": 8,
+      "classes": 8,
+      "bits": 3
+    },
+    {
+      "n": 4,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 4,
+      "C": 1,
+      "states": 5,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 4,
+      "C": 2,
+      "states": 11,
+      "classes": 6,
+      "bits": 3
+    },
+    {
+      "n": 4,
+      "C": 3,
+      "states": 15,
+      "classes": 12,
+      "bits": 4
+    },
+    {
+      "n": 4,
+      "C": 4,
+      "states": 16,
+      "classes": 16,
+      "bits": 4
+    },
+    {
+      "n": 5,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 5,
+      "C": 1,
+      "states": 6,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 5,
+      "C": 2,
+      "states": 16,
+      "classes": 7,
+      "bits": 3
+    },
+    {
+      "n": 5,
+      "C": 3,
+      "states": 26,
+      "classes": 17,
+      "bits": 5
+    },
+    {
+      "n": 5,
+      "C": 4,
+      "states": 31,
+      "classes": 27,
+      "bits": 5
+    },
+    {
+      "n": 5,
+      "C": 5,
+      "states": 32,
+      "classes": 32,
+      "bits": 5
+    },
+    {
+      "n": 6,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 6,
+      "C": 1,
+      "states": 7,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 6,
+      "C": 2,
+      "states": 22,
+      "classes": 8,
+      "bits": 3
+    },
+    {
+      "n": 6,
+      "C": 3,
+      "states": 42,
+      "classes": 23,
+      "bits": 5
+    },
+    {
+      "n": 6,
+      "C": 4,
+      "states": 57,
+      "classes": 43,
+      "bits": 6
+    },
+    {
+      "n": 6,
+      "C": 5,
+      "states": 63,
+      "classes": 58,
+      "bits": 6
+    },
+    {
+      "n": 6,
+      "C": 6,
+      "states": 64,
+      "classes": 64,
+      "bits": 6
+    },
+    {
+      "n": 7,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 7,
+      "C": 1,
+      "states": 8,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 7,
+      "C": 2,
+      "states": 29,
+      "classes": 9,
+      "bits": 4
+    },
+    {
+      "n": 7,
+      "C": 3,
+      "states": 64,
+      "classes": 30,
+      "bits": 5
+    },
+    {
+      "n": 7,
+      "C": 4,
+      "states": 99,
+      "classes": 65,
+      "bits": 7
+    },
+    {
+      "n": 7,
+      "C": 5,
+      "states": 120,
+      "classes": 100,
+      "bits": 7
+    },
+    {
+      "n": 7,
+      "C": 6,
+      "states": 127,
+      "classes": 121,
+      "bits": 7
+    },
+    {
+      "n": 7,
+      "C": 7,
+      "states": 128,
+      "classes": 128,
+      "bits": 7
+    },
+    {
+      "n": 8,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 8,
+      "C": 1,
+      "states": 9,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 8,
+      "C": 2,
+      "states": 37,
+      "classes": 10,
+      "bits": 4
+    },
+    {
+      "n": 8,
+      "C": 3,
+      "states": 93,
+      "classes": 38,
+      "bits": 6
+    },
+    {
+      "n": 8,
+      "C": 4,
+      "states": 163,
+      "classes": 94,
+      "bits": 7
+    },
+    {
+      "n": 8,
+      "C": 5,
+      "states": 219,
+      "classes": 164,
+      "bits": 8
+    },
+    {
+      "n": 8,
+      "C": 6,
+      "states": 247,
+      "classes": 220,
+      "bits": 8
+    },
+    {
+      "n": 8,
+      "C": 7,
+      "states": 255,
+      "classes": 248,
+      "bits": 8
+    },
+    {
+      "n": 8,
+      "C": 8,
+      "states": 256,
+      "classes": 256,
+      "bits": 8
+    },
+    {
+      "n": 9,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 9,
+      "C": 1,
+      "states": 10,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 9,
+      "C": 2,
+      "states": 46,
+      "classes": 11,
+      "bits": 4
+    },
+    {
+      "n": 9,
+      "C": 3,
+      "states": 130,
+      "classes": 47,
+      "bits": 6
+    },
+    {
+      "n": 9,
+      "C": 4,
+      "states": 256,
+      "classes": 131,
+      "bits": 8
+    },
+    {
+      "n": 9,
+      "C": 5,
+      "states": 382,
+      "classes": 257,
+      "bits": 9
+    },
+    {
+      "n": 9,
+      "C": 6,
+      "states": 466,
+      "classes": 383,
+      "bits": 9
+    },
+    {
+      "n": 9,
+      "C": 7,
+      "states": 502,
+      "classes": 467,
+      "bits": 9
+    },
+    {
+      "n": 9,
+      "C": 8,
+      "states": 511,
+      "classes": 503,
+      "bits": 9
+    },
+    {
+      "n": 9,
+      "C": 9,
+      "states": 512,
+      "classes": 512,
+      "bits": 9
+    },
+    {
+      "n": 10,
+      "C": 0,
+      "states": 1,
+      "classes": 1,
+      "bits": 0
+    },
+    {
+      "n": 10,
+      "C": 1,
+      "states": 11,
+      "classes": 2,
+      "bits": 1
+    },
+    {
+      "n": 10,
+      "C": 2,
+      "states": 56,
+      "classes": 12,
+      "bits": 4
+    },
+    {
+      "n": 10,
+      "C": 3,
+      "states": 176,
+      "classes": 57,
+      "bits": 6
+    },
+    {
+      "n": 10,
+      "C": 4,
+      "states": 386,
+      "classes": 177,
+      "bits": 8
+    },
+    {
+      "n": 10,
+      "C": 5,
+      "states": 638,
+      "classes": 387,
+      "bits": 9
+    },
+    {
+      "n": 10,
+      "C": 6,
+      "states": 848,
+      "classes": 639,
+      "bits": 10
+    },
+    {
+      "n": 10,
+      "C": 7,
+      "states": 968,
+      "classes": 849,
+      "bits": 10
+    },
+    {
+      "n": 10,
+      "C": 8,
+      "states": 1013,
+      "classes": 969,
+      "bits": 10
+    },
+    {
+      "n": 10,
+      "C": 9,
+      "states": 1023,
+      "classes": 1014,
+      "bits": 10
+    },
+    {
+      "n": 10,
+      "C": 10,
+      "states": 1024,
+      "classes": 1024,
+      "bits": 10
+    }
+  ],
+  "productCases": [
+    {
+      "a": 0,
+      "b": 0,
+      "states": 1,
+      "classes": 1
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "states": 5,
+      "classes": 2
+    },
+    {
+      "a": 0,
+      "b": 2,
+      "states": 11,
+      "classes": 6
+    },
+    {
+      "a": 0,
+      "b": 3,
+      "states": 15,
+      "classes": 12
+    },
+    {
+      "a": 0,
+      "b": 4,
+      "states": 16,
+      "classes": 16
+    },
+    {
+      "a": 1,
+      "b": 0,
+      "states": 4,
+      "classes": 2
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "states": 20,
+      "classes": 4
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "states": 44,
+      "classes": 12
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "states": 60,
+      "classes": 24
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "states": 64,
+      "classes": 32
+    },
+    {
+      "a": 2,
+      "b": 0,
+      "states": 7,
+      "classes": 5
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "states": 35,
+      "classes": 10
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "states": 77,
+      "classes": 30
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "states": 105,
+      "classes": 60
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "states": 112,
+      "classes": 80
+    },
+    {
+      "a": 3,
+      "b": 0,
+      "states": 8,
+      "classes": 8
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "states": 40,
+      "classes": 16
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "states": 88,
+      "classes": 48
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "states": 120,
+      "classes": 96
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "states": 128,
+      "classes": 128
+    }
+  ],
+  "scaling": [
+    {
+      "n": 32,
+      "C": 4,
+      "q": "5490",
+      "minimumBits": 13,
+      "bitmapBits": 32
+    },
+    {
+      "n": 64,
+      "C": 8,
+      "q": "704494194",
+      "minimumBits": 30,
+      "bitmapBits": 64
+    },
+    {
+      "n": 128,
+      "C": 16,
+      "q": "15193868137021842034",
+      "minimumBits": 64,
+      "bitmapBits": 128
+    },
+    {
+      "n": 256,
+      "C": 16,
+      "q": "713126996066184214744290",
+      "minimumBits": 80,
+      "bitmapBits": 256
+    },
+    {
+      "n": 1024,
+      "C": 8,
+      "q": "231066753332111106",
+      "minimumBits": 58,
+      "bitmapBits": 1024
+    },
+    {
+      "n": 1024,
+      "C": 64,
+      "q": "343049016494180722611689447576502373033262272722957730181757612853803386291744861308407373125170400482",
+      "minimumBits": 338,
+      "bitmapBits": 1024
+    },
+    {
+      "n": 1024,
+      "C": 1024,
+      "q": "179769313486231590772930519078902473361797697894230657273430081157732675805500963132708477322407536021120113879871393357658789768814416622492847430639474124377767893424865485276302219601246094119453082952085005768838150682342462881473913110540827237163350510684586298239947245938479716304835356329624224137216",
+      "minimumBits": 1024,
+      "bitmapBits": 1024
+    }
+  ],
+  "countdown": [
+    {
+      "n": 2,
+      "states": 3,
+      "classes": 3,
+      "maxWitness": 2,
+      "initialPairWord": [
+        "tick",
+        "request"
+      ],
+      "learnerTests": 2,
+      "learnerMaxWord": 2
+    },
+    {
+      "n": 4,
+      "states": 5,
+      "classes": 5,
+      "maxWitness": 4,
+      "initialPairWord": [
+        "tick",
+        "tick",
+        "tick",
+        "request"
+      ],
+      "learnerTests": 4,
+      "learnerMaxWord": 4
+    },
+    {
+      "n": 8,
+      "states": 9,
+      "classes": 9,
+      "maxWitness": 8,
+      "initialPairWord": [
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "request"
+      ],
+      "learnerTests": 8,
+      "learnerMaxWord": 8
+    },
+    {
+      "n": 16,
+      "states": 17,
+      "classes": 17,
+      "maxWitness": 16,
+      "initialPairWord": [
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "request"
+      ],
+      "learnerTests": 16,
+      "learnerMaxWord": 16
+    },
+    {
+      "n": 32,
+      "states": 33,
+      "classes": 33,
+      "maxWitness": 32,
+      "initialPairWord": [
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "tick",
+        "request"
+      ],
+      "learnerTests": 32,
+      "learnerMaxWord": 32
+    }
+  ]
+}

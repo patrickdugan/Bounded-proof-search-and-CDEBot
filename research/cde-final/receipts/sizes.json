@@ -1,0 +1,667 @@
+[
+  {
+    "label": "empty-zero",
+    "bytes": 12311,
+    "sha256": "a7e50baa122c642233099642f94d28505c1f3c70cb2a1cd3b4f4f2bd159f57b7",
+    "formula": "61121",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 88,
+    "decls": 30,
+    "parameterized": 0,
+    "uses": 221,
+    "templateUses": 0,
+    "printedNodes": 1279,
+    "expandedNodes": 8393,
+    "declarationBytes": 1104
+  },
+  {
+    "label": "eq-add-cong",
+    "bytes": 62491,
+    "sha256": "a85b1b4a2f33d5f4b75278ed89f6bb73f1ac9604c612a785a4b2bf0f4b750331",
+    "formula": "6663000.01.0300.010.301.010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 348,
+    "decls": 159,
+    "parameterized": 5,
+    "uses": 1186,
+    "templateUses": 104,
+    "printedNodes": 3279,
+    "expandedNodes": 48918,
+    "declarationBytes": 6506
+  },
+  {
+    "label": "eq-sym--legacy",
+    "bytes": 81561,
+    "sha256": "135ab8cf2ad97c355221b418da0d235c5b6417c1fd609558e5f6775fa4d9813b",
+    "formula": "663000.01.001.00.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 505,
+    "decls": 183,
+    "parameterized": 0,
+    "uses": 1535,
+    "templateUses": 0,
+    "printedNodes": 3977,
+    "expandedNodes": 41530,
+    "declarationBytes": 7194
+  },
+  {
+    "label": "eq-sym--pruned",
+    "bytes": 81561,
+    "sha256": "135ab8cf2ad97c355221b418da0d235c5b6417c1fd609558e5f6775fa4d9813b",
+    "formula": "663000.01.001.00.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 505,
+    "decls": 183,
+    "parameterized": 0,
+    "uses": 1535,
+    "templateUses": 0,
+    "printedNodes": 3977,
+    "expandedNodes": 41530,
+    "declarationBytes": 7194
+  },
+  {
+    "label": "eq-sym--shared-pruned",
+    "bytes": 43631,
+    "sha256": "90e41972883b5495ce8bc2bc46732f5415556a982cb5f9ac13c59405428533f5",
+    "formula": "663000.01.001.00.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 260,
+    "decls": 119,
+    "parameterized": 0,
+    "uses": 884,
+    "templateUses": 0,
+    "printedNodes": 2294,
+    "expandedNodes": 24104,
+    "declarationBytes": 4424
+  },
+  {
+    "label": "eq-sym--shared-templates",
+    "bytes": 43103,
+    "sha256": "425d6a9dea18f6a06f7c2b2fb688e3df230ebf6792ee4d6de775e2c519e0c980",
+    "formula": "663000.01.001.00.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 260,
+    "decls": 123,
+    "parameterized": 4,
+    "uses": 860,
+    "templateUses": 63,
+    "printedNodes": 2175,
+    "expandedNodes": 24104,
+    "declarationBytes": 4642
+  },
+  {
+    "label": "eq-sym--templates-pruned",
+    "bytes": 80281,
+    "sha256": "da5b6f755c3c7310abb13faacccecd4ec5f247fe23417f3fab16c384a9a03851",
+    "formula": "663000.01.001.00.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 505,
+    "decls": 187,
+    "parameterized": 4,
+    "uses": 1506,
+    "templateUses": 105,
+    "printedNodes": 3726,
+    "expandedNodes": 41530,
+    "declarationBytes": 7378
+  },
+  {
+    "label": "eq-sym",
+    "bytes": 43103,
+    "sha256": "425d6a9dea18f6a06f7c2b2fb688e3df230ebf6792ee4d6de775e2c519e0c980",
+    "formula": "663000.01.001.00.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 260,
+    "decls": 123,
+    "parameterized": 4,
+    "uses": 860,
+    "templateUses": 63,
+    "printedNodes": 2175,
+    "expandedNodes": 24104,
+    "declarationBytes": 4642
+  },
+  {
+    "label": "fractional-generic--legacy",
+    "bytes": 2922511,
+    "sha256": "07a93a3d19188e8880b28633aaf7565b541f4669498bfe8d97a85f64efb669b5",
+    "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 12586,
+    "decls": 5135,
+    "parameterized": 0,
+    "uses": 39367,
+    "templateUses": 0,
+    "printedNodes": 101948,
+    "expandedNodes": 2205749,
+    "declarationBytes": 283822
+  },
+  {
+    "label": "fractional-generic--pruned",
+    "bytes": 2922511,
+    "sha256": "07a93a3d19188e8880b28633aaf7565b541f4669498bfe8d97a85f64efb669b5",
+    "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 12586,
+    "decls": 5135,
+    "parameterized": 0,
+    "uses": 39367,
+    "templateUses": 0,
+    "printedNodes": 101948,
+    "expandedNodes": 2205749,
+    "declarationBytes": 283822
+  },
+  {
+    "label": "fractional-generic--shared-pruned",
+    "bytes": 1786829,
+    "sha256": "f02d6cdc1a87c31a16d587f319105022214060a9f5809210cfae93c875ea75a4",
+    "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 6936,
+    "decls": 3633,
+    "parameterized": 0,
+    "uses": 24207,
+    "templateUses": 0,
+    "printedNodes": 73043,
+    "expandedNodes": 1193501,
+    "declarationBytes": 196632
+  },
+  {
+    "label": "fractional-generic--shared-templates",
+    "bytes": 1705213,
+    "sha256": "7209f8288d6d29d530a0b2547c13c1fe9505abdbdb16d37e6ab4ae575aa61c65",
+    "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 6936,
+    "decls": 3646,
+    "parameterized": 15,
+    "uses": 24586,
+    "templateUses": 2257,
+    "printedNodes": 66894,
+    "expandedNodes": 1193501,
+    "declarationBytes": 188786
+  },
+  {
+    "label": "fractional-generic--templates-pruned",
+    "bytes": 2823303,
+    "sha256": "4627f04a8eb45caedab54f2020b8dbaa8a77e96319f5d8827f6aa88f62845050",
+    "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 12586,
+    "decls": 5147,
+    "parameterized": 16,
+    "uses": 40179,
+    "templateUses": 3264,
+    "printedNodes": 95066,
+    "expandedNodes": 2205749,
+    "declarationBytes": 272946
+  },
+  {
+    "label": "fractional-generic",
+    "bytes": 1705213,
+    "sha256": "7209f8288d6d29d530a0b2547c13c1fe9505abdbdb16d37e6ab4ae575aa61c65",
+    "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 6936,
+    "decls": 3646,
+    "parameterized": 15,
+    "uses": 24586,
+    "templateUses": 2257,
+    "printedNodes": 66894,
+    "expandedNodes": 1193501,
+    "declarationBytes": 188786
+  },
+  {
+    "label": "homogeneous-fractional--legacy",
+    "bytes": 3561891,
+    "sha256": "7ec72c26d48935226aeef7546ae3e4a0568691676ca85553a14b967819f80105",
+    "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 15376,
+    "decls": 6065,
+    "parameterized": 0,
+    "uses": 46990,
+    "templateUses": 0,
+    "printedNodes": 112395,
+    "expandedNodes": 2751778,
+    "declarationBytes": 348026
+  },
+  {
+    "label": "homogeneous-fractional--pruned",
+    "bytes": 3561891,
+    "sha256": "7ec72c26d48935226aeef7546ae3e4a0568691676ca85553a14b967819f80105",
+    "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 15376,
+    "decls": 6065,
+    "parameterized": 0,
+    "uses": 46990,
+    "templateUses": 0,
+    "printedNodes": 112395,
+    "expandedNodes": 2751778,
+    "declarationBytes": 348026
+  },
+  {
+    "label": "homogeneous-fractional--shared-pruned",
+    "bytes": 2058827,
+    "sha256": "d65169f82a00280ef92c005daa982772d22a2590acd9ea9b3454d793961647e6",
+    "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 7694,
+    "decls": 4250,
+    "parameterized": 0,
+    "uses": 27475,
+    "templateUses": 0,
+    "printedNodes": 78355,
+    "expandedNodes": 1455514,
+    "declarationBytes": 239962
+  },
+  {
+    "label": "homogeneous-fractional--shared-templates",
+    "bytes": 1961859,
+    "sha256": "f2ceca98156b96ac69d3eaa26e500698181abe234c9f79c7593099d401e92933",
+    "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 7694,
+    "decls": 4260,
+    "parameterized": 15,
+    "uses": 28060,
+    "templateUses": 2493,
+    "printedNodes": 71337,
+    "expandedNodes": 1455514,
+    "declarationBytes": 225648
+  },
+  {
+    "label": "homogeneous-fractional--templates-pruned",
+    "bytes": 3446795,
+    "sha256": "9649d7d0f1ff2ff1f4f879049245eb8f0f409f51d1fcad180b4a6bc0aac48131",
+    "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 15376,
+    "decls": 6071,
+    "parameterized": 16,
+    "uses": 47974,
+    "templateUses": 3449,
+    "printedNodes": 104492,
+    "expandedNodes": 2751778,
+    "declarationBytes": 330384
+  },
+  {
+    "label": "homogeneous-fractional",
+    "bytes": 1961859,
+    "sha256": "f2ceca98156b96ac69d3eaa26e500698181abe234c9f79c7593099d401e92933",
+    "formula": "666313422100.01.24222221010.31300.422101.24222221010.1300.01.2422221010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 7694,
+    "decls": 4260,
+    "parameterized": 15,
+    "uses": 28060,
+    "templateUses": 2493,
+    "printedNodes": 71337,
+    "expandedNodes": 1455514,
+    "declarationBytes": 225648
+  },
+  {
+    "label": "homogeneous-signed",
+    "bytes": 2809,
+    "sha256": "60f0c2ee1c2f9bb4b032dcedae1e079e9d612540763774624c6e7c86f72bb5f8",
+    "formula": "6663100.2301.010.100.2301.010.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 8,
+    "decls": 6,
+    "parameterized": 3,
+    "uses": 26,
+    "templateUses": 6,
+    "printedNodes": 372,
+    "expandedNodes": 3031,
+    "declarationBytes": 384
+  },
+  {
+    "label": "mp-fractional-generic-1-2",
+    "bytes": 1835669,
+    "sha256": "92e1f88c16214a8809f9c9e9ee288250c112c5beb2c25091d38f2095114ee81c",
+    "formula": "1321221222221",
+    "tags": [
+      3,
+      2,
+      2
+    ],
+    "records": 7644,
+    "decls": 3956,
+    "parameterized": 29,
+    "uses": 26570,
+    "templateUses": 2450,
+    "printedNodes": 77994,
+    "expandedNodes": 1379784,
+    "declarationBytes": 204354
+  },
+  {
+    "label": "negative-rhs",
+    "bytes": 225973,
+    "sha256": "9e6bec7ebae0e3eb363f03353cdac9f8c241c342a5e20fbc83193de50a36dd0a",
+    "formula": "631221200.121200.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 1132,
+    "decls": 563,
+    "parameterized": 10,
+    "uses": 3859,
+    "templateUses": 317,
+    "printedNodes": 10139,
+    "expandedNodes": 131603,
+    "declarationBytes": 24332
+  },
+  {
+    "label": "padding",
+    "bytes": 290691,
+    "sha256": "b2516d4daceb0de1c78289e8bd890ac6518a8a438c91cf36611e00d2bc207d5c",
+    "formula": "663100.2221100.2301.221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 1411,
+    "decls": 683,
+    "parameterized": 10,
+    "uses": 4698,
+    "templateUses": 427,
+    "printedNodes": 13815,
+    "expandedNodes": 194055,
+    "declarationBytes": 30784
+  },
+  {
+    "label": "positive-factor-cancel--legacy",
+    "bytes": 941565,
+    "sha256": "64fee16f861115701f9bbe98b7aa0b3dcfc2a7ec39660fe23455a6ce60788bdb",
+    "formula": "6663142010.00.242010.01.100.201.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 4383,
+    "decls": 1857,
+    "parameterized": 0,
+    "uses": 15011,
+    "templateUses": 0,
+    "printedNodes": 32746,
+    "expandedNodes": 592815,
+    "declarationBytes": 90992
+  },
+  {
+    "label": "positive-factor-cancel--pruned",
+    "bytes": 941565,
+    "sha256": "64fee16f861115701f9bbe98b7aa0b3dcfc2a7ec39660fe23455a6ce60788bdb",
+    "formula": "6663142010.00.242010.01.100.201.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 4383,
+    "decls": 1857,
+    "parameterized": 0,
+    "uses": 15011,
+    "templateUses": 0,
+    "printedNodes": 32746,
+    "expandedNodes": 592815,
+    "declarationBytes": 90992
+  },
+  {
+    "label": "positive-factor-cancel--shared-pruned",
+    "bytes": 577243,
+    "sha256": "c66c3535b007940321dab25874495098b0d46e207f52a5f97b136f362bbeac30",
+    "formula": "6663142010.00.242010.01.100.201.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 2516,
+    "decls": 1291,
+    "parameterized": 0,
+    "uses": 9181,
+    "templateUses": 0,
+    "printedNodes": 22882,
+    "expandedNodes": 334510,
+    "declarationBytes": 61532
+  },
+  {
+    "label": "positive-factor-cancel--shared-templates",
+    "bytes": 556387,
+    "sha256": "d39b0d0565b33d44af0d8f3c06002a70fa8ff57102e74b02a299e10f0d1938bf",
+    "formula": "6663142010.00.242010.01.100.201.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 2516,
+    "decls": 1304,
+    "parameterized": 13,
+    "uses": 9254,
+    "templateUses": 746,
+    "printedNodes": 20921,
+    "expandedNodes": 334510,
+    "declarationBytes": 61320
+  },
+  {
+    "label": "positive-factor-cancel--templates-pruned",
+    "bytes": 914041,
+    "sha256": "181433f564766752cf0725c43acac9a1cfe656c09006863b8300929ea518357f",
+    "formula": "6663142010.00.242010.01.100.201.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 4383,
+    "decls": 1872,
+    "parameterized": 15,
+    "uses": 15232,
+    "templateUses": 1193,
+    "printedNodes": 30209,
+    "expandedNodes": 592815,
+    "declarationBytes": 90214
+  },
+  {
+    "label": "positive-factor-cancel",
+    "bytes": 556387,
+    "sha256": "d39b0d0565b33d44af0d8f3c06002a70fa8ff57102e74b02a299e10f0d1938bf",
+    "formula": "6663142010.00.242010.01.100.201.",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 2516,
+    "decls": 1304,
+    "parameterized": 13,
+    "uses": 9254,
+    "templateUses": 746,
+    "printedNodes": 20921,
+    "expandedNodes": 334510,
+    "declarationBytes": 61320
+  },
+  {
+    "label": "signed-generic",
+    "bytes": 1191785,
+    "sha256": "9ad474e1b670d74aedde8d888645964c4f91d25c50387f8ff5c835e6e2b795fe",
+    "formula": "6631422100.2301.2213101.22221100.22221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 5068,
+    "decls": 2637,
+    "parameterized": 13,
+    "uses": 17649,
+    "templateUses": 1652,
+    "printedNodes": 47876,
+    "expandedNodes": 713342,
+    "declarationBytes": 130830
+  },
+  {
+    "label": "signed-objective",
+    "bytes": 2457,
+    "sha256": "f72614587cbcf25a60b6b9590e0e79996e7570dda2d8f994591ce66aa7550d57",
+    "formula": "663100.2301.21100.2301.21",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 7,
+    "decls": 6,
+    "parameterized": 3,
+    "uses": 25,
+    "templateUses": 5,
+    "printedNodes": 331,
+    "expandedNodes": 3373,
+    "declarationBytes": 412
+  },
+  {
+    "label": "surplus-generic",
+    "bytes": 477993,
+    "sha256": "30764791e1466249a1a81716be6d178a17bb0be42f89ac56003acac5e2e91a23",
+    "formula": "663100.2221100.222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 2276,
+    "decls": 1069,
+    "parameterized": 12,
+    "uses": 7111,
+    "templateUses": 809,
+    "printedNodes": 23939,
+    "expandedNodes": 234905,
+    "declarationBytes": 48116
+  },
+  {
+    "label": "three-var",
+    "bytes": 703261,
+    "sha256": "d857a0701562f4c12ce714cf4dfd1e2dbce27b31cc2e4ab95535f7a0f9f9993c",
+    "formula": "66631300.01.2222131010.2301.2211300.010.2222221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 3038,
+    "decls": 1618,
+    "parameterized": 10,
+    "uses": 10827,
+    "templateUses": 901,
+    "printedNodes": 28909,
+    "expandedNodes": 583638,
+    "declarationBytes": 79488
+  },
+  {
+    "label": "weighted",
+    "bytes": 870365,
+    "sha256": "16dda27419a6fa51c9e961241361d5e336965543d980c272f452187449f0e619",
+    "formula": "6631300.01.2221100.2221",
+    "tags": [
+      1,
+      0,
+      0
+    ],
+    "records": 3801,
+    "decls": 2033,
+    "parameterized": 15,
+    "uses": 12829,
+    "templateUses": 1251,
+    "printedNodes": 34607,
+    "expandedNodes": 368946,
+    "declarationBytes": 96816
+  }
+]

@@ -1,0 +1,5701 @@
+{
+  "status": "PASS_RESTRICTED",
+  "limits": {
+    "maxUnary": "32",
+    "baseBytes": 600000,
+    "batchBytes": 2500000,
+    "hilbertLines": 80000,
+    "uniqueAstVisits": 1000000
+  },
+  "stats": {
+    "literalCases": 16,
+    "groundCases": 4,
+    "groundUnknown": 0,
+    "leaves": 208,
+    "bundles": 4,
+    "bundleUnknown": 0,
+    "nodes": 284,
+    "lines": 11549,
+    "decls": 3682,
+    "negative": 942,
+    "budgetChecks": 231,
+    "groundErrors": {},
+    "bundleErrors": {}
+  },
+  "rows": [
+    {
+      "id": "fractional",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "3",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "10",
+          "b": "12",
+          "bytes": 226,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "PASS",
+        "bytes": 98311,
+        "ok": true,
+        "nodes": 13,
+        "lines": 483,
+        "decls": 252,
+        "tags": [
+          3,
+          6,
+          0,
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "signed",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "2",
+          "bytes": 66,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "2",
+          "b": "2",
+          "bytes": 122,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "1",
+          "b": "1",
+          "bytes": 94,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "5",
+          "b": "6",
+          "bytes": 178,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "PASS",
+        "bytes": 96233,
+        "ok": true,
+        "nodes": 13,
+        "lines": 483,
+        "decls": 256,
+        "tags": [
+          3,
+          6,
+          0,
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "signed-objective",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "1",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "1",
+          "b": "1",
+          "bytes": 94,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "1",
+          "b": "1",
+          "bytes": 94,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "1",
+          "b": "1",
+          "bytes": 94,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "PASS",
+        "bytes": 82113,
+        "ok": true,
+        "nodes": 13,
+        "lines": 487,
+        "decls": 243,
+        "tags": [
+          3,
+          6,
+          0,
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "surplus",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "1",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "1",
+          "b": "2",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "4",
+          "b": "4",
+          "bytes": 170,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "PASS",
+        "bytes": 90383,
+        "ok": true,
+        "nodes": 13,
+        "lines": 483,
+        "decls": 253,
+        "tags": [
+          3,
+          6,
+          0,
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "cde11-41-0-2",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "54",
+          "bytes": 174,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "114",
+          "bytes": 202,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "162",
+          "b": "162",
+          "bytes": 426,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "216",
+          "b": "216",
+          "bytes": 434,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "120",
+          "bytes": 202,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "0",
+          "b": "40",
+          "bytes": 170,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "54",
+          "b": "118",
+          "bytes": 366,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "80",
+          "bytes": 194,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "108",
+          "b": "108",
+          "bytes": 386,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "186",
+          "bytes": 230,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "54",
+          "b": "54",
+          "bytes": 338,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "2542",
+          "b": "2592",
+          "bytes": 638,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-3",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "3",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "0",
+          "b": "3",
+          "bytes": 90,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "6",
+          "b": "6",
+          "bytes": 178,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "3",
+          "b": "6",
+          "bytes": 154,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "9",
+          "b": "9",
+          "bytes": 222,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "3",
+          "bytes": 90,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "47",
+          "b": "51",
+          "bytes": 334,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-4",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "3",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "9",
+          "b": "9",
+          "bytes": 222,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "9",
+          "bytes": 118,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "2",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "42",
+          "b": "54",
+          "bytes": 334,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-5",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "40",
+          "bytes": 166,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "200",
+          "b": "256",
+          "bytes": 442,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "200",
+          "b": "200",
+          "bytes": 426,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "200",
+          "b": "200",
+          "bytes": 426,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "200",
+          "b": "200",
+          "bytes": 426,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "114",
+          "bytes": 202,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "120",
+          "bytes": 202,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "120",
+          "b": "120",
+          "bytes": 386,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "120",
+          "b": "120",
+          "bytes": 386,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "2",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "3582",
+          "b": "3960",
+          "bytes": 666,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-8",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "7",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "28",
+          "b": "28",
+          "bytes": 282,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "28",
+          "b": "28",
+          "bytes": 282,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "8",
+          "bytes": 118,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "28",
+          "b": "28",
+          "bytes": 282,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "0",
+          "b": "14",
+          "bytes": 126,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "28",
+          "bytes": 150,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "8",
+          "bytes": 118,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "406",
+          "b": "406",
+          "bytes": 490,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-9",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "2",
+          "bytes": 66,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "6",
+          "b": "6",
+          "bytes": 178,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "0",
+          "b": "6",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "4",
+          "bytes": 94,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "6",
+          "b": "6",
+          "bytes": 178,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "6",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "2",
+          "b": "2",
+          "bytes": 122,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "6",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "6",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "64",
+          "b": "66",
+          "bytes": 366,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-10",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "3",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "3",
+          "b": "7",
+          "bytes": 170,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "6",
+          "b": "6",
+          "bytes": 178,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "6",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "6",
+          "b": "6",
+          "bytes": 178,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "47",
+          "b": "60",
+          "bytes": 342,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-11",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "15",
+          "bytes": 126,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "15",
+          "bytes": 138,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "30",
+          "b": "30",
+          "bytes": 290,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "30",
+          "b": "30",
+          "bytes": 290,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "15",
+          "bytes": 138,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "15",
+          "b": "15",
+          "bytes": 250,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "75",
+          "b": "75",
+          "bytes": 378,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "15",
+          "bytes": 138,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "12",
+          "bytes": 122,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "30",
+          "b": "30",
+          "bytes": 290,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "45",
+          "b": "45",
+          "bytes": 334,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "24",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "30",
+          "bytes": 154,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "20",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "968",
+          "b": "1110",
+          "bytes": 562,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-14",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "3",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "15",
+          "b": "15",
+          "bytes": 250,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "15",
+          "b": "15",
+          "bytes": 250,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "15",
+          "bytes": 138,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "15",
+          "bytes": 138,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "10",
+          "bytes": 122,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "85",
+          "b": "87",
+          "bytes": 378,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-15",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "3",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "3",
+          "bytes": 90,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "12",
+          "b": "12",
+          "bytes": 226,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "3",
+          "bytes": 90,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "15",
+          "bytes": 138,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "46",
+          "b": "51",
+          "bytes": 330,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-16",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "1",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "1",
+          "bytes": 66,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "3",
+          "b": "3",
+          "bytes": 146,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "0",
+          "b": "3",
+          "bytes": 90,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "5",
+          "b": "5",
+          "bytes": 174,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "1",
+          "b": "1",
+          "bytes": 94,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "1",
+          "b": "2",
+          "bytes": 98,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "3",
+          "bytes": 90,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "2",
+          "bytes": 70,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "47",
+          "b": "51",
+          "bytes": 334,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "cde11-41-0-17",
+      "mode": "literal",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "a": "0",
+          "b": "387",
+          "bytes": 246,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-2",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-3",
+          "a": "774",
+          "b": "774",
+          "bytes": 530,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-4",
+          "a": "1935",
+          "b": "1935",
+          "bytes": 594,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-5",
+          "a": "1161",
+          "b": "1161",
+          "bytes": 574,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-6",
+          "a": "1161",
+          "b": "1161",
+          "bytes": 574,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-7",
+          "a": "0",
+          "b": "693",
+          "bytes": 278,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-8",
+          "a": "0",
+          "b": "1476",
+          "bytes": 302,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-9",
+          "a": "0",
+          "b": "1476",
+          "bytes": 302,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-10",
+          "a": "1161",
+          "b": "1161",
+          "bytes": 574,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-11",
+          "a": "1935",
+          "b": "1935",
+          "bytes": 594,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-12",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-13",
+          "a": "0",
+          "b": "0",
+          "bytes": 42,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "a": "28665",
+          "b": "32508",
+          "bytes": 834,
+          "ok": true,
+          "nodes": 1,
+          "lines": 0,
+          "decls": 0,
+          "tags": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "batch": {
+        "status": "NOT_RUN",
+        "reason": "full real-sample bundles excluded after exploratory runtime ceiling; individual leaves checked"
+      }
+    },
+    {
+      "id": "fractional",
+      "mode": "ground-arithmetic",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "status": "PASS",
+          "bytes": 27151,
+          "ok": true,
+          "nodes": 1,
+          "lines": 196,
+          "decls": 55,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "status": "PASS",
+          "bytes": 150547,
+          "ok": true,
+          "nodes": 1,
+          "lines": 947,
+          "decls": 257,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "status": "PASS",
+          "bytes": 150079,
+          "ok": true,
+          "nodes": 1,
+          "lines": 947,
+          "decls": 259,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "status": "PASS",
+          "bytes": 257225,
+          "ok": true,
+          "nodes": 1,
+          "lines": 1508,
+          "decls": 433,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signed",
+      "mode": "ground-arithmetic",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "status": "PASS",
+          "bytes": 20521,
+          "ok": true,
+          "nodes": 1,
+          "lines": 159,
+          "decls": 39,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "status": "PASS",
+          "bytes": 99611,
+          "ok": true,
+          "nodes": 1,
+          "lines": 645,
+          "decls": 183,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "status": "PASS",
+          "bytes": 71175,
+          "ok": true,
+          "nodes": 1,
+          "lines": 517,
+          "decls": 137,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "status": "PASS",
+          "bytes": 188677,
+          "ok": true,
+          "nodes": 1,
+          "lines": 1169,
+          "decls": 330,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signed-objective",
+      "mode": "ground-arithmetic",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "status": "PASS",
+          "bytes": 14671,
+          "ok": true,
+          "nodes": 1,
+          "lines": 122,
+          "decls": 30,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "status": "PASS",
+          "bytes": 71175,
+          "ok": true,
+          "nodes": 1,
+          "lines": 517,
+          "decls": 137,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "status": "PASS",
+          "bytes": 71175,
+          "ok": true,
+          "nodes": 1,
+          "lines": 517,
+          "decls": 137,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "status": "PASS",
+          "bytes": 71175,
+          "ok": true,
+          "nodes": 1,
+          "lines": 517,
+          "decls": 137,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "surplus",
+      "mode": "ground-arithmetic",
+      "leaves": [
+        {
+          "name": "positive-denominator",
+          "status": "PASS",
+          "bytes": 14671,
+          "ok": true,
+          "nodes": 1,
+          "lines": 122,
+          "decls": 30,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-0",
+          "status": "PASS",
+          "bytes": 95557,
+          "ok": true,
+          "nodes": 1,
+          "lines": 628,
+          "decls": 170,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "column-1",
+          "status": "PASS",
+          "bytes": 14671,
+          "ok": true,
+          "nodes": 1,
+          "lines": 122,
+          "decls": 30,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "cap",
+          "status": "PASS",
+          "bytes": 132417,
+          "ok": true,
+          "nodes": 1,
+          "lines": 815,
+          "decls": 241,
+          "tags": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "projection": {
+    "bytes": 9773,
+    "ok": true,
+    "nodes": 1,
+    "lines": 2,
+    "decls": 0,
+    "tags": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "specialization": {
+    "bytes": 9948,
+    "ok": true,
+    "nodes": 2,
+    "lines": 2,
+    "decls": 0,
+    "tags": [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "internal": [
+    "unsupported-assumption-record",
+    "missing-generalization",
+    "wrong-generalized-index",
+    "wrong-axiom-scheme",
+    "false-literal-order",
+    "wrong-specialization-term"
+  ],
+  "manifest": [
+    {
+      "label": "fractional:positive-denominator:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "fractional:column-0:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "fractional:column-1:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "fractional:cap:literal",
+      "formula": "13422134221342213422112112113422134221342213422112121121",
+      "bytes": 226,
+      "sha256": "672d50467d5cde553251e63da8065d43db14417056bfe160c1c3559a60d63e83"
+    },
+    {
+      "label": "fractional:literal-bundle",
+      "formula": "4411342213422112121134221342211212134221342213422112111413422134221121213422134221342211211113422134221342213422112112113422134221342213422112121121",
+      "bytes": 98311,
+      "sha256": "316a0f754e8bb040e959156d611d0dcf3daa43e70d50ab6d2afa178e31caf0d0"
+    },
+    {
+      "label": "signed:positive-denominator:literal",
+      "formula": "1134221342211211",
+      "bytes": 66,
+      "sha256": "b50b94ca964293157f3a5f78ebfff08c719d0b514d08a0e8594bdb6b1d58eaa3"
+    },
+    {
+      "label": "signed:column-0:literal",
+      "formula": "134221342211211342213422112121",
+      "bytes": 122,
+      "sha256": "256cf7c5e9f155e081d501eb9bd15b8108e0fcb78719e3efab7c1abe9f868985"
+    },
+    {
+      "label": "signed:column-1:literal",
+      "formula": "13422112134221342211211",
+      "bytes": 94,
+      "sha256": "b210b934f6d8551f7117d35ebe65969612ad7a5e6aa1787680ce85ff65553724"
+    },
+    {
+      "label": "signed:cap:literal",
+      "formula": "13422134221342211211213422134221342211212121",
+      "bytes": 178,
+      "sha256": "dfcbcfca6815cf536056ad2d2738ad0d189617c9dff7f6ea9f9c447b092a1ff8"
+    },
+    {
+      "label": "signed:literal-bundle",
+      "formula": "44113422134221121113422134221121134221342211212141342211213422134221121113422134221342211211213422134221342211212121",
+      "bytes": 96233,
+      "sha256": "67f5ce296290ef85193303fbbacb0d652deaf5374c9eac4a65f8159f98b4001a"
+    },
+    {
+      "label": "signed-objective:positive-denominator:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "signed-objective:column-0:literal",
+      "formula": "13422112134221342211211",
+      "bytes": 94,
+      "sha256": "b210b934f6d8551f7117d35ebe65969612ad7a5e6aa1787680ce85ff65553724"
+    },
+    {
+      "label": "signed-objective:column-1:literal",
+      "formula": "13422112134221342211211",
+      "bytes": 94,
+      "sha256": "b210b934f6d8551f7117d35ebe65969612ad7a5e6aa1787680ce85ff65553724"
+    },
+    {
+      "label": "signed-objective:cap:literal",
+      "formula": "13422112134221342211211",
+      "bytes": 94,
+      "sha256": "b210b934f6d8551f7117d35ebe65969612ad7a5e6aa1787680ce85ff65553724"
+    },
+    {
+      "label": "signed-objective:literal-bundle",
+      "formula": "4411342211211342211213422134221121141342211213422134221121113422112134221342211211",
+      "bytes": 82113,
+      "sha256": "d66d15fab218f2c3d25e83e92927861b79998dfa6fab2b952dbb6c39b0f7399d"
+    },
+    {
+      "label": "surplus:positive-denominator:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "surplus:column-0:literal",
+      "formula": "134221121342213422112121",
+      "bytes": 98,
+      "sha256": "eb47bf78ae7adb618f145e58761fada4b0957ec315cbf17b8e6fdfcb9cfbd2e3"
+    },
+    {
+      "label": "surplus:column-1:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "surplus:cap:literal",
+      "formula": "134221342213422112111342213422134221121121",
+      "bytes": 170,
+      "sha256": "ae1da375370f0805141845ad78d1b85e31c31ea58ca809e0dfffa1b3ebd6102a"
+    },
+    {
+      "label": "surplus:literal-bundle",
+      "formula": "44113422112113422112134221342211212141134221121134221342213422112111342213422134221121121",
+      "bytes": 90383,
+      "sha256": "e5dac4e558c4e4eb83311616ed034c8b30ba2658ec7f493024959a8682bf65bf"
+    },
+    {
+      "label": "cde11-41-0-2:positive-denominator:literal",
+      "formula": "1134221342213422134221342213422112121121211",
+      "bytes": 174,
+      "sha256": "aec3d1111092c08a9759524d4ec69fff747a07c20623b14766b783ccb4025328"
+    },
+    {
+      "label": "cde11-41-0-2:column-0:literal",
+      "formula": "11342213422134221342213422134221342211212121112121",
+      "bytes": 202,
+      "sha256": "a957f1a6f476e783cf0d8e649303ac6dddd11d8518e1168293dbc48b2e36e7c9"
+    },
+    {
+      "label": "cde11-41-0-2:column-1:literal",
+      "formula": "1342213422134221342213422134221342213422112112111121134221342213422134221342213422134221342211211211112121",
+      "bytes": 426,
+      "sha256": "ebcded8209929d75ff64b19ebfdb80efaf7d247c23fab575bac513a192b341b3"
+    },
+    {
+      "label": "cde11-41-0-2:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-2:column-3:literal",
+      "formula": "134221342213422134221342213422134221342211212112121111342213422134221342213422134221342213422112121121211121",
+      "bytes": 434,
+      "sha256": "8c0cc890e3f865ef3a47c2361c7e0534f8f9afd8a8288f1caaeaf6568c29beb9"
+    },
+    {
+      "label": "cde11-41-0-2:column-4:literal",
+      "formula": "11342213422134221342213422134221342211212121211121",
+      "bytes": 202,
+      "sha256": "668662f7c4134d5af10a2c6f438fe94b531cd7e954719b81ae24917c98b05723"
+    },
+    {
+      "label": "cde11-41-0-2:column-5:literal",
+      "formula": "113422134221342213422134221342211211211121",
+      "bytes": 170,
+      "sha256": "6251c0422018f6cb5bcb083d385701931e8fb50d2bcf6f0fbd522f151fc852e1"
+    },
+    {
+      "label": "cde11-41-0-2:column-6:literal",
+      "formula": "1342213422134221342213422134221121211212113422134221342213422134221342213422112121211212121",
+      "bytes": 366,
+      "sha256": "a72cccfcefc30d0d8e75b8cc02986f79ab541b50141b1ecee8119c44b5bce915"
+    },
+    {
+      "label": "cde11-41-0-2:column-7:literal",
+      "formula": "113422134221342213422134221342213422112112111121",
+      "bytes": 194,
+      "sha256": "0c5466f990337d97cbc7288ab1405f178fd195f75e7ba7de869a9cebe180d882"
+    },
+    {
+      "label": "cde11-41-0-2:column-8:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-2:column-9:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-2:column-10:literal",
+      "formula": "134221342213422134221342213422134221121211212111342213422134221342213422134221342211212112121121",
+      "bytes": 386,
+      "sha256": "75ebb5907982d116eed7377e9df621ed9872c816e6fce433d85b6058dbd912fc"
+    },
+    {
+      "label": "cde11-41-0-2:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-2:column-12:literal",
+      "formula": "113422134221342213422134221342213422134221121121212112121",
+      "bytes": 230,
+      "sha256": "bd0ff0858f967c2d0340a56ce107349d388b07b282cec698ef830b47828e309d"
+    },
+    {
+      "label": "cde11-41-0-2:column-13:literal",
+      "formula": "134221342213422134221342213422112121121211342213422134221342213422134221121211212121",
+      "bytes": 338,
+      "sha256": "5a64a791d4b84c2d6c9a356a60e4f9df0bfcf860d8c1a5a50ea6c94b40772465"
+    },
+    {
+      "label": "cde11-41-0-2:cap:literal",
+      "formula": "134221342213422134221342213422134221342213422134221342213422112111212121211212121134221342213422134221342213422134221342213422134221342213422112112111121111121",
+      "bytes": 638,
+      "sha256": "cb9d70e581b99a530c927c8035d3d2c92ca6fef0ef03001ab4a3c60db1830c92"
+    },
+    {
+      "label": "cde11-41-0-3:positive-denominator:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-3:column-0:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-1:literal",
+      "formula": "1134221342213422112111",
+      "bytes": 90,
+      "sha256": "38eeea43097251402295c2d9489313c49b23422207c724de1e1fc9f922a3a35e"
+    },
+    {
+      "label": "cde11-41-0-3:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-3:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-4:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-5:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-6:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-8:literal",
+      "formula": "13422134221342211212113422134221342211212121",
+      "bytes": 178,
+      "sha256": "d5b0a46435fc72fc1c96e794c68559c8d0f20054390109f790ba4fc68903be68"
+    },
+    {
+      "label": "cde11-41-0-3:column-9:literal",
+      "formula": "13422134221121213422134221342211212121",
+      "bytes": 154,
+      "sha256": "a1c2059f9335827b4a9810b5af6477aa47b798e5d07934522f8ad149b4be4358"
+    },
+    {
+      "label": "cde11-41-0-3:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-3:column-12:literal",
+      "formula": "1342213422134221342211211121342213422134221342211211211",
+      "bytes": 222,
+      "sha256": "43b2fb99ca39afcc5ff5b035e9e42f285bda3c5dac52cc84c6ef3cf5f80d5e5e"
+    },
+    {
+      "label": "cde11-41-0-3:column-13:literal",
+      "formula": "1134221342213422112111",
+      "bytes": 90,
+      "sha256": "38eeea43097251402295c2d9489313c49b23422207c724de1e1fc9f922a3a35e"
+    },
+    {
+      "label": "cde11-41-0-3:cap:literal",
+      "formula": "13422134221342213422134221342211211212121213422134221342213422134221342211212112111",
+      "bytes": 334,
+      "sha256": "71bc0065a78cf85a1a969d5676f68148f90318a8a678b573a448a5e1fb07b837"
+    },
+    {
+      "label": "cde11-41-0-4:positive-denominator:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-4:column-0:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-1:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "cde11-41-0-4:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-3:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-4:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-5:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-6:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-8:literal",
+      "formula": "1342213422134221342211211121342213422134221342211211211",
+      "bytes": 222,
+      "sha256": "43b2fb99ca39afcc5ff5b035e9e42f285bda3c5dac52cc84c6ef3cf5f80d5e5e"
+    },
+    {
+      "label": "cde11-41-0-4:column-9:literal",
+      "formula": "11342213422134221342211211211",
+      "bytes": 118,
+      "sha256": "545f553d261f21a09977df703220d9b799c5dbe41e19243bda75e7a267fcedc7"
+    },
+    {
+      "label": "cde11-41-0-4:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-12:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-4:column-13:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-4:cap:literal",
+      "formula": "13422134221342213422134221342211211211211342213422134221342213422134221121211212121",
+      "bytes": 334,
+      "sha256": "9052773bfe14ba7da9892aaca5b6007d9a6198f1b80b8b419fda7f23dfa1b947"
+    },
+    {
+      "label": "cde11-41-0-5:positive-denominator:literal",
+      "formula": "11342213422134221342213422134221121121111",
+      "bytes": 166,
+      "sha256": "05c548779fb35a88bfef6627cee66e42368fa7348f65b3bb2c9a487724d399d6"
+    },
+    {
+      "label": "cde11-41-0-5:column-0:literal",
+      "formula": "13422134221342213422134221342213422134221121211121111342213422134221342213422134221342213422134221121111111121",
+      "bytes": 442,
+      "sha256": "8192b2b873aec514260d4f70b4cc3ed77b36d5466605bc56a001f0eea522b25b"
+    },
+    {
+      "label": "cde11-41-0-5:column-1:literal",
+      "formula": "1342213422134221342213422134221342213422112121112111134221342213422134221342213422134221342211212111211121",
+      "bytes": 426,
+      "sha256": "56745a45dbb1d362547b13baada4ff9e3c3f6dfe380eb54f041692bbe4e8c4cb"
+    },
+    {
+      "label": "cde11-41-0-5:column-2:literal",
+      "formula": "1342213422134221342213422134221342213422112121112111134221342213422134221342213422134221342211212111211121",
+      "bytes": 426,
+      "sha256": "56745a45dbb1d362547b13baada4ff9e3c3f6dfe380eb54f041692bbe4e8c4cb"
+    },
+    {
+      "label": "cde11-41-0-5:column-3:literal",
+      "formula": "1342213422134221342213422134221342213422112121112111134221342213422134221342213422134221342211212111211121",
+      "bytes": 426,
+      "sha256": "56745a45dbb1d362547b13baada4ff9e3c3f6dfe380eb54f041692bbe4e8c4cb"
+    },
+    {
+      "label": "cde11-41-0-5:column-4:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-5:column-5:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-5:column-6:literal",
+      "formula": "11342213422134221342213422134221342211212121112121",
+      "bytes": 202,
+      "sha256": "a957f1a6f476e783cf0d8e649303ac6dddd11d8518e1168293dbc48b2e36e7c9"
+    },
+    {
+      "label": "cde11-41-0-5:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-5:column-8:literal",
+      "formula": "11342213422134221342213422134221342211212121211121",
+      "bytes": 202,
+      "sha256": "668662f7c4134d5af10a2c6f438fe94b531cd7e954719b81ae24917c98b05723"
+    },
+    {
+      "label": "cde11-41-0-5:column-9:literal",
+      "formula": "134221342213422134221342213422134221121212121111342213422134221342213422134221342211212121211121",
+      "bytes": 386,
+      "sha256": "a2ceb61791f1393961e54b80f9ec5065c4b29029bbe5c6f78fda2809ae304c37"
+    },
+    {
+      "label": "cde11-41-0-5:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-5:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-5:column-12:literal",
+      "formula": "134221342213422134221342213422134221121212121111342213422134221342213422134221342211212121211121",
+      "bytes": 386,
+      "sha256": "a2ceb61791f1393961e54b80f9ec5065c4b29029bbe5c6f78fda2809ae304c37"
+    },
+    {
+      "label": "cde11-41-0-5:column-13:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-5:cap:literal",
+      "formula": "1342213422134221342213422134221342213422134221342213422134221121211212121212121212113422134221342213422134221342213422134221342213422134221342211212121211212121211121",
+      "bytes": 666,
+      "sha256": "db66bf6605a6411089ce90f8a978f7969b2d4014a933c7ae7538fadbb879fe68"
+    },
+    {
+      "label": "cde11-41-0-8:positive-denominator:literal",
+      "formula": "113422134221342211212121",
+      "bytes": 98,
+      "sha256": "f68bd1e1a242e032b6293e31b801666c6e5521d7490afd42e89c6ffc03f3a9b8"
+    },
+    {
+      "label": "cde11-41-0-8:column-0:literal",
+      "formula": "1342213422134221342213422112121211134221342213422134221342211212121121",
+      "bytes": 282,
+      "sha256": "d097e180957a4b957776c013e121866d202303190eb8d0d8c3b3143510edbf42"
+    },
+    {
+      "label": "cde11-41-0-8:column-1:literal",
+      "formula": "1342213422134221342213422112121211134221342213422134221342211212121121",
+      "bytes": 282,
+      "sha256": "d097e180957a4b957776c013e121866d202303190eb8d0d8c3b3143510edbf42"
+    },
+    {
+      "label": "cde11-41-0-8:column-2:literal",
+      "formula": "11342213422134221342211211121",
+      "bytes": 118,
+      "sha256": "11a4ff23cf7d2136c89cc672cd93027c5d6770604e0e878ac953a7935ce1c88f"
+    },
+    {
+      "label": "cde11-41-0-8:column-3:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-4:literal",
+      "formula": "1342213422134221342213422112121211134221342213422134221342211212121121",
+      "bytes": 282,
+      "sha256": "d097e180957a4b957776c013e121866d202303190eb8d0d8c3b3143510edbf42"
+    },
+    {
+      "label": "cde11-41-0-8:column-5:literal",
+      "formula": "1134221342213422134221121212121",
+      "bytes": 126,
+      "sha256": "e8cca2a43ffa6852414e998abcd6f6d366ef6c07a09c1c72f22be77c92f75360"
+    },
+    {
+      "label": "cde11-41-0-8:column-6:literal",
+      "formula": "1134221342213422134221342211212121121",
+      "bytes": 150,
+      "sha256": "f22a960dc745a85b6366fc07bc2cc5e154496c93bcb1535d59979ebfa2ad5c4d"
+    },
+    {
+      "label": "cde11-41-0-8:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-8:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-9:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-12:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-8:column-13:literal",
+      "formula": "11342213422134221342211211121",
+      "bytes": 118,
+      "sha256": "11a4ff23cf7d2136c89cc672cd93027c5d6770604e0e878ac953a7935ce1c88f"
+    },
+    {
+      "label": "cde11-41-0-8:cap:literal",
+      "formula": "13422134221342213422134221342213422134221342211212111211212113422134221342213422134221342213422134221342211212111211212121",
+      "bytes": 490,
+      "sha256": "d08735d0d94c0958aa590be9cb21effe04961f0a68d09ec0c103c2157d7a464b"
+    },
+    {
+      "label": "cde11-41-0-9:positive-denominator:literal",
+      "formula": "1134221342211211",
+      "bytes": 66,
+      "sha256": "b50b94ca964293157f3a5f78ebfff08c719d0b514d08a0e8594bdb6b1d58eaa3"
+    },
+    {
+      "label": "cde11-41-0-9:column-0:literal",
+      "formula": "13422134221342211212113422134221342211212121",
+      "bytes": 178,
+      "sha256": "d5b0a46435fc72fc1c96e794c68559c8d0f20054390109f790ba4fc68903be68"
+    },
+    {
+      "label": "cde11-41-0-9:column-1:literal",
+      "formula": "113422134221342211212121",
+      "bytes": 98,
+      "sha256": "f68bd1e1a242e032b6293e31b801666c6e5521d7490afd42e89c6ffc03f3a9b8"
+    },
+    {
+      "label": "cde11-41-0-9:column-2:literal",
+      "formula": "11342213422134221121121",
+      "bytes": 94,
+      "sha256": "1e853ac18dcc9d20bf6a08d48f54e9a989eb98d548232563fb8f5c4f85f0da73"
+    },
+    {
+      "label": "cde11-41-0-9:column-3:literal",
+      "formula": "13422134221342211212113422134221342211212121",
+      "bytes": 178,
+      "sha256": "d5b0a46435fc72fc1c96e794c68559c8d0f20054390109f790ba4fc68903be68"
+    },
+    {
+      "label": "cde11-41-0-9:column-4:literal",
+      "formula": "113422134221342211212121",
+      "bytes": 98,
+      "sha256": "f68bd1e1a242e032b6293e31b801666c6e5521d7490afd42e89c6ffc03f3a9b8"
+    },
+    {
+      "label": "cde11-41-0-9:column-5:literal",
+      "formula": "134221342211211342213422112121",
+      "bytes": 122,
+      "sha256": "256cf7c5e9f155e081d501eb9bd15b8108e0fcb78719e3efab7c1abe9f868985"
+    },
+    {
+      "label": "cde11-41-0-9:column-6:literal",
+      "formula": "113422134221342211212121",
+      "bytes": 98,
+      "sha256": "f68bd1e1a242e032b6293e31b801666c6e5521d7490afd42e89c6ffc03f3a9b8"
+    },
+    {
+      "label": "cde11-41-0-9:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-9:column-8:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-9:column-9:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-9:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-9:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-9:column-12:literal",
+      "formula": "113422134221342211212121",
+      "bytes": 98,
+      "sha256": "f68bd1e1a242e032b6293e31b801666c6e5521d7490afd42e89c6ffc03f3a9b8"
+    },
+    {
+      "label": "cde11-41-0-9:column-13:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-9:cap:literal",
+      "formula": "1342213422134221342213422134221342211211111113422134221342213422134221342213422112111112121",
+      "bytes": 366,
+      "sha256": "279928e0062483107a810c2284bb72b48e743f4fab3f8d30e62af5638cafaa8f"
+    },
+    {
+      "label": "cde11-41-0-10:positive-denominator:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-10:column-0:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "cde11-41-0-10:column-1:literal",
+      "formula": "134221342211212134221342213422134221121111",
+      "bytes": 170,
+      "sha256": "0fd4f6adc892e849e3b305e29695f1a296cd25073888684162f8b0dacfc77827"
+    },
+    {
+      "label": "cde11-41-0-10:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-3:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-4:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-5:literal",
+      "formula": "13422134221342211212113422134221342211212121",
+      "bytes": 178,
+      "sha256": "d5b0a46435fc72fc1c96e794c68559c8d0f20054390109f790ba4fc68903be68"
+    },
+    {
+      "label": "cde11-41-0-10:column-6:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-8:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-9:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-10:column-12:literal",
+      "formula": "113422134221342211212121",
+      "bytes": 98,
+      "sha256": "f68bd1e1a242e032b6293e31b801666c6e5521d7490afd42e89c6ffc03f3a9b8"
+    },
+    {
+      "label": "cde11-41-0-10:column-13:literal",
+      "formula": "13422134221342211212113422134221342211212121",
+      "bytes": 178,
+      "sha256": "d5b0a46435fc72fc1c96e794c68559c8d0f20054390109f790ba4fc68903be68"
+    },
+    {
+      "label": "cde11-41-0-10:cap:literal",
+      "formula": "1342213422134221342213422134221121121212121342213422134221342213422134221121212121121",
+      "bytes": 342,
+      "sha256": "97c49a8c38fe65513f1b428fe2c9c16c408d6a9e4ef262948990a7c41e7484a9"
+    },
+    {
+      "label": "cde11-41-0-11:positive-denominator:literal",
+      "formula": "1134221342213422134221121212121",
+      "bytes": 126,
+      "sha256": "e8cca2a43ffa6852414e998abcd6f6d366ef6c07a09c1c72f22be77c92f75360"
+    },
+    {
+      "label": "cde11-41-0-11:column-0:literal",
+      "formula": "1134221342213422134221342211211111",
+      "bytes": 138,
+      "sha256": "e5c4ad68ee1f3ca2b2494cd67fad31910caa6ec32c044caa073773023b4bbd15"
+    },
+    {
+      "label": "cde11-41-0-11:column-1:literal",
+      "formula": "134221342213422134221342211212121211342213422134221342213422112121212121",
+      "bytes": 290,
+      "sha256": "7ad9c2bc7ff714b5354c532cad5b1ced3faf4fc287c7ce5e1a3a888931c680eb"
+    },
+    {
+      "label": "cde11-41-0-11:column-2:literal",
+      "formula": "134221342213422134221342211212121211342213422134221342213422112121212121",
+      "bytes": 290,
+      "sha256": "7ad9c2bc7ff714b5354c532cad5b1ced3faf4fc287c7ce5e1a3a888931c680eb"
+    },
+    {
+      "label": "cde11-41-0-11:column-3:literal",
+      "formula": "1134221342213422134221342211211111",
+      "bytes": 138,
+      "sha256": "e5c4ad68ee1f3ca2b2494cd67fad31910caa6ec32c044caa073773023b4bbd15"
+    },
+    {
+      "label": "cde11-41-0-11:column-4:literal",
+      "formula": "13422134221342213422112121212134221342213422134221342211211111",
+      "bytes": 250,
+      "sha256": "a4dff910352b3cd6a3fd7d96d5c94c9cb0d2f318da21625df5d9952090cea5a8"
+    },
+    {
+      "label": "cde11-41-0-11:column-5:literal",
+      "formula": "1342213422134221342213422134221342211211121121213422134221342213422134221342213422112111212111",
+      "bytes": 378,
+      "sha256": "bff82ed01ff0a45949b1fd35b602e148f7f709ae94fa45be91372d81ed9d9c30"
+    },
+    {
+      "label": "cde11-41-0-11:column-6:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-11:column-7:literal",
+      "formula": "1134221342213422134221342211211111",
+      "bytes": 138,
+      "sha256": "e5c4ad68ee1f3ca2b2494cd67fad31910caa6ec32c044caa073773023b4bbd15"
+    },
+    {
+      "label": "cde11-41-0-11:column-8:literal",
+      "formula": "113422134221342213422112121121",
+      "bytes": 122,
+      "sha256": "0dcd89f676ffb0a0abd4b61b834362a9bbae8c7a9723f4d9d9d67325366ba7fd"
+    },
+    {
+      "label": "cde11-41-0-11:column-9:literal",
+      "formula": "134221342213422134221342211212121211342213422134221342213422112121212121",
+      "bytes": 290,
+      "sha256": "7ad9c2bc7ff714b5354c532cad5b1ced3faf4fc287c7ce5e1a3a888931c680eb"
+    },
+    {
+      "label": "cde11-41-0-11:column-10:literal",
+      "formula": "13422134221342213422134221342211211212112134221342213422134221342213422112112121211",
+      "bytes": 334,
+      "sha256": "0254f2091b24e7d9f40e4ca9f4b4aff27dc12f5ea1f795270be4dffe684597da"
+    },
+    {
+      "label": "cde11-41-0-11:column-11:literal",
+      "formula": "113422134221342213422134221121211121",
+      "bytes": 146,
+      "sha256": "380b0122d75aeb806aafc7ef4cc9095e65d373aaee69780ab160a98fa48eedfc"
+    },
+    {
+      "label": "cde11-41-0-11:column-12:literal",
+      "formula": "11342213422134221342213422112121212121",
+      "bytes": 154,
+      "sha256": "099ffc0533499f638aea828a0a40439bd7e0dea379b71135c496ec0219c82ae3"
+    },
+    {
+      "label": "cde11-41-0-11:column-13:literal",
+      "formula": "113422134221342213422134221121121121",
+      "bytes": 146,
+      "sha256": "b16ef953e8c574bcf9a26d6ff80dd21d226d15969cec68ecc93bf046f62c2741"
+    },
+    {
+      "label": "cde11-41-0-11:cap:literal",
+      "formula": "13422134221342213422134221342213422134221342213422112121212111211113422134221342213422134221342213422134221342213422134221121111211211212121",
+      "bytes": 562,
+      "sha256": "fdeb8dfa95e237747aa6bdaf7c92f04603734cafc76b469c720b322fa02027ee"
+    },
+    {
+      "label": "cde11-41-0-14:positive-denominator:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-14:column-0:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-1:literal",
+      "formula": "13422134221342213422112121212134221342213422134221342211211111",
+      "bytes": 250,
+      "sha256": "a4dff910352b3cd6a3fd7d96d5c94c9cb0d2f318da21625df5d9952090cea5a8"
+    },
+    {
+      "label": "cde11-41-0-14:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-3:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-4:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-5:literal",
+      "formula": "13422134221342213422112121212134221342213422134221342211211111",
+      "bytes": 250,
+      "sha256": "a4dff910352b3cd6a3fd7d96d5c94c9cb0d2f318da21625df5d9952090cea5a8"
+    },
+    {
+      "label": "cde11-41-0-14:column-6:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-7:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-8:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-9:literal",
+      "formula": "1134221342213422134221342211211111",
+      "bytes": 138,
+      "sha256": "e5c4ad68ee1f3ca2b2494cd67fad31910caa6ec32c044caa073773023b4bbd15"
+    },
+    {
+      "label": "cde11-41-0-14:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-14:column-12:literal",
+      "formula": "1134221342213422134221342211211111",
+      "bytes": 138,
+      "sha256": "e5c4ad68ee1f3ca2b2494cd67fad31910caa6ec32c044caa073773023b4bbd15"
+    },
+    {
+      "label": "cde11-41-0-14:column-13:literal",
+      "formula": "113422134221342213422112112121",
+      "bytes": 122,
+      "sha256": "31a2771f1f8fd1b34921980a62584307ba158dc39d49095832a881aaa0cf91b8"
+    },
+    {
+      "label": "cde11-41-0-14:cap:literal",
+      "formula": "1342213422134221342213422134221342211211211211213422134221342213422134221342213422112112121111",
+      "bytes": 378,
+      "sha256": "ac5993ea624c7d8f656f989ba1c4fe5855b0abbb1f5ed678dde53779c361c80a"
+    },
+    {
+      "label": "cde11-41-0-15:positive-denominator:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-15:column-0:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-1:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-2:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "cde11-41-0-15:column-3:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-4:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-5:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-6:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-7:literal",
+      "formula": "1134221342213422112111",
+      "bytes": 90,
+      "sha256": "38eeea43097251402295c2d9489313c49b23422207c724de1e1fc9f922a3a35e"
+    },
+    {
+      "label": "cde11-41-0-15:column-8:literal",
+      "formula": "13422134221342213422112121113422134221342213422112121121",
+      "bytes": 226,
+      "sha256": "5047d0c620416a5a87d3fe823b62f26d9c9ae50a9a9bb3514fc333428458a935"
+    },
+    {
+      "label": "cde11-41-0-15:column-9:literal",
+      "formula": "1134221342213422112111",
+      "bytes": 90,
+      "sha256": "38eeea43097251402295c2d9489313c49b23422207c724de1e1fc9f922a3a35e"
+    },
+    {
+      "label": "cde11-41-0-15:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:column-12:literal",
+      "formula": "1134221342213422134221342211211111",
+      "bytes": 138,
+      "sha256": "e5c4ad68ee1f3ca2b2494cd67fad31910caa6ec32c044caa073773023b4bbd15"
+    },
+    {
+      "label": "cde11-41-0-15:column-13:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-15:cap:literal",
+      "formula": "1342213422134221342213422134221121121212113422134221342213422134221342211212112111",
+      "bytes": 330,
+      "sha256": "b333d903e13e249e78ff8e1f4e459dbd1e4a7f32036635c5d9844afd34125eb1"
+    },
+    {
+      "label": "cde11-41-0-16:positive-denominator:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-16:column-0:literal",
+      "formula": "1134221342211211",
+      "bytes": 66,
+      "sha256": "b50b94ca964293157f3a5f78ebfff08c719d0b514d08a0e8594bdb6b1d58eaa3"
+    },
+    {
+      "label": "cde11-41-0-16:column-1:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "cde11-41-0-16:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-16:column-3:literal",
+      "formula": "134221342211212134221342213422112111",
+      "bytes": 146,
+      "sha256": "41b6b475b1f91a544d7a66057f8f1141447d15ca8be2bfea87379db357af3946"
+    },
+    {
+      "label": "cde11-41-0-16:column-4:literal",
+      "formula": "1134221342213422112111",
+      "bytes": 90,
+      "sha256": "38eeea43097251402295c2d9489313c49b23422207c724de1e1fc9f922a3a35e"
+    },
+    {
+      "label": "cde11-41-0-16:column-5:literal",
+      "formula": "1342213422134221121121342213422134221121211",
+      "bytes": 174,
+      "sha256": "991b763f92bf8dee679205d3fd61cf6aba55683452c7fee6386f59177a234792"
+    },
+    {
+      "label": "cde11-41-0-16:column-6:literal",
+      "formula": "13422112134221342211211",
+      "bytes": 94,
+      "sha256": "b210b934f6d8551f7117d35ebe65969612ad7a5e6aa1787680ce85ff65553724"
+    },
+    {
+      "label": "cde11-41-0-16:column-7:literal",
+      "formula": "134221121342213422112121",
+      "bytes": 98,
+      "sha256": "eb47bf78ae7adb618f145e58761fada4b0957ec315cbf17b8e6fdfcb9cfbd2e3"
+    },
+    {
+      "label": "cde11-41-0-16:column-8:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-16:column-9:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-16:column-10:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-16:column-11:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-16:column-12:literal",
+      "formula": "1134221342213422112111",
+      "bytes": 90,
+      "sha256": "38eeea43097251402295c2d9489313c49b23422207c724de1e1fc9f922a3a35e"
+    },
+    {
+      "label": "cde11-41-0-16:column-13:literal",
+      "formula": "11342213422112121",
+      "bytes": 70,
+      "sha256": "e1cde76277dbb6976fc68daf891cd908307cb0ea414342bf723c83d4ba6d2331"
+    },
+    {
+      "label": "cde11-41-0-16:cap:literal",
+      "formula": "13422134221342213422134221342211211212121213422134221342213422134221342211212112111",
+      "bytes": 334,
+      "sha256": "71bc0065a78cf85a1a969d5676f68148f90318a8a678b573a448a5e1fb07b837"
+    },
+    {
+      "label": "cde11-41-0-17:positive-denominator:literal",
+      "formula": "1134221342213422134221342213422134221342213422112121111112121",
+      "bytes": 246,
+      "sha256": "346391204e7f0433375f39c5b0ceebafbb1ec5d9f1e81d88df92ae010268a2bf"
+    },
+    {
+      "label": "cde11-41-0-17:column-0:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-17:column-1:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-17:column-2:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-17:column-3:literal",
+      "formula": "134221342213422134221342213422134221342213422134221121211111121211342213422134221342213422134221342213422134221342211212111111212121",
+      "bytes": 530,
+      "sha256": "137dfa8cd19d445ddad5a74174b1ae53a390997412fca49c82a68c81161b768b"
+    },
+    {
+      "label": "cde11-41-0-17:column-4:literal",
+      "formula": "1342213422134221342213422134221342213422134221342213422112121212111121212121342213422134221342213422134221342213422134221342213422112121212111211111",
+      "bytes": 594,
+      "sha256": "14c3e2990c81045349eb561952e05ed23f3fd93abdc5c13d552f0d8e6d56e5a2"
+    },
+    {
+      "label": "cde11-41-0-17:column-5:literal",
+      "formula": "13422134221342213422134221342213422134221342213422134221121112111121112134221342213422134221342213422134221342213422134221342211211121111211211",
+      "bytes": 574,
+      "sha256": "dbcd83de8e4ad760351217be38353014978439a2447826597af036ce6f3c7995"
+    },
+    {
+      "label": "cde11-41-0-17:column-6:literal",
+      "formula": "13422134221342213422134221342213422134221342213422134221121112111121112134221342213422134221342213422134221342213422134221342211211121111211211",
+      "bytes": 574,
+      "sha256": "dbcd83de8e4ad760351217be38353014978439a2447826597af036ce6f3c7995"
+    },
+    {
+      "label": "cde11-41-0-17:column-7:literal",
+      "formula": "113422134221342213422134221342213422134221342213422112112112121121211",
+      "bytes": 278,
+      "sha256": "e236864fc6e39fd8c5c6dc31ae3664cafa83b40faf4e48c66cdb676d47c119f8"
+    },
+    {
+      "label": "cde11-41-0-17:column-8:literal",
+      "formula": "113422134221342213422134221342213422134221342213422134221121121212111121121",
+      "bytes": 302,
+      "sha256": "2615a31deb776511e864951289856a507799e17d511e1c3ae60137e1157a8e07"
+    },
+    {
+      "label": "cde11-41-0-17:column-9:literal",
+      "formula": "113422134221342213422134221342213422134221342213422134221121121212111121121",
+      "bytes": 302,
+      "sha256": "2615a31deb776511e864951289856a507799e17d511e1c3ae60137e1157a8e07"
+    },
+    {
+      "label": "cde11-41-0-17:column-10:literal",
+      "formula": "13422134221342213422134221342213422134221342213422134221121112111121112134221342213422134221342213422134221342213422134221342211211121111211211",
+      "bytes": 574,
+      "sha256": "dbcd83de8e4ad760351217be38353014978439a2447826597af036ce6f3c7995"
+    },
+    {
+      "label": "cde11-41-0-17:column-11:literal",
+      "formula": "1342213422134221342213422134221342213422134221342213422112121212111121212121342213422134221342213422134221342213422134221342213422112121212111211111",
+      "bytes": 594,
+      "sha256": "14c3e2990c81045349eb561952e05ed23f3fd93abdc5c13d552f0d8e6d56e5a2"
+    },
+    {
+      "label": "cde11-41-0-17:column-12:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-17:column-13:literal",
+      "formula": "1134221121",
+      "bytes": 42,
+      "sha256": "348b2a6ea1f6fd4b52223510de0759e1c79eae580cdbfbde5191cec77e548aa8"
+    },
+    {
+      "label": "cde11-41-0-17:cap:literal",
+      "formula": "1342213422134221342213422134221342213422134221342213422134221342213422134221121211212121212121212121112134221342213422134221342213422134221342213422134221342213422134221342213422112121212121211212121212121121",
+      "bytes": 834,
+      "sha256": "acbca87403f016ae95fade697c2fd5dd383ece994ca668df488279ea91a1f4dd"
+    },
+    {
+      "label": "fractional:positive-denominator:ground",
+      "formula": "112221",
+      "bytes": 27151,
+      "sha256": "08e50f11269516095cc70ace5fd629e70e0138efec33822755f5d270d61911f9"
+    },
+    {
+      "label": "fractional:column-0:ground",
+      "formula": "1314222121233142122142121",
+      "bytes": 150547,
+      "sha256": "3a31814e55e725df25075f6a1a965091800ef76ce0edc5daa65ea677958fa938"
+    },
+    {
+      "label": "fractional:column-1:ground",
+      "formula": "1314222121233142121421221",
+      "bytes": 150079,
+      "sha256": "d8f9185c9c5716e11b72510d16d701ba47a5954801c39360ebd9040fb6b629e0"
+    },
+    {
+      "label": "fractional:cap:ground",
+      "formula": "13314212222214212222212314222122221",
+      "bytes": 257225,
+      "sha256": "59e1023ff5ec9e31affa8941cbfff0cd35143a5ad769043112b65cd77ce55ec2"
+    },
+    {
+      "label": "signed:positive-denominator:ground",
+      "formula": "11221",
+      "bytes": 20521,
+      "sha256": "7628f6b641b1f52ed1ecb795d73d5a555b7e763118ce95a2ce4a86630f69cc79"
+    },
+    {
+      "label": "signed:column-0:ground",
+      "formula": "131422121231421221",
+      "bytes": 99611,
+      "sha256": "f3efc77b443431fdf0b87b97417c1defab8a19ae8af737cec7dac9e5ecc807f5"
+    },
+    {
+      "label": "signed:column-1:ground",
+      "formula": "1314212123142121",
+      "bytes": 71175,
+      "sha256": "41c74119b0128bf359ba94a9cf707aa29fd7308d421ee7bb02088c43335a5e4a"
+    },
+    {
+      "label": "signed:cap:ground",
+      "formula": "1331421221421222123142212221",
+      "bytes": 188677,
+      "sha256": "b70d83ebbb1dd70cf455060efed9bdc39046bbc8a2ccb58a00f71cb728d7ddba"
+    },
+    {
+      "label": "signed-objective:positive-denominator:ground",
+      "formula": "1121",
+      "bytes": 14671,
+      "sha256": "ea6fc0178e9aa17133907c157d05c2797a5472ca7fa7af6ff52081c2683228d7"
+    },
+    {
+      "label": "signed-objective:column-0:ground",
+      "formula": "1314212123142121",
+      "bytes": 71175,
+      "sha256": "41c74119b0128bf359ba94a9cf707aa29fd7308d421ee7bb02088c43335a5e4a"
+    },
+    {
+      "label": "signed-objective:column-1:ground",
+      "formula": "1314212123142121",
+      "bytes": 71175,
+      "sha256": "41c74119b0128bf359ba94a9cf707aa29fd7308d421ee7bb02088c43335a5e4a"
+    },
+    {
+      "label": "signed-objective:cap:ground",
+      "formula": "1314212123142121",
+      "bytes": 71175,
+      "sha256": "41c74119b0128bf359ba94a9cf707aa29fd7308d421ee7bb02088c43335a5e4a"
+    },
+    {
+      "label": "surplus:positive-denominator:ground",
+      "formula": "1121",
+      "bytes": 14671,
+      "sha256": "ea6fc0178e9aa17133907c157d05c2797a5472ca7fa7af6ff52081c2683228d7"
+    },
+    {
+      "label": "surplus:column-0:ground",
+      "formula": "13142121231422121",
+      "bytes": 95557,
+      "sha256": "98afd7c157baa485965ebcea6edd6269790bc31a72ae5beafb7357752b5fd0ca"
+    },
+    {
+      "label": "surplus:column-1:ground",
+      "formula": "1121",
+      "bytes": 14671,
+      "sha256": "ea6fc0178e9aa17133907c157d05c2797a5472ca7fa7af6ff52081c2683228d7"
+    },
+    {
+      "label": "surplus:cap:ground",
+      "formula": "131422122123142122221",
+      "bytes": 132417,
+      "sha256": "e0eb4b32d59ee5061d6ee46c7a577b2b45208362debfa16fef02bb34ca20bb19"
+    },
+    {
+      "label": "universal-projection",
+      "formula": "63313422134221121100.233134221342211212100.2313422134221121100.2",
+      "bytes": 9773,
+      "sha256": "14950ea00c26b014d23c3d5b933a95676d7c50a7dd2e85658ecfa7c05398ac75"
+    },
+    {
+      "label": "projection-specialized",
+      "formula": "331342213422112113422112123313422134221121213422112123134221342211211342211212",
+      "bytes": 9948,
+      "sha256": "748f98c6bf983683aa697f009ae58e9d5a3b18f8e20585909c402c2bc4c9c292"
+    },
+    {
+      "label": "small-conjunction",
+      "formula": "4113422112113422112134221342211211",
+      "bytes": 27449,
+      "sha256": "4220d35679ae01cfbf0b5767d9076fb1b669a3b7f62d708709023b6f82625606"
+    }
+  ]
+}

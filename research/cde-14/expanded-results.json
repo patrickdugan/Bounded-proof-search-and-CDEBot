@@ -1,0 +1,75 @@
+{
+  "status": "PASS_RESTRICTED",
+  "rules": [
+    {
+      "name": "fractional",
+      "status": "PASS",
+      "arity": 2,
+      "discoveryLines": 16698,
+      "liveLines": 14639,
+      "bytes": 3411811,
+      "lines": 14639,
+      "decls": 6269,
+      "nodes": 1
+    }
+  ],
+  "tests": [
+    {
+      "name": "fractional",
+      "label": "feasible",
+      "antecedentsTrue": true,
+      "status": "PASS",
+      "bytes": 3412039,
+      "lines": 14639,
+      "decls": 6269,
+      "nodes": 3
+    },
+    {
+      "name": "fractional",
+      "label": "infeasible",
+      "antecedentsTrue": false,
+      "status": "PASS",
+      "bytes": 3412069,
+      "lines": 14639,
+      "decls": 6269,
+      "nodes": 3
+    }
+  ],
+  "compositions": [
+    {
+      "label": "mp-fractional-1-2",
+      "ruleInstanceBytes": 3412039,
+      "premiseBytes": 192962,
+      "bytes": 3605095,
+      "lines": 15877,
+      "decls": 6643,
+      "nodes": 7
+    }
+  ],
+  "negative": {
+    "budget": 4,
+    "target": 4,
+    "trailing": 4,
+    "wrongMP": 1
+  },
+  "manifest": [
+    {
+      "label": "fractional",
+      "formula": "66313422100.01.222222131300.422101.22222211300.01.222221",
+      "bytes": 3411811,
+      "sha256": "29747eacc88210bb28539e335473bbfa8a20b9da30e3bca53ba64ece9c92fd00"
+    },
+    {
+      "label": "mp-fractional-1-2",
+      "formula": "1321221222221",
+      "bytes": 3605095,
+      "sha256": "4f34777c93794e103440935aae5981fd8810de0b8c1f37bf1f395f7186f48782"
+    }
+  ],
+  "limits": {
+    "baseBytes": 4000000,
+    "batchBytes": 8000000,
+    "lines": 80000,
+    "astVisits": 1000000
+  }
+}

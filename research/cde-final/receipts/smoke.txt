@@ -1,0 +1,4 @@
+PASS signed-objective bytes=2457
+PASS homogeneous-signed bytes=2809
+PASS empty-zero bytes=12311
+{"command": ["lake", "env", "lean", "research/cde-16/Smoke.lean"], "seconds": 11.742, "exit": 0, "timeout": 120, "cores": 2, "jobMiB": 4096, "peakJobCommitBytes": 3758899200}

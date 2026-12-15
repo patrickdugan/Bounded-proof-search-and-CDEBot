@@ -1,0 +1,16 @@
+# CDE-11 frozen protocol
+
+Base: 120919391d07b4c0e97f4df1b21c72dab637f5a9. New source and this protocol are committed before executing the fresh-seed campaign. No previously tested world ID or seed is reused.
+
+## Question
+
+Do complementary cold/adaptive and warm incremental proof searches improve definitive resolution within a shared 96,000-unit query cap when a fixed first stage has only 32,000 units? Compare against single solvers with the full combined cap. Safety is a separate invariant: every YES/NO must have an exact witness for the current context, and UNKNOWN fails closed.
+
+## Design
+
+- Eight new RHS-only worlds with 20 objectives and 3 versions (480 cases). Four new structural-change worlds with 20 objectives and 5 versions (400 cases). Dimensions, matrix families, near-threshold cap schedule and revision mechanics inherited from CDE-10. Freeze seeds in audit.mjs.
+- Fixed primary portfolio AW: adaptive active-4k first with 32,000 units; on UNKNOWN, always-warm active-4k with the *remaining* part of the original 96,000-unit cap. Secondary AC: same first stage, witness-only cold fallback. AA: same first stage and adaptive restart, to isolate portfolio diversity. WA: reverse ordering. All stages see the same prior structurally qualified immutable cache record. Neither stage receives the other's partially computed tableau; the first may return early with a certified answer, and only the final result changes caches. For cold fallback keep an old structurally valid descriptor if present. Cache reserves 2 KiB witness + 2 KiB descriptor payload across both stages, not per stage.
+- Single-stage controls: witness-only, adaptive active-3k, adaptive active-4k, always-warm active-4k at 32k and 96k; cold and unlimited dictionary at 96k. Both compact 4k controls use the same retained payload cap as the portfolios. Different arms retain independent chronological caches; paired case outcomes therefore include effects of prior search decisions on retained evidence. No retrospective oracle dispatch. No post-outcome tuning.
+- Primary endpoints for AW vs single-stage adaptive and warm 96k: total resolved and separate safe permit/definitive unsafe rejection counts, per-case overlap and paired wins/losses, work and peak retained payload. Secondary endpoints: stage-two rescue counts, comparison with same-solver restart AA, alternate cold fallback AC and reverse WA. A hypothetical union of separately run solvers is diagnostic only; it is not a same-budget portfolio.
+- Source includes a complete paired ledger of outcomes and metered work per qualified query/arm. Stage-two trace records allocated/consumed work and decision. All stages count inherited solver/checker/packing costs; sum must never exceed 96k. This is a deterministic work proxy, not measured CPU time or actual RSS. Authentication and independent post-decision audits are not in the online work cap.
+- Exact primal/dual reference qualification, trusted synthetic HMAC snapshot model, current proof rechecking, structural generation invalidation, independent arithmetic transcript and descriptor audits inherited. Public fixture key, no live effects, no durable/distributed security claim. Any oracle failure or solver budget cap remains visible. No actual upstream PA checker or fresh Lean verification claimed.
